@@ -34,6 +34,88 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* VIDES case study additions: uses the site's own tokens, so light and dark both work */
+    .cs-live { margin-top: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+    .cs-live h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -.03em; line-height: 1.15; font-weight: 600; text-wrap: balance; }
+    .cs-live h3 em { font-family: var(--f-serif); font-weight: 400; color: var(--accent); }
+    .cs-live p { margin-top: 14px; color: var(--ink-2); max-width: 34em; }
+    .legend { margin-top: 18px; display: grid; gap: 8px; font-size: .9rem; color: var(--ink-2); }
+    .legend li { display: flex; align-items: center; gap: 10px; }
+    .legend i { width: 14px; height: 14px; border-radius: 3px; border: 2px solid; flex: none; }
+    .legend .l-box { border-color: #34D3A0; }
+    .legend .l-stop { border-color: #FF5A1F; }
+    .legend .l-cand { border-color: #FFC247; }
+    .legend .l-wrong { border-color: #FF5B7A; }
+    .sim-note { margin-top: 16px; font-family: var(--f-mono); font-size: .72rem; color: var(--muted); letter-spacing: .02em; }
+    .shots { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+    .shot { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); min-width: 0; transition: border-color .25s ease, transform .25s ease; }
+    .shot:hover { border-color: var(--line-2); transform: translateY(-3px); }
+    .shot.wide { grid-column: 1 / -1; }
+    .shot .zoom { display: block; width: 100%; padding: 0; border: 0; background: #0A0B0D; cursor: zoom-in; line-height: 0; overflow: hidden; color: inherit; }
+    .shot .zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .shot img { width: 100%; height: auto; display: block; transition: transform .5s ease; }
+    .shot .zoom:hover img { transform: scale(1.03); }
+    .shots-ev .shot img { aspect-ratio: 1.92; object-fit: cover; }
+    .shots-ui .shot:not(.wide) img { aspect-ratio: 2.2; object-fit: cover; object-position: top left; }
+    .shot figcaption { padding: 14px 18px 16px; border-top: 1px solid var(--line); }
+    .shot figcaption small { display: block; font-family: var(--f-mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 4px; }
+    .shot figcaption b { display: block; font-size: 1.02rem; letter-spacing: -.015em; font-weight: 600; }
+    .shot figcaption span { display: block; margin-top: 3px; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+    .shots-note { margin-top: 18px; font-family: var(--f-mono); font-size: .72rem; color: var(--muted); }
+    .geo { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(20px, 3vw, 40px); align-items: center; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow); }
+    .geo h3 { font-size: 1.25rem; letter-spacing: -.02em; font-weight: 600; }
+    .geo p { margin-top: 10px; color: var(--ink-2); font-size: .95rem; }
+    .geo svg { width: 100%; height: auto; display: block; }
+    .geo .g-frame { fill: var(--bg-tint); stroke: var(--line-2); }
+    .geo .g-veh { fill: none; stroke: #0E9F6E; stroke-width: 2.5; }
+    .geo .g-plate { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+    .geo .g-arrow { stroke: var(--accent); stroke-width: 2; fill: none; }
+    .geo text { font-family: var(--f-mono); font-size: 11px; fill: var(--muted); }
+    .geo text.g-acc { fill: var(--accent-ink); }
+    dialog#lb { background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); border-radius: calc(var(--r) + 4px); padding: 14px; width: min(96vw, 1400px); max-height: 94vh; overflow: auto; margin: auto; }
+    dialog#lb::backdrop { background: rgba(8, 9, 11, .86); backdrop-filter: blur(3px); }
+    dialog#lb img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: contain; background: #0A0B0D; border-radius: var(--r-sm); }
+    dialog#lb .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 12px; }
+    dialog#lb p { margin: 0; font-weight: 600; letter-spacing: -.015em; }
+    @media (max-width: 860px) { .cs-live, .geo { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .shot, .shot img { transition: none; } .shot .zoom:hover img { transform: none; } }
+
+    /* Compact, semi-rounded look (same radii and spacing scale as the VIDES dashboard). No pill shapes on this page. */
+    body.cs-page { --r: 10px; --r-sm: 6px; }
+    .cs-page .sec { padding: clamp(32px, 4.5vw, 56px) 0; }
+    .cs-page .hero-cs { padding-top: calc(var(--nav-h) + clamp(20px, 3.5vw, 40px)); padding-bottom: 0; }
+    .cs-page .crumbs { margin-bottom: 12px; }
+    .cs-page .sec-head { margin-bottom: 20px; }
+    .cs-page .sec-title { margin-top: 12px; }
+    .cs-page .cs-intro p { margin-bottom: 10px; }
+    .cs-page .cs-kv div { padding: 9px 0; }
+    .cs-page .bench { margin-bottom: 0; }
+    .cs-page .b-cell { padding: 14px 16px; }
+    .cs-page .arch { margin-bottom: 28px; }
+    .cs-page .cs-duo[style], .cs-page .cs-foot[style] { margin-top: 28px !important; }
+    .cs-page .hl-grid { gap: 10px; }
+    .cs-page .hl { padding: 16px 16px 18px; }
+    .cs-page .hl h4 { margin-top: 10px; }
+    .cs-page .lane { padding: 14px; gap: 10px; }
+    .cs-page .sub-h { margin-bottom: 14px; }
+    .cs-page .story h4 { margin: 16px 0 6px; }
+    .cs-page .cs-next { margin-top: 28px; padding-top: 16px; }
+    .cs-page .btn, .cs-page .icon-btn, .cs-page .nav-links a, .cs-page .status, .cs-page .tags li, .cs-page .chips li,
+    .cs-page .badge, .cs-page .inc li, .cs-page .filter { border-radius: 8px; }
+    .cs-page .btn { height: 40px; padding: 0 16px; }
+    .cs-page .btn-sm { height: 34px; padding: 0 12px; }
+    .cs-page .feed { border-radius: 12px; padding: 6px; }
+    .cs-page .feed-screen { border-radius: 8px; }
+    .cs-page .cs-live { margin-top: 24px; gap: clamp(20px, 3vw, 40px); }
+    .cs-page .cs-live p { margin-top: 10px; }
+    .cs-page .legend { margin-top: 12px; gap: 6px; }
+    .cs-page .shots { gap: 12px; }
+    .cs-page .shot figcaption { padding: 10px 14px 12px; }
+    .cs-page .shots-note, .cs-page .flag-note { margin-top: 10px; }
+    .cs-page .geo { margin-top: 16px; padding: 16px 18px; gap: 20px; }
+    .cs-page .confidential { margin-top: 20px; }
+  </style>
 </head>
 
 <body class="cs-page">
@@ -99,6 +181,38 @@
             <div><dt>Customers</dt><dd>NHAI, highway concessionaires and traffic authorities</dd></div>
             <div><dt>Status</dt><dd>In production · proprietary</dd></div>
           </dl>
+        </div>
+
+        <div class="cs-live">
+          <div>
+            <h3>Watch it work: <em>detect, track, confirm.</em></h3>
+            <p>This is a simulation of one overview camera, drawn live in your browser. Every vehicle gets a box and a
+              track ID. Plates are read as vehicles cross the detection line, and an incident is only raised once the
+              rules confirm it, the same way the real pipeline behaves.</p>
+            <ul class="legend" aria-label="Legend">
+              <li><i class="l-box" aria-hidden="true"></i> Tracked vehicle with its ID</li>
+              <li><i class="l-cand" aria-hidden="true"></i> Candidate, not yet confirmed</li>
+              <li><i class="l-stop" aria-hidden="true"></i> Stopped vehicle, confirmed</li>
+              <li><i class="l-wrong" aria-hidden="true"></i> Wrong-way vehicle</li>
+            </ul>
+            <p class="sim-note">Simulation. Not real footage.</p>
+          </div>
+          <figure class="feed" aria-label="Simulated highway camera feed with live object detection">
+            <div class="feed-screen">
+              <canvas id="feedCanvas" role="img"
+                aria-label="Animated simulation of a highway camera: vehicles are detected, tracked with IDs and plate-read, and incidents such as stopped vehicles are confirmed."></canvas>
+              <div class="hud hud-tl"><span class="rec"></span> CAM-07 · PRESET 02</div>
+              <div class="hud hud-tr"><span id="hudClock">--:--:--</span></div>
+              <div class="hud hud-bl">SIMULATION</div>
+              <div class="hud hud-br"><span id="hudTracks">0</span> tracks · p95 <span id="hudLat">41</span> ms</div>
+            </div>
+            <figcaption class="feed-log">
+              <div class="feed-log-head"><span>Event stream</span><span>SSE · live</span></div>
+              <ol id="feedLog">
+                <li><time>--:--:--</time><b class="ev-sys">SYSTEM</b><span>7 models loaded · 16 detectors armed</span></li>
+              </ol>
+            </figcaption>
+          </figure>
         </div>
 
         <div class="bench">
@@ -167,7 +281,7 @@
               <li><b>Violations</b><span>helmet missing · triple riding · seatbelt missing · overspeed / slow moving · wrong lane · wrong way · banned vehicle class</span></li>
               <li><b>Incidents</b><span>stopped vehicle · illegal parking · queue · accident · pedestrian on the road · animal on the road · debris · pothole · low visibility</span></li>
               <li><b>Every vehicle</b><span>class (car, truck, bus, mini bus, auto, bike, tractor), number plate, speed and evidence photo</span></li>
-              <li><b>In progress</b><span>fire and smoke detection</span></li>
+              <li><b>Newly added</b><span>fire and smoke detection on the overview camera, with evidence (see the events below)</span></li>
             </ul>
           </div>
           <div>
@@ -179,6 +293,111 @@
               <li><b>A human decides</b><span>every violation goes to an operator with evidence to verify or discard, and discards are kept for audit</span></li>
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec band band-next" aria-labelledby="prod-t">
+      <div class="wrap">
+        <h2 class="sub-h" id="prod-t">The product <span>screens from the running system</span></h2>
+        <p class="flag-note" style="margin:-8px 0 24px">Click any image to enlarge it. Number plates, faces and site labels are blurred.</p>
+        <div class="shots shots-ui">
+            <figure class="shot wide">
+              <button type="button" class="zoom" aria-label="Enlarge: Live overview"><img src="../Asset/vides/dashboard.jpg" width="1400" height="639" loading="lazy" alt="VIDS dashboard with total detections, today's detections, cameras online, a seven-day trend chart and a detection-type breakdown"></button>
+              <figcaption><small>Dashboard</small><b>Live overview</b><span>Totals, a seven-day trend, the mix of detection types, camera status and device health in one view.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom" aria-label="Enlarge: Review queue"><img src="../Asset/vides/events.jpg" width="1400" height="639" loading="lazy" alt="Events management page listing violations and incidents with filters"></button>
+              <figcaption><small>Events</small><b>Review queue</b><span>Every violation and incident in one list, filtered by type, camera, vehicle class and date.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom" aria-label="Enlarge: Camera management"><img src="../Asset/vides/cameras.jpg" width="1400" height="592" loading="lazy" alt="Camera management page showing four cameras grouped by gantry"></button>
+              <figcaption><small>Cameras</small><b>Camera management</b><span>Status per camera, live view, and the region-of-interest editor where lanes and zones are drawn.</span></figcaption>
+            </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec band band-next" aria-labelledby="real-t">
+      <div class="wrap">
+        <h2 class="sub-h" id="real-t">Detected on real roads <span>12 events, each saved with its evidence</span></h2>
+        <p class="flag-note" style="margin:-8px 0 24px">Each card is an event record: the evidence frame with its boxes, plus class, lane, camera, time and status.</p>
+        <div class="shots shots-ev">
+            <figure class="shot">
+              <button type="button" class="zoom" aria-label="Enlarge: Seatbelt missing, plate read"><img src="../Asset/vides/ev-seatbelt-anpr.jpg" width="1186" height="618" loading="lazy" alt="Event record for a car with a seatbelt-missing violation"></button>
+              <figcaption><small>Violation</small><b>Seatbelt missing, plate read</b><span>Vehicle and cabin boxes on the evidence frame, with OCR confidence, speed, lane and camera.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom" aria-label="Enlarge: Triple riding, no helmet, wrong lane"><img src="../Asset/vides/ev-triple-riding.jpg" width="1186" height="616" loading="lazy" alt="Event record for a motorcycle flagged for helmet missing, triple riding and wrong lane usage"></button>
+              <figcaption><small>Violation</small><b>Triple riding, no helmet, wrong lane</b><span>One vehicle can carry several violations on a single record.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom" aria-label="Enlarge: Helmet missing, wrong lane"><img src="../Asset/vides/ev-helmet-wrong-lane.jpg" width="1186" height="616" loading="lazy" alt="Event record for a motorcycle flagged for helmet missing and wrong lane usage"></button>
+              <figcaption><small>Violation</small><b>Helmet missing, wrong lane</b><span>The full-frame view shows the vehicle in context, with its class label.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom" aria-label="Enlarge: Stopped vehicle"><img src="../Asset/vides/ev-stopped-vehicle.jpg" width="1186" height="617" loading="lazy" alt="Event record for a car stopped at the road edge with a door open"></button>
+              <figcaption><small>Incident</small><b>Stopped vehicle</b><span>A car halted at the edge of the carriageway, caught by the overview camera.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom" aria-label="Enlarge: Illegal parking"><img src="../Asset/vides/ev-illegal-parking.jpg" width="1185" height="647" loading="lazy" alt="Event record for a motorcycle parked beside the road barrier"></button>
+              <figcaption><small>Incident</small><b>Illegal parking</b><span>A motorcycle left standing beside the barrier.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom" aria-label="Enlarge: Wrong-way driving"><img src="../Asset/vides/ev-wrong-way.jpg" width="1186" height="616" loading="lazy" alt="Event record for a car travelling against the direction of traffic"></button>
+              <figcaption><small>Incident</small><b>Wrong-way driving</b><span>A car moving against the lane direction, with one track ID for the whole event.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom" aria-label="Enlarge: Banned vehicle"><img src="../Asset/vides/ev-banned-vehicle.jpg" width="1186" height="617" loading="lazy" alt="Event record for a tractor on the carriageway flagged as a banned vehicle"></button>
+              <figcaption><small>Incident</small><b>Banned vehicle</b><span>A tractor on a stretch where that vehicle class is not allowed.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom" aria-label="Enlarge: Animal on road"><img src="../Asset/vides/ev-animal.jpg" width="1186" height="616" loading="lazy" alt="Event record for a buffalo walking on the carriageway"></button>
+              <figcaption><small>Incident</small><b>Animal on road</b><span>A large animal on the carriageway, detected as its own class.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom" aria-label="Enlarge: Pedestrian on highway"><img src="../Asset/vides/ev-pedestrian.jpg" width="1186" height="616" loading="lazy" alt="Event record for a person walking across the highway"></button>
+              <figcaption><small>Incident</small><b>Pedestrian on highway</b><span>A person crossing live lanes, flagged within moments.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom" aria-label="Enlarge: Fire detected"><img src="../Asset/vides/ev-fire.jpg" width="1186" height="646" loading="lazy" alt="Event record for a small fire beside the road barrier"></button>
+              <figcaption><small>Incident</small><b>Fire detected</b><span>Flames beside the barrier, boxed and labelled on the evidence frame.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom" aria-label="Enlarge: Smoke detected"><img src="../Asset/vides/ev-smoke.jpg" width="1186" height="647" loading="lazy" alt="Event record for a plume of smoke beside the highway"></button>
+              <figcaption><small>Incident</small><b>Smoke detected</b><span>A smoke plume beside the highway, raised when no flames are visible.</span></figcaption>
+            </figure>
+            <figure class="shot">
+              <button type="button" class="zoom" aria-label="Enlarge: Low visibility"><img src="../Asset/vides/ev-low-visibility-night.jpg" width="1186" height="648" loading="lazy" alt="Event record for a very dark, low contrast night camera frame"></button>
+              <figcaption><small>Incident</small><b>Low visibility</b><span>A night frame with almost no usable image, flagged so operators know the camera is blind.</span></figcaption>
+            </figure>
+        </div>
+
+        <div class="geo">
+          <div>
+            <h3>Why the boxes stay on the right pixels</h3>
+            <p>A plate is often read a few frames after the vehicle was at its best position. So a plate box is stored
+              <strong>relative to its vehicle box</strong>, then projected onto the vehicle box of the frame used as
+              evidence. Never a raw pixel offset.</p>
+          </div>
+          <svg viewBox="0 0 640 250" role="img" aria-label="A plate box stored as a share of its vehicle box on one frame is projected onto the vehicle box of the evidence frame, landing in the same relative position at a different size.">
+            <defs><marker id="geoA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" style="color:var(--accent)"/></marker></defs>
+            <rect class="g-frame" x="6" y="6" width="270" height="238"/>
+            <text x="18" y="26">FRAME WHERE IT WAS READ</text>
+            <rect class="g-veh" x="40" y="52" width="200" height="140"/>
+            <rect class="g-plate" x="110" y="152" width="60" height="25"/>
+            <text class="g-acc" x="110" y="146">plate</text>
+            <text x="40" y="212">vehicle box</text>
+            <text x="18" y="234">plate: x 35% · y 71% · w 30%</text>
+            <line class="g-arrow" x1="284" y1="124" x2="350" y2="124" marker-end="url(#geoA)"/>
+            <text class="g-acc" x="300" y="112">project</text>
+            <rect class="g-frame" x="358" y="6" width="276" height="238"/>
+            <text x="370" y="26">EVIDENCE FRAME</text>
+            <rect class="g-veh" x="384" y="42" width="232" height="164"/>
+            <rect class="g-plate" x="465" y="159" width="70" height="29"/>
+            <text class="g-acc" x="465" y="153">plate</text>
+            <text x="384" y="226">vehicle box, new size</text>
+          </svg>
         </div>
       </div>
     </section>
@@ -329,6 +548,25 @@
   </footer>
 
   <button class="btt" id="btt" type="button" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+  <dialog id="lb" aria-label="Enlarged screenshot">
+    <img alt="">
+    <div class="bar"><p></p><button type="button" class="btn btn-sm btn-solid x">Close</button></div>
+  </dialog>
+  <script>
+    (function () {
+      var d = document.getElementById('lb');
+      if (!d || typeof d.showModal !== 'function') return;
+      var im = d.querySelector('img'), cap = d.querySelector('p');
+      document.querySelectorAll('.shot .zoom').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var i = b.querySelector('img'), t = b.parentNode.querySelector('figcaption b');
+          im.src = i.src; im.alt = i.alt; cap.textContent = t ? t.textContent : '';
+          d.showModal();
+        });
+      });
+      d.addEventListener('click', function (e) { if (e.target === d || e.target.classList.contains('x')) d.close(); });
+    })();
+  </script>
   <script src="../js/script.js" defer></script>
 </body>
 
