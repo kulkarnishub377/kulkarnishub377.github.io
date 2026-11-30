@@ -26,33 +26,38 @@ CONTACT = [
 ]
 SUMMARY = {
     'detailed':
-        'AI/ML engineer who takes models from training to production. I develop and run **VIDS**, a 7-model '
-        'computer-vision system that tracks **50,000+ vehicles a day** on a national highway, and scaled it from 4 '
-        'cameras on a Jetson Orin Nano to 12 on a single GPU. Core engineer on **TMCS**, NHAI ATMS-aligned incident '
-        'detection across 26 live camera streams. I own the full lifecycle (data, training, TensorRT optimization, '
-        'APIs, testing and on-site deployment) and build LLM, RAG and agent applications. National Champion (AIR 1), '
-        'Smart India Hackathon 2023.',
+        'AI/ML engineer who takes models from training to production. Developer of **VIDS**, a 7-model computer-vision '
+        'system that tracks **50,000+ vehicles a day** on a national highway, scaled from 4 cameras on a Jetson Orin '
+        'Nano to 12 on a single GPU; core engineer on **TMCS**, NHAI ATMS-aligned incident detection across 26 live '
+        'camera streams. Own the full lifecycle (data, model training, TensorRT optimization, APIs, testing, deployment '
+        'and monitoring) and build LLM, RAG and agent applications with LangChain and vector search. National Champion '
+        '(AIR 1), Smart India Hackathon 2023.',
     'onepage':
-        'AI/ML engineer who takes models from training to production. I develop and run **VIDS**, a 7-model '
-        'computer-vision system tracking **50,000+ vehicles a day** on a national highway, and am a core engineer on '
-        '**TMCS** (26 live camera streams). I own the full lifecycle from data and TensorRT optimization to APIs and '
-        'deployment, and also build RAG and agent applications.',
+        'AI/ML engineer who takes models from training to production. Developer of **VIDS**, a 7-model computer-vision '
+        'system tracking **50,000+ vehicles a day** on a national highway, and core engineer on **TMCS** (26 live camera '
+        'streams). Own the full lifecycle, from data and model training to TensorRT optimization, APIs and deployment; '
+        'also build RAG and agent applications with LangChain and vector search.',
 }
 SKILLS = [
-    ('AI & ML', 'Machine Learning, Deep Learning, Computer Vision, Object Detection & Tracking, OCR, NLP, LLMs, RAG, '
-                'AI Agents, Model Training, Model Optimization (TensorRT, ONNX, FP16)'),
+    ('AI & ML', 'Machine Learning, Deep Learning, Computer Vision, Object Detection, Object Tracking, OCR, NLP, LLMs, '
+                'RAG, AI Agents, Model Training, Model Optimization (TensorRT, ONNX, FP16)'),
     ('Languages & Libraries', 'Python, SQL, JavaScript, PyTorch, TensorFlow, Hugging Face, scikit-learn, OpenCV, '
                               'NumPy, Pandas, Ultralytics YOLO, PaddleOCR'),
-    ('LLM & Retrieval', 'LangChain, LangGraph, FAISS, Qdrant, Hybrid Search (BM25 + RRF), Cross-Encoder Reranking, '
-                        'Ollama, Google Cloud (Vertex AI, BigQuery)'),
-    ('Backend & Deployment', 'FastAPI, Flask, Django REST Framework, PostgreSQL, Redis, Docker, Linux, Git, pytest, '
-                             'CUDA, NVIDIA Jetson, GStreamer, REST APIs, WebSockets'),
+    ('LLM & Retrieval', 'LangChain, LangGraph, Embeddings, Vector Search (FAISS, Qdrant), Hybrid Search (BM25 + RRF), '
+                        'Cross-Encoder Reranking, Ollama, Google Cloud (GCP: Vertex AI, BigQuery)'),
+    ('Backend & Deployment', 'FastAPI, Flask, Django REST Framework, REST APIs, Microservices, PostgreSQL, Redis, '
+                             'Docker, Linux, Git, pytest, CUDA, NVIDIA Jetson, GStreamer, Monitoring (Prometheus)'),
 ]
 SKILLS_ONEPAGE = [
-    ('AI & ML', 'Machine Learning, Deep Learning, Computer Vision, NLP, LLMs, RAG, AI Agents, Detection & Tracking, OCR'),
-    ('Libraries', 'Python, SQL, PyTorch, TensorFlow, Hugging Face, scikit-learn, OpenCV, Ultralytics YOLO, LangChain, LangGraph'),
-    ('Retrieval & Optimization', 'FAISS, Qdrant, Hybrid Search (BM25 + RRF), Reranking, Ollama, TensorRT, ONNX, CUDA, Vertex AI'),
-    ('Backend & Deployment', 'FastAPI, Flask, Django REST, PostgreSQL, Redis, Docker, Linux, Git, pytest, NVIDIA Jetson, GStreamer'),
+    ('AI & ML', 'Machine Learning, Deep Learning, Computer Vision, Object Detection & Tracking, OCR, NLP, LLMs, RAG, '
+                'AI Agents, Model Training'),
+    ('Languages & Libraries', 'Python, SQL, PyTorch, TensorFlow, Hugging Face, scikit-learn, OpenCV, NumPy, Pandas, '
+                              'Ultralytics YOLO'),
+    ('LLM & Retrieval', 'LangChain, LangGraph, Embeddings, Vector Search (FAISS, Qdrant), Hybrid Search (BM25 + RRF), '
+                        'Reranking, Ollama'),
+    ('Model Deployment', 'TensorRT, ONNX, CUDA, NVIDIA Jetson, Docker, Linux, Git, pytest, Monitoring (Prometheus)'),
+    ('Backend & Cloud', 'FastAPI, Flask, Django REST, REST APIs, Microservices, PostgreSQL, Redis, Google Cloud (GCP: '
+                        'Vertex AI, BigQuery)'),
 ]
 SKILLS_CV = ('Computer Vision', 'YOLO (v5/v8/11/26), RT-DETR, ByteTrack, Kalman Filter, ANPR, Re-Identification '
                                 '(OSNet), RTSP/ONVIF video pipelines, Data Annotation')
@@ -77,15 +82,15 @@ JOB = {
                           'helmet and seatbelt checks to wrong-way driving, accidents and debris; it logs **50,000+ '
                           'unique vehicles a day** across a ~100 km corridor at **90%+ ANPR accuracy**.',
               'onepage': 'Engineered a **7-model inference pipeline** (6 TensorRT FP16 engines + PP-OCRv4) that reads '
-                         'the plate and speed of every vehicle and detects **16 violation and incident types**; logs '
-                         '**50,000+ unique vehicles a day** across a ~100 km corridor at **90%+ ANPR accuracy**.'},
+                         'every plate and speed and detects **16 violation and incident types**; logs **50,000+ vehicles '
+                         'a day** across a ~100 km corridor at **90%+ ANPR accuracy**.'},
              {'detailed': 'Scaled the system **from 4 cameras on a Jetson Orin Nano** (126 ms median detect-and-track) '
                           '**to 12 cameras on one RTX 5060 Ti** with every detector on. Profiling showed ~90% of frame '
-                          'time lost waiting on a GPU lock, so I replaced per-camera RT-DETR engines with a **shared '
-                          'engine pool** with stale-result dropping and hung-engine recovery.',
-              'onepage': 'Scaled the system **from 4 cameras on a Jetson Orin Nano to 12 on one RTX 5060 Ti**: '
-                         'profiling showed ~90% of frame time lost to a GPU lock, so I replaced per-camera engines with '
-                         'a **shared engine pool** with stale-result dropping and hung-engine recovery.'},
+                          'time spent waiting on a GPU lock; replaced per-camera RT-DETR engines with a **shared engine '
+                          'pool** with stale-result dropping and hung-engine recovery.',
+              'onepage': 'Scaled the system **from 4 cameras on a Jetson Orin Nano to 12 on one RTX 5060 Ti** by '
+                         'profiling a GPU-lock bottleneck (~90% of frame time) and replacing per-camera engines with a '
+                         '**shared engine pool**.'},
              {'detailed': 'Diagnosed a missed animal-on-road alert down to tracker score fusion and small objects at a '
                           '640 px input; **shipped a same-day hotfix**, then ported a tracker that keeps weak new '
                           'tracks, added tiled inference for wide areas, and instrumented per-minute counters for every '
@@ -110,8 +115,7 @@ JOB = {
              {'detailed': 'Reduced false alarms by linking riders to their vehicles so they never trigger pedestrian '
                           'alerts, adding a night-glare filter, and making analytics PTZ-aware so zones pause and '
                           'reload whenever a camera moves.',
-              'onepage': 'Reduced false alarms with rider-to-vehicle linking, a night-glare filter and PTZ-aware zones '
-                         'that reload whenever a camera moves.'},
+              'onepage': 'Reduced false alarms with rider-to-vehicle linking, a night-glare filter and PTZ-aware camera zones.'},
              {'detailed': 'Hardened reliability and auditability: write-once evidence with SHA-256 and model/rule '
                           'version tracing, an ONVIF circuit breaker for dead cameras, and preset loading cut **from '
                           '2,500 ms to under 10 ms** with a single batched upsert; 360 automated tests.'},
@@ -120,8 +124,8 @@ JOB = {
          'stack': 'PyTorch, OSNet, FAISS IVF, FastAPI, Docker',
          'bullets': [
              {'detailed': 'Created a stateless re-identification service with 512-d OSNet embeddings and FAISS IVF '
-                          'indexing: **30× faster retrieval**, under 100 ms per search, **150,000+ queries a day**.',
-              'onepage': 'Created a stateless re-ID search service (512-d OSNet embeddings, FAISS IVF): **30× faster '
+                          'indexing: **30x faster retrieval**, under 100 ms per search, **150,000+ queries a day**.',
+              'onepage': 'Created a stateless re-ID search service (512-d OSNet embeddings, FAISS IVF): **30x faster '
                          'retrieval**, under 100 ms per search, **150,000+ queries a day**.'},
          ]},
     ],
@@ -176,13 +180,13 @@ ACHIEVEMENTS = [
     {'detailed': '**Certifications:** Google Cloud Gen AI Academy APAC 2026 (Hack2skill) · Deploy Multi-Agent '
                  'Architectures, Google (2026) · Engineer AI Agents with ADK, Google (2026) · Build AI Agents with '
                  'Enterprise Databases, Google Cloud (2026) · Getting Started with AI on Jetson Nano, NVIDIA DLI (2025)',
-     'onepage': '**Certifications:** Google Cloud Gen AI Academy APAC 2026 · Google: Multi-Agent Architectures, AI '
-                'Agents with ADK, AI Agents with Enterprise Databases (2026) · NVIDIA DLI: AI on Jetson Nano (2025)'},
+     'onepage': '**Certifications:** Google Cloud Gen AI Academy 2026 · Google AI Agents: ADK, Multi-Agent, '
+                'Enterprise DBs (2026) · NVIDIA DLI Jetson (2025)'},
 ]
 
 VARIANTS = {
     # one page: tighter text, fewer bullets, 3 projects
-    'onepage': {'file': 'Shubham_Kulkarni_Resume', 'font': 9.8, 'margins': (1.15, 1.45, 1.0),
+    'onepage': {'file': 'Shubham_Kulkarni_Resume', 'font': 9.8, 'margins': (1.0, 1.45, 0.9),
                 'bullets': {0: [0, 1, 2], 1: [0, 1], 2: [0]}, 'projects': [0, 1, 2], 'cv_skills': False, 'compact': True},
     # detailed: every bullet, all projects
     'detailed': {'file': 'Shubham_Kulkarni_Resume_Detailed', 'font': 10.2, 'margins': (1.4, 1.7, 1.3),
@@ -369,7 +373,7 @@ def build_html(v, cfg, path):
 * {{ margin: 0; padding: 0; box-sizing: border-box; }}
 html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
 body {{ font-family: Calibri, Carlito, 'Segoe UI', Arial, sans-serif; font-size: {fs}pt; line-height: 1.24; color: #111;
-       hyphens: manual; }}
+       hyphens: manual; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0; }}
 a {{ color: #1F3A5F; text-decoration: none; }}
 h1 {{ font-size: 20pt; color: #1F3A5F; text-align: center; letter-spacing: .02em; line-height: 1.1; }}
 .title {{ text-align: center; font-weight: 700; font-size: {fs+0.8}pt; color: #444; margin: 2pt 0; }}
