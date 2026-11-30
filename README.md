@@ -1,143 +1,59 @@
 <div align="center">
-    <h1 align="center">🚀 Personal Portfolio Website 🚀</h1>
-    <p align="center">
-        A modern, clean, and fully responsive personal portfolio website built to showcase my skills, projects, and journey as a developer.
-        <br />
-        <a href="https://shubhamkulkarni.me/"><strong>View Live »</strong></a>
-        ·
-        <a href="https://github.com/kulkarnishub377/kulkarnishub377.github.io/issues">Report Bug</a>
-        ·
-        <a href="https://github.com/kulkarnishub377/kulkarnishub377.github.io/issues">Request Feature</a>
-    </p>
+
+# shubhamkulkarni.me
+
+Personal portfolio of **Shubham Kulkarni**, Software Engineer (AI/ML) building real-time computer vision on edge hardware.
+
+<a href="https://shubhamkulkarni.me"><img src="https://img.shields.io/badge/Live%20site-shubhamkulkarni.me-1f6feb?style=for-the-badge&logo=googlechrome&logoColor=white"/></a>
+<a href="https://shubhamkulkarni.me/Asset/Shubham_Kulkarni_Resume.pdf"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-PDF-238636?style=for-the-badge&logo=adobeacrobatreader&logoColor=white"/></a>
+<a href="https://github.com/kulkarnishub377"><img src="https://img.shields.io/badge/GitHub-kulkarnishub377-181717?style=for-the-badge&logo=github&logoColor=white"/></a>
+
 </div>
 
-<!-- TABLE OF CONTENTS -->
-<details>
-    <summary><strong>Table of Contents</strong></summary>
-    <ol>
-        <li><a href="#-about-the-project">About The Project</a></li>
-        <li><a href="#-built-with">Built With</a></li>
-        <li><a href="#-key-features">Key Features</a></li>
-        <li><a href="#-getting-started">Getting Started</a></li>
-        <li><a href="#-roadmap">Roadmap</a></li>
-        <li><a href="#-contact">Contact</a></li>
-        <li><a href="#-license">License</a></li>
-    </ol>
-</details>
+### What's on the site
 
----
+| Page | What it covers |
+|---|---|
+| [Home](https://shubhamkulkarni.me) | Profile, key numbers, experience, projects, skills, awards, contact form |
+| [VIDS case study](https://shubhamkulkarni.me/work/vides.html) | Edge AI highway enforcement: 50K+ vehicles a day, 12 cameras on one GPU, screenshots and evidence gallery |
+| [TMCS case study](https://shubhamkulkarni.me/work/tmcs.html) | NHAI ATMS-aligned incident detection on existing PTZ cameras |
+| [Blog](https://shubhamkulkarni.me/blog/index.html) | 25+ write-ups on computer vision, edge AI, RAG, agents and side projects |
 
-### 🎯 About The Project
+### Built with
 
-[![Portfolio Preview](Asset/kulkarnishub377.github.io_.png)](https://shubhamkulkarni.me/)
+Plain **HTML, CSS and vanilla JavaScript**: no framework and no build step. Hosted on **GitHub Pages** with a custom domain.
 
-This project serves as my digital resume and portfolio. It's a carefully crafted space where I present my professional journey, technical skills, and the projects I'm passionate about. The goal was to create an engaging, accessible, and visually appealing platform for visitors, recruiters, and fellow developers.
+- **Fonts and icons:** Geist (Google Fonts), Font Awesome
+- **Contact form:** FormSubmit
+- **Discoverability:** `sitemap.xml`, `robots.txt`, JSON-LD structured data, Open Graph tags, and `llms.txt` / `llms-full.txt` for AI assistants
 
----
+### Project structure
 
-### 🛠️ Built With
+```text
+index.html          home page
+work/               case studies (VIDS, TMCS)
+blog/               articles, blog index, blog styles and scripts
+css/ · js/          site styles and scripts
+Asset/              résumé PDF, images, case-study screenshots
+brand/              résumé generator (make_resume.py) and LinkedIn banner
+llms.txt            site summary for AI assistants
+sitemap.xml · robots.txt · CNAME · 404.html · 500.html
+```
 
-This portfolio is built with a combination of modern web technologies, focusing on performance, maintainability, and a great user experience.
+### Run locally
 
-*   [![HTML5][HTML5-shield]][HTML5-url]
-*   [![CSS3][CSS3-shield]][CSS3-url]
-*   [![JavaScript][JavaScript-shield]][JavaScript-url]
-*   [![GSAP][GSAP-shield]][GSAP-url]
-*   [![Git][Git-shield]][Git-url]
-*   [![GitHub][GitHub-shield]][GitHub-url]
-*   [![Font Awesome][Font-Awesome-shield]][Font-Awesome-url]
-*   [![Google Fonts][Google-Fonts-shield]][Google-Fonts-url]
+```sh
+git clone https://github.com/kulkarnishub377/kulkarnishub377.github.io.git
+cd kulkarnishub377.github.io
+python -m http.server 8000     # then open http://localhost:8000
+```
 
----
+Opening `index.html` directly also works, but a local server keeps relative links and the blog pages behaving as they do live.
 
-### ✨ Key Features
+### Contact
 
-*   **📱 Fully Responsive Design:** Adapts seamlessly to any screen size, from mobile phones to widescreen desktops.
-*   **🎨 Interactive UI/UX:** Features a dynamic momentum-based particle background, smooth GSAP animations, and custom cursor interactions.
-*   **📂 Project Showcase:** A dedicated section to display my work with links to live demos and source code on GitHub.
-*   **🧭 Dynamic Scroll Indicators:** Includes an interactive circular progress ring on the Back-to-Top button that fills as you scroll.
-*   **💡 Skills Overview:** Clearly lists my technical skills and proficiencies with intuitive icons.
-*   **📨 Contact Form:** A simple and effective way for visitors and potential employers to get in touch.
-*   **⚡ Fast & Lightweight:** Optimized for performance to ensure a quick and smooth browsing experience.
+**Shubham Kulkarni** · [kulkarnishub377@gmail.com](mailto:kulkarnishub377@gmail.com) · [LinkedIn](https://www.linkedin.com/in/shubhkulk21/) · [GitHub](https://github.com/kulkarnishub377)
 
----
+### License
 
-### 🏁 Getting Started
-
-To get a local copy up and running, follow these simple steps.
-
-#### Prerequisites
-
-You only need a modern web browser to view the project. No special software or dependencies are required.
-
-#### Installation
-
-1.  Clone the repository to your local machine:
-        ```sh
-        git clone https://github.com/kulkarnishub377/kulkarnishub377.github.io.git
-        ```
-2.  Navigate to the project directory:
-        ```sh
-        cd kulkarnishub377.github.io
-        ```
-3.  Open the `index.html` file in your favorite browser to view the website.
-
----
-
-### 🗺️ Roadmap
-
-**Phase 1: Foundation (Completed) ✅**
-*   [x] Set up modern HTML5 structure and CSS variables.
-*   [x] Implement fully responsive layouts for mobile and desktop.
-*   [x] Add interactive project showcase and skills section.
-
-**Phase 2: UI/UX Enhancements (Completed) ✅**
-*   [x] Add a dedicated blog section for articles and tutorials.
-*   [x] Integrate GSAP for premium interactive UI elements and animations.
-*   [x] Implement momentum-based 3D particle network background.
-*   [x] Add dynamic scroll progress indicators to navigation.
-*   [x] Add a custom 404 page for better user experience.
-
-**Phase 3: Optimization & Future Goals (In Progress) ⏳**
-*   [x] Update and perfectly align hero assets and headshots.
-*   [ ] Implement a dark/light mode toggle for user preference.
-*   [ ] Refactor CSS: remove legacy dead code and consolidate media queries.
-*   [ ] Add CSS/JS minification for production deployment.
-
-See the [open issues](https://github.com/kulkarnishub377/kulkarnishub377.github.io/issues) for a full list of proposed features (and known issues).
-
----
-
-### 📫 Contact
-
-**Shubham Kulkarni**
-
-Feel free to connect with me!
-
-*   **Email:** [kulkarnishub377@gmail.com](mailto:kulkarnishub377@gmail.com)
-*   **LinkedIn:** [linkedin.com/in/shubhkulk21](https://www.linkedin.com/in/shubhkulk21/)
-*   **GitHub:** [github.com/kulkarnishub377](https://github.com/kulkarnishub377)
-
----
-
-### 📄 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
-<!-- MARKDOWN LINKS & IMAGES -->
-[HTML5-shield]: https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white
-[HTML5-url]: https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/HTML5
-[CSS3-shield]: https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white
-[CSS3-url]: https://developer.mozilla.org/en-US/docs/Web/CSS
-[JavaScript-shield]: https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black
-[JavaScript-url]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
-[GSAP-shield]: https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=white
-[GSAP-url]: https://greensock.com/gsap/
-[Git-shield]: https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white
-[Git-url]: https://git-scm.com/
-[GitHub-shield]: https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white
-[GitHub-url]: https://github.com
-[Font-Awesome-shield]: https://img.shields.io/badge/Font_Awesome-528DD7?style=for-the-badge&logo=fontawesome&logoColor=white
-[Font-Awesome-url]: https://fontawesome.com
-[Google-Fonts-shield]: https://img.shields.io/badge/Google_Fonts-4285F4?style=for-the-badge&logo=googlefonts&logoColor=white
-[Google-Fonts-url]: https://fonts.google.com/
+MIT. See [LICENSE](LICENSE).
