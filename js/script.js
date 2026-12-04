@@ -178,6 +178,11 @@
     const CAM_X = -0.35, Z_NEAR = 6.5, Z_FAR = 62, Z_DETECT = 36;
     const AWAY = [-1.65, -0.65], TOWARD = [0.65, 1.65], SHOULDER_L = -2.45, SHOULDER_R = 2.5;
     const GATE_IN = 10, GATE_OUT = 16, KMH = 16, LIMIT = 100;
+    // Overhead ANPR gantry: distance from camera, height, and one camera above each lane
+    const GZ = 17, G_H = 4.3, CAMS = [-1.65, -0.65, 0.65, 1.65];
+    // Wide overview camera on a short mast at the middle of the gantry (above the median): watches the whole road for incidents
+    const OV = { x: 0, h: G_H + 0.95, post: 0 };
+    const OV_EVENTS = ['STOPPED', 'PEDESTRIAN', 'WRONG_WAY'];
     const TYPES = {
       car: { w: 0.72, h: 0.56, p: 0.52 },
       truck: { w: 0.94, h: 1.2, p: 0.15 },
@@ -193,7 +198,7 @@
     const MONO = '"Geist Mono", ui-monospace, monospace';
     const LABEL = { car: 'car', truck: 'truck', bus: 'bus', auto_rickshaw: 'auto', motorcycle: 'bike', person: 'person' };
 
-    let W = 0, H = 0, hy = 0, cx = 0, f = 0, CAM_H = 3;
+    let W = 0, H = 0, hy = 0, cx = 0, f = 0, CAM_H = 3, U = 1;
     let objs = [], nextId = 1, t = 0, lastAnpr = -10;
     const timers = { spawn: 0, stop: 5, ped: 12, wrong: 26, speed: 8, helmet: 16 };
     let running = false, raf = 0, last = 0, latency = 41;
@@ -277,9 +282,11 @@
       hy = H * 0.24; cx = W * 0.5;
       f = (W * 0.47 / (2.75 - CAM_X)) * Z_NEAR;
       CAM_H = (H - hy) * Z_NEAR / f;
+      U = Math.max(1, W / 600);
     }
 
     const proj = (x, z) => { const s = f / z; return [cx + (x - CAM_X) * s, hy + CAM_H * s, s]; };
+    const projH = (x, h, z) => { const p = proj(x, z); return [p[0], p[1] - h * p[2], p[2]]; };
 
     function spawn(o) {
       const type = o.type || pickType();
@@ -287,7 +294,7 @@
       const obj = Object.assign({
         type, w: d.w, h: d.h, id: 0, conf: rnd(0.84, 0.97), spd: 0, dir: 1,
         color: type === 'bus' ? pick(BUS) : pick(PAINT), cargo: pick(CARGO), shirt: pick(SHIRT),
-        helmet: true, state: 'drive', dwell: 0, incident: null, seen: 0, alpha: 1, brake: false,
+        helmet: true, state: 'drive', dwell: 0, incident: null, seen: 0, flash: 0, alpha: 1, brake: false,
         plate: plate(type)
       }, o);
       obj.cruise = obj.spd;
@@ -359,6 +366,7 @@
       o.seen += dt;
       if (o.seen > 1.5 && !o.incident && o.x < SHOULDER_R - 0.3) {
         o.incident = 'PEDESTRIAN';
+        o.flash = 0.9;
         log('PEDESTRIAN', 'ev-ped', `ID ${o.id} · carriageway · conf ${o.conf.toFixed(2)} · 8/8 frames`);
       }
     }
@@ -368,9 +376,11 @@
       if (!o.plate) o.plate = plate(o.type);
       if (o.kmh > LIMIT) {
         o.incident = 'OVERSPEED';
+        o.flash = 0.9;
         log('OVERSPEEDING', 'ev-speed', `ID ${o.id} · ${o.kmh} km/h · limit ${LIMIT} · ${o.plate}`);
       } else if (t - lastAnpr > 3.2 && Math.random() < 0.6) {
         lastAnpr = t;
+        o.flash = 0.9;
         log('ANPR', 'ev-ok', `ID ${o.id} · ${LABEL[o.type]} · ${o.plate} · ${o.kmh} km/h`);
       }
     }
@@ -378,6 +388,7 @@
     function update(dt) {
       t += dt;
       for (const k in timers) timers[k] -= dt;
+      for (const o of objs) if (o.flash > 0) o.flash -= dt;
       if (timers.spawn <= 0) { spawnTraffic(); timers.spawn = rnd(0.6, 1.3); }
       spawnSpecials();
 
@@ -399,6 +410,7 @@
             o.dwell += dt;
             if (o.dwell > 3 && !o.incident) {
               o.incident = 'STOPPED';
+              o.flash = 0.9;
               log('STOPPED_VEHICLE', 'ev-stop', `ID ${o.id} · left shoulder · conf ${o.conf.toFixed(2)} · sha256 ${hex(8)}…`);
             }
             if (o.dwell > 11) o.state = 'leave';
@@ -436,10 +448,12 @@
           o.seen += dt;
           if (o.role === 'wrong' && o.seen > 1.4 && !o.incident) {
             o.incident = 'WRONG_WAY';
+            o.flash = 0.9;
             log('WRONG_WAY', 'ev-wrong', `ID ${o.id} · lane 1 · against lane vector 5/5 frames`);
           }
           if (o.type === 'motorcycle' && !o.helmet && o.role !== 'wrong' && o.seen > 1.2 && !o.incident) {
             o.incident = 'HELMET';
+            o.flash = 0.9;
             log('HELMET_MISSING', 'ev-helmet', `ID ${o.id} · rider 1 · no-helmet ratio 0.82 · 5 s window`);
           }
         }
@@ -549,6 +563,105 @@
         ctx.fillRect(sx + arm - lw, top + s * 0.08, lw, lh);
         glow(sx - arm + lw / 2, top + s * 0.1, s * 0.5, '255,214,150', 0.18);
         glow(sx + arm - lw / 2, top + s * 0.1, s * 0.5, '255,214,150', 0.18);
+      }
+    }
+
+    // Overhead ANPR gantry: posts, truss, one camera per lane with its view cone, and the roadside Edge AI cabinet
+    function drawGantry() {
+      const L = -3.05, R = 3.05;
+      const [lx, ly, s] = proj(L, GZ), [rx, ry] = proj(R, GZ);
+      const top = G_H * s, top2 = (G_H - 0.42) * s;
+      CAMS.forEach((x, i) => {
+        const c = projH(x, G_H - 0.55, GZ);
+        const a = proj(x - 0.42, GZ - 9), b = proj(x + 0.42, GZ - 9), d = proj(x + 0.36, GZ - 3.2), e = proj(x - 0.36, GZ - 3.2);
+        const pulse = 0.05 + 0.035 * (0.5 + 0.5 * Math.sin(t * 2.2 + i));
+        ctx.fillStyle = `rgba(127,168,255,${pulse})`;
+        ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(127,168,255,.22)'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(d[0], d[1]); ctx.lineTo(e[0], e[1]); ctx.closePath(); ctx.stroke();
+      });
+      ctx.strokeStyle = '#4A5568'; ctx.lineWidth = Math.max(1.5, s * 0.09);
+      ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly - top); ctx.moveTo(rx, ry); ctx.lineTo(rx, ry - top); ctx.stroke();
+      ctx.lineWidth = Math.max(1, s * 0.045);
+      ctx.beginPath(); ctx.moveTo(lx, ly - top); ctx.lineTo(rx, ry - top); ctx.moveTo(lx, ly - top2); ctx.lineTo(rx, ry - top2);
+      const n = 16;
+      for (let i = 0; i < n; i++) {
+        const x0 = lx + (rx - lx) * i / n, x1 = lx + (rx - lx) * (i + 1) / n;
+        ctx.moveTo(x0, ly - (i % 2 ? top : top2)); ctx.lineTo(x1, ly - (i % 2 ? top2 : top));
+      }
+      ctx.stroke();
+      CAMS.forEach((x) => {
+        const [cxp, cyp, cs] = projH(x, G_H - 0.42, GZ);
+        const w = Math.max(5, cs * 0.3), h = Math.max(3, cs * 0.16);
+        ctx.fillStyle = '#1F2733'; ctx.strokeStyle = '#7FA8FF'; ctx.lineWidth = 1;
+        rrect(cxp - w / 2, cyp, w, h, 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = Math.floor(t * 1.6 + x) % 2 ? '#FF4D4D' : 'rgba(255,77,77,.35)';
+        ctx.beginPath(); ctx.arc(cxp + w * 0.3, cyp + h * 0.5, Math.max(1, h * 0.16), 0, Math.PI * 2); ctx.fill();
+      });
+      const [kx, ky, ks] = proj(R + 0.6, GZ);
+      const kw = ks * 0.5, kh = ks * 0.85;
+      ctx.setLineDash([3, 3]); ctx.lineDashOffset = -t * 18;
+      ctx.strokeStyle = 'rgba(52,211,160,.75)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(rx - 2, ry - top2); ctx.lineTo(rx - 2, ky - kh * 0.6); ctx.lineTo(kx - kw / 2, ky - kh * 0.6); ctx.stroke();
+      ctx.setLineDash([]); ctx.lineDashOffset = 0;
+      ctx.fillStyle = '#1B2230'; ctx.strokeStyle = '#34D3A0'; ctx.lineWidth = 1.2;
+      rrect(kx - kw / 2, ky - kh, kw, kh, 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = Math.floor(t * 2.4) % 2 ? '#34D3A0' : 'rgba(52,211,160,.3)';
+      ctx.beginPath(); ctx.arc(kx, ky - kh * 0.78, Math.max(1.2, ks * 0.05), 0, Math.PI * 2); ctx.fill();
+      ctx.font = `600 ${Math.round(8 * U)}px ${MONO}`;
+      ctx.fillStyle = 'rgba(52,211,160,.9)';
+      ctx.fillText('EDGE AI', kx + kw * 0.75, ky - kh * 0.45);
+      ctx.fillStyle = 'rgba(200,215,235,.75)';
+      ctx.fillText('GANTRY · 4 ANPR + 1 OVERVIEW', lx + 4, ly - top - 6);
+      drawOverview();
+    }
+
+    // Overview camera: mast at the middle of the truss, a wide view cone and its dashed footprint over every lane
+    function drawOverview() {
+      const z0 = Z_NEAR + 0.6, z1 = GZ - 1.2;
+      const c = projH(OV.x, OV.h - 0.2, GZ);
+      const fl = proj(-2.75, z0), fr = proj(2.75, z0), bl = proj(-2.75, z1), br = proj(2.75, z1);
+      const pulse = 0.022 + 0.014 * (0.5 + 0.5 * Math.sin(t * 1.4));
+      ctx.fillStyle = `rgba(255,194,71,${pulse})`;
+      ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(fl[0], fl[1]); ctx.lineTo(fr[0], fr[1]); ctx.lineTo(br[0], br[1]); ctx.closePath(); ctx.fill();
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = 'rgba(255,194,71,.3)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(fl[0], fl[1]); ctx.lineTo(fr[0], fr[1]); ctx.lineTo(br[0], br[1]); ctx.lineTo(bl[0], bl[1]); ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(fl[0], fl[1]); ctx.moveTo(c[0], c[1]); ctx.lineTo(fr[0], fr[1]); ctx.stroke();
+      ctx.setLineDash([]);
+
+      const base = projH(OV.post, G_H, GZ), mast = projH(OV.post, OV.h + 0.15, GZ), arm = projH(OV.x, OV.h + 0.15, GZ);
+      ctx.strokeStyle = '#4A5568'; ctx.lineWidth = Math.max(1.2, base[2] * 0.06);
+      ctx.beginPath(); ctx.moveTo(base[0], base[1]); ctx.lineTo(mast[0], mast[1]); ctx.lineTo(arm[0], arm[1]); ctx.stroke();
+
+      const s = c[2], w = Math.max(8, s * 0.42), h = Math.max(4, s * 0.2);
+      ctx.fillStyle = '#2A2418'; ctx.strokeStyle = '#FFC247'; ctx.lineWidth = 1.2;
+      rrect(c[0] - w / 2, c[1] - h * 0.6, w, h, 3); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(c[0], c[1] + h * 0.4, h * 0.45, 0, Math.PI); ctx.fillStyle = '#121820'; ctx.fill(); ctx.stroke();
+      ctx.fillStyle = Math.floor(t * 1.2) % 2 ? '#FFC247' : 'rgba(255,194,71,.3)';
+      ctx.beginPath(); ctx.arc(c[0] + w * 0.32, c[1] - h * 0.1, Math.max(1, h * 0.14), 0, Math.PI * 2); ctx.fill();
+      ctx.font = `600 ${Math.round(8 * U)}px ${MONO}`;
+      ctx.fillStyle = 'rgba(255,194,71,.9)';
+      ctx.fillText('OVERVIEW', c[0] + w * 0.65, c[1] - h * 0.9);
+    }
+
+    // Capture ray from the nearest gantry camera to a vehicle that was just plate-read or flagged
+    function drawFlashes(items) {
+      for (const { o, b } of items) {
+        if (!(o.flash > 0)) continue;
+        let c;
+        if (OV_EVENTS.includes(o.incident)) c = projH(OV.x, OV.h - 0.2, GZ); // incidents: overview camera
+        else {
+          let best = CAMS[0];
+          CAMS.forEach(x => { if (Math.abs(x - o.x) < Math.abs(best - o.x)) best = x; });
+          c = projH(best, G_H - 0.3, GZ);
+        }
+        const a = Math.min(1, o.flash / 0.5);
+        const col = o.incident ? '255,154,90' : '127,168,255';
+        ctx.strokeStyle = `rgba(${col},${0.85 * a})`; ctx.lineWidth = 1.4;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(c[0], c[1]); ctx.lineTo(b.x + b.w / 2, b.y + b.h * 0.35); ctx.stroke();
+        ctx.setLineDash([]);
+        glow(c[0], c[1], 10 * U, col, 0.6 * a);
       }
     }
 
@@ -728,9 +841,13 @@
     function render() {
       ctx.clearRect(0, 0, W, H);
       drawScene();
-      const items = [];
-      objs.slice().sort((a, b) => b.z - a.z).forEach(o => { const b = drawObj(o); if (b) items.push({ o, b }); });
+      // Paint far traffic, then the gantry, then near traffic, so vehicles pass under it
+      const items = [], sorted = objs.slice().sort((a, b) => b.z - a.z);
+      sorted.filter(o => o.z > GZ && o.role !== 'ped').forEach(o => { const b = drawObj(o); if (b) items.push({ o, b }); });
+      drawGantry();
+      sorted.filter(o => o.z <= GZ || o.role === 'ped').forEach(o => { const b = drawObj(o); if (b) items.push({ o, b }); });
       drawOverlays(items);
+      drawFlashes(items);
       tracksEl.textContent = objs.filter(o => o.id && o.z < Z_DETECT && o.alpha > 0.3).length;
       latEl.textContent = Math.round(latency);
       clockEl.textContent = clock();

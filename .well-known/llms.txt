@@ -18,10 +18,10 @@
 ## Key numbers
 
 - **VIDS:** 50,000+ unique vehicles a day across a ~100 km highway corridor at 90%+ ANPR accuracy; one gantry logged 620,000+ detections in 30 days on a single Jetson Orin Nano.
-- **VIDS:** 7 models per node (6 TensorRT FP16 engines + PaddleOCR PP-OCRv4); ANPR and speed for every vehicle plus 16 violation and incident types.
+- **VIDS:** 7 models per node (6 TensorRT FP16 engines + PaddleOCR PP-OCRv4); ANPR and speed for every vehicle plus 18 violation and incident types.
 - **VIDS scale-up:** 12 cameras with every detector on, on one RTX 5060 Ti GPU server (capacity depends on the hardware); 126 ms median detect-and-track per frame on a Jetson Orin Nano; operator alerts in under 150 ms.
 - **TMCS:** 26 concurrent camera streams on one GPU server; 7 incident rules; 11 object classes; write-once SHA-256 evidence.
-- **Tests:** 2,400+ automated tests across VIDS (2,100+) and TMCS (360).
+- **Tests:** 2,500+ automated tests across VIDS (2,100+) and TMCS (459).
 - **Vehicle re-identification:** 150,000+ forensic queries a day, under 100 ms per search, 30× faster retrieval with FAISS IVF.
 - **MHADA Pune Explorer (personal product):** 141K Google clicks and 1.56M impressions in 3 months (average position 4.9); 238K impressions in Google AI features; 34.8K citations in Microsoft Copilot answers; 108K visits in 30 days.
 

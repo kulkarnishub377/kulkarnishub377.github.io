@@ -10,7 +10,7 @@
     (function () { try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { } })();
   </script>
   <meta name="description"
-    content="Case study: VIDS (VIDES), an edge AI system for highway enforcement and incident detection. 7 models per node, 16 violation and incident types, ANPR and speed on every vehicle, from a Jetson Orin Nano at one gantry to 12 cameras on one RTX 5060 Ti.">
+    content="Case study: VIDS (VIDES), an edge AI system for highway enforcement and incident detection. 7 models per node, 18 violation and incident types, ANPR and speed on every vehicle, from a Jetson Orin Nano at one gantry to 12 cameras on one RTX 5060 Ti.">
   <link rel="canonical" href="https://shubhamkulkarni.me/work/vides.html">
   <meta name="author" content="Shubham Kulkarni">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -21,7 +21,7 @@
   <meta property="og:url" content="https://shubhamkulkarni.me/work/vides.html">
   <meta property="og:title" content="VIDS — edge AI for highway enforcement and incidents">
   <meta property="og:description"
-    content="How I built and scaled VIDS: 7 models per node, ANPR and speed on every vehicle, 16 violation and incident types, from one Jetson to 12 cameras on one GPU.">
+    content="How I built and scaled VIDS: 7 models per node, ANPR and speed on every vehicle, 18 violation and incident types, from one Jetson to 12 cameras on one GPU.">
   <meta property="og:image" content="https://shubhamkulkarni.me/Asset/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
@@ -47,6 +47,8 @@
     .legend .l-stop { border-color: #FF5A1F; }
     .legend .l-cand { border-color: #FFC247; }
     .legend .l-wrong { border-color: #FF5B7A; }
+    .legend .l-ray { border-color: #7FA8FF; border-style: dashed; }
+    .legend .l-ov { border-color: #FFC247; border-style: dashed; background: rgba(255, 194, 71, .12); }
     .sim-note { margin-top: 16px; font-family: var(--f-mono); font-size: .72rem; color: var(--muted); letter-spacing: .02em; }
     .shots { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
     .shot { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); min-width: 0; transition: border-color .25s ease, transform .25s ease; }
@@ -178,6 +180,8 @@
                 service</dd></div>
             <div><dt>Edge</dt><dd>NVIDIA Jetson Orin Nano / Orin NX at the gantry · TensorRT FP16</dd></div>
             <div><dt>GPU server</dt><dd>12 cameras with every detector on, on one RTX 5060 Ti</dd></div>
+            <div><dt>Cameras</dt><dd>one ANPR camera per lane on a gantry every ~10 km, plus wide overview cameras
+                for 60–100 m of road · Rockchip RK3588 NPU profile for compact sites</dd></div>
             <div><dt>Customers</dt><dd>NHAI, highway concessionaires and traffic authorities</dd></div>
             <div><dt>Status</dt><dd>In production · proprietary</dd></div>
           </dl>
@@ -186,30 +190,35 @@
         <div class="cs-live">
           <div>
             <h3>Watch it work: <em>detect, track, confirm.</em></h3>
-            <p>This is a simulation of one overview camera, drawn live in your browser. Every vehicle gets a box and a
-              track ID. Plates are read as vehicles cross the detection line, and an incident is only raised once the
-              rules confirm it, the same way the real pipeline behaves.</p>
+            <p>This is a simulation of a VIDS site, drawn live in your browser. A gantry spans the road with one ANPR
+              camera over each lane and a wide overview camera in the middle, all wired to the Edge AI cabinet at the
+              roadside. The lane cameras read plates and catch violations; the overview camera watches the whole road
+              for incidents. Every vehicle gets a box and a track
+              ID. Plates and speeds are read between the two timing lines, and an incident is only raised once the rules
+              confirm it, the same way the real pipeline behaves.</p>
             <ul class="legend" aria-label="Legend">
               <li><i class="l-box" aria-hidden="true"></i> Tracked vehicle with its ID</li>
               <li><i class="l-cand" aria-hidden="true"></i> Candidate, not yet confirmed</li>
               <li><i class="l-stop" aria-hidden="true"></i> Stopped vehicle, confirmed</li>
               <li><i class="l-wrong" aria-hidden="true"></i> Wrong-way vehicle</li>
+              <li><i class="l-ray" aria-hidden="true"></i> Lane camera capturing a plate or a violation</li>
+              <li><i class="l-ov" aria-hidden="true"></i> Overview camera's view, used for incidents</li>
             </ul>
             <p class="sim-note">Simulation. Not real footage.</p>
           </div>
           <figure class="feed" aria-label="Simulated highway camera feed with live object detection">
             <div class="feed-screen">
               <canvas id="feedCanvas" role="img"
-                aria-label="Animated simulation of a highway camera: vehicles are detected, tracked with IDs and plate-read, and incidents such as stopped vehicles are confirmed."></canvas>
+                aria-label="Animated simulation of a highway with an overhead ANPR gantry: vehicles are detected, tracked with IDs, plate-read by the gantry cameras, and incidents such as stopped vehicles are confirmed."></canvas>
               <div class="hud hud-tl"><span class="rec"></span> CAM-07 · PRESET 02</div>
               <div class="hud hud-tr"><span id="hudClock">--:--:--</span></div>
               <div class="hud hud-bl">SIMULATION</div>
               <div class="hud hud-br"><span id="hudTracks">0</span> tracks · p95 <span id="hudLat">41</span> ms</div>
             </div>
             <figcaption class="feed-log">
-              <div class="feed-log-head"><span>Event stream</span><span>SSE · live</span></div>
+              <div class="feed-log-head"><span>Event stream</span><span>SSE · live · gantry feed</span></div>
               <ol id="feedLog">
-                <li><time>--:--:--</time><b class="ev-sys">SYSTEM</b><span>7 models loaded · 16 detectors armed</span></li>
+                <li><time>--:--:--</time><b class="ev-sys">SYSTEM</b><span>7 models loaded · 18 detectors armed</span></li>
               </ol>
             </figcaption>
           </figure>
@@ -221,10 +230,10 @@
             <div class="b-cell"><p class="b-k">ANPR accuracy</p><p class="b-v">90<small>%+</small></p><p class="b-note">plate read correctly, measured in the field</p></div>
             <div class="b-cell"><p class="b-k">One gantry, 30 days</p><p class="b-v">620K<small>+</small></p><p class="b-note">detections from a single Jetson Orin Nano</p></div>
             <div class="b-cell"><p class="b-k">Cameras on one GPU</p><p class="b-v">12</p><p class="b-note">RTX 5060 Ti, 1080p, every detector on</p></div>
-            <div class="b-cell"><p class="b-k">Violation &amp; incident types</p><p class="b-v">16</p><p class="b-note">plus ANPR and speed on every vehicle</p></div>
+            <div class="b-cell"><p class="b-k">Violation &amp; incident types</p><p class="b-v">18</p><p class="b-note">plus ANPR and speed on every vehicle</p></div>
             <div class="b-cell"><p class="b-k">Models on one node</p><p class="b-v">7</p><p class="b-note">6 TensorRT FP16 engines + PP-OCRv4</p></div>
             <div class="b-cell"><p class="b-k">Detect + track, Orin Nano</p><p class="b-v">126<small>ms</small></p><p class="b-note">median per frame, 3 ANPR cameras sharing the GPU</p></div>
-            <div class="b-cell"><p class="b-k">Automated tests</p><p class="b-v">2,100<small>+</small></p><p class="b-note">backend, dashboard and sync service</p></div>
+            <div class="b-cell"><p class="b-k">Automated tests</p><p class="b-v">2,100<small>+</small></p><p class="b-note">~1,100 backend, ~1,070 dashboard, plus the ATMS sync service</p></div>
           </div>
         </div>
       </div>
@@ -262,6 +271,7 @@
                 <li><b>RT-DETR</b><small>pedestrians, animals and debris on the road</small></li>
                 <li><b>Pothole scan</b><small>daylight hours only</small></li>
                 <li><b>Visibility check</b><small>fog or a dirty lens</small></li>
+                <li><b>Fire &amp; smoke</b><small>flames or a smoke plume beside the road · daytime</small></li>
               </ul>
               <div class="lane-out"><b>Incident manager</b><small>merges repeat alerts so one incident is one event</small></div>
             </div>
@@ -270,24 +280,26 @@
           <div class="arch-sink">
             <div><b>Async DB writer → PostgreSQL</b><small>camera threads never wait on SQL</small></div>
             <div><b>SSE → Socket.IO → dashboard</b><small>operator verifies or discards, &lt;150 ms after detection</small></div>
-            <div><b>ATMS sync service</b><small>sends every finished detection to the customer's ATMS</small></div>
+            <div><b>ATMS sync service</b><small>store-and-forward: every finished detection, heartbeats and video clips
+                reach the customer's ATMS, even after the link was down</small></div>
           </div>
         </div>
 
         <div class="cs-duo" style="margin-top:56px">
           <div>
-            <h3 class="sub-h">What it detects <span>16 types</span></h3>
+            <h3 class="sub-h">What it detects <span>18 types</span></h3>
             <ul class="layers">
               <li><b>Violations</b><span>helmet missing · triple riding · seatbelt missing · overspeed / slow moving · wrong lane · wrong way · banned vehicle class</span></li>
-              <li><b>Incidents</b><span>stopped vehicle · illegal parking · queue · accident · pedestrian on the road · animal on the road · debris · pothole · low visibility</span></li>
+              <li><b>Incidents</b><span>stopped vehicle · illegal parking · queue (lane over 70% full) · probable accident (3+ stopped vehicles together) · pedestrian on the road · animal on the road · debris · pothole · low visibility · fire · smoke</span></li>
               <li><b>Every vehicle</b><span>class (car, truck, bus, mini bus, auto, bike, tractor), number plate, speed and evidence photo</span></li>
-              <li><b>Newly added</b><span>fire and smoke detection on the overview camera, with evidence (see the events below)</span></li>
+              <li><b>Live rules</b><span>each type can be switched on or off and its severity changed from the dashboard, with no restart</span></li>
             </ul>
           </div>
           <div>
             <h3 class="sub-h">Evidence you can defend <span>it ends up in front of officials</span></h3>
             <ul class="layers layers-check">
-              <li><b>Nothing is deleted</b><span>a detection only moves through statuses (new, verified, approved, rejected, closed), and a database trigger enforces the allowed steps</span></li>
+              <li><b>Nothing is deleted</b><span>a detection only moves through 8 statuses (new, pending, verified, approved, rejected, discarded, resolved, closed), a database trigger enforces the allowed steps, and closed records are frozen</span></li>
+              <li><b>One vehicle, one record</b><span>when overlapping cameras on a gantry see the same plate, a 60-second dedup stops it being counted or cited twice</span></li>
               <li><b>Boxes on the right frame</b><span>crops come only from the frame the box was detected in, so the plate box never drifts onto another car</span></li>
               <li><b>Video clips</b><span>short clips are encoded on their own threads, so the camera loop never waits</span></li>
               <li><b>A human decides</b><span>every violation goes to an operator with evidence to verify or discard, and discards are kept for audit</span></li>
@@ -314,6 +326,40 @@
               <button type="button" class="zoom" aria-label="Enlarge: Camera management"><img src="../Asset/vides/cameras.jpg" width="1400" height="592" loading="lazy" alt="Camera management page showing four cameras grouped by gantry"></button>
               <figcaption><small>Cameras</small><b>Camera management</b><span>Status per camera, live view, and the region-of-interest editor where lanes and zones are drawn.</span></figcaption>
             </figure>
+        </div>
+        <ul class="layers layers-check" style="margin-top:24px">
+          <li><b>Live wall</b><span>from one camera up to a 9×9 grid, with boxes, track IDs, speeds and zones drawn on the stream, plus a running alert feed</span></li>
+          <li><b>Set up in the browser</b><span>draw lanes, no-parking zones and legal directions over the live frame and calibrate speed; changes reach the running AI without dropping a stream</span></li>
+          <li><b>Reports</b><span>6 report views (violations, incidents, counts by class, speed distribution, camera uptime, audit log) as CSV, Excel or PDF</span></li>
+          <li><b>Alarms on site</b><span>confirmed events can trigger a roadside siren or beacon through a USB relay, with a test button and an off switch</span></li>
+          <li><b>Access control</b><span>Admin, Operator and Viewer roles, a hardened login with lockout and captcha, and every asset served locally, so the dashboard works with no internet</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec band band-next" aria-labelledby="trust-t">
+      <div class="wrap">
+        <div class="cs-duo">
+          <div>
+            <h2 class="sub-h" id="trust-t">Speed from one camera <span>no radar needed</span></h2>
+            <ul class="layers">
+              <li><b>Calibration</b><span>each camera maps where a vehicle touches the road to metres along it. Four ways to set it up: painted lane dashes, surveyed marks, a test drive at a known speed, or classic entry and exit lines</span></li>
+              <li><b>12 quality gates</b><span>a speed is only published if the frames arrived evenly (no bursts or freezes), the track is long enough and moves steadily forward, and the result comes with a 95% confidence range</span></li>
+              <li><b>Sane limits</b><span>readings outside 5–250 km/h are held back, but the vehicle's class and plate are still logged</span></li>
+              <li><b>Stricter limit wins</b><span>a vehicle is checked against both the lane limit and its class limit (say 80 km/h for trucks, 100 for cars)</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub-h">Guards against false alarms <span>checked before an operator is alerted</span></h3>
+            <ul class="layers layers-check">
+              <li><b>Feet inside the lane</b><span>a pedestrian or animal only counts if its foot point is on the carriageway, not on the shoulder</span></li>
+              <li><b>Class by vote</b><span>a vehicle's class is locked by majority over its track, so one bad frame can't turn a car into a banned truck</span></li>
+              <li><b>Riders aren't pedestrians</b><span>people and cargo on or inside a vehicle are matched to it and never raise a pedestrian alert</span></li>
+              <li><b>Glare and tint</b><span>night headlight bloom is filtered out, and a windshield the model can't see through is treated as safe, not as a seatbelt fine</span></li>
+              <li><b>Two checks for a stop</b><span>a stopped vehicle needs both near-zero movement and near-zero speed for the full dwell time (40 s by default)</span></li>
+              <li><b>One scene, one alert</b><span>one alert per track, and 5-minute cooldowns on queues, accidents and visibility</span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -451,8 +497,8 @@
           <article class="hl">
             <p class="hl-n">H</p>
             <h4>Speed from one camera</h4>
-            <p>Speed comes from the vehicle's track and a per-camera calibration (homography or a fitted row-to-metres
-              curve). Each camera can use the method that suits its view.</p>
+            <p>Speed comes from the vehicle's track and a per-camera calibration curve, guarded by 12 quality gates, so
+              a bad reading is dropped instead of published. Each camera can use the calibration method that suits its view.</p>
           </article>
         </div>
       </div>
@@ -518,7 +564,7 @@
             <ul class="tags tags-dark">
               <li>Python</li><li>Flask</li><li>GStreamer</li><li>OpenCV</li><li>YOLO</li><li>RT-DETR</li>
               <li>ByteTrack</li><li>PaddleOCR PP-OCRv4</li><li>TensorRT FP16</li><li>CUDA</li><li>Jetson Orin</li>
-              <li>RTX 5060 Ti</li><li>PostgreSQL</li><li>SSE</li><li>Socket.IO</li><li>MediaMTX</li><li>systemd</li><li>pytest</li>
+              <li>RTX 5060 Ti</li><li>PostgreSQL</li><li>SSE</li><li>Socket.IO</li><li>MediaMTX</li><li>Leaflet</li><li>ReportLab</li><li>systemd</li><li>pytest</li>
             </ul>
           </div>
         </div>

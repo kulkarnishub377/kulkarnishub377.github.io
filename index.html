@@ -129,7 +129,7 @@
       "telephone": "+918308003684",
       "jobTitle": "Software Engineer, AI/ML",
       "disambiguatingDescription": "Software Engineer (AI/ML) in Pune, India at Arya Omnitalk Wireless Solutions (Arvind Group). Developer of the VIDS edge traffic-enforcement system and core engineer on the TMCS highway incident-detection platform. Smart India Hackathon 2023 winner (AIR 1).",
-      "description": "Shubham Kulkarni is a Software Engineer (AI/ML) at Arya Omnitalk Wireless Solutions (Arvind Group), Pune. He builds production computer vision for national highways: VIDS edge enforcement (7 models per node, 16 violation and incident types plus ANPR and speed, 50,000+ unique vehicles a day across a ~100 km corridor at 90%+ ANPR accuracy, 12 cameras on one RTX 5060 Ti) and TMCS incident detection aligned with NHAI ATMS standards (26 concurrent camera streams). He also builds RAG and multi-agent applications.",
+      "description": "Shubham Kulkarni is a Software Engineer (AI/ML) at Arya Omnitalk Wireless Solutions (Arvind Group), Pune. He builds production computer vision for national highways: VIDS edge enforcement (7 models per node, 18 violation and incident types plus ANPR and speed, 50,000+ unique vehicles a day across a ~100 km corridor at 90%+ ANPR accuracy, 12 cameras on one RTX 5060 Ti) and TMCS incident detection aligned with NHAI ATMS standards (26 concurrent camera streams). He also builds RAG and multi-agent applications.",
       "worksFor": {
         "@type": "Organization",
         "name": "Arya Omnitalk Wireless Solutions",
@@ -213,7 +213,7 @@
           "name": "What is VIDS (VIDES)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "VIDS (Video Incident Detection System, internally VIDES) is an edge AI system for highway enforcement and incident monitoring. It runs 7 AI models per node (6 TensorRT FP16 engines and PP-OCRv4) on an NVIDIA Jetson at each gantry or on a GPU server, covering ANPR and speed for every vehicle plus 16 violation and incident types. It logs 50,000+ unique vehicles a day across a ~100 km corridor at 90%+ ANPR accuracy, and runs 12 cameras with every detector on one RTX 5060 Ti."
+            "text": "VIDS (Video Incident Detection System, internally VIDES) is an edge AI system for highway enforcement and incident monitoring. It runs 7 AI models per node (6 TensorRT FP16 engines and PP-OCRv4) on an NVIDIA Jetson at each gantry or on a GPU server, covering ANPR and speed for every vehicle plus 18 violation and incident types. It logs 50,000+ unique vehicles a day across a ~100 km corridor at 90%+ ANPR accuracy, and runs 12 cameras with every detector on one RTX 5060 Ti."
           }
         },
         {
@@ -397,16 +397,16 @@
         <figure class="feed" aria-label="Simulated highway camera feed with live object detection">
           <div class="feed-screen">
             <canvas id="feedCanvas" role="img"
-              aria-label="Animated simulation of a highway camera: vehicles are detected, tracked with IDs and plate-read, and incidents such as stopped vehicles are confirmed."></canvas>
+              aria-label="Animated simulation of a highway with an overhead ANPR gantry: vehicles are detected, tracked with IDs, plate-read by the gantry cameras, and incidents such as stopped vehicles are confirmed."></canvas>
             <div class="hud hud-tl"><span class="rec"></span> CAM-07 · PRESET 02</div>
             <div class="hud hud-tr"><span id="hudClock">--:--:--</span></div>
             <div class="hud hud-bl">SIMULATION</div>
             <div class="hud hud-br"><span id="hudTracks">0</span> tracks · p95 <span id="hudLat">41</span> ms</div>
           </div>
           <figcaption class="feed-log">
-            <div class="feed-log-head"><span>Event stream</span><span>SSE · live</span></div>
+            <div class="feed-log-head"><span>Event stream</span><span>SSE · live · gantry feed</span></div>
             <ol id="feedLog">
-              <li><time>--:--:--</time><b class="ev-sys">SYSTEM</b><span>7 models loaded · 16 detectors armed</span></li>
+              <li><time>--:--:--</time><b class="ev-sys">SYSTEM</b><span>7 models loaded · 18 detectors armed</span></li>
             </ol>
           </figcaption>
         </figure>
@@ -436,7 +436,7 @@
           </div>
           <div class="metric">
             <dt>Automated tests · VIDS + TMCS</dt>
-            <dd><span class="counter" data-target="2400" data-suffix="+">2,400+</span></dd>
+            <dd><span class="counter" data-target="2500" data-suffix="+">2,500+</span></dd>
           </div>
         </dl>
       </div>
@@ -504,7 +504,7 @@
               <p class="job-co">Arya Omnitalk Wireless Solutions Pvt. Ltd. (Arvind Group) · Pune · Full-time</p>
               <ul class="job-points">
                 <li>Developer of <strong>VIDS</strong>, an edge AI system for highway enforcement and incidents: 7 models
-                  per node, <strong>16 violation &amp; incident types</strong>, plus ANPR and speed on every vehicle. It
+                  per node, <strong>18 violation &amp; incident types</strong>, plus ANPR and speed on every vehicle. It
                   logs <strong>50K+ unique vehicles a day</strong> across a ~100 km corridor at <strong>90%+ ANPR
                   accuracy</strong>. <a href="work/vides.html" class="inline-link">Case study →</a></li>
                 <li>Scaled VIDS from a Jetson Orin Nano (3 lane cameras + 1 overview, 126 ms median detect-and-track) to
@@ -519,7 +519,7 @@
                   SHA-256 evidence. <a href="work/tmcs.html" class="inline-link">Case study →</a></li>
                 <li>Built the vehicle re-identification and forensic search service: OSNet embeddings and FAISS IVF
                   indexing, <strong>30× faster retrieval</strong>, 150K+ queries a day, under 100 ms per search.</li>
-                <li>Wrote and maintain <strong>2,400+ automated tests</strong> across VIDS and TMCS; deploy with systemd
+                <li>Wrote and maintain <strong>2,500+ automated tests</strong> across VIDS and TMCS; deploy with systemd
                   on Jetson devices and Linux GPU servers.</li>
               </ul>
               <ul class="tags"><li>Computer Vision</li><li>Edge AI</li><li>TensorRT</li><li>Backend</li><li>Testing</li></ul>
@@ -637,7 +637,7 @@
             <div class="b-cell"><p class="b-k">Unique vehicles a day</p><p class="b-v">50K<small>+</small></p><p class="b-note">~100 km corridor, repeats counted once</p></div>
             <div class="b-cell"><p class="b-k">ANPR accuracy</p><p class="b-v">90<small>%+</small></p><p class="b-note">measured in the field</p></div>
             <div class="b-cell"><p class="b-k">Cameras on one GPU</p><p class="b-v">12</p><p class="b-note">RTX 5060 Ti · capacity depends on the device</p></div>
-            <div class="b-cell"><p class="b-k">Violation &amp; incident types</p><p class="b-v">16</p><p class="b-note">plus ANPR and speed on every vehicle</p></div>
+            <div class="b-cell"><p class="b-k">Violation &amp; incident types</p><p class="b-v">18</p><p class="b-note">plus ANPR and speed on every vehicle</p></div>
             <div class="b-cell"><p class="b-k">Models on one node</p><p class="b-v">7</p><p class="b-note">6 TensorRT FP16 engines + PP-OCRv4</p></div>
             <div class="b-cell"><p class="b-k">Detect + track, Orin Nano</p><p class="b-v">126<small>ms</small></p><p class="b-note">median per frame</p></div>
             <div class="b-cell"><p class="b-k">Edge → operator</p><p class="b-v">&lt;150<small>ms</small></p><p class="b-note">SSE → Socket.IO alert</p></div>
@@ -684,7 +684,7 @@
               <div class="b-cell"><p class="b-k">Concurrent streams</p><p class="b-v">26</p><p class="b-note">one GPU server</p></div>
               <div class="b-cell"><p class="b-k">Incident rules</p><p class="b-v">7</p><p class="b-note">time-based</p></div>
               <div class="b-cell"><p class="b-k">Object classes</p><p class="b-v">11</p><p class="b-note">vehicles, people, animals, debris</p></div>
-              <div class="b-cell"><p class="b-k">Automated tests</p><p class="b-v">360</p><p class="b-note">unit, integration, failure cases</p></div>
+              <div class="b-cell"><p class="b-k">Automated tests</p><p class="b-v">459</p><p class="b-note">API, PTZ, RBAC and tracker rules, all passing</p></div>
             </div>
           </div>
         </div>

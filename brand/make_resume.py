@@ -69,20 +69,20 @@ JOB = {
     'lead': {
         'detailed': 'Own two production AI systems end to end, from data and model training to TensorRT optimization, '
                     'backend services and on-site deployment on Jetson devices and Linux GPU servers; wrote and '
-                    'maintain **2,400+ automated tests** across them.',
+                    'maintain **2,500+ automated tests** across them.',
         'onepage': 'Own two production AI systems end to end, from training and TensorRT optimization to backend '
-                   'services and on-site deployment; wrote and maintain **2,400+ automated tests**.',
+                   'services and on-site deployment; wrote and maintain **2,500+ automated tests**.',
     },
     'groups': [
         {'name': 'VIDS — Edge Enforcement & Incident Detection',
          'stack': 'TensorRT, YOLO, RT-DETR, PaddleOCR, GStreamer, Jetson Orin, PostgreSQL',
          'bullets': [
              {'detailed': 'Engineered a **7-model inference pipeline** (6 TensorRT FP16 engines + PP-OCRv4) that reads '
-                          'the plate and speed of every vehicle and detects **16 violation and incident types**, from '
+                          'the plate and speed of every vehicle and detects **18 violation and incident types**, from '
                           'helmet and seatbelt checks to wrong-way driving, accidents and debris; it logs **50,000+ '
                           'unique vehicles a day** across a ~100 km corridor at **90%+ ANPR accuracy**.',
               'onepage': 'Engineered a **7-model inference pipeline** (6 TensorRT FP16 engines + PP-OCRv4) that reads '
-                         'every plate and speed and detects **16 violation and incident types**; logs **50,000+ vehicles '
+                         'every plate and speed and detects **18 violation and incident types**; logs **50,000+ vehicles '
                          'a day** across a ~100 km corridor at **90%+ ANPR accuracy**.'},
              {'detailed': 'Scaled the system **from 4 cameras on a Jetson Orin Nano** (126 ms median detect-and-track) '
                           '**to 12 cameras on one RTX 5060 Ti** with every detector on. Profiling showed ~90% of frame '
@@ -118,7 +118,7 @@ JOB = {
               'onepage': 'Reduced false alarms with rider-to-vehicle linking, a night-glare filter and PTZ-aware camera zones.'},
              {'detailed': 'Hardened reliability and auditability: write-once evidence with SHA-256 and model/rule '
                           'version tracing, an ONVIF circuit breaker for dead cameras, and preset loading cut **from '
-                          '2,500 ms to under 10 ms** with a single batched upsert; 360 automated tests.'},
+                          '2,500 ms to under 10 ms** with a single batched upsert; 459 automated tests.'},
          ]},
         {'name': 'Vehicle Re-Identification & Forensic Search',
          'stack': 'PyTorch, OSNet, FAISS IVF, FastAPI, Docker',
