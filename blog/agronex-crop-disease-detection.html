@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroNex AI: crop disease detection from a leaf photo | Shubham Kulkarni</title>
+  <meta name="description" content="How AgroNex AI identifies 38 crop diseases from a leaf photo with MobileNetV2: 94.8% top-1 and 99.4% top-3 on a 988-image PlantVillage sample, three uncertainty levels, safety rules and an honest look at the limits.">
+  <meta name="keywords" content="crop disease detection, plant disease classification, PlantVillage, MobileNetV2, Hugging Face Transformers, uncertainty estimation, FastAPI, AgroNex AI, agriculture AI, Shubham Kulkarni">
+  <meta name="author" content="Shubham Kulkarni">
+  <meta name="theme-color" content="#EA4B12">
+  <link rel="canonical" href="https://shubhamkulkarni.me/blog/agronex-crop-disease-detection.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://shubhamkulkarni.me/blog/agronex-crop-disease-detection.html">
+  <meta property="og:title" content="Detecting crop disease from one leaf photo, and saying when the model isn't sure">
+  <meta property="og:description" content="How AgroNex AI identifies 38 crop diseases from a leaf photo with MobileNetV2: 94.8% top-1 and 99.4% top-3 on a 988-image PlantVillage sample, three uncertainty levels, safety rules and an honest look at the limits.">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/agronex-disease.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Detecting crop disease from one leaf photo, and saying when the model isn't sure">
+  <meta name="twitter:description" content="How AgroNex AI identifies 38 crop diseases from a leaf photo with MobileNetV2: 94.8% top-1 and 99.4% top-3 on a 988-image PlantVillage sample, three uncertainty levels, safety rules and an honest look at the limits.">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/agronex-disease.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Detecting crop disease from one leaf photo, and saying when the model isn't sure",
+  "description": "How AgroNex AI identifies 38 crop diseases from a leaf photo with MobileNetV2: 94.8% top-1 and 99.4% top-3 on a 988-image PlantVillage sample, three uncertainty levels, safety rules and an honest look at the limits.",
+  "image": "https://shubhamkulkarni.me/blog/images/agronex-disease.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/"
+  },
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "mainEntityOfPage": "https://shubhamkulkarni.me/blog/agronex-crop-disease-detection.html"
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <div class="progress" id="readProgress" aria-hidden="true"></div>
+  <a href="#main" class="skip">Skip to main content</a>
+
+  <nav class="nav" id="mainNav">
+    <div class="wrap nav-inner">
+      <a href="../index.html" class="brand" aria-label="Shubham Kulkarni Homepage">
+        <span class="brand-mark">SK</span>
+        <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
+        <span class="read-badge"><i class="far fa-clock"></i> <span>9 min read</span></span>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
+          <i class="fas fa-moon i-dark"></i>
+          <i class="fas fa-sun i-light"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="art-header">
+    <div class="wrap-prose">
+      <span class="art-tag"><i class="fas fa-seedling"></i> Computer Vision &bull; AgroNex AI</span>
+      <h1 class="art-title">Detecting crop disease from one leaf photo, <em>and saying when the model isn't sure</em></h1>
+      <p class="art-lede">AgroNex AI is my research project: a farm advisory app in English, Hindi and Marathi. Its main
+        feature is crop disease detection. A farmer photographs a leaf and gets the likely disease, two runner-up guesses,
+        an honest confidence level and what to do next. This post covers the model, how I measured it, where it goes
+        wrong, and the rules that stop it from giving confident bad advice.</p>
+
+      <div class="art-meta">
+        <div class="art-meta-item">
+          <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="38" height="38">
+          <div>
+            <b>Shubham Kulkarni</b>
+            <span>Software Engineer, AI/ML</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <i class="far fa-calendar-alt"></i>
+          <div>
+            <b>Published</b>
+            <span>December 2026</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <i class="fas fa-leaf"></i>
+          <div>
+            <b>Topic</b>
+            <span>Plant disease classification</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="share-bar">
+        <span>Share:</span>
+        <button class="share-btn" data-platform="linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></button>
+        <button class="share-btn" data-platform="twitter" title="Share on X"><i class="fab fa-x-twitter"></i></button>
+        <button class="share-btn" data-platform="whatsapp" title="Share via WhatsApp"><i class="fab fa-whatsapp"></i></button>
+        <button class="share-btn copy-link-btn" title="Copy link"><i class="fas fa-link"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap art-layout">
+    <aside class="art-sidebar">
+      <div class="toc-box">
+        <div class="toc-title"><i class="fas fa-list-ul"></i> Contents</div>
+        <nav>
+          <ul class="toc-list">
+            <li><a href="#why">1. Why a leaf photo</a></li>
+            <li><a href="#model">2. The model</a></li>
+            <li><a href="#flow">3. From photo to answer</a></li>
+            <li><a href="#results">4. How well it works</a></li>
+            <li><a href="#confusions">5. Where it gets confused</a></li>
+            <li><a href="#uncertainty">6. Saying "I'm not sure"</a></li>
+            <li><a href="#safety">7. Safety rules</a></li>
+            <li><a href="#limits">8. Limits and next steps</a></li>
+            <li><a href="#rest">9. The rest of AgroNex</a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="prose" id="main">
+      <section id="why">
+        <h2>1. Why a leaf photo</h2>
+        <p>
+          Most crop diseases show on the leaves first: spots, rust, mildew, curling or yellowing. A farmer who notices them
+          usually has two options. They can wait for an agriculture officer or a Krishi Vigyan Kendra (KVK) visit, or ask
+          the local pesticide shop. The first is slow, and the second may push whatever is on the shelf.
+        </p>
+        <p>
+          Every farmer already has a phone camera. So the question for AgroNex was simple: <strong>from one photo of one
+          leaf, can we give a useful first answer, and be honest when we can't?</strong>
+        </p>
+        <figure style="margin:28px 0;">
+          <img src="images/agronex-disease.jpg" alt="AgroNex AI disease detection screen with a leaf photo, top-3 matches, confidence level and advice" width="1440" height="860" loading="lazy" style="width:100%;height:auto;border:1px solid var(--line);border-radius:12px;">
+          <figcaption style="font-size:.85rem;color:var(--muted);margin-top:8px;">The disease screen in AgroNex AI: upload a leaf photo, optionally pick the crop, and get the top-3 matches, a confidence level and next steps.</figcaption>
+        </figure>
+      </section>
+
+      <section id="model">
+        <h2>2. The model</h2>
+        <p>
+          I didn't train a network from scratch. The model is a <strong>MobileNetV2</strong> (224&times;224 input)
+          fine-tuned on PlantVillage. It is loaded from Hugging Face with Transformers and pinned to a fixed commit so the
+          results can be repeated:
+        </p>
+        <div class="code-label">model</div>
+        <pre><code>linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification
+@ c1861579a670fb6232258805b801cd4137cb7176</code></pre>
+        <ul>
+          <li><strong>38 classes across 14 crops</strong>: apple, blueberry, cherry, corn, grape, orange, peach, bell
+            pepper, potato, raspberry, soybean, squash, strawberry and tomato. 12 of the classes are "healthy".</li>
+          <li><strong>About 35 ms per image on an ordinary CPU</strong>, preprocessing included. No GPU is needed, so the
+            backend runs on cheap hardware.</li>
+          <li>I picked MobileNetV2 because it is small and fast. The same model could later run on the phone itself.</li>
+        </ul>
+        <p>
+          If the model files are missing, the backend doesn't crash. It switches to a <strong>sample model</strong> that
+          returns a fixed answer per image (from a hash of the image bytes) and marks every response as sample data. The UI
+          shows a clear "sample" badge so nobody mistakes it for a real diagnosis.
+        </p>
+      </section>
+
+      <section id="flow">
+        <h2>3. From photo to answer</h2>
+        <ol class="pipe-steps">
+          <li class="pipe-step"><span class="p-num">1</span><div><strong>Upload and check</strong><p>The file must open as a real image, under 5 MB and 50 megapixels. Phone photos are rotated using their EXIF orientation.</p></div></li>
+          <li class="pipe-step"><span class="p-num">2</span><div><strong>Classify</strong><p>MobileNetV2 gives a probability for each of the 38 classes. The API returns the top 3 by default (1 to 5 allowed).</p></div></li>
+          <li class="pipe-step"><span class="p-num">3</span><div><strong>Measure confidence</strong><p>The top probability and its gap to the second decide the level: high, medium or inconclusive.</p></div></li>
+          <li class="pipe-step"><span class="p-num">4</span><div><strong>Explain</strong><p>Plain-language notes, such as "you selected tomato but the top match is on potato" or "the model sees no clear disease pattern".</p></div></li>
+          <li class="pipe-step"><span class="p-num">5</span><div><strong>Advise and save</strong><p>Next steps for the disease (or "retake the photo" when inconclusive), a disclaimer, and a 160 px thumbnail saved to the farmer's history.</p></div></li>
+        </ol>
+        <p>
+          The farmer can tell the app which crop the leaf is from. That hint is <strong>only used to explain the
+          result</strong>; it never changes the model's scores. If the model thinks a "tomato" leaf looks like potato late
+          blight, the farmer should see that, not a hidden correction.
+        </p>
+      </section>
+
+      <section id="results">
+        <h2>4. How well it works</h2>
+        <p>
+          I tested on a <strong>stratified sample of 988 images</strong> from the PlantVillage test split: 26 images for each
+          of the 38 classes, picked with a fixed seed (42) so anyone can repeat it. The script and the full report, with
+          per-class scores, are in the repo.
+        </p>
+        <table>
+          <thead><tr><th>Metric</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Top-1 accuracy</td><td><strong>94.8%</strong> (937 / 988)</td></tr>
+            <tr><td>Top-3 accuracy</td><td><strong>99.4%</strong></td></tr>
+            <tr><td>Macro F1</td><td>0.948</td></tr>
+            <tr><td>Average confidence when right</td><td>0.96</td></tr>
+            <tr><td>Average confidence when wrong</td><td>0.72</td></tr>
+            <tr><td>Speed (CPU, batched)</td><td>0.035 s per image</td></tr>
+          </tbody>
+        </table>
+        <p>
+          Two numbers matter most for the product. <strong>Top-3 at 99.4%</strong> means that when the first guess is wrong,
+          the right answer is almost always on screen, which is why the app always shows three. And the <strong>confidence
+          gap</strong> (0.96 when right, 0.72 when wrong) means the model's own confidence carries real information.
+          Section 6 is built on that.
+        </p>
+        <div class="callout">
+          <strong>Read these numbers carefully.</strong> The checkpoint was fine-tuned on an augmented copy of PlantVillage,
+          so some test images may not be truly unseen. PlantVillage photos are single leaves on plain backgrounds, taken in a
+          lab. This is an optimistic, in-distribution check. <strong>Real field photos will score lower.</strong>
+        </div>
+      </section>
+
+      <section id="confusions">
+        <h2>5. Where it gets confused</h2>
+        <p>Of the 51 mistakes, these pairs came up most:</p>
+        <table>
+          <thead><tr><th>True class</th><th>Predicted as</th><th>Count</th></tr></thead>
+          <tbody>
+            <tr><td>Corn: Cercospora (gray) leaf spot</td><td>Corn: Northern leaf blight</td><td>6</td></tr>
+            <tr><td>Apple: Black rot</td><td>Bell pepper: Bacterial spot</td><td>4</td></tr>
+            <tr><td>Potato: healthy</td><td>Soybean: healthy</td><td>4</td></tr>
+            <tr><td>Potato: Early blight</td><td>Bell pepper: Bacterial spot</td><td>3</td></tr>
+            <tr><td>Tomato: Target spot</td><td>Tomato: healthy</td><td>3</td></tr>
+          </tbody>
+        </table>
+        <p>Three patterns stand out:</p>
+        <ul>
+          <li><strong>Look-alike diseases on the same crop.</strong> Gray leaf spot and northern leaf blight both make long
+            brown lesions on corn leaves. People confuse them too.</li>
+          <li><strong>Wrong crop, right symptom.</strong> Dark spots on apple or potato get labelled as bell pepper bacterial
+            spot. The model learned "dark spots" more than "which leaf". That is why the crop-hint mismatch note exists.</li>
+          <li><strong>Early disease read as healthy.</strong> Tomato target spot called healthy is the most dangerous kind of
+            error, because it tells the farmer not to worry. Every "healthy" answer carries a note that early problems may not
+            show in one photo.</li>
+        </ul>
+      </section>
+
+      <section id="uncertainty">
+        <h2>6. Saying "I'm not sure"</h2>
+        <p>
+          A classifier always returns <em>something</em>, even for a blurry photo or a photo of a hand. I didn't want the app
+          to present every answer with the same confidence, so each prediction gets one of three levels:
+        </p>
+        <div class="code-label">uncertainty.py</div>
+        <pre><code>HIGH_P1, HIGH_MARGIN, MEDIUM_P1 = 0.80, 0.30, 0.50
+
+def level(p1, margin):
+    if p1 &gt;= HIGH_P1 and margin &gt;= HIGH_MARGIN:
+        return "high"          # clear winner
+    if p1 &gt;= MEDIUM_P1:
+        return "medium"        # likely, but check the other two
+    return "inconclusive"      # don't guess; ask for a better photo</code></pre>
+        <p>
+          <code>p1</code> is the top probability and <code>margin</code> is the gap between the first and second guess. The
+          margin matters: 0.55 against 0.40 is close to a coin toss, even though 0.55 looks fine on its own. The API also
+          returns normalised entropy (0 = certain, 1 = no idea) for anyone who wants a finer signal.
+        </p>
+        <p>On the 988-image test sample the split was:</p>
+        <table>
+          <thead><tr><th>Level</th><th>Images</th><th>What the farmer sees</th></tr></thead>
+          <tbody>
+            <tr><td>High</td><td>897 (90.8%)</td><td>Disease name, confidence and next steps</td></tr>
+            <tr><td>Medium</td><td>75 (7.6%)</td><td>Likely disease, with a prompt to compare the other two matches</td></tr>
+            <tr><td>Inconclusive</td><td>16 (1.6%)</td><td>No treatment advice; tips to retake the photo</td></tr>
+          </tbody>
+        </table>
+        <p>
+          On clean lab photos, inconclusive is rare. On field photos (shadows, several leaves, soil in the frame) I expect it
+          to fire much more often, and that is the point. <strong>"Please retake the photo" is a better answer than a
+          confident wrong one.</strong>
+        </p>
+      </section>
+
+      <section id="safety">
+        <h2>7. Safety rules</h2>
+        <p>Disease advice can cost a farmer a crop, or money spent on the wrong spray. So a few rules live in the backend, not only in the UI:</p>
+        <ul>
+          <li><strong>No treatment on an inconclusive result.</strong> The farmer gets only steps to confirm the problem and
+            take a better photo: one leaf, daylight, plain background, close up.</li>
+          <li><strong>No chemical doses.</strong> Advice is split into confirm steps, organic options, chemical options and
+            prevention, but never gives a dose. Doses depend on the product, crop stage and local rules.</li>
+          <li><strong>Always a disclaimer</strong> asking the farmer to confirm with a KVK or agriculture officer before spraying.</li>
+          <li><strong>The crop hint never changes the score</strong>, and a mismatch is shown openly.</li>
+          <li><strong>Sample output is always labelled.</strong> If the real model isn't loaded, every response says so.</li>
+        </ul>
+        <p>
+          The upload path is hardened too: a 5 MB size limit, a 50-megapixel limit with a guard against decompression-bomb
+          images, a check that the file really opens as an image rather than trusting its name, and EXIF rotation so a
+          portrait phone photo isn't fed to the model sideways.
+        </p>
+      </section>
+
+      <section id="limits">
+        <h2>8. Limits and next steps</h2>
+        <ul>
+          <li><strong>Field photos.</strong> This is the biggest gap. The next step is a small set of real photos from
+            Maharashtra farms, labelled with help from an agronomist, to measure true field accuracy.</li>
+          <li><strong>Crop coverage.</strong> PlantVillage has no rice, wheat, cotton or sugarcane diseases, and those are major
+            crops in India. Supporting them needs new data and fine-tuning.</li>
+          <li><strong>Calibration.</strong> The 0.80 / 0.30 / 0.50 thresholds are sensible defaults, not tuned values. With
+            field data I want to check that "high" really means high accuracy.</li>
+          <li><strong>On the device.</strong> MobileNetV2 is small enough to run in the browser or on the phone, which would
+            help in areas with a weak network.</li>
+        </ul>
+      </section>
+
+      <section id="rest">
+        <h2>9. The rest of AgroNex</h2>
+        <p>Disease detection is the main feature, but the app also covers the rest of a farmer's season:</p>
+        <ul>
+          <li><strong>Crop recommendation:</strong> a Random Forest (300 trees) on soil N, P, K, pH, temperature, humidity and
+            rainfall, choosing from 22 crops, with 99.3% accuracy on its held-out test split.</li>
+          <li><strong>Irrigation planning:</strong> a day-by-day soil water balance using the FAO-56 method.</li>
+          <li><strong>A rule-based decision engine</strong> that combines weather, irrigation and the latest disease result into
+            a ranked list of actions. Confidence is capped at 99%, lowered when weather is sample data, and capped at 50% when the disease result comes from the sample model.</li>
+          <li><strong>Three languages</strong> (English, Hindi, Marathi), a FastAPI + SQLite backend with JWT login, and
+            <strong>90 automated tests</strong>.</li>
+        </ul>
+        <p>
+          The <a href="https://shubhamkulkarni.me/AgroNex-AI/" target="_blank" rel="noopener noreferrer">live demo</a> runs in
+          demo mode on GitHub Pages. The screens are real, but the results are sample data because there is no backend behind
+          it. To run the real model, clone the
+          <a href="https://github.com/kulkarnishub377/AgroNex-AI" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+          and start the backend. The full evaluation report is in <code>docs/evaluation/disease_eval.md</code>.
+        </p>
+        <div class="callout">
+          <strong>Related:</strong> my earlier farm project, <a href="smart-irrigation.html">JalTantra</a>, handles irrigation
+          with IoT sensors in the field. AgroNex looks at the plant itself.
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Shubham Kulkarni</strong> — Software Engineer, AI/ML
+      </div>
+      <ul>
+        <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
+        <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
+        <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
+        <li><a href="index.html" class="inline-link">&larr; Back to All Posts</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeToggle');
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const currentTheme = () => root.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light');
+    themeBtn?.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+
+    const progress = document.getElementById('readProgress');
+    window.addEventListener('scroll', () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      if (total > 0) {
+        const pct = Math.min(1, Math.max(0, window.scrollY / total));
+        progress.style.transform = `scaleX(${pct})`;
+      }
+    }, { passive: true });
+
+    document.querySelector('.copy-link-btn')?.addEventListener('click', () => {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const btn = document.querySelector('.copy-link-btn');
+        const original = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check" style="color:var(--ok)"></i>';
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    });
+
+    document.querySelectorAll('.share-btn[data-platform]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = btn.dataset.platform;
+        const u = encodeURIComponent(window.location.href);
+        const t = encodeURIComponent(document.title);
+        let url = '';
+        if (p === 'linkedin') url = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
+        else if (p === 'twitter') url = `https://twitter.com/intent/tweet?url=${u}&text=${t}`;
+        else if (p === 'whatsapp') url = `https://api.whatsapp.com/send?text=${t}%20${u}`;
+        if (url) window.open(url, '_blank', 'width=600,height=500');
+      });
+    });
+  </script>
+</body>
+</html>

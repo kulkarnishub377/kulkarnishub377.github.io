@@ -42,6 +42,7 @@
 - [Alumni Management Portal](https://github.com/kulkarnishub377/Alumni_Management_portal): Django / DRF platform adopted by the college; 19 models, 50+ REST APIs, 4 dashboards. [Write-up](https://shubhamkulkarni.me/blog/alumni-portal.html)
 - [E-Zero](https://shubhamkulkarni.me/e_waste/): AI e-waste management, AIR 1 at Smart India Hackathon 2023. [Story](https://shubhamkulkarni.me/blog/sih-win-2023.html)
 - [JalTantra](https://shubhamkulkarni.me/JalTantra/): IoT + ML smart irrigation, University Rank 2 at SPPU Startup Olympiad 2025. [Overview](https://shubhamkulkarni.me/blog/smart-irrigation.html)
+- [AgroNex AI](https://shubhamkulkarni.me/AgroNex-AI/): research project, a farm advisory app (English, Hindi, Marathi). Main feature: crop disease detection from a leaf photo with MobileNetV2, 38 PlantVillage classes, 94.8% top-1 / 99.4% top-3 on a 988-image sample, with high/medium/inconclusive confidence levels. FastAPI backend, 90 tests. [Code](https://github.com/kulkarnishub377/AgroNex-AI) · [Write-up](https://shubhamkulkarni.me/blog/agronex-crop-disease-detection.html)
 
 ## Experience
 
@@ -77,6 +78,7 @@
 ## Writing
 
 - [Twelve cameras, one GPU: the lock that ate 90% of our frame time](https://shubhamkulkarni.me/blog/vids-12-cameras-one-gpu.html)
+- [Crop disease detection from one leaf photo (AgroNex AI)](https://shubhamkulkarni.me/blog/agronex-crop-disease-detection.html)
 - [The dog that never raised an alert: debugging a silent miss](https://shubhamkulkarni.me/blog/dog-that-never-alerted.html)
 - [141K Google clicks in three months: building MHADA Pune Explorer](https://shubhamkulkarni.me/blog/mhada-explorer-141k-clicks.html)
 - [TMCS: highway incident detection with PTZ cameras](https://shubhamkulkarni.me/blog/tmcs.html)
