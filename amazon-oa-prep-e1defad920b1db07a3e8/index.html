@@ -7,181 +7,255 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
 :root{
-  --navy:#131921; --navy2:#232F3E; --navy3:#37475A;
-  --orange:#FF9900; --orange2:#FFB84D; --orangeDark:#C45500;
-  --bg:#EAEDED; --card:#FFFFFF; --ink:#0F1111; --muted:#565959;
-  --link:#007185; --green:#067D62; --red:#B12704; --line:#D5D9D9;
-  --code:#0B1220;
+  --navy:#0F1720; --navy2:#232F3E; --navy3:#37475A;
+  --orange:#FF9900; --orange-soft:#FFF4E0; --orange-dark:#B85C00;
+  --bg:#F4F5F7; --card:#FFFFFF; --ink:#111827; --muted:#5B6470; --line:#E3E6EA;
+  --link:#0B6E8A; --green:#0A7A55; --green-soft:#E8F6F0; --red:#B42318; --red-soft:#FDECEA;
+  --code:#0D1520; --radius:10px; --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+  --top:60px; --side:250px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Amazon Ember",Arial,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+body{margin:0;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased}
 a{color:var(--link)}
-code,pre{font-family:Consolas,"Cascadia Code","Courier New",monospace}
+code,pre,.kbd{font-family:"JetBrains Mono",Consolas,"Cascadia Code",monospace}
+b,strong{font-weight:600}
 
-/* Top bar */
-header.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 22px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:20px;letter-spacing:.3px}
-.logo span{color:var(--orange)}
-.smile{display:block;height:6px;width:72px;border-bottom:3px solid var(--orange);border-radius:0 0 60px 60px;margin-top:-4px}
-.countdown{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:14px}
-.pill{background:var(--navy3);padding:6px 12px;border-radius:20px}
-.pill b{color:var(--orange)}
-.progress-wrap{width:220px;background:#3a4553;border-radius:10px;height:10px;overflow:hidden}
-.progress{height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--orange2));transition:width .3s}
-nav.sub{position:sticky;top:52px;z-index:40;background:var(--navy2);display:flex;gap:4px;padding:6px 16px;overflow-x:auto}
-nav.sub a{color:#fff;text-decoration:none;font-size:14px;padding:6px 10px;border:1px solid transparent;border-radius:2px;white-space:nowrap}
-nav.sub a:hover{border-color:#fff}
+/* ---------- Top bar ---------- */
+header.top{position:fixed;inset:0 0 auto 0;height:var(--top);z-index:60;background:var(--navy);color:#fff;display:flex;align-items:center;gap:24px;padding:0 24px;border-bottom:3px solid var(--orange)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:17px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.brand i{color:var(--orange);font-size:18px}
+.brand b{color:var(--orange);font-weight:700}
+.hstats{margin-left:auto;display:flex;align-items:center;font-size:13px}
+.hs{display:flex;align-items:center;gap:8px;padding:0 18px;border-left:1px solid #2C3846;white-space:nowrap}
+.hs:first-child{border-left:none}
+.hs i{color:#9AA5B1}
+.hs span{color:#9AA5B1}
+.hs b{color:#fff;font-weight:600}
+.progress-wrap{width:140px;height:6px;background:#2C3846;border-radius:3px;overflow:hidden}
+.progress{height:100%;width:0;background:var(--orange);transition:width .3s}
 
-/* Layout */
-main{max-width:1180px;margin:0 auto;padding:22px 18px 80px}
-section{margin-bottom:34px;scroll-margin-top:110px}
-h1{font-size:28px;margin:0 0 6px}
-h2{font-size:22px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--orange);display:flex;align-items:center;gap:10px}
-h2 .num{background:var(--navy2);color:var(--orange);border-radius:4px;padding:2px 9px;font-size:15px}
-h3{font-size:17px;margin:14px 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:14px}
-.hero{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;border:none}
-.hero p{color:#dfe3e6;margin:6px 0}
-.hero .tag{display:inline-block;background:var(--orange);color:var(--navy);font-weight:700;padding:3px 10px;border-radius:3px;font-size:13px;margin-right:6px}
-.grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.stat{text-align:center;padding:16px}
-.stat .big{font-size:30px;font-weight:800;color:var(--orangeDark)}
-.stat .lbl{color:var(--muted);font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#F0F2F2}
-.note{border-left:4px solid var(--orange);background:#FFF8EC;padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:14px}
-.warn{border-left-color:var(--red);background:#FDF1EE}
-.ok{border-left-color:var(--green);background:#EEF8F4}
-ul.tight{margin:6px 0;padding-left:20px}
-ul.tight li{margin:3px 0}
-.kbd{background:#F0F2F2;border:1px solid var(--line);border-radius:3px;padding:0 5px;font-family:Consolas,monospace;font-size:13px}
+/* ---------- Layout ---------- */
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);padding-top:var(--top)}
+aside.side{position:sticky;top:var(--top);height:calc(100vh - var(--top));overflow-y:auto;background:#fff;border-right:1px solid var(--line);padding:20px 12px}
+.side-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);padding:0 12px 10px}
+nav.sub{display:flex;flex-direction:column;gap:2px}
+nav.sub a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:6px;color:#344054;text-decoration:none;font-size:14px;border-left:3px solid transparent}
+nav.sub a i{width:18px;text-align:center;color:#98A2B3;font-size:14px}
+nav.sub a:hover{background:#F4F5F7;color:var(--ink)}
+nav.sub a.active{background:var(--orange-soft);color:var(--navy2);font-weight:600;border-left-color:var(--orange);border-radius:0 6px 6px 0}
+nav.sub a.active i{color:var(--orange-dark)}
+main{max-width:1120px;width:100%;margin:0 auto;padding:36px 40px 100px}
 
-/* Checklists */
-.check{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-bottom:1px dashed #e3e6e6;cursor:pointer}
+/* ---------- Typography / sections ---------- */
+section{margin-bottom:56px;scroll-margin-top:calc(var(--top) + 20px)}
+h1{font-size:30px;line-height:1.25;margin:6px 0 12px;font-weight:700}
+h2{font-size:22px;font-weight:700;margin:0 0 20px;display:flex;align-items:center;gap:12px;color:var(--navy2)}
+h2 .num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;background:var(--navy2);color:var(--orange);border-radius:8px;font-size:14px;font-weight:700}
+h3{font-size:16.5px;font-weight:700;margin:4px 0 14px;color:var(--navy2);display:flex;align-items:center;gap:10px}
+h3 i{color:var(--orange-dark);width:20px;text-align:center}
+p{margin:0 0 10px}
+
+/* ---------- Cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;margin-bottom:18px;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(135deg,#232F3E 0%,#131A22 100%);color:#fff;border:none;padding:34px 36px}
+.hero h1{color:#fff}
+.hero p{color:#C9D1D9;margin:4px 0;font-size:15px}
+.hero b{color:#fff}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:8px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.grid>.card{margin-bottom:0}
+section>.grid{margin-bottom:18px}
+.stat{padding:22px 24px;border-top:3px solid var(--orange)}
+.stat .big{font-size:28px;font-weight:700;color:var(--navy2);line-height:1.2}
+.stat .lbl{color:var(--muted);font-size:13.5px;margin-top:6px}
+
+/* ---------- Tables ---------- */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+th{background:#F8F9FB;color:var(--navy2);font-weight:600;font-size:13px}
+tbody tr:nth-child(even) td,table tr:nth-child(even) td{background:#FBFBFC}
+
+/* ---------- Callouts ---------- */
+.note{display:block;border:1px solid #F5D9A8;border-left:4px solid var(--orange);background:var(--orange-soft);padding:12px 16px;border-radius:6px;margin:14px 0 0;font-size:14px;color:#3D2E12}
+.note.warn{border-color:#F4C7C1;border-left-color:var(--red);background:var(--red-soft);color:#5A1A12}
+.note.ok{border-color:#BEE3D3;border-left-color:var(--green);background:var(--green-soft);color:#0B3D2B}
+section>.note{margin:0 0 18px}
+ul.tight{margin:4px 0 0;padding-left:20px}
+ul.tight li{margin:6px 0}
+ul.ic-list{list-style:none;padding-left:0}
+ul.ic-list li{display:flex;gap:10px;align-items:baseline}
+ul.ic-list li i{width:16px;flex:none;text-align:center}
+.ic-ok{color:var(--green)} .ic-no{color:var(--red)} .ic-warn{color:var(--orange-dark)}
+.kbd{background:#F2F4F7;border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:12.5px}
+
+/* ---------- Checklists ---------- */
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid #F0F1F3;cursor:pointer;font-size:14px}
 .check:last-child{border-bottom:none}
-.check input{margin-top:4px;width:17px;height:17px;accent-color:var(--orange);cursor:pointer;flex:none}
-.check.done span{color:#8a8f8f;text-decoration:line-through}
+.check:hover{background:#FAFAFB}
+.check input{margin-top:3px;width:17px;height:17px;accent-color:var(--orange);cursor:pointer;flex:none}
+.check.done>span{color:#98A2B3;text-decoration:line-through}
 
-/* Day plan */
-.day{border-top:5px solid var(--orange)}
-.day .date{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-.day h3{margin-top:2px}
-.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-right:4px}
-.b-easy{background:#E3F4EC;color:var(--green)}
-.b-med{background:#FFF1D6;color:var(--orangeDark)}
-.b-hard{background:#FBE3DD;color:var(--red)}
+/* ---------- Day plan ---------- */
+.day{border-top:4px solid var(--orange);padding-top:20px}
+.day .date{font-size:12px;font-weight:700;color:var(--orange-dark);text-transform:uppercase;letter-spacing:.6px}
+.day h3{margin:4px 0 10px}
+.today{border-top-color:var(--green);box-shadow:0 0 0 2px var(--green),var(--shadow)}
+.today .date{color:var(--green)}
+.today .date::after{content:"  —  Today"}
+
+/* ---------- Labels (no pills) ---------- */
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;margin-right:6px;vertical-align:1px;letter-spacing:.2px}
+.b-easy{background:#E7F5EE;color:var(--green)}
+.b-med{background:#FFF1DB;color:var(--orange-dark)}
+.b-hard{background:#FDE8E5;color:var(--red)}
 .b-amz{background:var(--navy2);color:var(--orange)}
+.b-amz i{font-size:9px;margin-right:3px}
 
-/* Patterns */
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.toolbar input{flex:1;min-width:220px;padding:9px 12px;border:1px solid #888c8c;border-radius:6px;font-size:14px}
-.toolbar input:focus{outline:2px solid var(--orange);border-color:var(--orange)}
-.btn{background:var(--orange);border:1px solid var(--orangeDark);color:var(--navy);font-weight:700;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:13px}
-.btn.ghost{background:#fff;border-color:#888c8c}
-details.pat{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden}
-details.pat>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:10px;font-weight:700}
+/* ---------- Patterns ---------- */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.search{flex:1;min-width:240px;position:relative}
+.search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#98A2B3}
+.toolbar input{width:100%;padding:11px 14px 11px 40px;border:1px solid #D0D5DD;border-radius:8px;font-size:14px;background:#fff}
+.toolbar input:focus,.builder input:focus,.builder select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,153,0,.2)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--orange);border:1px solid #E88A00;color:var(--navy);font-weight:600;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:13.5px;font-family:inherit;transition:background .15s}
+.btn:hover{background:#F08F00}
+.btn.ghost{background:#fff;border-color:#D0D5DD;color:#344054}
+.btn.ghost:hover{background:#F9FAFB}
+details.pat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow)}
+details.pat>summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;align-items:center;gap:14px;font-weight:600;font-size:15px}
 details.pat>summary::-webkit-details-marker{display:none}
-details.pat>summary::before{content:"▸";color:var(--orange);transition:transform .2s}
+details.pat>summary::before{content:"\f054";font-family:"Font Awesome 6 Free";font-weight:900;font-size:12px;color:var(--orange-dark);transition:transform .2s;width:12px}
 details.pat[open]>summary::before{transform:rotate(90deg)}
-details.pat[open]>summary{background:#F7F8F8;border-bottom:1px solid var(--line)}
-.pat-body{padding:14px 18px}
-.pat .meta{margin-left:auto;font-weight:400;font-size:12px;color:var(--muted)}
-.signals{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
-.signals span{background:#EEF3F7;border:1px solid #cfdbe4;color:#1f3a4d;padding:2px 9px;border-radius:12px;font-size:12.5px}
-pre{background:var(--code);color:#E6EDF3;padding:14px 16px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.5;margin:8px 0}
-pre .c{color:#7d8b99}
-pre .k{color:#FF9900}
-.probs{display:flex;flex-direction:column;gap:2px}
-.probs .check{border-bottom:none;padding:3px 2px}
+details.pat>summary:hover{background:#FAFAFB}
+details.pat[open]>summary{background:#F8F9FB;border-bottom:1px solid var(--line)}
+.pat .meta{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.pat-body{padding:20px 24px 22px}
+.pat-body .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:14px 0 6px}
+.pat-body .lbl:first-child{margin-top:0}
+.signals{display:flex;flex-wrap:wrap;gap:6px}
+.signals span{background:#F2F4F7;border:1px solid #E4E7EC;color:#344054;padding:3px 9px;border-radius:4px;font-size:12.5px}
+pre{background:var(--code);color:#E6EDF3;padding:16px 18px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.6;margin:8px 0 0}
+pre .c{color:#7D8B99}
+pre .k{color:#FFB547}
+.probs{display:flex;flex-direction:column}
+.probs .check{padding:8px 4px}
+.probs a{text-decoration:none;font-weight:500}
+.probs a:hover{text-decoration:underline}
 
-/* LP */
-.lp{border-left:4px solid var(--orange)}
-.lp b{color:var(--navy2)}
-.lp p{margin:4px 0;font-size:14px}
+/* ---------- Leadership principles ---------- */
+.lp{border-left:4px solid var(--orange);padding:18px 20px}
+.lp b{color:var(--navy2);display:block;margin-bottom:4px}
+.lp p{margin:0;font-size:14px;color:var(--muted)}
 
-/* Start-here steps */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;counter-reset:st}
-.steps a{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 46px;position:relative;text-decoration:none;color:var(--ink);font-size:14px;transition:.15s}
-.steps a:hover{border-color:var(--orange);box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.steps a::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--orange);color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
-.steps a b{display:block;color:var(--navy2)}
-.steps a small{color:var(--muted)}
-.today{outline:3px solid var(--green);outline-offset:2px}
-.today .date::after{content:" · TODAY";color:var(--green);font-weight:800}
-nav.sub a.active{background:var(--orange);color:var(--navy);font-weight:700}
-#toTop{position:fixed;right:18px;bottom:18px;background:var(--navy2);color:var(--orange);border:none;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);display:none}
-/* Resources */
-.res h3{display:flex;align-items:center;gap:8px}
+/* ---------- Start-here steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px;counter-reset:st}
+.steps a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 16px 58px;position:relative;text-decoration:none;color:var(--ink);font-size:14px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.steps a:hover{border-color:var(--orange);transform:translateY(-1px)}
+.steps a::before{counter-increment:st;content:counter(st);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:6px;background:var(--navy2);color:var(--orange);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:13px}
+.steps a b{display:block;color:var(--navy2);margin-bottom:2px}
+.steps a small{color:var(--muted);font-size:12.5px}
+
+/* ---------- Resources ---------- */
 .res ul{list-style:none;padding:0;margin:0}
-.res li{padding:7px 0;border-bottom:1px dashed #e3e6e6;font-size:14px}
-.res li:last-child{border-bottom:none}
-.res li a{font-weight:700;text-decoration:none}
+.res li{padding:10px 0;border-bottom:1px solid #F0F1F3;font-size:14px}
+.res li:last-child{border-bottom:none;padding-bottom:0}
+.res li a{font-weight:600;text-decoration:none}
 .res li a:hover{text-decoration:underline}
-.res li small{display:block;color:var(--muted)}
-/* AI prompt builder */
-.builder{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
-@media(max-width:720px){.builder{grid-template-columns:1fr}}
-.builder label{font-size:13px;font-weight:700;color:var(--navy2);display:block;margin-bottom:4px}
-.builder input,.builder select{width:100%;padding:10px 12px;border:1px solid #888c8c;border-radius:6px;font-size:14px;background:#fff}
-.builder input:focus,.builder select:focus{outline:2px solid var(--orange);border-color:var(--orange)}
-#promptOut{white-space:pre-wrap;min-height:120px}
-.prompt-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
-.pc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column}
-.pc h4{margin:0 0 4px;font-size:15px;color:var(--navy2)}
-.pc p{margin:0 0 8px;font-size:13px;color:var(--muted)}
-.pc pre{flex:1;white-space:pre-wrap;font-size:12.5px}
+.res li small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+
+/* ---------- AI prompt builder ---------- */
+.builder{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:end;margin-bottom:6px}
+.builder label{font-size:13px;font-weight:600;color:#344054;display:block;margin-bottom:6px}
+.builder input,.builder select{width:100%;padding:11px 14px;border:1px solid #D0D5DD;border-radius:8px;font-size:14px;background:#fff;font-family:inherit}
+#promptOut{white-space:pre-wrap;min-height:140px;margin-top:14px}
+.prompt-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.pc h4{margin:0 0 4px;font-size:15px;color:var(--navy2);display:flex;align-items:center;gap:10px}
+.pc h4 i{color:var(--orange-dark);width:18px;text-align:center}
+.pc p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.pc pre{flex:1;white-space:pre-wrap;font-size:12.5px;margin-bottom:14px}
 .pc .btn{align-self:flex-start}
-.copied{background:var(--green)!important;color:#fff!important;border-color:var(--green)!important}
-footer{text-align:center;color:var(--muted);font-size:12.5px;padding:20px}
-@media print{header.top,nav.sub,.toolbar{display:none}details.pat{break-inside:avoid}details.pat:not([open])>.pat-body{display:block}}
+.btn.copied{background:var(--green);color:#fff;border-color:var(--green)}
+
+#toTop{position:fixed;right:24px;bottom:24px;background:var(--navy2);color:var(--orange);border:none;width:44px;height:44px;border-radius:8px;font-size:16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;z-index:50}
+#toTop:hover{background:var(--navy)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-top:1px solid var(--line);margin-top:20px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .layout{display:block}
+  aside.side{position:sticky;top:var(--top);height:auto;z-index:40;padding:0;border-right:none;border-bottom:1px solid var(--line)}
+  .side-title{display:none}
+  nav.sub{flex-direction:row;overflow-x:auto;gap:0;padding:0 8px}
+  nav.sub a{white-space:nowrap;border-left:none;border-bottom:3px solid transparent;border-radius:0;padding:12px 12px}
+  nav.sub a.active{border-bottom-color:var(--orange);border-radius:0;background:transparent}
+  main{padding:24px 18px 80px}
+  section{scroll-margin-top:calc(var(--top) + 60px)}
+  .hs:not(.prog){display:none}
+}
+@media (max-width:640px){
+  header.top{padding:0 14px;gap:12px}
+  .progress-wrap{width:70px}
+  .hero{padding:26px 22px}
+  h1{font-size:24px}
+  .card{padding:20px}
+  .builder{grid-template-columns:1fr}
+  .g2,.g3,.prompt-cards{grid-template-columns:1fr}
+  .pat .meta{display:none}
+}
+@media print{header.top,aside.side,.toolbar,#toTop{display:none}.layout{display:block;padding:0}details.pat{break-inside:avoid}}
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div><div class="logo">SDE <span>OA</span> Prep</div><i class="smile"></i></div>
-  <div class="countdown">
-    <div class="pill">Deadline: <b>15 Dec 2026</b></div>
-    <div class="pill">Time left: <b id="cd">–</b></div>
-    <div class="pill">Done: <b id="pct">0%</b></div>
-    <div class="progress-wrap"><div class="progress" id="bar"></div></div>
+  <a class="brand" href="#overview"><i class="fa-solid fa-code"></i><span>SDE OA <b>Prep</b></span></a>
+  <div class="hstats">
+    <div class="hs"><i class="fa-regular fa-calendar"></i><span>Deadline</span><b>15 Dec 2026</b></div>
+    <div class="hs"><i class="fa-regular fa-clock"></i><span>Time left</span><b id="cd">–</b></div>
+    <div class="hs prog"><span>Progress</span><b id="pct">0%</b><div class="progress-wrap"><div class="progress" id="bar"></div></div></div>
   </div>
 </header>
-<nav class="sub">
-  <a href="#overview">Overview</a>
-  <a href="#roadmap">6-Day Roadmap</a>
-  <a href="#basics">Basics</a>
-  <a href="#patterns">DSA Patterns</a>
-  <a href="#oa-style">OA Question Style</a>
-  <a href="#q2">Q2 · AI Repo Task</a>
-  <a href="#worksim">Work Simulation</a>
-  <a href="#lps">Leadership Principles</a>
-  <a href="#survey">Work Style Survey</a>
-  <a href="#testday">Test-Day Checklist</a>
-  <a href="#resources">Resources</a>
-  <a href="#ai-learn">Learn with AI</a>
-</nav>
-<button id="toTop" title="Back to top">↑</button>
+<button id="toTop" title="Back to top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="layout">
+<aside class="side">
+  <div class="side-title">Contents</div>
+  <nav class="sub">
+    <a href="#overview"><i class="fa-solid fa-house"></i>Overview</a>
+    <a href="#roadmap"><i class="fa-solid fa-route"></i>6-Day Roadmap</a>
+    <a href="#basics"><i class="fa-solid fa-book"></i>Basics</a>
+    <a href="#patterns"><i class="fa-solid fa-diagram-project"></i>DSA Patterns</a>
+    <a href="#oa-style"><i class="fa-solid fa-building"></i>OA Question Style</a>
+    <a href="#q2"><i class="fa-solid fa-code-branch"></i>Q2 · AI Repo Task</a>
+    <a href="#worksim"><i class="fa-solid fa-briefcase"></i>Work Simulation</a>
+    <a href="#lps"><i class="fa-solid fa-star"></i>Leadership Principles</a>
+    <a href="#survey"><i class="fa-solid fa-clipboard-list"></i>Work Style Survey</a>
+    <a href="#testday"><i class="fa-solid fa-list-check"></i>Test-Day Checklist</a>
+    <a href="#resources"><i class="fa-solid fa-link"></i>Resources</a>
+    <a href="#ai-learn"><i class="fa-solid fa-robot"></i>Learn with AI</a>
+  </nav>
+</aside>
 
 <main>
 
 <!-- ================= OVERVIEW ================= -->
 <section id="overview">
   <div class="card hero">
-    <span class="tag">SDE</span><span class="tag">Online Assessment</span>
+    <div class="eyebrow"><i class="fa-solid fa-bullseye"></i>Personal study plan · Python</div>
     <h1>Amazon SDE Online Assessment: Prep Roadmap</h1>
     <p>Invite received <b>8 Dec 2026</b>. Complete by <b>15 Dec 2026</b>. Target: <b>take it on 14 Dec</b> so you have a day of buffer.</p>
     <p>Tick the boxes as you go. Your progress is saved in this browser.</p>
   </div>
 
-  <h3>👉 Start here: how to use this page</h3>
+  <h3><i class="fa-solid fa-play"></i>Start here: how to use this page</h3>
   <div class="steps" style="margin-bottom:14px">
     <a href="#roadmap"><b>Follow today's plan</b><small>Today's card is highlighted in green</small></a>
     <a href="#basics"><b>Learn the basics</b><small>Big-O, cheatsheets, the 4-step method</small></a>
@@ -267,7 +341,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:20px}
       <div class="chk" data-id="d6b">Re-solve 2 easy/medium problems to warm up</div>
       <div class="chk" data-id="d6c">Go through the Test-Day Checklist</div>
       <div class="chk" data-id="d6d"><b>Take the assessment</b> (afternoon, when you're fresh)</div>
-      <div class="chk" data-id="d6e">Confirmation page seen ✔</div>
+      <div class="chk" data-id="d6e">Confirmation page seen</div>
     </div>
   </div>
 </section>
@@ -361,9 +435,9 @@ max(d, key=d.get)            <span class="c"># key with the max value</span>
 <section id="patterns">
   <h2><span class="num">3</span>DSA Patterns: Short &amp; Complete</h2>
   <div class="toolbar">
-    <input id="search" type="text" placeholder="Filter patterns, e.g. 'graph', 'k largest', 'subarray'…">
-    <button class="btn" id="openAll">Expand all</button>
-    <button class="btn ghost" id="closeAll">Collapse all</button>
+    <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="search" type="text" placeholder="Filter patterns, e.g. 'graph', 'k largest', 'subarray'…"></div>
+    <button class="btn" id="openAll"><i class="fa-solid fa-angles-down"></i>Expand all</button>
+    <button class="btn ghost" id="closeAll"><i class="fa-solid fa-angles-up"></i>Collapse all</button>
   </div>
   <div id="patList"></div>
 </section>
@@ -397,16 +471,16 @@ max(d, key=d.get)            <span class="c"># key with the max value</span>
   <div class="grid g2">
     <div class="card">
       <h3>What the assistant does (candidate reports)</h3>
-      <ul class="tight">
-        <li>✅ Explains what a file, method or test does</li>
-        <li>✅ Explains error messages and stack traces you paste in</li>
-        <li>✅ Points to likely files and lines</li>
-        <li>✅ Maps the flow: route → controller → service → repository</li>
-        <li>✅ Gives small hints and syntax help</li>
-        <li>❌ <b>Does not edit files.</b> You type every fix yourself.</li>
-        <li>❌ Usually won't give the full solution, or will refuse "fix the failing test"</li>
-        <li>❌ Can't run tests. You use the <span class="kbd">Run Tests</span> button.</li>
-        <li>⚠️ May only see the open file, may be wrong, and may error out</li>
+      <ul class="tight ic-list">
+        <li><i class="fa-solid fa-check ic-ok"></i> Explains what a file, method or test does</li>
+        <li><i class="fa-solid fa-check ic-ok"></i> Explains error messages and stack traces you paste in</li>
+        <li><i class="fa-solid fa-check ic-ok"></i> Points to likely files and lines</li>
+        <li><i class="fa-solid fa-check ic-ok"></i> Maps the flow: route → controller → service → repository</li>
+        <li><i class="fa-solid fa-check ic-ok"></i> Gives small hints and syntax help</li>
+        <li><i class="fa-solid fa-xmark ic-no"></i> <b>Does not edit files.</b> You type every fix yourself.</li>
+        <li><i class="fa-solid fa-xmark ic-no"></i> Usually won't give the full solution, or will refuse "fix the failing test"</li>
+        <li><i class="fa-solid fa-xmark ic-no"></i> Can't run tests. You use the <span class="kbd">Run Tests</span> button.</li>
+        <li><i class="fa-solid fa-triangle-exclamation ic-warn"></i> May only see the open file, may be wrong, and may error out</li>
       </ul>
       <div class="note">The chat transcript is reportedly visible to evaluators. Ask clear, focused questions.</div>
     </div>
@@ -439,20 +513,20 @@ max(d, key=d.get)            <span class="c"># key with the max value</span>
     </div>
     <div class="card">
       <h3>Mistakes to avoid</h3>
-      <ul class="tight">
-        <li>❌ "Fix all the bugs" or pasting the whole task in</li>
-        <li>❌ Spending too long on Q1 and leaving under 50 minutes for Q2</li>
-        <li>❌ Picking a language you don't know. Stick to Python.</li>
-        <li>❌ Editing tests to make them pass</li>
-        <li>❌ Big refactors. Small changes to existing code are almost always enough.</li>
-        <li>❌ Ignoring the AI when it correctly says "the bug isn't here"</li>
-        <li>❌ Learning the tool during the real test. Practise in the demo.</li>
+      <ul class="tight ic-list">
+        <li><i class="fa-solid fa-xmark ic-no"></i> "Fix all the bugs" or pasting the whole task in</li>
+        <li><i class="fa-solid fa-xmark ic-no"></i> Spending too long on Q1 and leaving under 50 minutes for Q2</li>
+        <li><i class="fa-solid fa-xmark ic-no"></i> Picking a language you don't know. Stick to Python.</li>
+        <li><i class="fa-solid fa-xmark ic-no"></i> Editing tests to make them pass</li>
+        <li><i class="fa-solid fa-xmark ic-no"></i> Big refactors. Small changes to existing code are almost always enough.</li>
+        <li><i class="fa-solid fa-xmark ic-no"></i> Ignoring the AI when it correctly says "the bug isn't here"</li>
+        <li><i class="fa-solid fa-xmark ic-no"></i> Learning the tool during the real test. Practise in the demo.</li>
       </ul>
       <div class="note ok">Partial credit is real. Candidates passing 2–5 of 6 tests still got interviews.</div>
     </div>
   </div>
   <div class="card">
-    <h3>🐍 Python web basics for Q2 (enough to read a Flask/Django repo)</h3>
+    <h3><i class="fa-brands fa-python"></i>Python web basics for Q2 (enough to read a Flask/Django repo)</h3>
     <div class="grid g2">
       <div>
         <b>Flask: a route reads the request and returns JSON + a status code</b>
@@ -600,7 +674,7 @@ order.save()        <span class="c"># ← forgetting save() is a classic bug</sp
   <h2><span class="num">10</span>All Resources in One Place</h2>
   <div class="grid g3">
     <div class="card res">
-      <h3>🟠 Official Amazon</h3>
+      <h3><i class="fa-solid fa-building"></i>Official Amazon</h3>
       <ul>
         <li><b>Demo Test</b><small>Use the "Click here for the Demo Test" link in your invitation email. Do it on Day 1.</small></li>
         <li><a href="https://www.amazon.jobs/content/en/our-workplace/leadership-principles" target="_blank" rel="noopener">Leadership Principles</a><small>The full official text of all 16. Read it before the Work Simulation.</small></li>
@@ -609,7 +683,7 @@ order.save()        <span class="c"># ← forgetting save() is a classic bug</sp
       </ul>
     </div>
     <div class="card res">
-      <h3>🧩 DSA practice lists</h3>
+      <h3><i class="fa-solid fa-puzzle-piece"></i>DSA practice lists</h3>
       <ul>
         <li><a href="https://neetcode.io/roadmap" target="_blank" rel="noopener">NeetCode Roadmap</a><small>Visual pattern tree with a video for every problem. Best for this week.</small></li>
         <li><a href="https://neetcode.io/practice" target="_blank" rel="noopener">NeetCode 150</a><small>Curated list grouped by pattern</small></li>
@@ -619,7 +693,7 @@ order.save()        <span class="c"># ← forgetting save() is a classic bug</sp
       </ul>
     </div>
     <div class="card res">
-      <h3>🎥 Learn concepts (videos)</h3>
+      <h3><i class="fa-brands fa-youtube"></i>Learn concepts (videos)</h3>
       <ul>
         <li><a href="https://www.youtube.com/@NeetCode" target="_blank" rel="noopener">NeetCode (YouTube)</a><small>Short, clear pattern explanations in Python</small></li>
         <li><a href="https://www.youtube.com/@takeUforward" target="_blank" rel="noopener">take U forward (Striver)</a><small>Deep playlists: graphs, DP, trees</small></li>
@@ -628,7 +702,7 @@ order.save()        <span class="c"># ← forgetting save() is a classic bug</sp
       </ul>
     </div>
     <div class="card res">
-      <h3>👀 Visualize &amp; reference</h3>
+      <h3><i class="fa-solid fa-eye"></i>Visualize &amp; reference</h3>
       <ul>
         <li><a href="https://visualgo.net/en" target="_blank" rel="noopener">VisuAlgo</a><small>Animated sorting, BFS/DFS, heaps, DSU, Dijkstra</small></li>
         <li><a href="https://www.bigocheatsheet.com/" target="_blank" rel="noopener">Big-O Cheat Sheet</a><small>Complexity tables at a glance</small></li>
@@ -638,7 +712,7 @@ order.save()        <span class="c"># ← forgetting save() is a classic bug</sp
       </ul>
     </div>
     <div class="card res">
-      <h3>🛠 Q2 repo practice (debugging)</h3>
+      <h3><i class="fa-solid fa-screwdriver-wrench"></i>Q2 repo practice (debugging)</h3>
       <ul>
         <li><a href="https://flask.palletsprojects.com/en/stable/tutorial/" target="_blank" rel="noopener">Flask tutorial (Flaskr)</a><small>A small app <b>with tests</b>. Perfect for break-and-fix practice.</small></li>
         <li><a href="https://docs.djangoproject.com/en/stable/intro/tutorial01/" target="_blank" rel="noopener">Django tutorial</a><small>Parts 1–5 cover urls, views, models and testing</small></li>
@@ -647,7 +721,7 @@ order.save()        <span class="c"># ← forgetting save() is a classic bug</sp
       </ul>
     </div>
     <div class="card res">
-      <h3>📖 OA experience &amp; guides</h3>
+      <h3><i class="fa-solid fa-book-open"></i>OA experience &amp; guides</h3>
       <ul>
         <li><a href="https://bugnik.com/guides/amazon-oa-code-repository-question" target="_blank" rel="noopener">Bugnik: OA code repo question</a><small>Q2 format and workflow</small></li>
         <li><a href="https://prachub.com/resources/amazon-ai-assisted-coding-oa-guide-2026-repository-bugs-ai-prompts-and-hidden-tests" target="_blank" rel="noopener">PracHub: AI-assisted OA guide</a><small>Prompts and hidden tests</small></li>
@@ -666,21 +740,22 @@ order.save()        <span class="c"># ← forgetting save() is a classic bug</sp
   <div class="note warn"><b>For preparation only.</b> Use these with ChatGPT, Claude or Gemini <b>before</b> the test. During the assessment, outside AI is not allowed. Only the built-in Q2 assistant is.</div>
 
   <div class="card">
-    <h3>⚡ Prompt builder: type any term, pick a style, copy</h3>
+    <h3><i class="fa-solid fa-wand-magic-sparkles"></i>Prompt builder: type any term, pick a style, copy</h3>
     <div class="builder">
       <div><label for="term">Term / topic / problem</label><input id="term" type="text" placeholder="e.g. monotonic stack, Dijkstra, LeetCode 994, Ownership…" value="sliding window"></div>
       <div><label for="mode">What do you want?</label>
         <select id="mode"></select></div>
-      <div><button class="btn" id="copyBuilt">📋 Copy prompt</button></div>
+      <div><button class="btn" id="copyBuilt"><i class="fa-regular fa-copy"></i>Copy prompt</button></div>
     </div>
     <pre id="promptOut"></pre>
   </div>
 
-  <h3>📚 Prompt library (click Copy, paste into any AI chat, replace the [brackets])</h3>
+  <h3><i class="fa-solid fa-book"></i>Prompt library (click Copy, paste into any AI chat, replace the [brackets])</h3>
   <div class="prompt-cards" id="promptLib"></div>
 </section>
 
 </main>
+</div>
 <footer>Personal study notes for the Amazon SDE OA · progress saved locally in your browser · <a href="#" id="reset">reset progress</a></footer>
 
 <script>
@@ -936,13 +1011,13 @@ document.getElementById('patList').innerHTML = P.map((p,i)=>`
 <details class="pat" data-text="${esc((p.t+' '+p.sig.join(' ')+' '+p.idea+' '+p.pr.map(x=>x[1]).join(' ')).toLowerCase())}">
   <summary>${i+1}. ${p.t}<span class="meta">${p.tc} · ${p.pr.length} problems</span></summary>
   <div class="pat-body">
-    <b>Use it when you see:</b>
+    <div class="lbl">Use it when you see</div>
     <div class="signals">${p.sig.map(s=>`<span>${s}</span>`).join('')}</div>
-    <p style="margin:6px 0">${p.idea}</p>
-    <pre>${hl(p.code)}</pre>
-    <b>Practice:</b>
+    <div class="lbl">Core idea</div><p style="margin:0">${p.idea}</p>
+    <div class="lbl">Template (Python)</div><pre>${hl(p.code)}</pre>
+    <div class="lbl">Practice problems</div>
     <div class="probs">${p.pr.map(x=>`<div class="chk" data-id="p-${x[0]}-${i}">
-      <span class="badge ${diff[x[2]][0]}">${diff[x[2]][1]}</span>${x[3]?'<span class="badge b-amz">Amazon ★</span>':''}
+      <span class="badge ${diff[x[2]][0]}">${diff[x[2]][1]}</span>${x[3]?'<span class="badge b-amz"><i class="fa-solid fa-star"></i>Amazon</span>':''}
       <a href="https://leetcode.com/problems/${slug(x[1])}/" target="_blank" rel="noopener">${x[0]}. ${x[1]}</a></div>`).join('')}</div>
   </div>
 </details>`).join('');
@@ -1029,7 +1104,7 @@ const links=[...document.querySelectorAll('nav.sub a')];
 const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const toTop=document.getElementById('toTop');
 window.addEventListener('scroll',()=>{
-  let cur=0; secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<140) cur=i; });
+  let cur=0; secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<160) cur=i; });
   links.forEach((a,i)=>a.classList.toggle('active',i===cur));
   toTop.style.display=window.scrollY>600?'block':'none';
 },{passive:true});
@@ -1037,7 +1112,7 @@ toTop.onclick=()=>window.scrollTo({top:0});
 
 /* ---------------- Copy helper ---------------- */
 function copyText(text,btn){
-  const done=()=>{const o=btn.textContent;btn.textContent='✓ Copied';btn.classList.add('copied');setTimeout(()=>{btn.textContent=o;btn.classList.remove('copied')},1400)};
+  const done=()=>{const o=btn.innerHTML;btn.innerHTML='<i class="fa-solid fa-check"></i>Copied';btn.classList.add('copied');setTimeout(()=>{btn.innerHTML=o;btn.classList.remove('copied')},1400)};
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done);}
   else{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}
 }
@@ -1093,28 +1168,28 @@ document.getElementById('copyBuilt').onclick=e=>copyText(out.textContent,e.curre
 
 /* ---------------- Prompt library ---------------- */
 const LIB = [
-["🧠 Learn any term","Use for any word you don't understand",`Explain [TERM] in very simple words, with a real-life analogy, a tiny example and why it matters for coding interviews. Then ask me one question to check that I understood.`],
-["🔍 Understand a LeetCode problem","Before you solve it",`Explain LeetCode problem [NUMBER / NAME] in simple words. What exactly is the input and output? Work through the examples by hand. Which pattern does it use, and why? Do NOT give the code.`],
-["🧾 Review my code","After you solve it",`Review my solution for [PROBLEM]:
+["<i class='fa-solid fa-brain'></i>Learn any term","Use for any word you don't understand",`Explain [TERM] in very simple words, with a real-life analogy, a tiny example and why it matters for coding interviews. Then ask me one question to check that I understood.`],
+["<i class='fa-solid fa-magnifying-glass'></i>Understand a LeetCode problem","Before you solve it",`Explain LeetCode problem [NUMBER / NAME] in simple words. What exactly is the input and output? Work through the examples by hand. Which pattern does it use, and why? Do NOT give the code.`],
+["<i class='fa-solid fa-file-code'></i>Review my code","After you solve it",`Review my solution for [PROBLEM]:
 [PASTE CODE]
 1) Is it correct? Find any bug or edge case that breaks it.
 2) Time and space complexity.
 3) A cleaner or faster approach, as hints first.
 4) How would an Amazon interviewer rate it?`],
-["❌ Why does my code fail?","When you get Wrong Answer / TLE",`My code for [PROBLEM] fails on this input: [INPUT]. Expected [X], got [Y].
+["<i class='fa-solid fa-bug'></i>Why does my code fail?","When you get Wrong Answer / TLE",`My code for [PROBLEM] fails on this input: [INPUT]. Expected [X], got [Y].
 [PASTE CODE]
 Don't rewrite it. Point to the exact line or logic that's wrong and explain why.`],
-["📅 Plan my day","Start of each study day",`I have [HOURS] hours today to prepare for the Amazon SDE OA. Today's topics: [PATTERNS]. Make a time-boxed plan with specific LeetCode problems (easy → medium), breaks, and a 10-minute revision at the end.`],
-["⏱ Mock OA (Q1)","Timed practice",`Act as an Amazon OA proctor. Give me ONE medium-level Amazon-style coding problem with a business story, constraints and examples. I have 40 minutes. Don't help until I submit my code, then grade it on correctness, complexity, edge cases and code quality.`],
-["🛠 Practise Q2 (debug repo)","Simulates the AI-repo question",`Create a small Python [Flask | Django] project (3–5 files) for an "orders" API with 4 hidden bugs (off-by-one, wrong status code, missing validation, not saving to the DB) plus unit tests. Show me the code and the failing test output. Act like a limited assistant: only answer "where/why" questions, never give the fix directly.`],
-["💼 Work Simulation practice","Leadership Principles",`Give me 5 Amazon Work Simulation-style scenarios for an SDE (production bug before launch, deadline vs. quality, teammate disagreement, customer complaint, choosing between technical options). Give each 4 options. Let me rank them, then explain the best ranking using Amazon's Leadership Principles.`],
-["🔁 Spaced revision","End of day",`Here's what I studied today: [LIST]. Make 10 quick flashcard-style questions (front/back) mixing all topics, and tell me which 2 topics to revise again tomorrow.`],
-["🆚 Which pattern?","Pattern recognition drill",`Give me 10 short problem statements (2 lines each) one at a time. For each, I'll tell you the DSA pattern. Then you tell me if I'm right and what signal I should have noticed.`],
-["🧮 Complexity check","Big-O practice",`Give me 8 short code snippets (Python) one at a time and ask for the time and space complexity. Correct me with a short explanation after each answer.`],
-["🗣 Explain my solution aloud","For later interview rounds",`I'll explain my approach for [PROBLEM]. Act as an Amazon interviewer: ask follow-ups (edge cases, complexity, alternative approach, scale) and give me feedback on my communication.`]
+["<i class='fa-solid fa-calendar-day'></i>Plan my day","Start of each study day",`I have [HOURS] hours today to prepare for the Amazon SDE OA. Today's topics: [PATTERNS]. Make a time-boxed plan with specific LeetCode problems (easy → medium), breaks, and a 10-minute revision at the end.`],
+["<i class='fa-solid fa-stopwatch'></i>Mock OA (Q1)","Timed practice",`Act as an Amazon OA proctor. Give me ONE medium-level Amazon-style coding problem with a business story, constraints and examples. I have 40 minutes. Don't help until I submit my code, then grade it on correctness, complexity, edge cases and code quality.`],
+["<i class='fa-solid fa-screwdriver-wrench'></i>Practise Q2 (debug repo)","Simulates the AI-repo question",`Create a small Python [Flask | Django] project (3–5 files) for an "orders" API with 4 hidden bugs (off-by-one, wrong status code, missing validation, not saving to the DB) plus unit tests. Show me the code and the failing test output. Act like a limited assistant: only answer "where/why" questions, never give the fix directly.`],
+["<i class='fa-solid fa-briefcase'></i>Work Simulation practice","Leadership Principles",`Give me 5 Amazon Work Simulation-style scenarios for an SDE (production bug before launch, deadline vs. quality, teammate disagreement, customer complaint, choosing between technical options). Give each 4 options. Let me rank them, then explain the best ranking using Amazon's Leadership Principles.`],
+["<i class='fa-solid fa-rotate'></i>Spaced revision","End of day",`Here's what I studied today: [LIST]. Make 10 quick flashcard-style questions (front/back) mixing all topics, and tell me which 2 topics to revise again tomorrow.`],
+["<i class='fa-solid fa-shuffle'></i>Which pattern?","Pattern recognition drill",`Give me 10 short problem statements (2 lines each) one at a time. For each, I'll tell you the DSA pattern. Then you tell me if I'm right and what signal I should have noticed.`],
+["<i class='fa-solid fa-calculator'></i>Complexity check","Big-O practice",`Give me 8 short code snippets (Python) one at a time and ask for the time and space complexity. Correct me with a short explanation after each answer.`],
+["<i class='fa-solid fa-comments'></i>Explain my solution aloud","For later interview rounds",`I'll explain my approach for [PROBLEM]. Act as an Amazon interviewer: ask follow-ups (edge cases, complexity, alternative approach, scale) and give me feedback on my communication.`]
 ];
 document.getElementById('promptLib').innerHTML = LIB.map((p,i)=>`
-<div class="pc"><h4>${p[0]}</h4><p>${p[1]}</p><pre id="lib${i}">${esc(p[2])}</pre><button class="btn" data-i="${i}">📋 Copy</button></div>`).join('');
+<div class="pc"><h4>${p[0]}</h4><p>${p[1]}</p><pre id="lib${i}">${esc(p[2])}</pre><button class="btn" data-i="${i}"><i class="fa-regular fa-copy"></i>Copy</button></div>`).join('');
 document.querySelectorAll('#promptLib .btn').forEach(b=>b.onclick=()=>copyText(LIB[b.dataset.i][2],b));
 </script>
 </body>
