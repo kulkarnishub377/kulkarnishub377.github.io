@@ -185,6 +185,27 @@ pre .k{color:#FFB547}
 .pc .btn{align-self:flex-start}
 .btn.copied{background:var(--green);color:#fff;border-color:var(--green)}
 
+/* ---------- DSA guide additions ---------- */
+.pgroup{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--navy2);margin:20px 0 8px;display:flex;align-items:center;gap:10px}
+.pgroup i{color:var(--orange-dark)}
+.pgroup small{font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0}
+.pgroup:first-child{margin-top:4px}
+.b-must{background:#E7F5EE;color:var(--green)}
+.b-good{background:#E8F1FB;color:#1D5FA8}
+.b-bonus{background:#F2F4F7;color:#5B6470}
+.toolbar select{padding:10px 12px;border:1px solid #D0D5DD;border-radius:8px;font-size:14px;background:#fff;font-family:inherit}
+.q6{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.q6 div{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#FBFBFC;font-size:14px}
+.q6 b{display:flex;align-items:center;gap:8px;color:var(--navy2);margin-bottom:4px}
+.q6 b span{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;background:var(--navy2);color:var(--orange);font-size:12px}
+.q6 p{margin:0;color:var(--muted);font-size:13.5px}
+.ds h3{margin-bottom:6px}
+.ds p{font-size:14px;color:var(--muted);margin:0 0 8px}
+.kv{display:grid;grid-template-columns:78px 1fr;gap:8px;font-size:13.5px;padding:6px 0;border-top:1px solid #F0F1F3}
+.kv>span{font-weight:700;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding-top:2px}
+.kv code,td code,li code{font-size:12.5px;background:#F2F4F7;padding:1px 5px;border-radius:4px}
+td.arrow{color:var(--muted);white-space:nowrap}
+
 #toTop{position:fixed;right:24px;bottom:24px;background:var(--navy2);color:var(--orange);border:none;width:44px;height:44px;border-radius:8px;font-size:16px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;z-index:50}
 #toTop:hover{background:var(--navy)}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-top:1px solid var(--line);margin-top:20px}
@@ -232,7 +253,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-t
     <a href="#overview"><i class="fa-solid fa-house"></i>Overview</a>
     <a href="#roadmap"><i class="fa-solid fa-route"></i>6-Day Roadmap</a>
     <a href="#basics"><i class="fa-solid fa-book"></i>Basics</a>
+    <a href="#identify"><i class="fa-solid fa-compass"></i>Identify Patterns</a>
     <a href="#patterns"><i class="fa-solid fa-diagram-project"></i>DSA Patterns</a>
+    <a href="#ds"><i class="fa-solid fa-cubes"></i>Data Structures</a>
+    <a href="#algos"><i class="fa-solid fa-gears"></i>Core Algorithms</a>
     <a href="#oa-style"><i class="fa-solid fa-building"></i>OA Question Style</a>
     <a href="#q2"><i class="fa-solid fa-code-branch"></i>Q2 · AI Repo Task</a>
     <a href="#worksim"><i class="fa-solid fa-briefcase"></i>Work Simulation</a>
@@ -259,7 +283,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-t
   <div class="steps" style="margin-bottom:14px">
     <a href="#roadmap"><b>Follow today's plan</b><small>Today's card is highlighted in green</small></a>
     <a href="#basics"><b>Learn the basics</b><small>Big-O, cheatsheets, the 4-step method</small></a>
-    <a href="#patterns"><b>Do the patterns</b><small>Read the idea → template → solve the problems</small></a>
+    <a href="#identify"><b>Identify the pattern</b><small>6 questions, then the pattern tables</small></a>
     <a href="#ai-learn"><b>Stuck on a term?</b><small>Copy a ready-made AI prompt</small></a>
     <a href="#q2"><b>Prepare Q2</b><small>AI repo workflow and prompts</small></a>
     <a href="#testday"><b>Test day</b><small>Checklist before you click Start</small></a>
@@ -298,22 +322,22 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-t
       <div class="chk" data-id="d1a">Take the <b>Demo Test</b> (both questions). Try the AI assistant.</div>
       <div class="chk" data-id="d1b">In the demo, check that Python is offered for Q2 and see which framework it uses (Django or Flask)</div>
       <div class="chk" data-id="d1c">Review the Basics section (complexity and the language cheatsheet)</div>
-      <div class="chk" data-id="d1d">Patterns: Hashing, Two Pointers, Sliding Window</div>
+      <div class="chk" data-id="d1d">Read <b>Identify Patterns</b>. Patterns: Hashing, Two Pointers, Sliding Window, Kadane</div>
       <div class="chk" data-id="d1e">Solve 6 problems from those patterns</div>
     </div>
     <div class="card day">
       <div class="date">Day 2 · Thu 10 Dec</div>
       <h3>Search, Stack &amp; Heap</h3>
-      <div class="chk" data-id="d2a">Patterns: Prefix Sum, Binary Search (and Binary Search on Answer)</div>
-      <div class="chk" data-id="d2b">Patterns: Stack / Monotonic Stack</div>
-      <div class="chk" data-id="d2c">Patterns: Heap / Top-K, Intervals, Sorting + Greedy</div>
+      <div class="chk" data-id="d2a">Patterns: Prefix Sum, Difference Array, Binary Search (and Binary Search on Answer)</div>
+      <div class="chk" data-id="d2b">Patterns: Stack / Monotonic Stack, Monotonic Deque</div>
+      <div class="chk" data-id="d2c">Patterns: Heap / Top-K, Two Heaps, Quickselect, Intervals, Greedy, Matrix</div>
       <div class="chk" data-id="d2d">Solve 7 problems</div>
       <div class="chk" data-id="d2e">Read 2 OA-style "story" problems (see the OA Question Style section)</div>
     </div>
     <div class="card day">
       <div class="date">Day 3 · Fri 11 Dec</div>
       <h3>Linked List, Trees, Graphs</h3>
-      <div class="chk" data-id="d3a">Patterns: Linked List, Tree DFS/BFS, BST</div>
+      <div class="chk" data-id="d3a">Patterns: Linked List, Fast &amp; Slow, Tree DFS/BFS, Tree DP, BST construction</div>
       <div class="chk" data-id="d3b">Patterns: Graph BFS/DFS, Grid traversal</div>
       <div class="chk" data-id="d3c">Solve 7 problems</div>
       <div class="chk" data-id="d3d"><b>Q2 practice:</b> read the "Python web basics for Q2" box in section 5, build a tiny Flask app with pytest, break 3 things on purpose, and fix them using only the tests</div>
@@ -321,7 +345,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-t
     <div class="card day">
       <div class="date">Day 4 · Sat 12 Dec</div>
       <h3>Advanced Graphs + Backtracking</h3>
-      <div class="chk" data-id="d4a">Patterns: Topological Sort, Union-Find, Dijkstra</div>
+      <div class="chk" data-id="d4a">Patterns: Topological Sort, Union-Find, Dijkstra, Bipartite, MST</div>
       <div class="chk" data-id="d4b">Patterns: Backtracking, Trie</div>
       <div class="chk" data-id="d4c">Solve 6 problems</div>
       <div class="chk" data-id="d4d">Read all 16 Leadership Principles + the Work Simulation rules</div>
@@ -329,7 +353,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-t
     <div class="card day">
       <div class="date">Day 5 · Sun 13 Dec</div>
       <h3>DP + Full Mock</h3>
-      <div class="chk" data-id="d5a">Patterns: 1D DP, 2D DP / strings</div>
+      <div class="chk" data-id="d5a">Patterns: 1D DP, Grid DP, 2D / strings, 0/1 + Unbounded Knapsack, LIS, Stock DP</div>
       <div class="chk" data-id="d5b">Solve 5 DP problems</div>
       <div class="chk" data-id="d5c"><b>Full mock:</b> 1 medium in 40 min + 1 repo bug-fix in 60 min, timed, no interruptions</div>
       <div class="chk" data-id="d5d">Review mistakes and re-solve the ones you failed</div>
@@ -431,20 +455,312 @@ max(d, key=d.get)            <span class="c"># key with the max value</span>
   </div>
 </section>
 
+<!-- ================= IDENTIFY ================= -->
+<section id="identify">
+  <h2><span class="num">3</span>How to Identify the Pattern</h2>
+  <div class="card">
+    <h3><i class="fa-solid fa-list-ol"></i>The 6-question method (use it on every problem)</h3>
+    <div class="q6">
+      <div><b><span>1</span>What is the input?</b><p>Sorted array, string, linked list, tree, grid, graph, intervals or a stream? Each points to a small set of patterns.</p></div>
+      <div><b><span>2</span>What is asked?</b><p>Count, min/max, exists (yes/no), all results, k-th element, or an ordering?</p></div>
+      <div><b><span>3</span>What do the constraints allow?</b><p>n ≤ 20 → exponential is fine. n ≤ 10⁵ → aim for O(n log n). See the Big-O table in Basics.</p></div>
+      <div><b><span>4</span>Is it contiguous?</b><p>Subarray or substring → sliding window, prefix sum, Kadane or monotonic deque.</p></div>
+      <div><b><span>5</span>Are there choices?</b><p>Overlapping subproblems → DP. Need every result → backtracking. A safe local choice → greedy.</p></div>
+      <div><b><span>6</span>Are there relationships?</b><p>Pairs, dependencies or connections → model it as a graph (BFS, DFS, topo sort, DSU, Dijkstra).</p></div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><i class="fa-solid fa-database"></i>By input type</h3>
+      <table>
+      <tr><th>If the input is…</th><th></th><th>Think of…</th></tr>
+      <tr><td>Sorted array</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Binary search, two pointers</td></tr>
+      <tr><td>Unsorted array, looking for pairs / complements</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Hash map, or sort + two pointers</td></tr>
+      <tr><td>Array, <b>contiguous</b> subarray</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Sliding window, prefix sum, Kadane, monotonic deque</td></tr>
+      <tr><td>Array with values in range 1..n</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Cyclic sort / index marking, XOR</td></tr>
+      <tr><td>String</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Hash counts, sliding window, two pointers, KMP, DP (two strings)</td></tr>
+      <tr><td>Linked list</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Dummy head, fast &amp; slow pointers, in-place reverse</td></tr>
+      <tr><td>Binary tree</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>DFS recursion (height, paths), BFS (levels)</td></tr>
+      <tr><td>Binary search tree</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>In-order traversal = sorted, pass (lo, hi) bounds</td></tr>
+      <tr><td>Grid / matrix</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>BFS (shortest steps), DFS (regions), grid DP (paths)</td></tr>
+      <tr><td>Graph / edges / dependencies</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>BFS/DFS, topological sort, union-find, Dijkstra</td></tr>
+      <tr><td>Intervals / time ranges</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Sort by start or end, heap of end times, sweep line</td></tr>
+      <tr><td>Stream of numbers / online queries</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Heap, two heaps, monotonic deque, BIT</td></tr>
+      <tr><td>Many words sharing prefixes</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Trie</td></tr>
+      <tr><td>Small n (≤ 20)</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Backtracking, bitmask DP</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-question"></i>By what the question asks</h3>
+      <table>
+      <tr><th>If it asks for…</th><th></th><th>Think of…</th></tr>
+      <tr><td>“k-th”, “top k”, “k closest”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Heap, quickselect, bucket sort</td></tr>
+      <tr><td>“max/min over every window”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Sliding window, monotonic deque</td></tr>
+      <tr><td>“max subarray sum”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Kadane</td></tr>
+      <tr><td>“count subarrays with sum = k / divisible by k”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Prefix sum + hash map</td></tr>
+      <tr><td>“minimum X such that it's possible”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Binary search on the answer</td></tr>
+      <tr><td>“number of ways”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Dynamic programming</td></tr>
+      <tr><td>“min cost / max profit” with choices</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>DP (overlapping choices) or greedy (local choice is safe)</td></tr>
+      <tr><td>“all combinations / permutations / subsets”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Backtracking</td></tr>
+      <tr><td>“shortest path / minimum steps”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>BFS (unweighted), Dijkstra (weighted), 0-1 BFS</td></tr>
+      <tr><td>“order / schedule with prerequisites”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Topological sort</td></tr>
+      <tr><td>“connected / groups / same component”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Union-find or DFS</td></tr>
+      <tr><td>“next greater / smaller”, “span”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Monotonic stack</td></tr>
+      <tr><td>“overlapping meetings / rooms needed”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Intervals: sort + heap, or sweep line</td></tr>
+      <tr><td>“many range updates / range queries”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Difference array, prefix sum, Fenwick tree</td></tr>
+      <tr><td>“palindrome”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Two pointers, expand around center, interval DP</td></tr>
+      <tr><td>“find duplicate / missing number”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Hash set, cyclic sort, XOR, fast &amp; slow</td></tr>
+      <tr><td>“design a structure with O(1) operations”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Hash map + list / doubly linked list</td></tr>
+      <tr><td>“sum of f(subarray) over all subarrays”</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Contribution technique + monotonic stack</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><i class="fa-solid fa-stairs"></i>Brute force → optimized: find the repeated work</h3>
+      <table>
+      <tr><th>Bottleneck in brute force</th><th></th><th>Fix</th></tr>
+      <tr><td>Nested loops to find a pair</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Hash map, or sort + two pointers (O(n²) → O(n))</td></tr>
+      <tr><td>Recomputing the sum of every range</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Prefix sum (O(n) per query → O(1))</td></tr>
+      <tr><td>Rebuilding each window from scratch</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Sliding window (O(n·k) → O(n))</td></tr>
+      <tr><td>Max/min of every window</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Monotonic deque (O(n·k) → O(n))</td></tr>
+      <tr><td>Repeatedly finding the smallest/largest</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Heap (O(n) → O(log n) each)</td></tr>
+      <tr><td>Linear scan over sorted data</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Binary search (O(n) → O(log n))</td></tr>
+      <tr><td>Solving the same subproblem again</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Memoization / DP (exponential → polynomial)</td></tr>
+      <tr><td>Repeated “are these connected?” checks</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Union-find (O(n) → ~O(1))</td></tr>
+      <tr><td>Checking “next greater” by scanning right</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Monotonic stack (O(n²) → O(n))</td></tr>
+      <tr><td>Sorting when only counts matter</td><td class="arrow"><i class="fa-solid fa-arrow-right"></i></td><td>Counting / bucket sort (O(n log n) → O(n))</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-life-ring"></i>When you're stuck, try these in order</h3>
+      <ul class="tight">
+        <li>Solve the examples <b>by hand</b> and watch what you do. Your steps are the algorithm.</li>
+        <li>Write the <b>brute force</b>, then find the work it repeats (use the table on the left).</li>
+        <li><b>Sort</b> the input. Does order make it easier?</li>
+        <li>Keep a <b>hash map of what you've seen</b> so far.</li>
+        <li>Can you <b>binary search the answer</b>? Is “can we do it with x?” monotonic?</li>
+        <li><b>Fix one element</b> and solve the rest, or go <b>from the end</b> backwards.</li>
+        <li>Draw it as a <b>graph</b>: what are the nodes and edges?</li>
+        <li>Try n = 1, 2, 3 and look for a <b>recurrence</b>, which means DP.</li>
+        <li>Flip it: count <b>total − bad</b>, or each element's <b>contribution</b>.</li>
+        <li>Still stuck at minute 25? <b>Submit the brute force</b> for partial credit.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><i class="fa-solid fa-vial"></i>Edge cases to test before submitting</h3>
+      <div class="grid g2" style="gap:4px 16px">
+        <ul class="tight"><li>Empty input / n = 0</li><li>Single element</li><li>All elements equal</li><li>All negative, or zeros</li><li>Already sorted / reverse sorted</li><li>Duplicates</li><li>Target not found</li></ul>
+        <ul class="tight"><li>k = 0, k = n, k &gt; n</li><li>Very large n (will it time out?)</li><li>Grid 1×1, or a single row/column</li><li>Disconnected graph, cycles, self-loops</li><li>Large answer → modulo 10⁹+7</li><li>Off-by-one at the boundaries</li><li>Strings: spaces, uppercase, one character</li></ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3><i class="fa-brands fa-python"></i>Python gotchas that cost points</h3>
+      <ul class="tight">
+        <li><code>[[0]*c]*r</code> shares one row. Use <code>[[0]*c for _ in range(r)]</code>.</li>
+        <li><code>x in list</code> is O(n). Use a <code>set</code> for lookups.</li>
+        <li>Recursion limit is about 1000. Use <code>sys.setrecursionlimit</code> or an explicit stack.</li>
+        <li><code>heapq</code> is a min-heap only. Push <code>-x</code> for a max-heap.</li>
+        <li>In backtracking, append a copy: <code>res.append(path[:])</code>.</li>
+        <li><code>s += c</code> in a loop is slow. Collect in a list and <code>''.join()</code>.</li>
+        <li><code>//</code> is integer division and <code>/</code> gives a float. <code>-7 // 2 == -4</code>.</li>
+        <li>Don't change a list or dict while looping over it.</li>
+        <li>Default mutable args (<code>def f(a=[])</code>) are shared between calls.</li>
+        <li>Use <code>float('inf')</code> for “infinity” and <code>==</code> (not <code>is</code>) for values.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- ================= PATTERNS ================= -->
 <section id="patterns">
-  <h2><span class="num">3</span>DSA Patterns: Short &amp; Complete</h2>
+  <h2><span class="num">4</span>DSA Patterns: Short &amp; Complete</h2>
   <div class="toolbar">
     <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="search" type="text" placeholder="Filter patterns, e.g. 'graph', 'k largest', 'subarray'…"></div>
+    <select id="pri" aria-label="Filter by priority"><option value="3">All patterns</option><option value="2">Must + Good to know</option><option value="1">Must know only</option></select>
     <button class="btn" id="openAll"><i class="fa-solid fa-angles-down"></i>Expand all</button>
     <button class="btn ghost" id="closeAll"><i class="fa-solid fa-angles-up"></i>Collapse all</button>
   </div>
+  <div class="note" style="margin:0 0 12px">Short on time? Set the filter to <b>Must know only</b>. Those cover most Amazon OA questions. <b>Bonus</b> patterns are for reading only, if you have time.</div>
   <div id="patList"></div>
+</section>
+
+<!-- ================= DATA STRUCTURES ================= -->
+<section id="ds">
+  <h2><span class="num">5</span>Data Structures Guide</h2>
+  <div class="grid g3">
+    <div class="card ds"><h3><i class="fa-solid fa-bars"></i>Array / List</h3><p>Contiguous items with O(1) index access.</p>
+      <div class="kv"><span>Python</span><div><code>a.append(x)</code> <code>a.pop()</code> <code>a[i]</code> <code>a.sort()</code></div></div>
+      <div class="kv"><span>Use when</span><div>Index access, iteration, prefix sums, two pointers</div></div>
+      <div class="kv"><span>Watch out</span><div>Insert/delete in the middle is O(n). <code>pop(0)</code> is O(n), so use a deque.</div></div></div>
+    <div class="card ds"><h3><i class="fa-solid fa-font"></i>String</h3><p>Immutable sequence of characters.</p>
+      <div class="kv"><span>Python</span><div><code>s[::-1]</code> <code>''.join(l)</code> <code>s.split()</code> <code>ord/chr</code></div></div>
+      <div class="kv"><span>Use when</span><div>Counting, windows, palindromes, parsing</div></div>
+      <div class="kv"><span>Watch out</span><div>Immutable: every change makes a new string. Build with a list.</div></div></div>
+    <div class="card ds"><h3><i class="fa-solid fa-hashtag"></i>Hash Map / Set</h3><p>Key → value with O(1) average lookup.</p>
+      <div class="kv"><span>Python</span><div><code>dict</code> <code>set</code> <code>Counter</code> <code>defaultdict</code></div></div>
+      <div class="kv"><span>Use when</span><div>Seen-before, frequency counts, grouping, memo</div></div>
+      <div class="kv"><span>Watch out</span><div>Keys must be hashable (tuple yes, list no). No order by value.</div></div></div>
+    <div class="card ds"><h3><i class="fa-solid fa-layer-group"></i>Stack (LIFO)</h3><p>Last in, first out.</p>
+      <div class="kv"><span>Python</span><div><code>st.append(x)</code> <code>st.pop()</code> <code>st[-1]</code></div></div>
+      <div class="kv"><span>Use when</span><div>Brackets, undo, DFS, monotonic stack, expression parsing</div></div>
+      <div class="kv"><span>Watch out</span><div>Check <code>if st</code> before <code>pop()</code> or <code>st[-1]</code>.</div></div></div>
+    <div class="card ds"><h3><i class="fa-solid fa-arrow-right-arrow-left"></i>Queue / Deque</h3><p>FIFO queue, with O(1) at both ends.</p>
+      <div class="kv"><span>Python</span><div><code>deque</code>: <code>append</code> <code>popleft</code> <code>appendleft</code></div></div>
+      <div class="kv"><span>Use when</span><div>BFS, sliding-window max, task queues</div></div>
+      <div class="kv"><span>Watch out</span><div>Never use <code>list.pop(0)</code> for a queue.</div></div></div>
+    <div class="card ds"><h3><i class="fa-solid fa-arrow-up-wide-short"></i>Heap / Priority Queue</h3><p>Always gives the smallest item fast.</p>
+      <div class="kv"><span>Python</span><div><code>heappush</code> <code>heappop</code> <code>heapify</code> <code>h[0]</code></div></div>
+      <div class="kv"><span>Use when</span><div>Top-k, Dijkstra, merging sorted lists, scheduling</div></div>
+      <div class="kv"><span>Watch out</span><div>Min-heap only. Push tuples <code>(priority, id, item)</code> to avoid comparing objects.</div></div></div>
+    <div class="card ds"><h3><i class="fa-solid fa-link"></i>Linked List</h3><p>Nodes with <code>next</code> pointers.</p>
+      <div class="kv"><span>Python</span><div><code>ListNode(val, next)</code> plus a dummy head</div></div>
+      <div class="kv"><span>Use when</span><div>O(1) insert/delete at a known node, LRU cache</div></div>
+      <div class="kv"><span>Watch out</span><div>Losing the <code>next</code> pointer while relinking. Null checks.</div></div></div>
+    <div class="card ds"><h3><i class="fa-solid fa-sitemap"></i>Binary Tree</h3><p>Each node has up to 2 children.</p>
+      <div class="kv"><span>Python</span><div>Recursion on <code>node.left</code> / <code>node.right</code></div></div>
+      <div class="kv"><span>Use when</span><div>Hierarchies, recursion, divide and conquer</div></div>
+      <div class="kv"><span>Watch out</span><div>Base case <code>if not node</code>. A skewed tree means recursion depth n.</div></div></div>
+    <div class="card ds"><h3><i class="fa-solid fa-arrow-down-1-9"></i>Binary Search Tree</h3><p>Left &lt; node &lt; right.</p>
+      <div class="kv"><span>Python</span><div>In-order traversal gives sorted order. <code>bisect</code> on a sorted list.</div></div>
+      <div class="kv"><span>Use when</span><div>Ordered data, k-th smallest, floor/ceiling</div></div>
+      <div class="kv"><span>Watch out</span><div>Validate with (lo, hi) bounds, not just the parent. Python has no built-in TreeMap.</div></div></div>
+    <div class="card ds"><h3><i class="fa-solid fa-diagram-project"></i>Graph</h3><p>Nodes connected by edges (directed or weighted).</p>
+      <div class="kv"><span>Python</span><div><code>g = defaultdict(list)</code>, edge list, or grid</div></div>
+      <div class="kv"><span>Use when</span><div>Networks, dependencies, routes, grids</div></div>
+      <div class="kv"><span>Watch out</span><div>Mark visited. Undirected means adding both directions.</div></div></div>
+    <div class="card ds"><h3><i class="fa-solid fa-spell-check"></i>Trie</h3><p>Tree of characters, one level per letter.</p>
+      <div class="kv"><span>Python</span><div>Nested <code>dict</code> + end flag <code>'$'</code></div></div>
+      <div class="kv"><span>Use when</span><div>Prefix search, autocomplete, word games</div></div>
+      <div class="kv"><span>Watch out</span><div>Memory-heavy. Remember to mark the end of a word.</div></div></div>
+    <div class="card ds"><h3><i class="fa-solid fa-object-group"></i>Union-Find (DSU)</h3><p>Tracks which set each item belongs to.</p>
+      <div class="kv"><span>Python</span><div><code>parent</code> list + <code>find</code> / <code>union</code></div></div>
+      <div class="kv"><span>Use when</span><div>Connectivity, grouping, cycle detection, Kruskal</div></div>
+      <div class="kv"><span>Watch out</span><div>Use path compression, or it degrades to O(n).</div></div></div>
+    <div class="card ds"><h3><i class="fa-solid fa-chart-simple"></i>Fenwick / Segment Tree</h3><p>Prefix or range queries with point updates in O(log n).</p>
+      <div class="kv"><span>Python</span><div><code>BIT</code> class (see Patterns)</div></div>
+      <div class="kv"><span>Use when</span><div>Many range sums with updates, counting smaller elements</div></div>
+      <div class="kv"><span>Watch out</span><div>1-based index in a BIT. Rarely needed in OA, but good to know.</div></div></div>
+  </div>
+</section>
+
+<!-- ================= CORE ALGORITHMS ================= -->
+<section id="algos">
+  <h2><span class="num">6</span>Core Algorithms &amp; Concepts</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3><i class="fa-solid fa-arrow-down-short-wide"></i>Sorting algorithms</h3>
+      <table>
+        <tr><th>Algorithm</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th><th>Stable</th></tr>
+        <tr><td>Bubble / Insertion</td><td>n</td><td>n²</td><td>n²</td><td>1</td><td>Yes</td></tr>
+        <tr><td>Selection</td><td>n²</td><td>n²</td><td>n²</td><td>1</td><td>No</td></tr>
+        <tr><td>Merge sort</td><td>n log n</td><td>n log n</td><td>n log n</td><td>n</td><td>Yes</td></tr>
+        <tr><td>Quick sort</td><td>n log n</td><td>n log n</td><td>n²</td><td>log n</td><td>No</td></tr>
+        <tr><td>Heap sort</td><td>n log n</td><td>n log n</td><td>n log n</td><td>1</td><td>No</td></tr>
+        <tr><td>Counting / Bucket</td><td>n + k</td><td>n + k</td><td>n + k</td><td>k</td><td>Yes</td></tr>
+        <tr><td><b>Python sorted()</b> (Timsort)</td><td>n</td><td>n log n</td><td>n log n</td><td>n</td><td>Yes</td></tr>
+      </table>
+      <div class="note">In the OA, always use <code>sorted()</code> / <code>.sort()</code> with a <code>key</code>. Know merge sort and quickselect for counting inversions and k-th element problems.</div>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-repeat"></i>Recursion &amp; complexity</h3>
+      <ul class="tight">
+        <li><b>Base case</b> first, then the <b>recursive case</b>. Trust that the smaller call works.</li>
+        <li>Time ≈ <b>branches<sup>depth</sup></b> × work per call. Memoization makes it states × work per state.</li>
+        <li>Space = recursion depth (call stack) + extra storage.</li>
+      </ul>
+      <table style="margin-top:10px">
+        <tr><th>Recurrence</th><th>Result</th><th>Example</th></tr>
+        <tr><td>T(n) = T(n/2) + O(1)</td><td>O(log n)</td><td>Binary search</td></tr>
+        <tr><td>T(n) = 2T(n/2) + O(1)</td><td>O(n)</td><td>Tree traversal</td></tr>
+        <tr><td>T(n) = 2T(n/2) + O(n)</td><td>O(n log n)</td><td>Merge sort</td></tr>
+        <tr><td>T(n) = T(n−1) + O(1)</td><td>O(n)</td><td>Linear recursion</td></tr>
+        <tr><td>T(n) = T(n−1) + O(n)</td><td>O(n²)</td><td>Selection sort</td></tr>
+        <tr><td>T(n) = 2T(n−1) + O(1)</td><td>O(2ⁿ)</td><td>Naive Fibonacci, subsets</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><i class="fa-solid fa-sitemap"></i>Tree traversals</h3>
+      <table>
+        <tr><th>Order</th><th>Visit</th><th>Use for</th></tr>
+        <tr><td>Pre-order</td><td>root, left, right</td><td>Copy/serialize a tree, path from the root</td></tr>
+        <tr><td>In-order</td><td>left, root, right</td><td>BST in sorted order, k-th smallest</td></tr>
+        <tr><td>Post-order</td><td>left, right, root</td><td>Compute from children: height, diameter, delete</td></tr>
+        <tr><td>Level-order</td><td>BFS by levels</td><td>Level lists, right side view, min depth</td></tr>
+      </table>
+<pre><span class="c"># iterative in-order (no recursion limit issues)</span>
+st, node, out = [], root, []
+<span class="k">while</span> st <span class="k">or</span> node:
+    <span class="k">while</span> node: st.append(node); node = node.left
+    node = st.pop(); out.append(node.val)
+    node = node.right</pre>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-route"></i>Graphs: which algorithm?</h3>
+      <table>
+        <tr><th>Situation</th><th>Algorithm</th><th>Time</th></tr>
+        <tr><td>Connected? Count regions?</td><td>DFS / BFS / Union-Find</td><td>O(V+E)</td></tr>
+        <tr><td>Shortest path, unweighted</td><td>BFS</td><td>O(V+E)</td></tr>
+        <tr><td>Edge weights only 0 or 1</td><td>0-1 BFS (deque)</td><td>O(V+E)</td></tr>
+        <tr><td>Non-negative weights</td><td>Dijkstra (heap)</td><td>O(E log V)</td></tr>
+        <tr><td>Negative weights / ≤ k edges</td><td>Bellman-Ford</td><td>O(V·E)</td></tr>
+        <tr><td>All pairs, n ≤ 400</td><td>Floyd-Warshall</td><td>O(V³)</td></tr>
+        <tr><td>Order with dependencies (DAG)</td><td>Topological sort</td><td>O(V+E)</td></tr>
+        <tr><td>Connect everything cheaply</td><td>Kruskal / Prim (MST)</td><td>O(E log E)</td></tr>
+        <tr><td>Two-colourable?</td><td>BFS colouring (bipartite)</td><td>O(V+E)</td></tr>
+      </table>
+      <p style="font-size:13px;color:var(--muted);margin-top:8px">Build it as an adjacency list: <code>g = defaultdict(list)</code>. A grid is an implicit graph with 4 neighbours per cell.</p>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><i class="fa-solid fa-table"></i>Dynamic programming in 5 steps</h3>
+      <ul class="tight">
+        <li><b>1. State:</b> write <code>dp[i]</code> in words, e.g. “min coins to make amount i”.</li>
+        <li><b>2. Recurrence:</b> how does a state come from smaller states? Look at the last choice.</li>
+        <li><b>3. Base cases:</b> the smallest inputs (dp[0], empty string, first row).</li>
+        <li><b>4. Order &amp; answer:</b> fill so dependencies come first. Where is the answer? (dp[n], max(dp), dp[0][n−1])</li>
+        <li><b>5. Optimize:</b> keep only the previous row or a few variables if possible.</li>
+      </ul>
+      <table style="margin-top:10px">
+        <tr><th>State shape</th><th>Typical problems</th></tr>
+        <tr><td><code>dp[i]</code></td><td>Prefix of an array: house robber, coin change, word break</td></tr>
+        <tr><td><code>dp[i][j]</code> two strings</td><td>LCS, edit distance</td></tr>
+        <tr><td><code>dp[i][j]</code> range</td><td>Palindromes, burst balloons (interval DP)</td></tr>
+        <tr><td><code>dp[r][c]</code> grid</td><td>Unique paths, min path sum, maximal square</td></tr>
+        <tr><td><code>dp[i][w]</code> capacity</td><td>Knapsack, subset sum, target sum</td></tr>
+        <tr><td><code>dp[i][state]</code></td><td>Stock buy/sell, “holding or not”</td></tr>
+        <tr><td><code>dp[mask]</code></td><td>Small n ≤ 20: visit all nodes, assignments</td></tr>
+      </table>
+      <div class="note">Start <b>top-down</b> with <code>@lru_cache</code> (easier to write), then convert to bottom-up if recursion depth is a problem.</div>
+    </div>
+    <div class="card">
+      <h3><i class="fa-solid fa-scale-balanced"></i>Greedy vs DP vs Backtracking</h3>
+      <table>
+        <tr><th></th><th>Greedy</th><th>DP</th><th>Backtracking</th></tr>
+        <tr><td>Idea</td><td>Take the best local choice</td><td>Try all choices and reuse results</td><td>Try all choices and list them</td></tr>
+        <tr><td>Use when</td><td>A local choice never hurts (exchange argument)</td><td>Overlapping subproblems, “count/min/max”</td><td>Need <b>every</b> valid result, n small</td></tr>
+        <tr><td>Time</td><td>O(n log n) usually</td><td>States × transitions</td><td>Exponential</td></tr>
+        <tr><td>Check</td><td>Try to find a counterexample</td><td>Write the recurrence</td><td>Prune early</td></tr>
+      </table>
+      <h3 style="margin-top:14px"><i class="fa-solid fa-microchip"></i>Bit tricks to remember</h3>
+      <ul class="tight">
+        <li><code>x &amp; 1</code> odd? · <code>x &amp; (x-1)</code> drops the lowest set bit · <code>x &amp; -x</code> lowest set bit</li>
+        <li><code>a ^ a = 0</code>, <code>a ^ 0 = a</code>: XOR everything to find the single number</li>
+        <li><code>(mask &gt;&gt; i) &amp; 1</code> checks bit i · <code>mask | (1 &lt;&lt; i)</code> sets bit i</li>
+        <li>Power of two: <code>x &gt; 0 and x &amp; (x-1) == 0</code> · popcount: <code>bin(x).count('1')</code></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 <!-- ================= OA STYLE ================= -->
 <section id="oa-style">
-  <h2><span class="num">4</span>Amazon OA Question Style</h2>
+  <h2><span class="num">7</span>Amazon OA Question Style</h2>
   <div class="card">
     <p>Amazon OA problems come as <b>long business stories</b>: warehouses, delivery, servers, packages, Prime, AWS. They hide a standard pattern underneath. Strip the story and find the core problem.</p>
     <table>
@@ -467,7 +783,7 @@ max(d, key=d.get)            <span class="c"># key with the max value</span>
 
 <!-- ================= Q2 ================= -->
 <section id="q2">
-  <h2><span class="num">5</span>Q2: Code Repository + AI Assistant</h2>
+  <h2><span class="num">8</span>Q2: Code Repository + AI Assistant</h2>
   <div class="grid g2">
     <div class="card">
       <h3>What the assistant does (candidate reports)</h3>
@@ -587,7 +903,7 @@ order.save()        <span class="c"># ← forgetting save() is a classic bug</sp
 
 <!-- ================= WORK SIM ================= -->
 <section id="worksim">
-  <h2><span class="num">6</span>Work Simulation (~45 min)</h2>
+  <h2><span class="num">9</span>Work Simulation (~45 min)</h2>
   <div class="card">
     <p>You play an SDE on a team. You'll read emails, chats and dashboards, then <b>rate or choose</b> how to respond. There is no coding. It tests judgment based on the Leadership Principles.</p>
     <div class="grid g2">
@@ -623,13 +939,13 @@ order.save()        <span class="c"># ← forgetting save() is a classic bug</sp
 
 <!-- ================= LPs ================= -->
 <section id="lps">
-  <h2><span class="num">7</span>The 16 Leadership Principles (in short)</h2>
+  <h2><span class="num">10</span>The 16 Leadership Principles (in short)</h2>
   <div class="grid g3" id="lpGrid"></div>
 </section>
 
 <!-- ================= SURVEY ================= -->
 <section id="survey">
-  <h2><span class="num">8</span>Work Style Survey (~6 min)</h2>
+  <h2><span class="num">11</span>Work Style Survey (~6 min)</h2>
   <div class="card">
     <ul class="tight">
       <li>Statements like "I prefer to finish tasks before starting new ones" or "I like working on ambiguous problems". You choose agree or disagree, or pick the statement more like you.</li>
@@ -643,7 +959,7 @@ order.save()        <span class="c"># ← forgetting save() is a classic bug</sp
 
 <!-- ================= TEST DAY ================= -->
 <section id="testday">
-  <h2><span class="num">9</span>Test-Day Checklist</h2>
+  <h2><span class="num">12</span>Test-Day Checklist</h2>
   <div class="grid g2">
     <div class="card">
       <h3>Before you click "Start My Assessment"</h3>
@@ -671,7 +987,7 @@ order.save()        <span class="c"># ← forgetting save() is a classic bug</sp
 
 <!-- ================= RESOURCES ================= -->
 <section id="resources">
-  <h2><span class="num">10</span>All Resources in One Place</h2>
+  <h2><span class="num">13</span>All Resources in One Place</h2>
   <div class="grid g3">
     <div class="card res">
       <h3><i class="fa-solid fa-building"></i>Official Amazon</h3>
@@ -736,7 +1052,7 @@ order.save()        <span class="c"># ← forgetting save() is a classic bug</sp
 
 <!-- ================= AI LEARN ================= -->
 <section id="ai-learn">
-  <h2><span class="num">11</span>Learn Anything with AI: Ready Prompts</h2>
+  <h2><span class="num">14</span>Learn Anything with AI: Ready Prompts</h2>
   <div class="note warn"><b>For preparation only.</b> Use these with ChatGPT, Claude or Gemini <b>before</b> the test. During the assessment, outside AI is not allowed. Only the built-in Q2 assistant is.</div>
 
   <div class="card">
@@ -1002,25 +1318,384 @@ class LRUCache:
 pr:[["146","LRU Cache","m",1],["359","Logger Rate Limiter","e"],["380","Insert Delete GetRandom O(1)","m"]]}
 ];
 
+
+/* ---- groups & priority for core patterns ---- */
+const META = {
+"Hashing / Frequency Count":["arr",1],"Two Pointers":["arr",1],"Sliding Window":["arr",1],"Prefix Sum":["arr",1],
+"Binary Search (+ on the Answer)":["search",1],"Intervals":["search",1],"Greedy + Sorting":["search",1],
+"Stack / Monotonic Stack":["sq",1],"Heap / Top-K / K-way Merge":["sq",1],"Design / Simulation":["sq",1],
+"Linked List":["ll",1],"Trees: DFS / BFS / BST":["tree",1],"Trie (Prefix Tree)":["tree",2],
+"Graph BFS / DFS (incl. Grids)":["graph",1],"Topological Sort":["graph",1],"Union-Find (DSU)":["graph",2],"Shortest Path: Dijkstra":["graph",2],
+"Backtracking":["bt",1],"Dynamic Programming: 1D":["dp",1],"Dynamic Programming: 2D / Strings":["dp",1],
+"Contribution Technique (Amazon OA favourite)":["adv",2]
+};
+P.forEach(p=>{const m=META[p.t]||["adv",3]; p.g=m[0]; p.pri=m[1];});
+
+P.push(
+{g:"arr",pri:1,t:"Kadane's Algorithm (Max Subarray)",tc:"O(n)",sig:["maximum sum subarray","best contiguous segment","max profit in one pass"],
+idea:"At each element, either extend the current subarray or start fresh from here. Keep the best value seen. For products, track both max and min, because a negative flips them.",
+code:`best = cur = nums[0]
+for x in nums[1:]:
+    cur = max(x, cur + x)          # extend or restart
+    best = max(best, cur)
+return best`,
+pr:[["53","Maximum Subarray","m",1],["152","Maximum Product Subarray","m"],["918","Maximum Sum Circular Subarray","m"]]},
+
+{g:"arr",pri:2,t:"Cyclic Sort / Index Marking",tc:"O(n), O(1) space",sig:["numbers in range 1..n","find missing / duplicate","O(1) extra space"],
+idea:"When values are in 1..n, each value has a 'home' index (value − 1). Swap values home, then any index without its value shows what's missing. Alternatively, mark visited by negating nums[value − 1].",
+code:`i = 0
+while i < n:
+    j = nums[i] - 1
+    if 0 <= j < n and nums[i] != nums[j]:
+        nums[i], nums[j] = nums[j], nums[i]   # send to home index
+    else:
+        i += 1
+for i in range(n):
+    if nums[i] != i + 1: return i + 1      # first missing positive
+return n + 1`,
+pr:[["268","Missing Number","e"],["448","Find All Numbers Disappeared in an Array","e"],["41","First Missing Positive","h",1]]},
+
+{g:"arr",pri:2,t:"Matrix Traversal",tc:"O(R·C)",sig:["spiral order","rotate image","set zeroes","diagonals"],
+idea:"Use boundary pointers (top, bottom, left, right) and shrink them. Rotate 90° clockwise = transpose, then reverse each row.",
+code:`top, bot, left, right = 0, R - 1, 0, C - 1
+while top <= bot and left <= right:
+    for c in range(left, right + 1): out.append(m[top][c])
+    top += 1
+    for r in range(top, bot + 1): out.append(m[r][right])
+    right -= 1
+    if top <= bot:
+        for c in range(right, left - 1, -1): out.append(m[bot][c])
+        bot -= 1
+    if left <= right:
+        for r in range(bot, top - 1, -1): out.append(m[r][left])
+        left += 1`,
+pr:[["54","Spiral Matrix","m",1],["48","Rotate Image","m",1],["73","Set Matrix Zeroes","m"]]},
+
+{g:"arr",pri:2,t:"Counting / Bucket Sort",tc:"O(n + k)",sig:["values in a small range","sort by frequency","top k in O(n)","three colours (0/1/2)"],
+idea:"When values or frequencies are bounded, put items in buckets indexed by value or count, then read the buckets in order. Beats O(n log n).",
+code:`cnt = Counter(nums)
+buckets = [[] for _ in range(len(nums) + 1)]
+for x, f in cnt.items(): buckets[f].append(x)
+res = []
+for f in range(len(buckets) - 1, 0, -1):     # highest frequency first
+    for x in buckets[f]:
+        res.append(x)
+        if len(res) == k: return res`,
+pr:[["75","Sort Colors","m"],["451","Sort Characters By Frequency","m"],["274","H-Index","m"]]},
+
+{g:"arr",pri:2,t:"Difference Array / Sweep Line",tc:"O(n + q)",sig:["many range updates","add v to [l, r]","max overlap at any time","car pooling / bookings"],
+idea:"Instead of updating every index in a range, add at l and subtract at r + 1, then take a running sum once. For events, sort (time, +1/−1) and sweep.",
+code:`diff = [0] * (n + 1)
+for l, r, v in updates:          # add v to every index in [l, r]
+    diff[l] += v
+    diff[r + 1] -= v
+cur = 0
+for i in range(n):
+    cur += diff[i]
+    arr[i] += cur`,
+pr:[["1094","Car Pooling","m",1],["1109","Corporate Flight Bookings","m"],["2381","Shifting Letters II","m"]]},
+
+{g:"arr",pri:3,t:"String Matching (KMP / Rolling Hash)",tc:"O(n + m)",sig:["find pattern in text","repeated substring","longest prefix that is also suffix"],
+idea:"KMP's prefix function stores, for each position, the longest proper prefix that is also a suffix, so the search never moves backwards. Rolling hash compares substrings in O(1).",
+code:`def prefix_function(s):
+    pi = [0] * len(s)
+    for i in range(1, len(s)):
+        j = pi[i - 1]
+        while j and s[i] != s[j]: j = pi[j - 1]
+        if s[i] == s[j]: j += 1
+        pi[i] = j
+    return pi
+# search p in t: prefix_function(p + '|' + t), find values == len(p)`,
+pr:[["28","Find the Index of the First Occurrence in a String","e"],["187","Repeated DNA Sequences","m"],["1392","Longest Happy Prefix","h"]]},
+
+{g:"search",pri:2,t:"Quickselect",tc:"O(n) average",sig:["k-th largest/smallest","top k without full sort","median"],
+idea:"Partition around a random pivot like quicksort, but recurse only into the side that contains index k.",
+code:`import random
+def kth_smallest(a, k):                 # k is 0-based
+    pivot = random.choice(a)
+    lo = [x for x in a if x < pivot]
+    eq = [x for x in a if x == pivot]
+    hi = [x for x in a if x > pivot]
+    if k < len(lo): return kth_smallest(lo, k)
+    if k < len(lo) + len(eq): return pivot
+    return kth_smallest(hi, k - len(lo) - len(eq))
+# k-th largest = kth_smallest(a, len(a) - k)`,
+pr:[["215","Kth Largest Element in an Array","m",1],["973","K Closest Points to Origin","m",1],["347","Top K Frequent Elements","m"]]},
+
+{g:"search",pri:3,t:"Merge Sort / Divide & Conquer",tc:"O(n log n)",sig:["count inversions","count smaller after self","sort a linked list","split, solve halves, merge"],
+idea:"Split in half, solve each half, then merge. While merging two sorted halves you can count cross pairs (inversions) in linear time.",
+code:`def sort_count(a):                       # returns (sorted a, inversions)
+    if len(a) <= 1: return a, 0
+    mid = len(a) // 2
+    L, x = sort_count(a[:mid])
+    R, y = sort_count(a[mid:])
+    out, i, j, inv = [], 0, 0, x + y
+    while i < len(L) and j < len(R):
+        if L[i] <= R[j]: out.append(L[i]); i += 1
+        else: out.append(R[j]); j += 1; inv += len(L) - i
+    return out + L[i:] + R[j:], inv`,
+pr:[["912","Sort an Array","m"],["148","Sort List","m"],["315","Count of Smaller Numbers After Self","h"],["493","Reverse Pairs","h"]]},
+
+{g:"sq",pri:2,t:"Monotonic Deque (Window Max/Min)",tc:"O(n)",sig:["max/min of every window of size k","window condition on max − min","shortest subarray with sum ≥ k"],
+idea:"Keep indices in a deque with values in decreasing order (for max). Pop from the back anything smaller than the new value, and pop from the front when it leaves the window. The front is always the window max.",
+code:`dq, res = deque(), []                  # indices, values decreasing
+for i, x in enumerate(nums):
+    while dq and nums[dq[-1]] <= x: dq.pop()
+    dq.append(i)
+    if dq[0] <= i - k: dq.popleft()        # left the window
+    if i >= k - 1: res.append(nums[dq[0]])`,
+pr:[["239","Sliding Window Maximum","h",1],["1438","Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit","m"],["862","Shortest Subarray with Sum at Least K","h"]]},
+
+{g:"sq",pri:2,t:"Two Heaps (Running Median)",tc:"O(log n) per add",sig:["median of a stream","balance lower and upper halves","maximize capital with constraints"],
+idea:"Max-heap holds the smaller half and min-heap holds the larger half. Keep their sizes balanced. The median comes from the heap tops.",
+code:`lo, hi = [], []                  # lo = max-heap (negated), hi = min-heap
+def add(x):
+    heapq.heappush(lo, -x)
+    heapq.heappush(hi, -heapq.heappop(lo))     # move lo's max to hi
+    if len(hi) > len(lo):
+        heapq.heappush(lo, -heapq.heappop(hi))
+def median():
+    return -lo[0] if len(lo) > len(hi) else (-lo[0] + hi[0]) / 2`,
+pr:[["295","Find Median from Data Stream","h",1],["480","Sliding Window Median","h"],["502","IPO","h"]]},
+
+{g:"ll",pri:1,t:"Fast & Slow Pointers",tc:"O(n), O(1) space",sig:["cycle detection","middle of list","cycle start","duplicate in 1..n (no extra space)"],
+idea:"Slow moves 1 step and fast moves 2. If they meet, there's a cycle. Reset one to the head and move both 1 step: they meet at the cycle start (Floyd).",
+code:`slow = fast = head
+while fast and fast.next:
+    slow, fast = slow.next, fast.next.next
+    if slow is fast:                     # cycle found
+        slow = head
+        while slow is not fast:
+            slow, fast = slow.next, fast.next
+        return slow                      # start of the cycle
+return None`,
+pr:[["876","Middle of the Linked List","e"],["142","Linked List Cycle II","m"],["202","Happy Number","e"],["287","Find the Duplicate Number","m",1]]},
+
+{g:"tree",pri:1,t:"Tree DP / Path Problems",tc:"O(n)",sig:["diameter","max path sum","rob houses in a tree","answer combines left and right"],
+idea:"Post-order DFS: each call returns the best value going DOWN from the node. Update a global answer with paths that bend at the node (left + node + right).",
+code:`best = float('-inf')
+def gain(node):                     # best downward path from node
+    nonlocal best
+    if not node: return 0
+    l = max(gain(node.left), 0)
+    r = max(gain(node.right), 0)
+    best = max(best, node.val + l + r)  # path bending here
+    return node.val + max(l, r)
+gain(root)`,
+pr:[["543","Diameter of Binary Tree","e",1],["124","Binary Tree Maximum Path Sum","h",1],["112","Path Sum","e"],["337","House Robber III","m"]]},
+
+{g:"tree",pri:2,t:"Tree Construction & BST Operations",tc:"O(n)",sig:["build tree from traversals","sorted array to BST","k-th smallest in BST","insert / delete in BST"],
+idea:"Pre-order gives the root first. In-order splits it into left and right subtrees. For BSTs, in-order traversal is sorted, and you search by comparing with node.val.",
+code:`idx = {v: i for i, v in enumerate(inorder)}
+it = iter(preorder)
+def build(lo, hi):
+    if lo > hi: return None
+    root = TreeNode(next(it))
+    m = idx[root.val]
+    root.left = build(lo, m - 1)
+    root.right = build(m + 1, hi)
+    return root
+return build(0, len(inorder) - 1)`,
+pr:[["105","Construct Binary Tree from Preorder and Inorder Traversal","m",1],["108","Convert Sorted Array to Binary Search Tree","e"],["230","Kth Smallest Element in a BST","m",1],["450","Delete Node in a BST","m"]]},
+
+{g:"tree",pri:3,t:"Fenwick Tree (BIT) / Segment Tree",tc:"O(log n) per op",sig:["range sum with updates","count smaller elements so far","many queries + updates"],
+idea:"A BIT stores partial sums so prefix sums and point updates both take O(log n). Use coordinate compression when values are large.",
+code:`class BIT:
+    def __init__(self, n): self.t = [0] * (n + 1)
+    def add(self, i, d):                # 1-based index
+        while i < len(self.t):
+            self.t[i] += d; i += i & -i
+    def sum(self, i):                   # prefix sum of [1..i]
+        s = 0
+        while i > 0:
+            s += self.t[i]; i -= i & -i
+        return s
+# range sum [l..r] = sum(r) - sum(l - 1)`,
+pr:[["307","Range Sum Query - Mutable","m"],["315","Count of Smaller Numbers After Self","h"],["1649","Create Sorted Array through Instructions","h"]]},
+
+{g:"graph",pri:2,t:"Bipartite & Cycle Detection",tc:"O(V+E)",sig:["split into two groups","2-colouring","detect cycle in a directed graph","safe / terminal nodes"],
+idea:"Bipartite: BFS-colour neighbours with the opposite colour. A conflict means not bipartite. A directed cycle shows up as an edge to a node still 'in progress' in DFS (3-state colouring).",
+code:`color = {}
+def bipartite(start):
+    color[start] = 0
+    q = deque([start])
+    while q:
+        u = q.popleft()
+        for v in g[u]:
+            if v not in color:
+                color[v] = 1 - color[u]; q.append(v)
+            elif color[v] == color[u]:
+                return False
+    return True
+# directed cycle: state 0 = new, 1 = in stack, 2 = done; edge to 1 → cycle`,
+pr:[["785","Is Graph Bipartite?","m"],["886","Possible Bipartition","m"],["802","Find Eventual Safe States","m"]]},
+
+{g:"graph",pri:2,t:"Minimum Spanning Tree (Kruskal / Prim)",tc:"O(E log E)",sig:["connect all points with minimum cost","cheapest network","no cycles, all nodes"],
+idea:"Kruskal: sort edges by weight and add each edge that joins two different components (DSU). Stop after n − 1 edges. Prim: grow from one node using a min-heap of edges.",
+code:`edges.sort()                            # (w, u, v)
+cost = used = 0
+for w, u, v in edges:
+    if union(u, v):                     # DSU from the Union-Find pattern
+        cost += w; used += 1
+        if used == n - 1: break
+return cost if used == n - 1 else -1`,
+pr:[["1584","Min Cost to Connect All Points","m",1],["1135","Connecting Cities With Minimum Cost","m"]]},
+
+{g:"graph",pri:3,t:"Bellman-Ford / Floyd-Warshall",tc:"O(V·E) / O(V³)",sig:["negative weights","at most k stops/edges","all-pairs shortest paths, small n"],
+idea:"Bellman-Ford relaxes every edge k + 1 times (use a copy per round to limit edges). Floyd-Warshall tries every node as an intermediate stop for all pairs.",
+code:`dist = [inf] * n; dist[src] = 0
+for _ in range(k + 1):                 # at most k stops = k + 1 edges
+    nd = dist[:]
+    for u, v, w in edges:
+        if dist[u] + w < nd[v]: nd[v] = dist[u] + w
+    dist = nd
+
+for m in range(n):                     # Floyd-Warshall
+    for i in range(n):
+        for j in range(n):
+            d[i][j] = min(d[i][j], d[i][m] + d[m][j])`,
+pr:[["787","Cheapest Flights Within K Stops","m",1],["1334","Find the City With the Smallest Number of Neighbors at a Threshold Distance","m"]]},
+
+{g:"dp",pri:1,t:"Grid DP",tc:"O(R·C)",sig:["paths in a grid","min path sum","largest square of 1s","can only move right/down"],
+idea:"dp[r][c] depends on the cell above and the cell to the left (sometimes diagonal too). Handle the first row and column as base cases.",
+code:`dp = [[0] * C for _ in range(R)]
+for r in range(R):
+    for c in range(C):
+        if r == 0 and c == 0:
+            dp[r][c] = grid[0][0]; continue
+        up = dp[r - 1][c] if r else float('inf')
+        left = dp[r][c - 1] if c else float('inf')
+        dp[r][c] = grid[r][c] + min(up, left)
+return dp[-1][-1]`,
+pr:[["64","Minimum Path Sum","m"],["63","Unique Paths II","m"],["221","Maximal Square","m",1]]},
+
+{g:"dp",pri:1,t:"0/1 Knapsack (Subset Sum)",tc:"O(n · target)",sig:["pick a subset to reach a sum","each item used once","partition into equal halves","assign + / − signs"],
+idea:"dp[s] = can we make sum s. For each item, loop the sums BACKWARDS so each item is used at most once.",
+code:`dp = [True] + [False] * target
+for x in nums:
+    for s in range(target, x - 1, -1):     # backwards = use once
+        dp[s] = dp[s] or dp[s - x]
+return dp[target]`,
+pr:[["416","Partition Equal Subset Sum","m",1],["494","Target Sum","m"],["1049","Last Stone Weight II","m"]]},
+
+{g:"dp",pri:1,t:"Unbounded Knapsack (Coins)",tc:"O(n · amount)",sig:["items can be reused","number of ways to make amount","fewest items to reach a total"],
+idea:"Loop amounts FORWARD so an item can be reused. Coins in the outer loop counts combinations. Amounts in the outer loop counts permutations (order matters).",
+code:`dp = [1] + [0] * amount               # ways to make each amount
+for c in coins:                         # coins outer → combinations
+    for a in range(c, amount + 1):      # forward = reusable
+        dp[a] += dp[a - c]
+return dp[amount]`,
+pr:[["322","Coin Change","m",1],["518","Coin Change II","m"],["377","Combination Sum IV","m"],["279","Perfect Squares","m"]]},
+
+{g:"dp",pri:2,t:"Longest Increasing Subsequence (n log n)",tc:"O(n log n)",sig:["longest increasing / chain","nesting envelopes / boxes","patience sorting"],
+idea:"tails[i] is the smallest possible tail of an increasing subsequence of length i + 1. Binary search where each number fits.",
+code:`tails = []
+for x in nums:
+    i = bisect.bisect_left(tails, x)
+    if i == len(tails): tails.append(x)
+    else: tails[i] = x
+return len(tails)`,
+pr:[["300","Longest Increasing Subsequence","m",1],["354","Russian Doll Envelopes","h"],["673","Number of Longest Increasing Subsequence","m"]]},
+
+{g:"dp",pri:2,t:"State Machine DP (Stock Problems)",tc:"O(n)",sig:["buy / sell stock","holding vs not holding","cooldown or fee","limited transactions"],
+idea:"Track a few states per day (holding, just sold, resting) and update them together from the previous day's values.",
+code:`# one transaction (121): track the min price so far
+lo, best = float('inf'), 0
+for p in prices:
+    lo = min(lo, p); best = max(best, p - lo)
+
+# with cooldown (309)
+hold, sold, rest = float('-inf'), 0, 0
+for p in prices:
+    hold, sold, rest = max(hold, rest - p), hold + p, max(rest, sold)
+return max(sold, rest)`,
+pr:[["121","Best Time to Buy and Sell Stock","e",1],["122","Best Time to Buy and Sell Stock II","m"],["309","Best Time to Buy and Sell Stock with Cooldown","m"]]},
+
+{g:"dp",pri:3,t:"Interval DP",tc:"O(n²) – O(n³)",sig:["answer for every sub-range i..j","palindromic subsequence","burst / merge / cut in an order"],
+idea:"dp[i][j] = answer for the range i..j. Fill shorter ranges first (i from right to left, j from left to right).",
+code:`dp = [[0] * n for _ in range(n)]         # longest palindromic subsequence
+for i in range(n - 1, -1, -1):
+    dp[i][i] = 1
+    for j in range(i + 1, n):
+        if s[i] == s[j]: dp[i][j] = dp[i + 1][j - 1] + 2
+        else: dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])
+return dp[0][n - 1]`,
+pr:[["516","Longest Palindromic Subsequence","m"],["312","Burst Balloons","h"],["1039","Minimum Score Triangulation of Polygon","m"]]},
+
+{g:"dp",pri:3,t:"Bitmask DP / BFS over States",tc:"O(2ⁿ · n)",sig:["n ≤ 20","visit all nodes","assign items to groups","state = set of used items"],
+idea:"Represent the set of used items as bits in an integer. The state is (mask) or (node, mask). Only works for small n.",
+code:`full = (1 << n) - 1
+q = deque((i, 1 << i, 0) for i in range(n))
+seen = {(i, 1 << i) for i in range(n)}
+while q:
+    u, mask, d = q.popleft()
+    if mask == full: return d
+    for v in graph[u]:
+        nm = mask | (1 << v)
+        if (v, nm) not in seen:
+            seen.add((v, nm)); q.append((v, nm, d + 1))`,
+pr:[["847","Shortest Path Visiting All Nodes","h"],["698","Partition to K Equal Sum Subsets","m"]]},
+
+{g:"math",pri:2,t:"Bit Manipulation",tc:"O(1) – O(n)",sig:["single number","count bits","XOR tricks","all subsets via masks"],
+idea:"XOR cancels pairs (a ^ a = 0). x & (x − 1) removes the lowest set bit. Masks from 0 to 2ⁿ − 1 enumerate every subset.",
+code:`res = 0
+for x in nums: res ^= x          # the single non-paired number
+x & 1                            # odd?
+x & (x - 1)                      # drop the lowest set bit
+x & -x                           # isolate the lowest set bit
+bin(x).count('1')                # number of set bits
+for mask in range(1 << n):       # every subset of n items
+    chosen = [a[i] for i in range(n) if mask >> i & 1]`,
+pr:[["136","Single Number","e"],["191","Number of 1 Bits","e"],["338","Counting Bits","e"],["371","Sum of Two Integers","m"]]},
+
+{g:"math",pri:2,t:"Math & Number Theory",tc:"varies",sig:["primes","gcd / lcm","fast power","modulo 10⁹+7","digits / trailing zeros"],
+idea:"Know the sieve for primes, gcd/lcm, fast modular power with pow(a, b, m), and reduce modulo at every step when answers are large.",
+code:`from math import gcd, isqrt
+MOD = 10**9 + 7
+def primes_below(n):
+    if n < 3: return []
+    is_p = [True] * n; is_p[0] = is_p[1] = False
+    for i in range(2, isqrt(n - 1) + 1):
+        if is_p[i]:
+            for j in range(i * i, n, i): is_p[j] = False
+    return [i for i, p in enumerate(is_p) if p]
+lcm = a * b // gcd(a, b)
+pow(a, b, MOD)                   # fast modular exponentiation`,
+pr:[["204","Count Primes","m"],["50","Pow(x, n)","m",0,"powx-n"],["1071","Greatest Common Divisor of Strings","e"],["172","Factorial Trailing Zeroes","m"]]}
+);
+
+const GROUPS = [
+ ["arr","fa-grip","Arrays & Strings"],["search","fa-magnifying-glass","Searching, Sorting & Greedy"],
+ ["sq","fa-layer-group","Stacks, Queues & Heaps"],["ll","fa-link","Linked Lists"],["tree","fa-sitemap","Trees & Tries"],
+ ["graph","fa-diagram-project","Graphs"],["bt","fa-rotate-left","Backtracking"],["dp","fa-table","Dynamic Programming"],
+ ["math","fa-calculator","Math & Bits"],["adv","fa-bolt","Advanced / OA Specials"]];
+const PRI = {1:['b-must','Must know'],2:['b-good','Good to know'],3:['b-bonus','Bonus']};
+
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const hl = s => esc(s).replace(/(#.*)$/gm,'<span class="c">$1</span>');
 const diff = {e:['b-easy','Easy'],m:['b-med','Medium'],h:['b-hard','Hard']};
 const slug = n => n.toLowerCase().replace(/[()]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
-document.getElementById('patList').innerHTML = P.map((p,i)=>`
-<details class="pat" data-text="${esc((p.t+' '+p.sig.join(' ')+' '+p.idea+' '+p.pr.map(x=>x[1]).join(' ')).toLowerCase())}">
-  <summary>${i+1}. ${p.t}<span class="meta">${p.tc} · ${p.pr.length} problems</span></summary>
+let pn = 0;
+document.getElementById('patList').innerHTML = GROUPS.map(([gid,gic,gname])=>{
+  const ps = P.filter(p=>p.g===gid).sort((a,b)=>a.pri-b.pri);
+  if(!ps.length) return '';
+  return `<div class="pgroup" data-g="${gid}"><i class="fa-solid ${gic}"></i>${gname}<small>· ${ps.length} patterns</small></div>` +
+  ps.map(p=>{ pn++; return `
+<details class="pat" data-g="${gid}" data-pri="${p.pri}" data-text="${esc((gname+' '+p.t+' '+p.sig.join(' ')+' '+p.idea+' '+p.pr.map(x=>x[1]).join(' ')).toLowerCase())}">
+  <summary>${pn}. ${p.t}<span class="badge ${PRI[p.pri][0]}" style="margin-left:4px">${PRI[p.pri][1]}</span><span class="meta">${p.tc} · ${p.pr.length} problems</span></summary>
   <div class="pat-body">
     <div class="lbl">Use it when you see</div>
     <div class="signals">${p.sig.map(s=>`<span>${s}</span>`).join('')}</div>
     <div class="lbl">Core idea</div><p style="margin:0">${p.idea}</p>
     <div class="lbl">Template (Python)</div><pre>${hl(p.code)}</pre>
     <div class="lbl">Practice problems</div>
-    <div class="probs">${p.pr.map(x=>`<div class="chk" data-id="p-${x[0]}-${i}">
+    <div class="probs">${p.pr.map(x=>`<div class="chk" data-id="p-${x[0]}">
       <span class="badge ${diff[x[2]][0]}">${diff[x[2]][1]}</span>${x[3]?'<span class="badge b-amz"><i class="fa-solid fa-star"></i>Amazon</span>':''}
-      <a href="https://leetcode.com/problems/${slug(x[1])}/" target="_blank" rel="noopener">${x[0]}. ${x[1]}</a></div>`).join('')}</div>
+      <a href="https://leetcode.com/problems/${x[4]||slug(x[1])}/" target="_blank" rel="noopener">${x[0]}. ${x[1]}</a></div>`).join('')}</div>
   </div>
-</details>`).join('');
+</details>`;}).join('');
+}).join('');
 
 /* ---------------- Leadership Principles ---------------- */
 const LP = [
@@ -1071,13 +1746,20 @@ upd();
 document.getElementById('reset').onclick=e=>{e.preventDefault();if(confirm('Reset all progress?')){localStorage.removeItem(KEY);location.reload();}};
 
 /* ---------------- Search / expand ---------------- */
-document.getElementById('search').addEventListener('input',e=>{
-  const q=e.target.value.toLowerCase().trim();
+function filterPatterns(){
+  const q=document.getElementById('search').value.toLowerCase().trim();
+  const maxPri=+document.getElementById('pri').value;
   document.querySelectorAll('details.pat').forEach(d=>{
-    const hit=!q||d.dataset.text.includes(q);
+    const hit=(!q||d.dataset.text.includes(q)) && (+d.dataset.pri<=maxPri);
     d.style.display=hit?'':'none'; if(q&&hit) d.open=true;
   });
-});
+  document.querySelectorAll('.pgroup').forEach(g=>{
+    const any=[...document.querySelectorAll(`details.pat[data-g="${g.dataset.g}"]`)].some(d=>d.style.display!=='none');
+    g.style.display=any?'':'none';
+  });
+}
+document.getElementById('search').addEventListener('input',filterPatterns);
+document.getElementById('pri').addEventListener('change',filterPatterns);
 document.getElementById('openAll').onclick=()=>document.querySelectorAll('details.pat').forEach(d=>d.open=true);
 document.getElementById('closeAll').onclick=()=>document.querySelectorAll('details.pat').forEach(d=>d.open=false);
 
