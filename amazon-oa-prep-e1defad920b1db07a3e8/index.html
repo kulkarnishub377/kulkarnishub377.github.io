@@ -18,7 +18,9 @@
   --top:56px; --side:215px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word}
+img,svg,video{max-width:100%}
 body{margin:0;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased}
 a{color:var(--link)}
 code,pre,.kbd{font-family:"JetBrains Mono",Consolas,"Cascadia Code",monospace}
@@ -67,10 +69,14 @@ p{margin:0 0 10px}
 .hero b{color:#fff}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:8px}
 .grid{display:grid;gap:12px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tbl-wrap>table{min-width:100%}
 .g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 .grid>.card{margin-bottom:0}
+.grid>*,.prompt-cards>*,.q6>*,.steps>*{min-width:0}
+pre{max-width:100%}
 section>.grid{margin-bottom:12px}
 .stat{padding:14px 16px;border-top:3px solid var(--orange)}
 .stat .big{font-size:28px;font-weight:700;color:var(--navy2);line-height:1.2}
@@ -221,16 +227,63 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-t
   main{padding:14px 12px 60px}
   section{scroll-margin-top:calc(var(--top) + 60px)}
   .hs:not(.prog){display:none}
+  nav.sub{position:relative;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav.sub::-webkit-scrollbar{display:none}
 }
 @media (max-width:640px){
-  header.top{padding:0 14px;gap:12px}
-  .progress-wrap{width:70px}
-  .hero{padding:18px 16px}
-  h1{font-size:24px}
-  .card{padding:14px}
+  body{font-size:15px}
+  header.top{padding:0 12px;gap:10px}
+  .brand{font-size:16px}
+  .hs{padding:0;gap:6px}
+  .hs.prog>span{display:none}
+  .progress-wrap{width:64px}
+  main{padding:12px 10px 72px}
+  .hero{padding:16px 14px}
+  .hero p{font-size:14px}
+  h1{font-size:22px}
+  h2{font-size:18px;gap:10px}
+  h2 .num{min-width:30px;height:30px;font-size:13px}
+  h3{font-size:15px}
+  .card{padding:13px 12px}
+  .grid{gap:10px}
   .builder{grid-template-columns:1fr}
-  .g2,.g3,.prompt-cards{grid-template-columns:1fr}
+  .builder .btn{width:100%;justify-content:center}
+  .g2,.g3,.prompt-cards,.q6{grid-template-columns:1fr}
+  .g4{grid-template-columns:1fr 1fr}
+  .stat{padding:12px}
+  .stat .big{font-size:22px}
+  .stat .lbl{font-size:12.5px}
+  .steps{grid-template-columns:1fr 1fr;gap:8px}
+  .steps a{padding:10px 10px 10px 44px;font-size:13px}
+  .steps a::before{left:10px;top:10px;width:24px;height:24px}
+  .toolbar>*{flex:1 1 100%}
+  .search{min-width:0}
+  /* 16px stops iOS from zooming in on focus */
+  .toolbar input,.toolbar select,.builder input,.builder select{font-size:16px}
+  details.pat>summary{padding:12px;font-size:14.5px;gap:10px}
   .pat .meta{display:none}
+  .pat-body{padding:12px}
+  pre{font-size:12px;padding:10px 12px}
+  table{font-size:13px}
+  th,td{padding:7px 9px}
+  .kv{grid-template-columns:64px 1fr}
+  /* wide text tables become one card per row */
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+  table.stack{border:none;border-radius:0;background:transparent}
+  table.stack tr:first-child{display:none}
+  table.stack tr{border:1px solid var(--line);border-radius:8px;margin-bottom:8px;overflow:hidden;background:#fff}
+  table.stack td,table.stack tr:nth-child(even) td{background:transparent;border-bottom:1px solid #F0F1F3;padding:7px 10px}
+  table.stack td:last-child{border-bottom:none}
+  table.stack td:first-child{background:#F8F9FB;color:var(--navy2);font-weight:600}
+  table.stack td:not(:first-child)[data-label]:not([data-label=""])::before{content:attr(data-label);display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:1px}
+  .check{padding:9px 2px}
+  .note{font-size:13.5px}
+  #toTop{right:14px;bottom:14px}
+  footer{padding:18px 12px}
+}
+@media (max-width:360px){
+  .g4,.steps{grid-template-columns:1fr}
+  .progress-wrap{display:none}
 }
 @media print{header.top,aside.side,.toolbar,#toTop{display:none}.layout{display:block;padding:0}details.pat{break-inside:avoid}}
 </style>
@@ -1785,9 +1838,36 @@ tick(); setInterval(tick,30000);
 const links=[...document.querySelectorAll('nav.sub a')];
 const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
 const toTop=document.getElementById('toTop');
+const navEl=document.querySelector('nav.sub');
+// Wide tables scroll sideways on small screens instead of breaking the layout
+document.querySelectorAll('main table').forEach(t=>{
+  if(t.parentElement.classList.contains('tbl-wrap')) return;
+  const w=document.createElement('div'); w.className='tbl-wrap';
+  if(t.style.marginTop){w.style.marginTop=t.style.marginTop;t.style.marginTop='';}
+  t.parentNode.insertBefore(w,t); w.appendChild(t);
+});
+// Tables with 4+ columns of sentence-length text: label each cell so they can stack as cards on phones
+document.querySelectorAll('main table').forEach(t=>{
+  const head=t.rows[0]; if(!head||head.cells.length<4) return;
+  const tds=[...t.querySelectorAll('td')];
+  const avg=tds.reduce((n,td)=>n+td.textContent.trim().length,0)/(tds.length||1);
+  if(avg<18) return;
+  const labels=[...head.cells].map(c=>c.textContent.trim());
+  [...t.rows].slice(1).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.label=labels[i]||''));
+  t.classList.add('stack');
+});
+let lastCur=-1;
 window.addEventListener('scroll',()=>{
   let cur=0; secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<160) cur=i; });
   links.forEach((a,i)=>a.classList.toggle('active',i===cur));
+  // On mobile the nav is a horizontal strip: keep the active tab in view
+  if(cur!==lastCur){
+    lastCur=cur;
+    if(navEl.scrollWidth>navEl.clientWidth){
+      const a=links[cur];
+      navEl.scrollTo({left:a.offsetLeft-(navEl.clientWidth-a.offsetWidth)/2,behavior:'smooth'});
+    }
+  }
   toTop.style.display=window.scrollY>600?'block':'none';
 },{passive:true});
 toTop.onclick=()=>window.scrollTo({top:0});
