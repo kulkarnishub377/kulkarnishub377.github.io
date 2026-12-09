@@ -1109,6 +1109,7 @@ window.addEventListener('scroll',()=>{
   toTop.style.display=window.scrollY>600?'block':'none';
 },{passive:true});
 toTop.onclick=()=>window.scrollTo({top:0});
+window.dispatchEvent(new Event('scroll'));
 
 /* ---------------- Copy helper ---------------- */
 function copyText(text,btn){
