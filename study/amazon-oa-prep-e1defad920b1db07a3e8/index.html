@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon SDE OA – Prep Roadmap</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{
+  --navy:#131921; --navy2:#232F3E; --navy3:#37475A;
+  --orange:#FF9900; --orange2:#FFB84D; --orangeDark:#C45500;
+  --bg:#EAEDED; --card:#FFFFFF; --ink:#0F1111; --muted:#565959;
+  --link:#007185; --green:#067D62; --red:#B12704; --line:#D5D9D9;
+  --code:#0B1220;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Amazon Ember",Arial,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--link)}
+code,pre{font-family:Consolas,"Cascadia Code","Courier New",monospace}
+
+/* Top bar */
+header.top{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:10px 22px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;letter-spacing:.3px}
+.logo span{color:var(--orange)}
+.smile{display:block;height:6px;width:72px;border-bottom:3px solid var(--orange);border-radius:0 0 60px 60px;margin-top:-4px}
+.countdown{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:14px}
+.pill{background:var(--navy3);padding:6px 12px;border-radius:20px}
+.pill b{color:var(--orange)}
+.progress-wrap{width:220px;background:#3a4553;border-radius:10px;height:10px;overflow:hidden}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--orange2));transition:width .3s}
+nav.sub{position:sticky;top:52px;z-index:40;background:var(--navy2);display:flex;gap:4px;padding:6px 16px;overflow-x:auto}
+nav.sub a{color:#fff;text-decoration:none;font-size:14px;padding:6px 10px;border:1px solid transparent;border-radius:2px;white-space:nowrap}
+nav.sub a:hover{border-color:#fff}
+
+/* Layout */
+main{max-width:1180px;margin:0 auto;padding:22px 18px 80px}
+section{margin-bottom:34px;scroll-margin-top:110px}
+h1{font-size:28px;margin:0 0 6px}
+h2{font-size:22px;margin:0 0 14px;padding-bottom:8px;border-bottom:2px solid var(--orange);display:flex;align-items:center;gap:10px}
+h2 .num{background:var(--navy2);color:var(--orange);border-radius:4px;padding:2px 9px;font-size:15px}
+h3{font-size:17px;margin:14px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:14px}
+.hero{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;border:none}
+.hero p{color:#dfe3e6;margin:6px 0}
+.hero .tag{display:inline-block;background:var(--orange);color:var(--navy);font-weight:700;padding:3px 10px;border-radius:3px;font-size:13px;margin-right:6px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.stat{text-align:center;padding:16px}
+.stat .big{font-size:30px;font-weight:800;color:var(--orangeDark)}
+.stat .lbl{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#F0F2F2}
+.note{border-left:4px solid var(--orange);background:#FFF8EC;padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:14px}
+.warn{border-left-color:var(--red);background:#FDF1EE}
+.ok{border-left-color:var(--green);background:#EEF8F4}
+ul.tight{margin:6px 0;padding-left:20px}
+ul.tight li{margin:3px 0}
+.kbd{background:#F0F2F2;border:1px solid var(--line);border-radius:3px;padding:0 5px;font-family:Consolas,monospace;font-size:13px}
+
+/* Checklists */
+.check{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-bottom:1px dashed #e3e6e6;cursor:pointer}
+.check:last-child{border-bottom:none}
+.check input{margin-top:4px;width:17px;height:17px;accent-color:var(--orange);cursor:pointer;flex:none}
+.check.done span{color:#8a8f8f;text-decoration:line-through}
+
+/* Day plan */
+.day{border-top:5px solid var(--orange)}
+.day .date{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.day h3{margin-top:2px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-right:4px}
+.b-easy{background:#E3F4EC;color:var(--green)}
+.b-med{background:#FFF1D6;color:var(--orangeDark)}
+.b-hard{background:#FBE3DD;color:var(--red)}
+.b-amz{background:var(--navy2);color:var(--orange)}
+
+/* Patterns */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar input{flex:1;min-width:220px;padding:9px 12px;border:1px solid #888c8c;border-radius:6px;font-size:14px}
+.toolbar input:focus{outline:2px solid var(--orange);border-color:var(--orange)}
+.btn{background:var(--orange);border:1px solid var(--orangeDark);color:var(--navy);font-weight:700;padding:8px 14px;border-radius:6px;cursor:pointer;font-size:13px}
+.btn.ghost{background:#fff;border-color:#888c8c}
+details.pat{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden}
+details.pat>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:10px;font-weight:700}
+details.pat>summary::-webkit-details-marker{display:none}
+details.pat>summary::before{content:"▸";color:var(--orange);transition:transform .2s}
+details.pat[open]>summary::before{transform:rotate(90deg)}
+details.pat[open]>summary{background:#F7F8F8;border-bottom:1px solid var(--line)}
+.pat-body{padding:14px 18px}
+.pat .meta{margin-left:auto;font-weight:400;font-size:12px;color:var(--muted)}
+.signals{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.signals span{background:#EEF3F7;border:1px solid #cfdbe4;color:#1f3a4d;padding:2px 9px;border-radius:12px;font-size:12.5px}
+pre{background:var(--code);color:#E6EDF3;padding:14px 16px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.5;margin:8px 0}
+pre .c{color:#7d8b99}
+pre .k{color:#FF9900}
+.probs{display:flex;flex-direction:column;gap:2px}
+.probs .check{border-bottom:none;padding:3px 2px}
+
+/* LP */
+.lp{border-left:4px solid var(--orange)}
+.lp b{color:var(--navy2)}
+.lp p{margin:4px 0;font-size:14px}
+
+/* Start-here steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;counter-reset:st}
+.steps a{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 46px;position:relative;text-decoration:none;color:var(--ink);font-size:14px;transition:.15s}
+.steps a:hover{border-color:var(--orange);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.steps a::before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--orange);color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.steps a b{display:block;color:var(--navy2)}
+.steps a small{color:var(--muted)}
+.today{outline:3px solid var(--green);outline-offset:2px}
+.today .date::after{content:" · TODAY";color:var(--green);font-weight:800}
+nav.sub a.active{background:var(--orange);color:var(--navy);font-weight:700}
+#toTop{position:fixed;right:18px;bottom:18px;background:var(--navy2);color:var(--orange);border:none;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);display:none}
+/* Resources */
+.res h3{display:flex;align-items:center;gap:8px}
+.res ul{list-style:none;padding:0;margin:0}
+.res li{padding:7px 0;border-bottom:1px dashed #e3e6e6;font-size:14px}
+.res li:last-child{border-bottom:none}
+.res li a{font-weight:700;text-decoration:none}
+.res li a:hover{text-decoration:underline}
+.res li small{display:block;color:var(--muted)}
+/* AI prompt builder */
+.builder{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+@media(max-width:720px){.builder{grid-template-columns:1fr}}
+.builder label{font-size:13px;font-weight:700;color:var(--navy2);display:block;margin-bottom:4px}
+.builder input,.builder select{width:100%;padding:10px 12px;border:1px solid #888c8c;border-radius:6px;font-size:14px;background:#fff}
+.builder input:focus,.builder select:focus{outline:2px solid var(--orange);border-color:var(--orange)}
+#promptOut{white-space:pre-wrap;min-height:120px}
+.prompt-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column}
+.pc h4{margin:0 0 4px;font-size:15px;color:var(--navy2)}
+.pc p{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.pc pre{flex:1;white-space:pre-wrap;font-size:12.5px}
+.pc .btn{align-self:flex-start}
+.copied{background:var(--green)!important;color:#fff!important;border-color:var(--green)!important}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:20px}
+@media print{header.top,nav.sub,.toolbar{display:none}details.pat{break-inside:avoid}details.pat:not([open])>.pat-body{display:block}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div><div class="logo">SDE <span>OA</span> Prep</div><i class="smile"></i></div>
+  <div class="countdown">
+    <div class="pill">Deadline: <b>15 Dec 2026</b></div>
+    <div class="pill">Time left: <b id="cd">–</b></div>
+    <div class="pill">Done: <b id="pct">0%</b></div>
+    <div class="progress-wrap"><div class="progress" id="bar"></div></div>
+  </div>
+</header>
+<nav class="sub">
+  <a href="#overview">Overview</a>
+  <a href="#roadmap">6-Day Roadmap</a>
+  <a href="#basics">Basics</a>
+  <a href="#patterns">DSA Patterns</a>
+  <a href="#oa-style">OA Question Style</a>
+  <a href="#q2">Q2 · AI Repo Task</a>
+  <a href="#worksim">Work Simulation</a>
+  <a href="#lps">Leadership Principles</a>
+  <a href="#survey">Work Style Survey</a>
+  <a href="#testday">Test-Day Checklist</a>
+  <a href="#resources">Resources</a>
+  <a href="#ai-learn">Learn with AI</a>
+</nav>
+<button id="toTop" title="Back to top">↑</button>
+
+<main>
+
+<!-- ================= OVERVIEW ================= -->
+<section id="overview">
+  <div class="card hero">
+    <span class="tag">SDE</span><span class="tag">Online Assessment</span>
+    <h1>Amazon SDE Online Assessment: Prep Roadmap</h1>
+    <p>Invite received <b>8 Dec 2026</b>. Complete by <b>15 Dec 2026</b>. Target: <b>take it on 14 Dec</b> so you have a day of buffer.</p>
+    <p>Tick the boxes as you go. Your progress is saved in this browser.</p>
+  </div>
+
+  <h3>👉 Start here: how to use this page</h3>
+  <div class="steps" style="margin-bottom:14px">
+    <a href="#roadmap"><b>Follow today's plan</b><small>Today's card is highlighted in green</small></a>
+    <a href="#basics"><b>Learn the basics</b><small>Big-O, cheatsheets, the 4-step method</small></a>
+    <a href="#patterns"><b>Do the patterns</b><small>Read the idea → template → solve the problems</small></a>
+    <a href="#ai-learn"><b>Stuck on a term?</b><small>Copy a ready-made AI prompt</small></a>
+    <a href="#q2"><b>Prepare Q2</b><small>AI repo workflow and prompts</small></a>
+    <a href="#testday"><b>Test day</b><small>Checklist before you click Start</small></a>
+  </div>
+
+  <div class="grid g4">
+    <div class="card stat"><div class="big">100 min</div><div class="lbl">Coding: 2 problems (timed, proctored)</div></div>
+    <div class="card stat"><div class="big">~45 min</div><div class="lbl">Work Simulation (SDE scenarios)</div></div>
+    <div class="card stat"><div class="big">~6 min</div><div class="lbl">Work Style Surveys</div></div>
+    <div class="card stat"><div class="big">2.5 h</div><div class="lbl">Block this time, all in one sitting</div></div>
+  </div>
+
+  <div class="card">
+    <h3>Assessment structure</h3>
+    <table>
+      <tr><th>Part</th><th>What it is</th><th>Time budget</th><th>How it's judged (reported)</th></tr>
+      <tr><td><b>Q1 · Coding</b></td><td>Classic algorithm problem with a story wrapper (LeetCode medium, sometimes medium-hard). Any language.</td><td>~40 min</td><td>Hidden test cases. Partial credit counts.</td></tr>
+      <tr><td><b>Q2 · Code repo + AI</b></td><td>A small real app with bugs. Reported stacks: Node/MERN, Spring Boot, <b>Python (Django/Flask)</b>, C++. Built-in AI chat assistant. <b>Choose Python.</b> The language is locked once you choose.</td><td>~60 min</td><td>Visible and hidden tests. Small, correct fixes.</td></tr>
+      <tr><td><b>Work Simulation</b></td><td>Realistic SDE situations: emails, chats, design and priority decisions. Rank or rate the options.</td><td>~45 min</td><td>Alignment with Amazon's Leadership Principles</td></tr>
+      <tr><td><b>Work Style Survey</b></td><td>Agree/disagree statements about how you work</td><td>~6 min</td><td>Consistency and LP fit</td></tr>
+    </table>
+    <div class="note"><b>Breaks:</b> the 100-minute coding timer <b>cannot be paused</b>. You can take a break <b>after</b> the coding part, before the Work Simulation.</div>
+    <div class="note warn"><b>Rules:</b> single monitor, webcam on, photo ID, screen recorded. No outside AI, IDE or websites. Only the built-in assistant is allowed in Q2. Never share your personal assessment link.</div>
+  </div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section id="roadmap">
+  <h2><span class="num">1</span>6-Day Roadmap (9 → 14 Dec)</h2>
+  <div class="note">Daily rhythm: <b>learn the pattern (20 min) → solve 2–3 problems timed (35–40 min each) → review the optimal solution → re-code it from memory</b>. Don't spend more than 25 minutes stuck. Read the solution, then redo it.</div>
+
+  <div class="grid g3">
+    <div class="card day">
+      <div class="date">Day 1 · Wed 9 Dec</div>
+      <h3>Setup + Arrays &amp; Strings</h3>
+      <div class="chk" data-id="d1a">Take the <b>Demo Test</b> (both questions). Try the AI assistant.</div>
+      <div class="chk" data-id="d1b">In the demo, check that Python is offered for Q2 and see which framework it uses (Django or Flask)</div>
+      <div class="chk" data-id="d1c">Review the Basics section (complexity and the language cheatsheet)</div>
+      <div class="chk" data-id="d1d">Patterns: Hashing, Two Pointers, Sliding Window</div>
+      <div class="chk" data-id="d1e">Solve 6 problems from those patterns</div>
+    </div>
+    <div class="card day">
+      <div class="date">Day 2 · Thu 10 Dec</div>
+      <h3>Search, Stack &amp; Heap</h3>
+      <div class="chk" data-id="d2a">Patterns: Prefix Sum, Binary Search (and Binary Search on Answer)</div>
+      <div class="chk" data-id="d2b">Patterns: Stack / Monotonic Stack</div>
+      <div class="chk" data-id="d2c">Patterns: Heap / Top-K, Intervals, Sorting + Greedy</div>
+      <div class="chk" data-id="d2d">Solve 7 problems</div>
+      <div class="chk" data-id="d2e">Read 2 OA-style "story" problems (see the OA Question Style section)</div>
+    </div>
+    <div class="card day">
+      <div class="date">Day 3 · Fri 11 Dec</div>
+      <h3>Linked List, Trees, Graphs</h3>
+      <div class="chk" data-id="d3a">Patterns: Linked List, Tree DFS/BFS, BST</div>
+      <div class="chk" data-id="d3b">Patterns: Graph BFS/DFS, Grid traversal</div>
+      <div class="chk" data-id="d3c">Solve 7 problems</div>
+      <div class="chk" data-id="d3d"><b>Q2 practice:</b> read the "Python web basics for Q2" box in section 5, build a tiny Flask app with pytest, break 3 things on purpose, and fix them using only the tests</div>
+    </div>
+    <div class="card day">
+      <div class="date">Day 4 · Sat 12 Dec</div>
+      <h3>Advanced Graphs + Backtracking</h3>
+      <div class="chk" data-id="d4a">Patterns: Topological Sort, Union-Find, Dijkstra</div>
+      <div class="chk" data-id="d4b">Patterns: Backtracking, Trie</div>
+      <div class="chk" data-id="d4c">Solve 6 problems</div>
+      <div class="chk" data-id="d4d">Read all 16 Leadership Principles + the Work Simulation rules</div>
+    </div>
+    <div class="card day">
+      <div class="date">Day 5 · Sun 13 Dec</div>
+      <h3>DP + Full Mock</h3>
+      <div class="chk" data-id="d5a">Patterns: 1D DP, 2D DP / strings</div>
+      <div class="chk" data-id="d5b">Solve 5 DP problems</div>
+      <div class="chk" data-id="d5c"><b>Full mock:</b> 1 medium in 40 min + 1 repo bug-fix in 60 min, timed, no interruptions</div>
+      <div class="chk" data-id="d5d">Review mistakes and re-solve the ones you failed</div>
+    </div>
+    <div class="card day" style="border-top-color:var(--green)">
+      <div class="date">Day 6 · Mon 14 Dec · TEST DAY</div>
+      <h3>Light revision, then take it</h3>
+      <div class="chk" data-id="d6a">Morning: skim pattern templates (30 min max)</div>
+      <div class="chk" data-id="d6b">Re-solve 2 easy/medium problems to warm up</div>
+      <div class="chk" data-id="d6c">Go through the Test-Day Checklist</div>
+      <div class="chk" data-id="d6d"><b>Take the assessment</b> (afternoon, when you're fresh)</div>
+      <div class="chk" data-id="d6e">Confirmation page seen ✔</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BASICS ================= -->
+<section id="basics">
+  <h2><span class="num">2</span>Basics You Must Know Cold</h2>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Big-O: what fits the input size</h3>
+      <table>
+        <tr><th>n up to</th><th>Max complexity that passes</th><th>Typical approach</th></tr>
+        <tr><td>≤ 12</td><td>O(n!)</td><td>Permutations / brute force</td></tr>
+        <tr><td>≤ 25</td><td>O(2ⁿ)</td><td>Subsets, backtracking</td></tr>
+        <tr><td>≤ 500</td><td>O(n³)</td><td>3 nested loops, interval DP</td></tr>
+        <tr><td>≤ 5,000</td><td>O(n²)</td><td>2D DP, pairs</td></tr>
+        <tr><td>≤ 10⁵ – 10⁶</td><td>O(n log n)</td><td>Sort, heap, binary search</td></tr>
+        <tr><td>≥ 10⁷</td><td>O(n) / O(log n)</td><td>Hashing, two pointers, math</td></tr>
+      </table>
+      <div class="note">Rule of thumb: about <b>10⁸ simple operations per second</b>. Read the constraints <b>first</b>. They tell you which algorithm to use.</div>
+    </div>
+
+    <div class="card">
+      <h3>Data structures: operation costs</h3>
+      <table>
+        <tr><th>Structure</th><th>Access</th><th>Search</th><th>Insert/Delete</th></tr>
+        <tr><td>Array / list</td><td>O(1)</td><td>O(n)</td><td>O(n) (end: O(1))</td></tr>
+        <tr><td>Hash map / set</td><td>–</td><td>O(1) avg</td><td>O(1) avg</td></tr>
+        <tr><td>Heap</td><td>top O(1)</td><td>O(n)</td><td>O(log n)</td></tr>
+        <tr><td>Balanced BST / TreeMap</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td></tr>
+        <tr><td>Stack / Queue / Deque</td><td>ends O(1)</td><td>O(n)</td><td>ends O(1)</td></tr>
+        <tr><td>Linked list</td><td>O(n)</td><td>O(n)</td><td>O(1) at a node</td></tr>
+        <tr><td>Trie</td><td>–</td><td>O(L)</td><td>O(L)</td></tr>
+      </table>
+      <p style="font-size:13px;color:var(--muted)">Sorting is O(n log n). BFS/DFS is O(V+E). Dijkstra is O((V+E) log V).</p>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Python cheatsheet (fast for Q1)</h3>
+<pre><span class="k">from</span> collections <span class="k">import</span> defaultdict, Counter, deque
+<span class="k">import</span> heapq, bisect, math
+<span class="k">from</span> functools <span class="k">import</span> lru_cache
+
+cnt = Counter(s)              <span class="c"># frequency map</span>
+g = defaultdict(list)         <span class="c"># adjacency list</span>
+q = deque([start]); q.popleft()
+h = []; heapq.heappush(h, (dist, node)); heapq.heappop(h)  <span class="c"># MIN-heap</span>
+heapq.heappush(h, -x)         <span class="c"># MAX-heap trick</span>
+heapq.nlargest(k, nums)
+i = bisect.bisect_left(arr, x)  <span class="c"># first index >= x</span>
+arr.sort(key=<span class="k">lambda</span> p: (p[0], -p[1]))
+grid = [[0]*cols <span class="k">for</span> _ <span class="k">in</span> range(rows)]   <span class="c"># NOT [[0]*c]*r</span>
+float(<span class="c">'inf'</span>), math.gcd(a,b), divmod(a,b)
+<span class="k">import</span> sys; sys.setrecursionlimit(10**6)   <span class="c"># deep DFS</span></pre>
+    </div>
+    <div class="card">
+      <h3>Python tricks &amp; traps</h3>
+<pre><span class="c"># strings</span>
+s[::-1]; <span class="c">''</span>.join(lst); s.split(); ord(c)-ord(<span class="c">'a'</span>); c.isalnum()
+<span class="c"># build strings in a list, then join (s += c in a loop is slow)</span>
+<span class="c"># lists</span>
+lst.sort(); sorted(lst, reverse=<span class="k">True</span>); lst[-1]; lst.pop(); lst[::2]
+<span class="k">for</span> i, x <span class="k">in</span> enumerate(lst): ...;  <span class="k">for</span> a, b <span class="k">in</span> zip(A, B): ...
+<span class="c"># dict / set</span>
+d.get(k, 0); d.setdefault(k, []).append(v); k <span class="k">in</span> s   <span class="c"># O(1)</span>
+max(d, key=d.get)            <span class="c"># key with the max value</span>
+<span class="c"># ints are unlimited in Python (no overflow), but use % (10**9+7) if asked</span>
+<span class="c"># deep recursion → setrecursionlimit or convert to an iterative stack</span>
+<span class="c"># tuples are hashable → use (r, c) as dict/set keys; lists are not</span>
+<span class="c"># read input in HackerRank:  n = int(input()); arr = list(map(int, input().split()))</span>
+<span class="c"># most OA questions give you a function to fill in → just return the answer</span></pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>How to solve any problem in 40 minutes</h3>
+    <div class="grid g4">
+      <div><b>1. Understand (5 min)</b><ul class="tight"><li>Re-state the problem in one line</li><li>Read the constraints and pick the target complexity</li><li>Work through the examples by hand</li></ul></div>
+      <div><b>2. Pattern (5 min)</b><ul class="tight"><li>Match the signals (see Patterns)</li><li>Write brute force first in your head</li><li>Then optimize</li></ul></div>
+      <div><b>3. Code (20 min)</b><ul class="tight"><li>Clean variable names</li><li>Helper functions</li><li>Handle edge cases up front</li></ul></div>
+      <div><b>4. Test (10 min)</b><ul class="tight"><li>Run the samples</li><li>Empty input, size 1, duplicates, negatives, huge values</li><li>Overflow and off-by-one</li></ul></div>
+    </div>
+    <div class="note ok">Partial credit matters. If the optimal solution isn't coming, <b>submit a working brute force first</b>, then improve it.</div>
+  </div>
+</section>
+
+<!-- ================= PATTERNS ================= -->
+<section id="patterns">
+  <h2><span class="num">3</span>DSA Patterns: Short &amp; Complete</h2>
+  <div class="toolbar">
+    <input id="search" type="text" placeholder="Filter patterns, e.g. 'graph', 'k largest', 'subarray'…">
+    <button class="btn" id="openAll">Expand all</button>
+    <button class="btn ghost" id="closeAll">Collapse all</button>
+  </div>
+  <div id="patList"></div>
+</section>
+
+<!-- ================= OA STYLE ================= -->
+<section id="oa-style">
+  <h2><span class="num">4</span>Amazon OA Question Style</h2>
+  <div class="card">
+    <p>Amazon OA problems come as <b>long business stories</b>: warehouses, delivery, servers, packages, Prime, AWS. They hide a standard pattern underneath. Strip the story and find the core problem.</p>
+    <table>
+      <tr><th>Story wording</th><th>Usually means</th></tr>
+      <tr><td>"minimum number of trucks/servers/days so that…"</td><td>Binary search on the answer, or greedy + sort</td></tr>
+      <tr><td>"k most frequent / top k products / k closest locations"</td><td>Heap or bucket sort</td></tr>
+      <tr><td>"packages must be processed before / dependencies"</td><td>Topological sort</td></tr>
+      <tr><td>"connected warehouses / clusters / groups"</td><td>Union-Find or BFS/DFS</td></tr>
+      <tr><td>"shortest delivery route / minimum cost path"</td><td>BFS (unweighted) or Dijkstra (weighted)</td></tr>
+      <tr><td>"contiguous segment / window of days"</td><td>Sliding window or prefix sum</td></tr>
+      <tr><td>"number of ways / max profit with choices"</td><td>Dynamic programming</td></tr>
+      <tr><td>"search suggestions as you type"</td><td>Trie, or sort + binary search</td></tr>
+      <tr><td>"overlapping time slots / meetings / bookings"</td><td>Intervals: sort + sweep / heap</td></tr>
+      <tr><td>"next greater / span / until a taller one"</td><td>Monotonic stack</td></tr>
+      <tr><td>"sum over all subarrays of f(…)"</td><td>Contribution technique + monotonic stack</td></tr>
+    </table>
+    <div class="note"><b>Amazon-tagged favourites to practise:</b> Search Suggestions System (1268), LRU Cache (146), Number of Islands (200), Rotting Oranges (994), K Closest Points (973), Top K Frequent Words (692), Merge Intervals (56), Course Schedule (207), Trapping Rain Water (42), Word Break (139), Reorganize String (767), Minimum Cost to Connect Sticks (1167), Sum of Subarray Ranges (2104), Sum of Total Strength of Wizards (2281).</div>
+  </div>
+</section>
+
+<!-- ================= Q2 ================= -->
+<section id="q2">
+  <h2><span class="num">5</span>Q2: Code Repository + AI Assistant</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>What the assistant does (candidate reports)</h3>
+      <ul class="tight">
+        <li>✅ Explains what a file, method or test does</li>
+        <li>✅ Explains error messages and stack traces you paste in</li>
+        <li>✅ Points to likely files and lines</li>
+        <li>✅ Maps the flow: route → controller → service → repository</li>
+        <li>✅ Gives small hints and syntax help</li>
+        <li>❌ <b>Does not edit files.</b> You type every fix yourself.</li>
+        <li>❌ Usually won't give the full solution, or will refuse "fix the failing test"</li>
+        <li>❌ Can't run tests. You use the <span class="kbd">Run Tests</span> button.</li>
+        <li>⚠️ May only see the open file, may be wrong, and may error out</li>
+      </ul>
+      <div class="note">The chat transcript is reportedly visible to evaluators. Ask clear, focused questions.</div>
+    </div>
+    <div class="card">
+      <h3>The 60-minute workflow</h3>
+      <div class="chk" data-id="q2a"><b>0–5 min:</b> read the README/ticket and list the expected behaviours</div>
+      <div class="chk" data-id="q2b"><b>5–8 min:</b> click Run Tests once and note which tests fail</div>
+      <div class="chk" data-id="q2c"><b>Fix build/compile errors first</b>, since they block every test</div>
+      <div class="chk" data-id="q2d">One failing test at a time: read the test → ask the AI <i>where</i> → trace the code → smallest fix → re-run</div>
+      <div class="chk" data-id="q2e">Once tests are green, check hidden-test edge cases: empty, null, duplicates, boundaries, status codes, persistence</div>
+      <div class="chk" data-id="q2f"><b>Last 5 min:</b> final full test run. No half-written code.</div>
+    </div>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Prompts that work</h3>
+<pre>"Here is the failing output: &lt;paste&gt;.
+ Which file and function should I look at first? Explain only."
+
+"Test X expects 404 for an unknown id. Which function handles
+ this route, and where is the id checked?"
+
+"Map the call chain for POST /orders from route to repository.
+ File and function names only."
+
+"Does this method persist to the DB or only mutate the object
+ in memory? Where is save() called?"
+
+"What does this method return when the list is empty?"</pre>
+    </div>
+    <div class="card">
+      <h3>Mistakes to avoid</h3>
+      <ul class="tight">
+        <li>❌ "Fix all the bugs" or pasting the whole task in</li>
+        <li>❌ Spending too long on Q1 and leaving under 50 minutes for Q2</li>
+        <li>❌ Picking a language you don't know. Stick to Python.</li>
+        <li>❌ Editing tests to make them pass</li>
+        <li>❌ Big refactors. Small changes to existing code are almost always enough.</li>
+        <li>❌ Ignoring the AI when it correctly says "the bug isn't here"</li>
+        <li>❌ Learning the tool during the real test. Practise in the demo.</li>
+      </ul>
+      <div class="note ok">Partial credit is real. Candidates passing 2–5 of 6 tests still got interviews.</div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>🐍 Python web basics for Q2 (enough to read a Flask/Django repo)</h3>
+    <div class="grid g2">
+      <div>
+        <b>Flask: a route reads the request and returns JSON + a status code</b>
+<pre><span class="k">from</span> flask <span class="k">import</span> Flask, request, jsonify
+app = Flask(__name__)
+orders = {}
+
+@app.route(<span class="c">"/orders/&lt;int:oid&gt;"</span>, methods=[<span class="c">"GET"</span>])
+<span class="k">def</span> get_order(oid):
+    <span class="k">if</span> oid <span class="k">not in</span> orders:
+        <span class="k">return</span> jsonify(error=<span class="c">"not found"</span>), 404
+    <span class="k">return</span> jsonify(orders[oid]), 200
+
+@app.route(<span class="c">"/orders"</span>, methods=[<span class="c">"POST"</span>])
+<span class="k">def</span> create():
+    data = request.get_json()
+    <span class="k">if not</span> data <span class="k">or</span> data.get(<span class="c">"qty"</span>, 0) &lt;= 0:
+        <span class="k">return</span> jsonify(error=<span class="c">"bad qty"</span>), 400
+    ...
+    <span class="k">return</span> jsonify(order), 201</pre>
+      </div>
+      <div>
+        <b>Django: url → view → model (ORM)</b>
+<pre><span class="c"># urls.py</span>
+path(<span class="c">"orders/&lt;int:pk&gt;/"</span>, views.order_detail)
+<span class="c"># models.py</span>
+<span class="k">class</span> Order(models.Model):
+    qty = models.IntegerField()
+<span class="c"># views.py</span>
+order = Order.objects.get(pk=pk)          <span class="c"># raises DoesNotExist</span>
+Order.objects.filter(qty__gt=0).order_by(<span class="c">"-id"</span>)
+order.qty = 5
+order.save()        <span class="c"># ← forgetting save() is a classic bug</span></pre>
+        <b>pytest: how the tests look</b>
+<pre><span class="k">def</span> test_missing_order(client):
+    r = client.get(<span class="c">"/orders/999"</span>)
+    <span class="k">assert</span> r.status_code == 404
+<span class="c"># run: pytest -x -q   (-x = stop at first failure)</span>
+<span class="c"># run one: pytest tests/test_orders.py::test_missing_order</span></pre>
+      </div>
+    </div>
+    <div class="note">Status codes to know: <b>200</b> OK · <b>201</b> Created · <b>204</b> No Content · <b>400</b> Bad Request · <b>401</b> Unauthorized · <b>403</b> Forbidden · <b>404</b> Not Found · <b>409</b> Conflict · <b>500</b> Server Error</div>
+    <div class="note warn">If Python isn't offered for Q2 in your assessment, pick the language you can <b>read</b> best. Debugging needs reading more than writing, and the AI can explain any syntax you don't know.</div>
+  </div>
+
+  <div class="card">
+    <h3>Common bug types in these repos</h3>
+    <div class="grid g3">
+      <div><b>Logic</b><ul class="tight"><li>Off-by-one, <span class="kbd">&lt;</span> vs <span class="kbd">&lt;=</span></li><li>Wrong comparison or condition</li><li>Wrong sort order</li></ul></div>
+      <div><b>Data</b><ul class="tight"><li>Not saving to the DB / missing <span class="kbd">await</span></li><li>Wrong field name or mapping</li><li>Mutating a shared object</li></ul></div>
+      <div><b>API</b><ul class="tight"><li>Wrong HTTP status (200 vs 201 vs 404)</li><li>Missing input validation</li><li>Missing auth / ownership check</li></ul></div>
+      <div><b>Edge cases</b><ul class="tight"><li>Null / empty list</li><li>Duplicates</li><li>Pagination limits</li></ul></div>
+      <div><b>Async</b><ul class="tight"><li>Missing <span class="kbd">await</span> / unhandled promise</li><li>Race on counters</li></ul></div>
+      <div><b>Missing code</b><ul class="tight"><li>A TODO left unimplemented</li><li>A route not registered</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK SIM ================= -->
+<section id="worksim">
+  <h2><span class="num">6</span>Work Simulation (~45 min)</h2>
+  <div class="card">
+    <p>You play an SDE on a team. You'll read emails, chats and dashboards, then <b>rate or choose</b> how to respond. There is no coding. It tests judgment based on the Leadership Principles.</p>
+    <div class="grid g2">
+      <div>
+        <h3>Default instincts that score well</h3>
+        <ul class="tight">
+          <li><b>Customer impact first.</b> Fix or mitigate whatever hurts customers.</li>
+          <li><b>Use data.</b> Check the metrics and logs before deciding.</li>
+          <li><b>Own it.</b> Take responsibility and follow through, even outside your area.</li>
+          <li><b>Raise risks early</b> to your manager and stakeholders, with options.</li>
+          <li><b>Disagree, then commit.</b> Push back respectfully with data, then support the decision.</li>
+          <li><b>Bias for action</b> on reversible decisions. Be careful with irreversible ones.</li>
+          <li><b>Ask for help</b> when blocked instead of waiting silently.</li>
+          <li><b>Simple, maintainable</b> solutions over clever ones.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Usually the wrong choice</h3>
+        <ul class="tight">
+          <li>Shipping a known bug quietly to meet a deadline</li>
+          <li>Blaming another team or ignoring an issue that "isn't mine"</li>
+          <li>Escalating before doing any investigation</li>
+          <li>Waiting for perfect information on a small, reversible decision</li>
+          <li>Over-engineering or gold-plating</li>
+          <li>Hiding a mistake instead of reporting it</li>
+          <li>Doing nothing, or "waiting for someone else"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note">Typical scenarios: a production bug right before launch, a tight deadline vs. quality, a teammate disagreeing on a design, a customer complaint, choosing between technical options from a data table, prioritising a backlog.</div>
+  </div>
+</section>
+
+<!-- ================= LPs ================= -->
+<section id="lps">
+  <h2><span class="num">7</span>The 16 Leadership Principles (in short)</h2>
+  <div class="grid g3" id="lpGrid"></div>
+</section>
+
+<!-- ================= SURVEY ================= -->
+<section id="survey">
+  <h2><span class="num">8</span>Work Style Survey (~6 min)</h2>
+  <div class="card">
+    <ul class="tight">
+      <li>Statements like "I prefer to finish tasks before starting new ones" or "I like working on ambiguous problems". You choose agree or disagree, or pick the statement more like you.</li>
+      <li><b>Be consistent.</b> The same idea is asked in different ways, and contradictions are a common reason people score poorly.</li>
+      <li>Answer honestly, leaning toward: <b>ownership, customer focus, learning, high standards, comfort with ambiguity, data-driven, bias for action.</b></li>
+      <li>Avoid extremes that read as rigid, like "never" asking for help or "always" following process even when it hurts the customer.</li>
+      <li>Don't overthink it. Go with your first honest choice.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= TEST DAY ================= -->
+<section id="testday">
+  <h2><span class="num">9</span>Test-Day Checklist</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Before you click "Start My Assessment"</h3>
+      <div class="chk" data-id="t1">Latest Chrome or Edge, only one monitor connected</div>
+      <div class="chk" data-id="t2">Photo ID on the desk, webcam uncovered and working</div>
+      <div class="chk" data-id="t3">Stable internet, laptop charging, notifications off</div>
+      <div class="chk" data-id="t4">Quiet room, 2.5 hours free, family or roommates told</div>
+      <div class="chk" data-id="t5">Water, snack and restroom done (the coding timer can't pause)</div>
+      <div class="chk" data-id="t6">Other apps and tabs closed, no second device in view</div>
+      <div class="chk" data-id="t7">Q2 language: Python</div>
+    </div>
+    <div class="card">
+      <h3>During the test</h3>
+      <div class="chk" data-id="t8">Q1: read the constraints first. Submit brute force if stuck by minute 25.</div>
+      <div class="chk" data-id="t9">Move to Q2 by about <b>minute 40–45</b>, no matter what</div>
+      <div class="chk" data-id="t10">Q2: run tests first, fix one at a time, re-run after each fix</div>
+      <div class="chk" data-id="t11">Take a short break before the Work Simulation if needed</div>
+      <div class="chk" data-id="t12">Work Sim: read every option. Customer + data + ownership.</div>
+      <div class="chk" data-id="t13">Survey: consistent and honest</div>
+      <div class="chk" data-id="t14">Saw the final <b>confirmation page</b></div>
+    </div>
+  </div>
+  <div class="note warn">If you hit technical issues: don't keep refreshing. Log out, log back in with the same link, and contact your recruiter or Amazon candidate support if it isn't resolved.</div>
+</section>
+
+<!-- ================= RESOURCES ================= -->
+<section id="resources">
+  <h2><span class="num">10</span>All Resources in One Place</h2>
+  <div class="grid g3">
+    <div class="card res">
+      <h3>🟠 Official Amazon</h3>
+      <ul>
+        <li><b>Demo Test</b><small>Use the "Click here for the Demo Test" link in your invitation email. Do it on Day 1.</small></li>
+        <li><a href="https://www.amazon.jobs/content/en/our-workplace/leadership-principles" target="_blank" rel="noopener">Leadership Principles</a><small>The full official text of all 16. Read it before the Work Simulation.</small></li>
+        <li><a href="https://amazon.jobs/landing_pages/software-development-topics" target="_blank" rel="noopener">Software development topics</a><small>Linked from your invite email</small></li>
+        <li><a href="https://candidatesupport.hackerrank.com/articles/2201684846-execution-environment" target="_blank" rel="noopener">HackerRank execution environment</a><small>Compiler and language versions used in the test</small></li>
+      </ul>
+    </div>
+    <div class="card res">
+      <h3>🧩 DSA practice lists</h3>
+      <ul>
+        <li><a href="https://neetcode.io/roadmap" target="_blank" rel="noopener">NeetCode Roadmap</a><small>Visual pattern tree with a video for every problem. Best for this week.</small></li>
+        <li><a href="https://neetcode.io/practice" target="_blank" rel="noopener">NeetCode 150</a><small>Curated list grouped by pattern</small></li>
+        <li><a href="https://www.techinterviewhandbook.org/grind75" target="_blank" rel="noopener">Grind 75</a><small>Builds a schedule for your available hours</small></li>
+        <li><a href="https://leetcode.com/company/amazon/" target="_blank" rel="noopener">LeetCode: Amazon tag</a><small>Amazon-asked problems (frequency needs Premium)</small></li>
+        <li><a href="https://takeuforward.org/strivers-a2z-dsa-course/strivers-a2z-dsa-course-sheet-2" target="_blank" rel="noopener">Striver A2Z DSA sheet</a><small>Very detailed, good for later revision</small></li>
+      </ul>
+    </div>
+    <div class="card res">
+      <h3>🎥 Learn concepts (videos)</h3>
+      <ul>
+        <li><a href="https://www.youtube.com/@NeetCode" target="_blank" rel="noopener">NeetCode (YouTube)</a><small>Short, clear pattern explanations in Python</small></li>
+        <li><a href="https://www.youtube.com/@takeUforward" target="_blank" rel="noopener">take U forward (Striver)</a><small>Deep playlists: graphs, DP, trees</small></li>
+        <li><a href="https://www.youtube.com/@abdul_bari" target="_blank" rel="noopener">Abdul Bari</a><small>Algorithm theory, Dijkstra, DP fundamentals</small></li>
+        <li><a href="https://www.youtube.com/@CodeHelp" target="_blank" rel="noopener">CodeHelp (Love Babbar)</a><small>Hindi + English DSA explanations</small></li>
+      </ul>
+    </div>
+    <div class="card res">
+      <h3>👀 Visualize &amp; reference</h3>
+      <ul>
+        <li><a href="https://visualgo.net/en" target="_blank" rel="noopener">VisuAlgo</a><small>Animated sorting, BFS/DFS, heaps, DSU, Dijkstra</small></li>
+        <li><a href="https://www.bigocheatsheet.com/" target="_blank" rel="noopener">Big-O Cheat Sheet</a><small>Complexity tables at a glance</small></li>
+        <li><a href="https://cp-algorithms.com/" target="_blank" rel="noopener">CP-Algorithms</a><small>Exact algorithm write-ups (DSU, Dijkstra, Trie)</small></li>
+        <li><a href="https://pythontutor.com/" target="_blank" rel="noopener">Python Tutor</a><small>Step through your code line by line</small></li>
+        <li><a href="https://docs.python.org/3/library/collections.html" target="_blank" rel="noopener">Python collections</a> · <a href="https://docs.python.org/3/library/heapq.html" target="_blank" rel="noopener">heapq</a> · <a href="https://docs.python.org/3/library/bisect.html" target="_blank" rel="noopener">bisect</a><small>Know these modules well</small></li>
+      </ul>
+    </div>
+    <div class="card res">
+      <h3>🛠 Q2 repo practice (debugging)</h3>
+      <ul>
+        <li><a href="https://flask.palletsprojects.com/en/stable/tutorial/" target="_blank" rel="noopener">Flask tutorial (Flaskr)</a><small>A small app <b>with tests</b>. Perfect for break-and-fix practice.</small></li>
+        <li><a href="https://docs.djangoproject.com/en/stable/intro/tutorial01/" target="_blank" rel="noopener">Django tutorial</a><small>Parts 1–5 cover urls, views, models and testing</small></li>
+        <li><a href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank" rel="noopener">pytest: getting started</a><small>Reading and running tests</small></li>
+        <li><a href="https://github.com/gothinkster/realworld" target="_blank" rel="noopener">RealWorld example apps</a><small>Pick a Django or Flask implementation, clone it, break it, fix it</small></li>
+      </ul>
+    </div>
+    <div class="card res">
+      <h3>📖 OA experience &amp; guides</h3>
+      <ul>
+        <li><a href="https://bugnik.com/guides/amazon-oa-code-repository-question" target="_blank" rel="noopener">Bugnik: OA code repo question</a><small>Q2 format and workflow</small></li>
+        <li><a href="https://prachub.com/resources/amazon-ai-assisted-coding-oa-guide-2026-repository-bugs-ai-prompts-and-hidden-tests" target="_blank" rel="noopener">PracHub: AI-assisted OA guide</a><small>Prompts and hidden tests</small></li>
+        <li><a href="https://aicodinginterview.com/interviews/amazon/" target="_blank" rel="noopener">AI Coding Interview: candidate reports</a><small>Real 2026 experiences</small></li>
+        <li><a href="https://nyrion.ai/companies/amazon" target="_blank" rel="noopener">Nyrion: Amazon AI-assisted OA</a><small>What the assistant does and doesn't do</small></li>
+        <li><a href="https://www.techinterviewhandbook.org/behavioral-interview/" target="_blank" rel="noopener">Tech Interview Handbook: behavioral</a><small>STAR method, useful for later rounds</small></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note warn">Avoid any site selling "live OA help" or "proxy test-taking". It's cheating, it's detected by proctoring, and it can get you banned from Amazon hiring.</div>
+</section>
+
+<!-- ================= AI LEARN ================= -->
+<section id="ai-learn">
+  <h2><span class="num">11</span>Learn Anything with AI: Ready Prompts</h2>
+  <div class="note warn"><b>For preparation only.</b> Use these with ChatGPT, Claude or Gemini <b>before</b> the test. During the assessment, outside AI is not allowed. Only the built-in Q2 assistant is.</div>
+
+  <div class="card">
+    <h3>⚡ Prompt builder: type any term, pick a style, copy</h3>
+    <div class="builder">
+      <div><label for="term">Term / topic / problem</label><input id="term" type="text" placeholder="e.g. monotonic stack, Dijkstra, LeetCode 994, Ownership…" value="sliding window"></div>
+      <div><label for="mode">What do you want?</label>
+        <select id="mode"></select></div>
+      <div><button class="btn" id="copyBuilt">📋 Copy prompt</button></div>
+    </div>
+    <pre id="promptOut"></pre>
+  </div>
+
+  <h3>📚 Prompt library (click Copy, paste into any AI chat, replace the [brackets])</h3>
+  <div class="prompt-cards" id="promptLib"></div>
+</section>
+
+</main>
+<footer>Personal study notes for the Amazon SDE OA · progress saved locally in your browser · <a href="#" id="reset">reset progress</a></footer>
+
+<script>
+/* ---------------- Patterns data ---------------- */
+const P = [
+{t:"Hashing / Frequency Count",tc:"O(n)",sig:["find pair/duplicate","count occurrences","anagram","seen before?","O(1) lookup"],
+idea:"Trade memory for speed. Store what you've seen (value → index/count) so each lookup is O(1). Usually turns O(n²) into O(n).",
+code:`seen = {}
+for i, x in enumerate(nums):
+    if target - x in seen:          # complement seen before?
+        return [seen[target - x], i]
+    seen[x] = i
+
+groups = defaultdict(list)          # group anagrams
+for w in words: groups[tuple(sorted(w))].append(w)`,
+pr:[["1","Two Sum","e"],["49","Group Anagrams","m"],["347","Top K Frequent Elements","m"],["128","Longest Consecutive Sequence","m"],["692","Top K Frequent Words","m",1]]},
+
+{t:"Two Pointers",tc:"O(n) / O(n log n) with sort",sig:["sorted array","pair/triplet sum","palindrome","in-place remove","compare from both ends"],
+idea:"Two indices move toward each other, or the same way at different speeds. On sorted input, move the pointer that gets you closer to the target.",
+code:`nums.sort()
+l, r = 0, len(nums) - 1
+while l < r:
+    s = nums[l] + nums[r]
+    if s == target: return [l, r]
+    if s < target: l += 1
+    else: r -= 1`,
+pr:[["15","3Sum","m"],["11","Container With Most Water","m"],["42","Trapping Rain Water","h",1],["125","Valid Palindrome","e"]]},
+
+{t:"Sliding Window",tc:"O(n)",sig:["contiguous subarray/substring","longest/shortest with condition","at most k","window of size k"],
+idea:"Grow the window with the right pointer. Shrink from the left while it's invalid. Track the best answer. Fixed-size windows add one element and drop one.",
+code:`count = defaultdict(int); l = best = 0
+for r, c in enumerate(s):
+    count[c] += 1
+    while window_invalid(count):    # e.g. count[c] > 1
+        count[s[l]] -= 1; l += 1
+    best = max(best, r - l + 1)`,
+pr:[["3","Longest Substring Without Repeating Characters","m",1],["424","Longest Repeating Character Replacement","m"],["567","Permutation in String","m"],["76","Minimum Window Substring","h"]]},
+
+{t:"Prefix Sum",tc:"O(n)",sig:["range sum queries","subarray sum equals k","count subarrays","running total"],
+idea:"pre[i] = sum of the first i elements, so sum(l..r) = pre[r+1] - pre[l]. Combine with a hashmap to count subarrays that hit a target sum.",
+code:`count, pre, seen = 0, 0, {0: 1}
+for x in nums:
+    pre += x
+    count += seen.get(pre - k, 0)   # subarrays ending here with sum k
+    seen[pre] = seen.get(pre, 0) + 1`,
+pr:[["560","Subarray Sum Equals K","m",1],["238","Product of Array Except Self","m"],["303","Range Sum Query - Immutable","e"],["974","Subarray Sums Divisible by K","m"]]},
+
+{t:"Binary Search (+ on the Answer)",tc:"O(log n) · O(n log M)",sig:["sorted / rotated array","minimum X such that…","maximum capacity/speed","monotonic yes/no"],
+idea:"Classic: halve a sorted range. On the answer: if feasible(x) is monotonic (false…false,true…true), binary search the smallest x that works. Very common in Amazon OAs.",
+code:`def feasible(x): ...                  # can we do it with x?
+lo, hi = MIN_ANS, MAX_ANS
+while lo < hi:
+    mid = (lo + hi) // 2
+    if feasible(mid): hi = mid        # mid works → try smaller
+    else: lo = mid + 1
+return lo`,
+pr:[["704","Binary Search","e"],["33","Search in Rotated Sorted Array","m"],["875","Koko Eating Bananas","m",1],["1011","Capacity To Ship Packages Within D Days","m",1],["153","Find Minimum in Rotated Sorted Array","m"]]},
+
+{t:"Stack / Monotonic Stack",tc:"O(n)",sig:["matching brackets","next greater/smaller","span / until taller","undo / nested","histogram"],
+idea:"A plain stack handles nesting. A monotonic stack keeps indices in increasing or decreasing order. When the current element breaks the order, pop, and the popped element has found its 'next greater/smaller'.",
+code:`res = [0] * n; st = []                # indices, decreasing temps
+for i, x in enumerate(temps):
+    while st and temps[st[-1]] < x:
+        j = st.pop(); res[j] = i - j    # next warmer day for j
+    st.append(i)`,
+pr:[["20","Valid Parentheses","e"],["739","Daily Temperatures","m"],["84","Largest Rectangle in Histogram","h"],["2104","Sum of Subarray Ranges","m",1],["155","Min Stack","m"]]},
+
+{t:"Heap / Top-K / K-way Merge",tc:"O(n log k)",sig:["k largest/smallest","k closest","merge k sorted","median of a stream","schedule by priority"],
+idea:"Keep a size-k heap. For the k largest, use a MIN-heap of size k and pop when the size exceeds k. Two heaps (max-heap + min-heap) give a running median.",
+code:`h = []
+for x in nums:
+    heapq.heappush(h, x)
+    if len(h) > k: heapq.heappop(h)   # drop the smallest
+return h[0]                           # k-th largest
+
+# k-way merge: push (val, list_idx, elem_idx), pop smallest, push next`,
+pr:[["215","Kth Largest Element in an Array","m"],["973","K Closest Points to Origin","m",1],["23","Merge k Sorted Lists","h"],["295","Find Median from Data Stream","h"],["1167","Minimum Cost to Connect Sticks","m",1]]},
+
+{t:"Intervals",tc:"O(n log n)",sig:["meetings / bookings","overlap","merge ranges","min rooms needed"],
+idea:"Sort by start. Merge when the next start ≤ the current end. For 'min rooms', use a min-heap of end times, or sweep +1/-1 events.",
+code:`intervals.sort()
+out = [intervals[0]]
+for s, e in intervals[1:]:
+    if s <= out[-1][1]: out[-1][1] = max(out[-1][1], e)
+    else: out.append([s, e])`,
+pr:[["56","Merge Intervals","m",1],["57","Insert Interval","m"],["435","Non-overlapping Intervals","m"],["253","Meeting Rooms II","m"]]},
+
+{t:"Greedy + Sorting",tc:"O(n log n)",sig:["minimum number of…","maximize with a local choice","schedule tasks","assign / pair items"],
+idea:"Make the locally best choice, often after sorting. Convince yourself with an exchange argument: swapping to a non-greedy choice never helps.",
+code:`# Jump Game: track the furthest reachable index
+reach = 0
+for i, x in enumerate(nums):
+    if i > reach: return False
+    reach = max(reach, i + x)
+return True`,
+pr:[["55","Jump Game","m"],["134","Gas Station","m"],["621","Task Scheduler","m"],["767","Reorganize String","m",1]]},
+
+{t:"Linked List",tc:"O(n)",sig:["reverse","cycle","middle node","merge lists","k-th from end"],
+idea:"Use a dummy head to simplify edge cases. Fast/slow pointers find the middle or detect a cycle. Reverse with prev/curr/next.",
+code:`prev, cur = None, head               # reverse
+while cur:
+    cur.next, prev, cur = prev, cur, cur.next
+return prev
+
+slow = fast = head                   # middle / cycle
+while fast and fast.next:
+    slow, fast = slow.next, fast.next.next`,
+pr:[["206","Reverse Linked List","e"],["21","Merge Two Sorted Lists","e"],["141","Linked List Cycle","e"],["138","Copy List with Random Pointer","m",1],["146","LRU Cache","m",1]]},
+
+{t:"Trees: DFS / BFS / BST",tc:"O(n)",sig:["depth / path","level by level","ancestor","validate BST","serialize"],
+idea:"DFS recursion: solve for the children, combine at the node. BFS with a queue for level order. BST: in-order traversal is sorted, so pass (lo, hi) bounds down.",
+code:`def dfs(node):
+    if not node: return 0
+    return 1 + max(dfs(node.left), dfs(node.right))
+
+q = deque([root])                      # level order
+while q:
+    level = [q.popleft() for _ in range(len(q))]
+    for nd in level:
+        if nd.left: q.append(nd.left)
+        if nd.right: q.append(nd.right)`,
+pr:[["104","Maximum Depth of Binary Tree","e"],["102","Binary Tree Level Order Traversal","m"],["236","Lowest Common Ancestor of a Binary Tree","m",1],["98","Validate Binary Search Tree","m"],["199","Binary Tree Right Side View","m"],["297","Serialize and Deserialize Binary Tree","h"]]},
+
+{t:"Graph BFS / DFS (incl. Grids)",tc:"O(V+E) / O(R·C)",sig:["islands / regions","shortest steps (unweighted)","spread / infection","connected components"],
+idea:"Build an adjacency list, or treat a grid as a graph with 4 directions. BFS gives the shortest path in unweighted graphs. Multi-source BFS handles 'rotting'/spread problems. Mark nodes visited when you push them.",
+code:`dirs = [(1,0),(-1,0),(0,1),(0,-1)]
+q = deque(starts); seen = set(starts); steps = 0
+while q:
+    for _ in range(len(q)):
+        r, c = q.popleft()
+        for dr, dc in dirs:
+            nr, nc = r+dr, c+dc
+            if 0<=nr<R and 0<=nc<C and (nr,nc) not in seen and grid[nr][nc]==1:
+                seen.add((nr,nc)); q.append((nr,nc))
+    steps += 1`,
+pr:[["200","Number of Islands","m",1],["994","Rotting Oranges","m",1],["133","Clone Graph","m"],["127","Word Ladder","h",1],["417","Pacific Atlantic Water Flow","m"]]},
+
+{t:"Topological Sort",tc:"O(V+E)",sig:["prerequisites","dependencies / build order","detect cycle in a directed graph","ordering"],
+idea:"Kahn's algorithm: start from nodes with in-degree 0 and remove their edges. If you can't process all nodes, there's a cycle.",
+code:`indeg = [0]*n; g = defaultdict(list)
+for a, b in prereqs: g[b].append(a); indeg[a] += 1
+q = deque(i for i in range(n) if indeg[i] == 0); order = []
+while q:
+    u = q.popleft(); order.append(u)
+    for v in g[u]:
+        indeg[v] -= 1
+        if indeg[v] == 0: q.append(v)
+return order if len(order) == n else []   # [] → cycle`,
+pr:[["207","Course Schedule","m",1],["210","Course Schedule II","m"],["269","Alien Dictionary","h"]]},
+
+{t:"Union-Find (DSU)",tc:"≈ O(α(n)) per op",sig:["connected groups","merge accounts","redundant edge","dynamic connectivity"],
+idea:"Each set has a root. find() with path compression, union() by size/rank. Count components as you merge.",
+code:`parent = list(range(n))
+def find(x):
+    while parent[x] != x:
+        parent[x] = parent[parent[x]]; x = parent[x]
+    return x
+def union(a, b):
+    ra, rb = find(a), find(b)
+    if ra == rb: return False      # already connected → cycle edge
+    parent[ra] = rb; return True`,
+pr:[["547","Number of Provinces","m"],["684","Redundant Connection","m"],["721","Accounts Merge","m",1]]},
+
+{t:"Shortest Path: Dijkstra",tc:"O((V+E) log V)",sig:["weighted shortest path","minimum cost/time route","non-negative weights"],
+idea:"Min-heap of (dist, node). Pop the closest node and relax its edges. Skip stale heap entries. For an unweighted graph, use BFS instead.",
+code:`dist = {src: 0}; h = [(0, src)]
+while h:
+    d, u = heapq.heappop(h)
+    if d > dist.get(u, inf): continue
+    for v, w in g[u]:
+        if d + w < dist.get(v, inf):
+            dist[v] = d + w; heapq.heappush(h, (d + w, v))`,
+pr:[["743","Network Delay Time","m"],["1631","Path With Minimum Effort","m"],["787","Cheapest Flights Within K Stops","m"]]},
+
+{t:"Backtracking",tc:"O(2ⁿ) / O(n!)",sig:["all combinations / subsets / permutations","generate every valid…","word search in grid","small n (≤ 20)"],
+idea:"Choose → explore → un-choose. Prune early. Sort the input to skip duplicates.",
+code:`res = []
+def bt(start, path):
+    res.append(path[:])                 # record (subsets)
+    for i in range(start, len(nums)):
+        path.append(nums[i])
+        bt(i + 1, path)
+        path.pop()                      # undo
+bt(0, [])`,
+pr:[["78","Subsets","m"],["46","Permutations","m"],["39","Combination Sum","m"],["79","Word Search","m",1]]},
+
+{t:"Trie (Prefix Tree)",tc:"O(L) per word",sig:["prefix search","autocomplete / suggestions","word dictionary","many string lookups"],
+idea:"Nested dict nodes, one character per level, with an end-of-word flag. Great for 'search suggestions as the user types'.",
+code:`trie = {}
+def insert(w):
+    node = trie
+    for ch in w: node = node.setdefault(ch, {})
+    node['$'] = True
+def starts_with(p):
+    node = trie
+    for ch in p:
+        if ch not in node: return False
+        node = node[ch]
+    return True`,
+pr:[["208","Implement Trie (Prefix Tree)","m"],["1268","Search Suggestions System","m",1],["212","Word Search II","h"]]},
+
+{t:"Dynamic Programming: 1D",tc:"O(n) – O(n²)",sig:["number of ways","min/max cost","can we reach / make…","choices at each step"],
+idea:"Define dp[i] in words first. Write the recurrence from smaller states, set the base cases, then the order. Start top-down with @lru_cache if that's easier, then convert.",
+code:`# Coin Change: min coins to make amount
+dp = [0] + [inf] * amount
+for a in range(1, amount + 1):
+    for c in coins:
+        if c <= a: dp[a] = min(dp[a], dp[a - c] + 1)
+return dp[amount] if dp[amount] != inf else -1`,
+pr:[["70","Climbing Stairs","e"],["198","House Robber","m"],["322","Coin Change","m",1],["139","Word Break","m",1],["300","Longest Increasing Subsequence","m"]]},
+
+{t:"Dynamic Programming: 2D / Strings",tc:"O(n·m)",sig:["two strings compare","grid paths","edit / match","palindromic substring"],
+idea:"dp[i][j] = answer for prefixes s[:i] and t[:j], or for grid cell (i, j). Fill row by row. You can often reduce memory to one row.",
+code:`# Longest Common Subsequence
+dp = [[0]*(m+1) for _ in range(n+1)]
+for i in range(1, n+1):
+    for j in range(1, m+1):
+        if a[i-1] == b[j-1]: dp[i][j] = dp[i-1][j-1] + 1
+        else: dp[i][j] = max(dp[i-1][j], dp[i][j-1])`,
+pr:[["62","Unique Paths","m"],["1143","Longest Common Subsequence","m"],["72","Edit Distance","m"],["5","Longest Palindromic Substring","m",1]]},
+
+{t:"Contribution Technique (Amazon OA favourite)",tc:"O(n)",sig:["sum over ALL subarrays of min/max","total strength / imbalance","each element's contribution"],
+idea:"Instead of listing subarrays, ask: 'in how many subarrays is arr[i] the minimum?' Find the previous smaller (left) and next smaller (right) with a monotonic stack. Count = (i - left) * (right - i).",
+code:`# sum of min over all subarrays
+left, right, st = [-1]*n, [n]*n, []
+for i in range(n):
+    while st and arr[st[-1]] > arr[i]: right[st.pop()] = i
+    left[i] = st[-1] if st else -1
+    st.append(i)
+total = sum(arr[i] * (i - left[i]) * (right[i] - i) for i in range(n))`,
+pr:[["907","Sum of Subarray Minimums","m",1],["2104","Sum of Subarray Ranges","m",1],["2281","Sum of Total Strength of Wizards","h",1]]},
+
+{t:"Design / Simulation",tc:"varies",sig:["implement a class","LRU / cache","rate limiter / logger","step-by-step simulation"],
+idea:"Choose structures for O(1) operations: hashmap + doubly linked list (LRU), deque (sliding logs), heap (scheduling). Simulate carefully and test edge cases.",
+code:`from collections import OrderedDict
+class LRUCache:
+    def __init__(self, cap): self.cap, self.d = cap, OrderedDict()
+    def get(self, k):
+        if k not in self.d: return -1
+        self.d.move_to_end(k); return self.d[k]
+    def put(self, k, v):
+        self.d[k] = v; self.d.move_to_end(k)
+        if len(self.d) > self.cap: self.d.popitem(last=False)`,
+pr:[["146","LRU Cache","m",1],["359","Logger Rate Limiter","e"],["380","Insert Delete GetRandom O(1)","m"]]}
+];
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const hl = s => esc(s).replace(/(#.*)$/gm,'<span class="c">$1</span>');
+const diff = {e:['b-easy','Easy'],m:['b-med','Medium'],h:['b-hard','Hard']};
+const slug = n => n.toLowerCase().replace(/[()]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+document.getElementById('patList').innerHTML = P.map((p,i)=>`
+<details class="pat" data-text="${esc((p.t+' '+p.sig.join(' ')+' '+p.idea+' '+p.pr.map(x=>x[1]).join(' ')).toLowerCase())}">
+  <summary>${i+1}. ${p.t}<span class="meta">${p.tc} · ${p.pr.length} problems</span></summary>
+  <div class="pat-body">
+    <b>Use it when you see:</b>
+    <div class="signals">${p.sig.map(s=>`<span>${s}</span>`).join('')}</div>
+    <p style="margin:6px 0">${p.idea}</p>
+    <pre>${hl(p.code)}</pre>
+    <b>Practice:</b>
+    <div class="probs">${p.pr.map(x=>`<div class="chk" data-id="p-${x[0]}-${i}">
+      <span class="badge ${diff[x[2]][0]}">${diff[x[2]][1]}</span>${x[3]?'<span class="badge b-amz">Amazon ★</span>':''}
+      <a href="https://leetcode.com/problems/${slug(x[1])}/" target="_blank" rel="noopener">${x[0]}. ${x[1]}</a></div>`).join('')}</div>
+  </div>
+</details>`).join('');
+
+/* ---------------- Leadership Principles ---------------- */
+const LP = [
+["Customer Obsession","Start with the customer and work backwards. Earn and keep their trust."],
+["Ownership","Think long term. Act for the whole company, never say \"that's not my job\"."],
+["Invent and Simplify","Innovate, simplify, look for new ideas everywhere."],
+["Are Right, A Lot","Good judgment and instincts. Seek diverse views and try to disprove your own beliefs."],
+["Learn and Be Curious","Never stop learning. Explore new possibilities."],
+["Hire and Develop the Best","Raise the bar with every hire and coach others."],
+["Insist on the Highest Standards","Keep raising the bar. Don't send defects downstream, and fix problems so they stay fixed."],
+["Think Big","Create a bold direction and think differently."],
+["Bias for Action","Speed matters. Many decisions are reversible, so take calculated risks."],
+["Frugality","Do more with less. Constraints breed resourcefulness."],
+["Earn Trust","Listen, speak candidly, admit mistakes, and benchmark against the best."],
+["Dive Deep","Stay close to the details, audit often, be skeptical when metrics and anecdotes differ."],
+["Have Backbone; Disagree and Commit","Challenge decisions respectfully, then commit fully once decided."],
+["Deliver Results","Focus on the key inputs. Deliver with quality and on time, and rise to setbacks."],
+["Strive to be Earth's Best Employer","Create a safe, productive, empathetic work environment."],
+["Success and Scale Bring Broad Responsibility","Be humble and thoughtful about the secondary effects of your actions."]
+];
+document.getElementById('lpGrid').innerHTML = LP.map((l,i)=>`
+<div class="card lp"><b>${i+1}. ${l[0]}</b><p>${l[1]}</p></div>`).join('');
+
+/* ---------------- Checkboxes + progress ---------------- */
+const KEY='amz-oa-prep-v1';
+const state = JSON.parse(localStorage.getItem(KEY)||'{}');
+document.querySelectorAll('.chk').forEach(el=>{
+  const id = el.dataset.id;
+  const html = el.innerHTML;
+  el.className='check';
+  el.innerHTML = `<input type="checkbox" ${state[id]?'checked':''}><span>${html}</span>`;
+  if(state[id]) el.classList.add('done');
+  el.addEventListener('click',e=>{
+    if(e.target.tagName==='A') return;
+    const cb = el.querySelector('input');
+    if(e.target!==cb) cb.checked=!cb.checked;
+    state[id]=cb.checked; el.classList.toggle('done',cb.checked);
+    localStorage.setItem(KEY,JSON.stringify(state)); upd();
+  });
+});
+function upd(){
+  const all=document.querySelectorAll('.check input'), d=[...all].filter(c=>c.checked).length;
+  const p=Math.round(d/all.length*100);
+  document.getElementById('pct').textContent=`${p}% (${d}/${all.length})`;
+  document.getElementById('bar').style.width=p+'%';
+}
+upd();
+document.getElementById('reset').onclick=e=>{e.preventDefault();if(confirm('Reset all progress?')){localStorage.removeItem(KEY);location.reload();}};
+
+/* ---------------- Search / expand ---------------- */
+document.getElementById('search').addEventListener('input',e=>{
+  const q=e.target.value.toLowerCase().trim();
+  document.querySelectorAll('details.pat').forEach(d=>{
+    const hit=!q||d.dataset.text.includes(q);
+    d.style.display=hit?'':'none'; if(q&&hit) d.open=true;
+  });
+});
+document.getElementById('openAll').onclick=()=>document.querySelectorAll('details.pat').forEach(d=>d.open=true);
+document.getElementById('closeAll').onclick=()=>document.querySelectorAll('details.pat').forEach(d=>d.open=false);
+
+/* ---------------- Countdown to deadline ---------------- */
+const deadline=new Date('2026-12-15T23:59:00');
+function tick(){
+  const ms=deadline-new Date();
+  if(ms<=0){document.getElementById('cd').textContent='Deadline passed';return;}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  document.getElementById('cd').textContent=`${d}d ${h}h ${m}m`;
+}
+tick(); setInterval(tick,30000);
+
+/* ---------------- Highlight today's roadmap card ---------------- */
+(function(){
+  const days=['2026-12-09','2026-12-10','2026-12-11','2026-12-12','2026-12-13','2026-12-14'];
+  const n=new Date(), t=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
+  const i=days.indexOf(t);
+  if(i>=0) document.querySelectorAll('.day')[i].classList.add('today');
+})();
+
+/* ---------------- Active nav + back to top ---------------- */
+const links=[...document.querySelectorAll('nav.sub a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{
+  let cur=0; secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<140) cur=i; });
+  links.forEach((a,i)=>a.classList.toggle('active',i===cur));
+  toTop.style.display=window.scrollY>600?'block':'none';
+},{passive:true});
+toTop.onclick=()=>window.scrollTo({top:0});
+
+/* ---------------- Copy helper ---------------- */
+function copyText(text,btn){
+  const done=()=>{const o=btn.textContent;btn.textContent='✓ Copied';btn.classList.add('copied');setTimeout(()=>{btn.textContent=o;btn.classList.remove('copied')},1400)};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done);}
+  else{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}
+}
+
+/* ---------------- AI prompt builder ---------------- */
+const MODES = {
+"Explain like I'm a beginner": t=>`Explain "${t}" to me like I'm a beginner preparing for the Amazon SDE online assessment.
+1. A one-line definition in plain English
+2. A real-life analogy
+3. A tiny example worked by hand, step by step
+4. When to use it (signals in a problem statement)
+5. Time and space complexity, with why
+6. The 3 most common mistakes
+Keep it short and use simple words.`,
+"Full pattern deep-dive with template": t=>`Teach me the DSA pattern "${t}" for coding interviews.
+- Core idea in 2–3 lines
+- How to recognize it in a problem (keywords/signals)
+- A reusable Python template with comments
+- A dry run on a small example (show variable values in each step)
+- Variations of this pattern
+- 5 LeetCode problems from easy to hard, with one-line hints (no full solutions)`,
+"Dry-run / visualize step by step": t=>`Dry-run "${t}" on a small example input.
+Show a table with every iteration: index, pointers/variables, data structure contents, and the decision made.
+Then explain in 3 lines why the algorithm is correct.`,
+"Quiz me (test my understanding)": t=>`Quiz me on "${t}" for the Amazon SDE OA.
+Ask me 5 questions one at a time (concept, complexity, recognizing it, an edge case, a small coding question).
+Wait for my answer after each one, grade it, correct me briefly, then ask the next. At the end, give a score and what to revise.`,
+"Give me a hint, not the answer": t=>`I'm solving "${t}". Don't give me the solution.
+Give me hints in 3 levels:
+Hint 1: a small nudge (which pattern to think about)
+Hint 2: the key insight
+Hint 3: the algorithm steps in plain English (no code)
+Show only Hint 1 first and wait for me to ask for the next one.`,
+"Compare with similar concepts": t=>`Compare "${t}" with the concepts it's most often confused with.
+Give a comparison table (when to use, complexity, data structure, example problem), then 3 short "which one would you use?" scenario questions with answers.`,
+"Amazon OA-style problem to practise": t=>`Create one Amazon online-assessment style coding problem using "${t}".
+Wrap it in a business story (warehouse, delivery, servers, Prime, AWS), like real Amazon OAs.
+Include: constraints, 2 examples with explanations, and 3 tricky edge cases.
+Do NOT show the solution until I say "show solution".`,
+"Explain in Hindi + English (Hinglish)": t=>`Explain "${t}" in simple Hinglish (Hindi + English mix) for a beginner preparing for the Amazon SDE OA.
+Include a real-life desi analogy, a small example, when to use it, and its complexity.`,
+"Leadership Principle: example + scenario": t=>`Explain Amazon's Leadership Principle "${t}".
+1. What it means in practice for a software engineer
+2. Good vs. bad behaviour examples
+3. Two Work Simulation-style scenarios with 4 options each. Let me pick, then tell me which option best matches the LP and why.`,
+"Make a 1-page revision note": t=>`Make a 1-page revision cheat sheet for "${t}": key idea, template code (Python), complexity, recognition signals, pitfalls and 3 must-do problems. Use bullets and keep it tight.`
+};
+const modeSel=document.getElementById('mode'), termIn=document.getElementById('term'), out=document.getElementById('promptOut');
+modeSel.innerHTML=Object.keys(MODES).map(k=>`<option>${k}</option>`).join('');
+function build(){ out.textContent=MODES[modeSel.value]((termIn.value.trim()||'[TERM]')); }
+termIn.addEventListener('input',build); modeSel.addEventListener('change',build); build();
+document.getElementById('copyBuilt').onclick=e=>copyText(out.textContent,e.currentTarget);
+
+/* ---------------- Prompt library ---------------- */
+const LIB = [
+["🧠 Learn any term","Use for any word you don't understand",`Explain [TERM] in very simple words, with a real-life analogy, a tiny example and why it matters for coding interviews. Then ask me one question to check that I understood.`],
+["🔍 Understand a LeetCode problem","Before you solve it",`Explain LeetCode problem [NUMBER / NAME] in simple words. What exactly is the input and output? Work through the examples by hand. Which pattern does it use, and why? Do NOT give the code.`],
+["🧾 Review my code","After you solve it",`Review my solution for [PROBLEM]:
+[PASTE CODE]
+1) Is it correct? Find any bug or edge case that breaks it.
+2) Time and space complexity.
+3) A cleaner or faster approach, as hints first.
+4) How would an Amazon interviewer rate it?`],
+["❌ Why does my code fail?","When you get Wrong Answer / TLE",`My code for [PROBLEM] fails on this input: [INPUT]. Expected [X], got [Y].
+[PASTE CODE]
+Don't rewrite it. Point to the exact line or logic that's wrong and explain why.`],
+["📅 Plan my day","Start of each study day",`I have [HOURS] hours today to prepare for the Amazon SDE OA. Today's topics: [PATTERNS]. Make a time-boxed plan with specific LeetCode problems (easy → medium), breaks, and a 10-minute revision at the end.`],
+["⏱ Mock OA (Q1)","Timed practice",`Act as an Amazon OA proctor. Give me ONE medium-level Amazon-style coding problem with a business story, constraints and examples. I have 40 minutes. Don't help until I submit my code, then grade it on correctness, complexity, edge cases and code quality.`],
+["🛠 Practise Q2 (debug repo)","Simulates the AI-repo question",`Create a small Python [Flask | Django] project (3–5 files) for an "orders" API with 4 hidden bugs (off-by-one, wrong status code, missing validation, not saving to the DB) plus unit tests. Show me the code and the failing test output. Act like a limited assistant: only answer "where/why" questions, never give the fix directly.`],
+["💼 Work Simulation practice","Leadership Principles",`Give me 5 Amazon Work Simulation-style scenarios for an SDE (production bug before launch, deadline vs. quality, teammate disagreement, customer complaint, choosing between technical options). Give each 4 options. Let me rank them, then explain the best ranking using Amazon's Leadership Principles.`],
+["🔁 Spaced revision","End of day",`Here's what I studied today: [LIST]. Make 10 quick flashcard-style questions (front/back) mixing all topics, and tell me which 2 topics to revise again tomorrow.`],
+["🆚 Which pattern?","Pattern recognition drill",`Give me 10 short problem statements (2 lines each) one at a time. For each, I'll tell you the DSA pattern. Then you tell me if I'm right and what signal I should have noticed.`],
+["🧮 Complexity check","Big-O practice",`Give me 8 short code snippets (Python) one at a time and ask for the time and space complexity. Correct me with a short explanation after each answer.`],
+["🗣 Explain my solution aloud","For later interview rounds",`I'll explain my approach for [PROBLEM]. Act as an Amazon interviewer: ask follow-ups (edge cases, complexity, alternative approach, scale) and give me feedback on my communication.`]
+];
+document.getElementById('promptLib').innerHTML = LIB.map((p,i)=>`
+<div class="pc"><h4>${p[0]}</h4><p>${p[1]}</p><pre id="lib${i}">${esc(p[2])}</pre><button class="btn" data-i="${i}">📋 Copy</button></div>`).join('');
+document.querySelectorAll('#promptLib .btn').forEach(b=>b.onclick=()=>copyText(LIB[b.dataset.i][2],b));
+</script>
+</body>
+</html>
