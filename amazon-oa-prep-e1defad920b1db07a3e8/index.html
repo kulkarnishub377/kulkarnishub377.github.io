@@ -40,6 +40,10 @@ header.top{position:fixed;inset:0 0 auto 0;height:var(--top);z-index:60;backgrou
 .progress-wrap{width:140px;height:6px;background:#2C3846;border-radius:3px;overflow:hidden}
 .progress{height:100%;width:0;background:var(--orange);transition:width .3s}
 
+.menu-btn{display:none;align-items:center;justify-content:center;width:38px;height:38px;margin-left:-6px;background:transparent;border:1px solid #2C3846;border-radius:8px;color:#fff;font-size:17px;cursor:pointer;flex:none}
+.menu-btn:hover,.menu-btn:focus-visible{border-color:var(--orange);color:var(--orange);outline:none}
+.scrim{display:none}
+
 /* ---------- Layout ---------- */
 .layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);padding-top:var(--top)}
 aside.side{position:sticky;top:var(--top);height:calc(100vh - var(--top));overflow-y:auto;background:#fff;border-right:1px solid var(--line);padding:14px 8px}
@@ -219,16 +223,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-t
 /* ---------- Responsive ---------- */
 @media (max-width:1000px){
   .layout{display:block}
-  aside.side{position:sticky;top:var(--top);height:auto;z-index:40;padding:0;border-right:none;border-bottom:1px solid var(--line)}
-  .side-title{display:none}
-  nav.sub{flex-direction:row;overflow-x:auto;gap:0;padding:0 8px}
-  nav.sub a{white-space:nowrap;border-left:none;border-bottom:3px solid transparent;border-radius:0;padding:12px 12px}
-  nav.sub a.active{border-bottom-color:var(--orange);border-radius:0;background:transparent}
+  /* sidebar becomes a slide-in drawer, toggled by the menu button */
+  .menu-btn{display:inline-flex}
+  aside.side{position:fixed;top:var(--top);left:0;bottom:0;width:min(280px,82vw);height:auto;z-index:55;padding:14px 8px 24px;border-right:1px solid var(--line);transform:translateX(-100%);transition:transform .25s ease,box-shadow .25s ease;overscroll-behavior:contain}
+  body.nav-open aside.side{transform:none;box-shadow:6px 0 24px rgba(0,0,0,.18)}
+  .scrim{display:block;position:fixed;inset:var(--top) 0 0 0;background:rgba(15,23,32,.45);z-index:54;opacity:0;pointer-events:none;transition:opacity .25s}
+  body.nav-open .scrim{opacity:1;pointer-events:auto}
+  body.nav-open{overflow:hidden}
+  nav.sub a{padding:10px 12px;font-size:15px}
   main{padding:14px 12px 60px}
-  section{scroll-margin-top:calc(var(--top) + 60px)}
   .hs:not(.prog){display:none}
-  nav.sub{position:relative;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  nav.sub::-webkit-scrollbar{display:none}
 }
 @media (max-width:640px){
   body{font-size:15px}
@@ -291,6 +295,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-t
 <body>
 
 <header class="top">
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><i class="fa-solid fa-bars"></i></button>
   <a class="brand" href="#overview"><i class="fa-solid fa-code"></i><span>SDE OA <b>Prep</b></span></a>
   <div class="hstats">
     <div class="hs"><i class="fa-regular fa-calendar"></i><span>Deadline</span><b>15 Dec 2026</b></div>
@@ -300,7 +305,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;border-t
 </header>
 <button id="toTop" title="Back to top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 <div class="layout">
-<aside class="side">
+<div class="scrim" id="scrim"></div>
+<aside class="side" id="sidebar">
   <div class="side-title">Contents</div>
   <nav class="sub">
     <a href="#overview"><i class="fa-solid fa-house"></i>Overview</a>
@@ -1856,18 +1862,24 @@ document.querySelectorAll('main table').forEach(t=>{
   [...t.rows].slice(1).forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.label=labels[i]||''));
   t.classList.add('stack');
 });
-let lastCur=-1;
+// Mobile drawer: ☰ opens the sidebar, ✕ / backdrop / link / Esc closes it
+const menuBtn=document.getElementById('menuBtn');
+function setNav(open){
+  document.body.classList.toggle('nav-open',open);
+  menuBtn.setAttribute('aria-expanded',open);
+  menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  menuBtn.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';
+  if(open){const a=navEl.querySelector('a.active'); if(a) a.scrollIntoView({block:'nearest'});}
+}
+menuBtn.onclick=()=>setNav(!document.body.classList.contains('nav-open'));
+document.getElementById('scrim').onclick=()=>setNav(false);
+links.forEach(a=>a.addEventListener('click',()=>setNav(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setNav(false)});
+matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches)setNav(false)});
 window.addEventListener('scroll',()=>{
   let cur=0; secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top<160) cur=i; });
   links.forEach((a,i)=>a.classList.toggle('active',i===cur));
   // On mobile the nav is a horizontal strip: keep the active tab in view
-  if(cur!==lastCur){
-    lastCur=cur;
-    if(navEl.scrollWidth>navEl.clientWidth){
-      const a=links[cur];
-      navEl.scrollTo({left:a.offsetLeft-(navEl.clientWidth-a.offsetWidth)/2,behavior:'smooth'});
-    }
-  }
   toTop.style.display=window.scrollY>600?'block':'none';
 },{passive:true});
 toTop.onclick=()=>window.scrollTo({top:0});
