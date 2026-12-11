@@ -37,29 +37,43 @@ SUMMARY = {
         'system tracking **50,000+ vehicles a day** on a national highway, and core engineer on **TMCS** (26 live camera '
         'streams). Own the full lifecycle, from data and model training to TensorRT optimization, APIs and deployment; '
         'also build RAG and agent applications with LangChain and vector search.',
+    'dhl':
+        'AI engineer who turns real operational problems into Python AI systems that run in production. Build GenAI '
+        'applications with LangChain, Gemini and Google ADK: a RAG app that grounds every answer in retrieved, cited '
+        'sources (hybrid retrieval + reranking), and a **multi-agent Gemini platform on Vertex AI**. At work, developer '
+        'of **VIDS**, a 7-model system tracking **50,000+ vehicles a day** on a national highway, and core engineer on '
+        '**TMCS** (26 live camera streams), owning each from problem breakdown to APIs, testing and deployment. '
+        'National Champion (AIR 1), Smart India Hackathon 2023.',
 }
 SKILLS = [
     ('AI & ML', 'Machine Learning, Deep Learning, Computer Vision, Object Detection, Object Tracking, OCR, NLP, LLMs, '
-                'RAG, AI Agents, Model Training, Model Optimization (TensorRT, ONNX, FP16)'),
-    ('Languages & Libraries', 'Python, SQL, JavaScript, PyTorch, TensorFlow, Hugging Face, scikit-learn, OpenCV, '
-                              'NumPy, Pandas, Ultralytics YOLO, PaddleOCR'),
-    ('LLM & Retrieval', 'LangChain, LangGraph, Embeddings, Vector Search (FAISS, Qdrant), Hybrid Search (BM25 + RRF), '
-                        'Cross-Encoder Reranking, Ollama, Google Cloud (GCP: Vertex AI, BigQuery)'),
+                'RAG, AI Agents, Model Training, Model Optimization (ONNX → TensorRT FP16)'),
+    ('Languages & Libraries', 'Python, SQL, JavaScript, PyTorch, NumPy, scikit-learn, OpenCV, Ultralytics YOLO, '
+                              'PaddleOCR'),
+    ('LLM & Retrieval', 'LangChain, Gemini, Ollama, Embeddings, Vector Search (FAISS, Qdrant), Hybrid Search (BM25 + RRF), '
+                        'Cross-Encoder Reranking, Google Cloud (Vertex AI, BigQuery)'),
     ('Backend & Deployment', 'FastAPI, Flask, Django REST Framework, REST APIs, Microservices, PostgreSQL, Redis, '
                              'Docker, Linux, Git, pytest, CUDA, NVIDIA Jetson, GStreamer, Monitoring (Prometheus)'),
 ]
 SKILLS_ONEPAGE = [
     ('AI & ML', 'Machine Learning, Deep Learning, Computer Vision, Object Detection & Tracking, OCR, NLP, LLMs, RAG, '
-                'AI Agents, Model Training'),
-    ('Languages & Libraries', 'Python, SQL, PyTorch, TensorFlow, Hugging Face, scikit-learn, OpenCV, NumPy, Pandas, '
-                              'Ultralytics YOLO'),
-    ('LLM & Retrieval', 'LangChain, LangGraph, Embeddings, Vector Search (FAISS, Qdrant), Hybrid Search (BM25 + RRF), '
-                        'Reranking, Ollama'),
-    ('Model Deployment', 'TensorRT, ONNX, CUDA, NVIDIA Jetson, Docker, Linux, Git, pytest, Monitoring (Prometheus)'),
-    ('Backend & Cloud', 'FastAPI, Flask, Django REST, REST APIs, Microservices, PostgreSQL, Redis, Google Cloud (GCP: '
-                        'Vertex AI, BigQuery)'),
+                'Model Training'),
+    ('Languages & Libraries', 'Python, SQL, JavaScript, PyTorch, NumPy, OpenCV, Ultralytics YOLO, PaddleOCR'),
+    ('LLM & Retrieval', 'LangChain, Ollama, Embeddings, Vector Search (FAISS), Hybrid Search (BM25 + RRF), Reranking'),
+    ('Model Deployment', 'ONNX, TensorRT FP16, CUDA, NVIDIA Jetson, GStreamer, Docker, Linux, Git, pytest'),
+    ('Backend', 'FastAPI, Flask, REST APIs, PostgreSQL'),
 ]
-SKILLS_CV = ('Computer Vision', 'YOLO (v5/v8/11/26), RT-DETR, ByteTrack, Kalman Filter, ANPR, Re-Identification '
+SKILLS_GENAI = [
+    ('Generative AI', 'LLMs (Gemini, Mistral), Prompt Engineering, RAG (hybrid retrieval, cross-encoder reranking, '
+                      'cited answers), AI Agents & Multi-Agent Orchestration, Google ADK, LangChain, Ollama'),
+    ('Retrieval & Data', 'Embeddings, Vector Search (FAISS, Qdrant), Hybrid Search (BM25 + RRF), SQL, PostgreSQL, '
+                         'Redis, BigQuery'),
+    ('Languages & ML', 'Python, SQL, JavaScript, PyTorch, NumPy, scikit-learn, OpenCV, Computer Vision, OCR, NLP'),
+    ('Backend & Delivery', 'FastAPI, Flask, REST APIs, Microservices, Docker, Linux, Git, GitHub Actions (CI/CD), '
+                           'pytest, Prometheus, Google Cloud (Vertex AI)'),
+    ('Model Deployment', 'PyTorch → ONNX → TensorRT FP16, CUDA, NVIDIA Jetson, GStreamer'),
+]
+SKILLS_CV = ('Computer Vision', 'YOLO, RT-DETR, ByteTrack, Kalman Filter, ANPR, Re-Identification '
                                 '(OSNet), RTSP/ONVIF video pipelines, Data Annotation')
 
 JOB = {
@@ -72,16 +86,21 @@ JOB = {
                     'maintain **2,500+ automated tests** across them.',
         'onepage': 'Own two production AI systems end to end, from training and TensorRT optimization to backend '
                    'services and on-site deployment; wrote and maintain **2,500+ automated tests**.',
+        'dhl': 'Own two production AI systems end to end in Python, from breaking a field problem into model and rule '
+               'components to TensorRT optimization, FastAPI services and on-site deployment; wrote and maintain '
+               '**2,500+ automated tests** across them.',
     },
     'groups': [
         {'name': 'VIDS — Edge Enforcement & Incident Detection',
-         'stack': 'TensorRT, YOLO, RT-DETR, PaddleOCR, GStreamer, Jetson Orin, PostgreSQL',
+         'stack': 'Python, PyTorch, ONNX, TensorRT, CUDA, YOLO, RT-DETR, PaddleOCR, OpenCV, NumPy, GStreamer, Jetson Orin, Linux, '
+                  'PostgreSQL',
          'bullets': [
-             {'detailed': 'Engineered a **7-model inference pipeline** (6 TensorRT FP16 engines + PP-OCRv4) that reads '
+             {'detailed': 'Engineered a **7-model inference pipeline** (6 TensorRT FP16 engines exported PyTorch → ONNX → '
+                          'TensorRT, + PP-OCRv4 on CUDA) that reads '
                           'the plate and speed of every vehicle and detects **18 violation and incident types**, from '
                           'helmet and seatbelt checks to wrong-way driving, accidents and debris; it logs **50,000+ '
                           'unique vehicles a day** across a ~100 km corridor at **90%+ ANPR accuracy**.',
-              'onepage': 'Engineered a **7-model inference pipeline** (6 TensorRT FP16 engines + PP-OCRv4) that reads '
+              'onepage': 'Engineered a **7-model inference pipeline** (6 TensorRT FP16 engines via ONNX + PP-OCRv4) that reads '
                          'every plate and speed and detects **18 violation and incident types**; logs **50,000+ vehicles '
                          'a day** across a ~100 km corridor at **90%+ ANPR accuracy**.'},
              {'detailed': 'Scaled the system **from 4 cameras on a Jetson Orin Nano** (126 ms median detect-and-track) '
@@ -100,12 +119,15 @@ JOB = {
              {'detailed': 'Designed the ANPR decision path: plate detection, PP-OCRv4 recognition, blur penalty and '
                           '**2-read consensus**; ran helmet and seatbelt models in parallel worker pools on bounded '
                           'queues, joined per vehicle by a timed finalizer.'},
-             {'detailed': 'Delivered real-time alerts and evidence: async database writer, SSE-to-Socket.IO dashboard '
-                          'alerts in **under 150 ms**, an ATMS sync service that pushes every finished detection to the '
-                          'customer, and video-clip evidence encoded off the camera threads.'},
+             {'detailed': 'Split the system into **3 microservices** (AI backend, Flask + Socket.IO dashboard, ATMS '
+                          'sync) that share no code and talk only through PostgreSQL, SSE and a REST control API; '
+                          'dashboard alerts arrive in **under 150 ms**, and every finished detection syncs to the '
+                          'customer. Deployed with systemd on Jetson and Linux GPU servers.',
+              'dhl': 'Split the system into **3 microservices** (AI backend, Flask dashboard, ATMS sync) that talk only '
+                     'through PostgreSQL, SSE and a REST API; alerts reach the control room in **under 150 ms**.'},
          ]},
         {'name': 'TMCS — Highway Incident Detection (NHAI ATMS 2023)',
-         'stack': 'FastAPI, asyncpg, PostgreSQL, YOLO, RT-DETR, ByteTrack, ONVIF',
+         'stack': 'FastAPI, asyncpg, PostgreSQL, YOLO, RT-DETR, ByteTrack + Kalman filter, RTSP/ONVIF',
          'bullets': [
              {'detailed': 'Developed the detection and rule engine: YOLO for vehicles and RT-DETR for people, animals '
                           'and debris, time-based tracking and **7 incident rules over 11 object classes**, processing '
@@ -124,18 +146,18 @@ JOB = {
          'stack': 'PyTorch, OSNet, FAISS IVF, FastAPI, Docker',
          'bullets': [
              {'detailed': 'Created a stateless re-identification service with 512-d OSNet embeddings and FAISS IVF '
-                          'indexing: **30x faster retrieval**, under 100 ms per search, **150,000+ queries a day**.',
+                          'indexing: **30x faster retrieval**, under 100 ms per search across **150,000+ candidates**.',
               'onepage': 'Created a stateless re-ID search service (512-d OSNet embeddings, FAISS IVF): **30x faster '
-                         'retrieval**, under 100 ms per search, **150,000+ queries a day**.'},
+                         'retrieval**, under 100 ms per search across **150,000+ candidates**.'},
          ]},
     ],
 }
 
 PROJECTS = [
-    {'name': 'DocuAI Studio — Document AI + RAG', 'stack': 'FastAPI, LangChain, FAISS, BM25, PaddleOCR, Ollama',
+    {'name': 'DocuAI Studio — Document AI + RAG', 'stack': 'FastAPI, LangChain, FAISS, BM25, PaddleOCR, Ollama, Docker',
      'dates': '2026', 'link': ('github.com/kulkarnishub377/Document-AI---RAG-Pipeline',
                                'https://github.com/kulkarnishub377/Document-AI---RAG-Pipeline'),
-     'detailed': 'Developed a local document Q&A app with cited answers: **hybrid retrieval** (FAISS + BM25 fused with '
+     'detailed': 'Developed a local document Q&A app where the LLM answers only from retrieved context, with citations: **hybrid retrieval** (FAISS + BM25 fused with '
                  'RRF) and cross-encoder reranking, OCR for scanned pages and a knowledge-graph view; exposes 48 API '
                  'endpoints and runs Mistral locally through Ollama.',
      'onepage': 'Local RAG app with cited answers: **hybrid retrieval** (FAISS + BM25 with RRF) and cross-encoder '
@@ -156,16 +178,22 @@ PROJECTS = [
                  'Google AI features and **108K visits in 30 days**.',
      'onepage': 'Launched a bilingual guide to the MHADA Pune 2026 housing lottery (search across 2.68 lakh '
                 'applications): **141K Google clicks in 3 months and 108K visits in 30 days**.'},
-    {'name': 'OmniSight — Multi-Modal Incident Intelligence', 'stack': 'FastAPI, PostgreSQL, Qdrant, Redis, Prometheus',
+    {'name': 'OmniSight — Multi-Modal Incident Intelligence', 'stack': 'FastAPI, PostgreSQL, Qdrant, Redis, Prometheus, Docker Compose',
      'dates': '2026', 'link': ('github.com/kulkarnishub377/OmniSight', 'https://github.com/kulkarnishub377/OmniSight'),
      'detailed': 'Prototyped an event-driven platform that fuses camera, IoT, audio and procedure-document signals and '
-                 'runs an AI agent with vector memory to investigate each event; 29 API endpoints with Prometheus '
-                 'monitoring.'},
+                 'runs an AI agent with Qdrant vector memory to investigate each event; 29 REST API endpoints '
+                 'with Prometheus monitoring.'},
     {'name': 'Alumni Management Portal — adopted by the college', 'stack': 'Django REST Framework, PostgreSQL, JWT',
      'dates': '2024 – 2025', 'link': ('github.com/kulkarnishub377/Alumni_Management_portal',
                                       'https://github.com/kulkarnishub377/Alumni_Management_portal'),
      'detailed': 'Delivered a role-based platform for 500+ alumni (19 models, 50+ REST APIs, 4 dashboards); **cut query '
                  'time from 3,200 ms to 12 ms** with composite indexes.'},
+    {'name': 'CivicMind — Multi-Agent GenAI on Google Cloud', 'stack': 'Gemini 2.5, Vertex AI, BigQuery, FastAPI, scikit-learn, Docker',
+     'dates': '2026', 'link': ('github.com/kulkarnishub377/CivicMind', 'https://github.com/kulkarnishub377/CivicMind'),
+     'detailed': 'Built a decision-support platform where **4 Gemini agents** on Vertex AI assess city risks and a RAG '
+                 'assistant explains each recommendation in plain language, with confidence bounds and driver analysis '
+                 'on every output; **30 API endpoints** on FastAPI with Pydantic validation, pytest and GitHub Actions '
+                 'CI/CD.'},
 ]
 EDUCATION = ('B.E., Electronics & Telecommunication — First Class', 'Savitribai Phule Pune University (SPPU)',
              'Dec 2021 – Mar 2025', 'Dr. Vithalrao Vikhe Patil College of Engineering, Ahilyanagar')
@@ -190,7 +218,12 @@ VARIANTS = {
                 'bullets': {0: [0, 1, 2], 1: [0, 1], 2: [0]}, 'projects': [0, 1, 2], 'cv_skills': False, 'compact': True},
     # detailed: every bullet, all projects
     'detailed': {'file': 'Shubham_Kulkarni_Resume_Detailed', 'font': 10.2, 'margins': (1.4, 1.7, 1.3),
-                 'bullets': None, 'projects': [0, 1, 2, 3, 4], 'cv_skills': True},
+                 'bullets': None, 'projects': [0, 5, 3, 1, 2, 4], 'cv_skills': True},
+    # DHL IT Services GenAI roles (AV-395730/32/33): GenAI first, CivicMind added, CV detail trimmed
+    'dhl': {'file': 'Shubham_Kulkarni_Resume_DHL_GenAI', 'font': 10.2, 'margins': (1.4, 1.7, 1.3),
+            'title': 'AI Engineer  |  Python  ·  Generative AI  ·  LLMs, RAG & AI Agents  ·  Production Deployment',
+            'skills': SKILLS_GENAI, 'bullets': {0: [0, 1, 2, 4], 1: [0, 1], 2: [0]},
+            'projects': [0, 5, 3, 1, 2], 'cv_skills': False},
 }
 
 
@@ -279,7 +312,7 @@ def build_docx(v, cfg, path):
 
     p = para(align=WD_ALIGN_PARAGRAPH.CENTER); run(p, NAME, bold=True, size=20, color=NAVY)
     p = para(align=WD_ALIGN_PARAGRAPH.CENTER); p.paragraph_format.space_after = Pt(2)
-    run(p, TITLE, bold=True, size=fs + 0.8, color=GREY)
+    run(p, cfg.get('title', TITLE), bold=True, size=fs + 0.8, color=GREY)
     for line in CONTACT:
         p = para(align=WD_ALIGN_PARAGRAPH.CENTER)
         for i, (t, u) in enumerate(line):
@@ -293,7 +326,7 @@ def build_docx(v, cfg, path):
         p = para(); p.paragraph_format.space_after = Pt(1.5); run(p, label + ': ', bold=True); run(p, items)
     heading('Experience')
     dated(JOB['title'], JOB['org'], JOB['dates'])
-    bullet(JOB['lead'][v])
+    bullet(pick(JOB['lead'], v))
     for gi, g in enumerate(JOB['groups']):
         p = para(3, keep=True); p.paragraph_format.space_after = Pt(1)
         run(p, g['name'], bold=True, color=NAVY); run(p, '  |  ' + g['stack'], italic=True, size=fs - 0.5, color=GREY)
@@ -318,6 +351,7 @@ def build_docx(v, cfg, path):
 
 
 def skills_for(cfg):
+    if cfg.get('skills'): return cfg['skills']
     if cfg.get('compact'): return SKILLS_ONEPAGE
     s = list(SKILLS)
     if cfg['cv_skills']: s.insert(2, SKILLS_CV)
@@ -343,7 +377,7 @@ def build_html(v, cfg, path):
     # keep hyphenated words on one line so PDF text parsers don't read 'cross-encoder' as 'crossencoder'
     nb = lambda x: re.sub(r'\S+-\S+', lambda m: '<span class="nw">' + m.group(0) + '</span>', e(x))
     rich = lambda t: ''.join(f'<b>{nb(s)}</b>' if b else nb(s) for s, b in segs(t))
-    out = [f'<h1>{e(NAME)}</h1>', f'<p class="title">{e(TITLE)}</p>']
+    out = [f'<h1>{e(NAME)}</h1>', f'<p class="title">{e(cfg.get("title", TITLE))}</p>']
     for line in CONTACT:
         out.append('<p class="contact">' + '  <span class="sep">|</span>  '.join(
             f'<a href="{e(u)}">{e(t)}</a>' if u else e(t) for t, u in line) + '</p>')
@@ -354,7 +388,7 @@ def build_html(v, cfg, path):
 
     out.append('<h2>Summary</h2><p class="just">' + rich(SUMMARY[v]) + '</p>')
     out.append('<h2>Skills</h2>' + ''.join(f'<p class="skill"><b>{e(l)}:</b> {e(i)}</p>' for l, i in skills_for(cfg)))
-    out.append('<h2>Experience</h2>' + row(JOB['title'], JOB['org'], JOB['dates']) + f'<ul><li>{rich(JOB["lead"][v])}</li></ul>')
+    out.append('<h2>Experience</h2>' + row(JOB['title'], JOB['org'], JOB['dates']) + f'<ul><li>{rich(pick(JOB["lead"], v))}</li></ul>')
     for gi, g in enumerate(JOB['groups']):
         out.append(f'<p class="grp"><b>{e(g["name"])}</b>  <span class="sep">|</span>  <span class="it">{e(g["stack"])}</span></p>')
         out.append('<ul>' + ''.join(f'<li>{rich(pick(b, v))}</li>' for b in bullets_for(cfg, gi, g)) + '</ul>')

@@ -24,8 +24,8 @@
   <meta name="language" content="English">
   <meta name="geo.region" content="IN-MH">
   <meta name="geo.placename" content="Pune, Maharashtra">
-  <meta name="theme-color" content="#F3F1EB" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#F5F6F4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Shubham Kulkarni">
@@ -64,7 +64,6 @@
     content="Computer vision that runs on real highways: 50K+ unique vehicles a day, 90%+ ANPR accuracy, 12 cameras on one GPU.">
   <meta name="twitter:image" content="https://shubhamkulkarni.me/Asset/og-image.jpg">
 
-  <link rel="preload" as="image" href="Asset/sk_b.jpg">
 
   <script type="application/ld+json">
 {
@@ -94,7 +93,7 @@
       "name": "Shubham Kulkarni — Software Engineer, AI/ML | Computer Vision & Edge AI",
       "description": "Shubham Kulkarni is a Software Engineer (AI/ML) at Arya Omnitalk (Arvind Group) building production computer vision for highway traffic management: VIDS and TMCS.",
       "datePublished": "2025-08-01",
-      "dateModified": "2026-11-25",
+      "dateModified": "2026-12-11",
       "image": "https://shubhamkulkarni.me/Asset/sk_b.jpg",
       "mainEntity": {
         "@id": "https://shubhamkulkarni.me/#person"
@@ -321,732 +320,659 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700;800&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <div class="progress" id="progress" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6.5 11 12 16.5 17.5 11M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 17 7M9 6.5h8.5V15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
 
-  <!-- ═══ NAV ═══ -->
-  <header class="nav" id="nav">
-    <div class="wrap nav-inner">
-      <a href="#top" class="brand" aria-label="Shubham Kulkarni — home">
-        <span class="brand-mark">SK</span>
-        <span class="brand-name">Shubham Kulkarni</span>
-      </a>
-      <nav class="nav-links" id="navLinks" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#flagship">Flagship</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#awards">Awards</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle colour theme">
-          <i class="fas fa-moon i-dark" aria-hidden="true"></i>
-          <i class="fas fa-sun i-light" aria-hidden="true"></i>
-        </button>
-        <a class="btn btn-sm btn-solid" href="Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
-        <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"
-          aria-controls="navLinks">
-          <span></span><span></span>
-        </button>
-      </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <p class="sr" id="live" role="status" aria-live="polite"></p>
+
+  <!-- Top bar: tablet and mobile only -->
+  <header class="topbar" id="topbar">
+    <a href="#card" class="brand" aria-label="Shubham Kulkarni, back to the top">
+      <span class="brand-mark" aria-hidden="true">SK</span><span class="brand-name">Shubham Kulkarni</span>
+    </a>
+    <div class="topbar-actions">
+      <a class="btn btn-solid btn-sm topbar-cv" href="Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch colour theme"><svg class="i-moon"><use href="#i-moon"/></svg><svg class="i-sun"><use href="#i-sun"/></svg></button>
+      <button class="icon-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="rail" aria-label="Open menu"><svg class="i-open"><use href="#i-menu"/></svg><svg class="i-shut"><use href="#i-close"/></svg></button>
     </div>
   </header>
 
-  <main id="main">
+  <div class="layout">
 
-    <!-- ═══ HERO ═══ -->
-    <section class="hero" id="top" aria-label="Introduction">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="status"><span class="pulse" aria-hidden="true"></span> Open to opportunities · Pune, India</p>
-          <h1 class="hero-name">Shubham Kulkarni <span>— Software Engineer, AI/ML</span></h1>
-          <p class="display">I build computer vision that watches <em>real highways</em>.</p>
-          <p class="lede">
-            Software Engineer (AI/ML) at <strong>Arya Omnitalk</strong> (Arvind Group). I build the detection, tracking
-            and incident systems behind live highway traffic management, <strong>VIDS</strong> and <strong>TMCS</strong>.
-            They log <strong>50K+ unique vehicles a day</strong> across a ~100 km corridor at
-            <strong>90%+ ANPR accuracy</strong>.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-solid" href="Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener"><i
-                class="fas fa-arrow-down" aria-hidden="true"></i> Download résumé</a>
-            <a class="btn btn-ghost" href="#flagship">See the flagship work</a>
+    <!-- Rail: sticky column on desktop, panel or sheet on smaller screens -->
+    <aside class="rail" id="rail" aria-label="Page navigation and settings">
+      <div class="rail-id">
+        <a href="#card" class="brand" aria-label="Shubham Kulkarni, back to the top">
+          <span class="brand-mark" aria-hidden="true">SK</span>
+          <span class="brand-text"><b>Shubham Kulkarni</b><small>Software Engineer, AI/ML</small></span>
+        </a>
+        <p class="avail"><i class="dot" aria-hidden="true"></i>Open to new roles<small>Relocation and remote welcome</small></p>
+      </div>
+
+      <div class="rail-set">
+        <div class="set-row">
+          <span class="set-l" id="viewL">View</span>
+          <div class="seg" role="group" aria-labelledby="viewL">
+            <button type="button" data-set-view="brief" aria-pressed="false">Brief</button>
+            <button type="button" data-set-view="full" aria-pressed="true">Full</button>
           </div>
-          <p class="typed" aria-live="off"><span class="typed-k">now&gt;</span> <span id="typewriter">Software Engineer, AI/ML @
-              Arya Omnitalk</span><span class="caret" aria-hidden="true"></span></p>
-          <ul class="hero-social" aria-label="Profiles">
-            <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer"><i
-                  class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer"><i
-                  class="fab fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a></li>
-            <li><a href="mailto:kulkarnishub377@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i>
-                Email</a></li>
-          </ul>
         </div>
+        <div class="set-row">
+          <label class="set-l" for="lensRail">Tune to a role</label>
+          <select id="lensRail" data-lens-select>
+            <option value="all">Everything</option>
+            <option value="cv">Computer vision</option>
+            <option value="mle">ML engineering</option>
+            <option value="genai">GenAI and LLMs</option>
+            <option value="backend">Backend for AI</option>
+          </select>
+        </div>
+        <button type="button" class="linkbtn" data-copy-view><svg><use href="#i-link"/></svg><span>Copy link to this view</span></button>
+      </div>
 
+      <nav class="toc" id="toc" aria-label="Contents">
+        <p class="toc-h">Contents</p>
+        <ol>
+          <li><a href="#card">Engineer card</a></li>
+          <li><a href="#evaluation">Field evaluation</a></li>
+          <li><a href="#systems">Systems</a></li>
+          <li data-depth="full"><a href="#incidents">Incident reports</a></li>
+          <li><a href="#work">Independent work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li data-depth="full"><a href="#capabilities">Capabilities</a></li>
+          <li data-depth="full"><a href="#writing">Writing</a></li>
+          <li><a href="#recognition">Recognition</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+        <span class="toc-mark" id="tocMark" aria-hidden="true"></span>
+      </nav>
+
+      <div class="rail-foot">
+        <div class="rail-btns">
+          <a class="btn btn-solid" href="Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-down"/></svg>Résumé (PDF)</a>
+          <a class="btn btn-line" href="mailto:kulkarnishub377@gmail.com">Email me</a>
+        </div>
+        <div class="rail-icons">
+          <a class="icon-link" href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg><use href="#i-gh"/></svg></a>
+          <a class="icon-link" href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch colour theme"><svg class="i-moon"><use href="#i-moon"/></svg><svg class="i-sun"><use href="#i-sun"/></svg></button>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main">
+
+      <!-- 1. Engineer card -->
+      <section class="sec sec-first" id="card" aria-labelledby="hero-name">
+        <article class="ecard">
+          <div class="ecard-top">
+            <p class="ecard-kind">Engineer card</p>
+            <p class="mono ecard-ver">v2026.12, updated 11 Dec 2026</p>
+          </div>
+          <div class="ecard-head">
+            <div class="ecard-id">
+              <h1 id="hero-name">Shubham Kulkarni</h1>
+              <p class="ecard-role">Software Engineer, AI/ML at Arya Omnitalk (Arvind Group)</p>
+              <p class="ecard-line">I build computer vision that runs unattended on national highways, and the backend, tests and evidence trail that make it trustworthy.</p>
+            </div>
+            <figure class="ecard-photo">
+              <div class="ecard-img">
+                <img src="Asset/sk_b.jpg" alt="Shubham Kulkarni" width="1186" height="1254" fetchpriority="high">
+                <span class="box" aria-hidden="true"><span class="tag">engineer 0.99</span></span>
+              </div>
+              <figcaption class="mono">track #0001</figcaption>
+            </figure>
+          </div>
+          <dl class="ecard-fields" id="cardFields">
+            <div><dt>Intended roles</dt><dd id="fieldRoles">Computer vision, ML and GenAI engineering</dd></div>
+            <div><dt>Deployed in</dt><dd><a href="#systems">VIDS and TMCS, live on national-highway corridors</a></dd></div>
+            <div><dt>Field performance</dt><dd>50,000+ unique vehicles a day<button class="fn" type="button" data-fn="ev-vehicles" aria-label="How 50,000 vehicles a day was measured">[1]</button>, 90%+ ANPR accuracy<button class="fn" type="button" data-fn="ev-anpr" aria-label="How ANPR accuracy was measured">[2]</button></dd></div>
+            <div><dt>Strengths</dt><dd>Edge inference, tracking, evidence-grade pipelines, testing</dd></div>
+            <div><dt>Based in</dt><dd>Pune, India. Open to relocation and remote work.</dd></div>
+          </dl>
+          <div class="ecard-actions">
+            <a class="btn btn-solid" href="Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-down"/></svg>Download résumé (PDF)</a>
+            <a class="btn btn-line" href="mailto:kulkarnishub377@gmail.com">Email me</a>
+            <a class="icon-link" href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg><use href="#i-gh"/></svg></a>
+            <a class="icon-link" href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+          </div>
+        </article>
+
+        <p class="demo-label">Field demo (simulated)</p>
         <figure class="feed" aria-label="Simulated highway camera feed with live object detection">
           <div class="feed-screen">
-            <canvas id="feedCanvas" role="img"
-              aria-label="Animated simulation of a highway with an overhead ANPR gantry: vehicles are detected, tracked with IDs, plate-read by the gantry cameras, and incidents such as stopped vehicles are confirmed."></canvas>
-            <div class="hud hud-tl"><span class="rec"></span> CAM-07 · PRESET 02</div>
+            <canvas id="feedCanvas" role="img" aria-label="Animated simulation of a highway with an overhead ANPR gantry: vehicles are detected, tracked with IDs, plate-read by the gantry cameras, and incidents such as stopped vehicles are confirmed."></canvas>
+            <div class="hud hud-tl"><span class="rec"></span>CAM-07 PRESET 02</div>
             <div class="hud hud-tr"><span id="hudClock">--:--:--</span></div>
-            <div class="hud hud-bl">SIMULATION</div>
-            <div class="hud hud-br"><span id="hudTracks">0</span> tracks · p95 <span id="hudLat">41</span> ms</div>
+            <div class="hud hud-bl">Simulation</div>
+            <div class="hud hud-br"><span id="hudTracks">0</span>&nbsp;tracks, p95 <span id="hudLat">41</span>&nbsp;ms</div>
           </div>
           <figcaption class="feed-log">
-            <div class="feed-log-head"><span>Event stream</span><span>SSE · live · gantry feed</span></div>
+            <div class="feed-log-head"><span>Event stream</span><span>SSE from the gantry</span></div>
             <ol id="feedLog">
-              <li><time>--:--:--</time><b class="ev-sys">SYSTEM</b><span>7 models loaded · 18 detectors armed</span></li>
+              <li><time>--:--:--</time><b class="ev-sys">SYSTEM</b><span>7 models loaded, 18 detectors armed</span></li>
             </ol>
           </figcaption>
         </figure>
-      </div>
+        <p class="feed-note">A simulation of what a VIDS gantry sees: every vehicle detected, tracked, plate-read and checked for incidents. The real system and its footage are confidential.</p>
+      </section>
 
-      <div class="wrap">
-        <dl class="metrics">
-          <div class="metric">
-            <dt>Unique vehicles / day · ~100 km corridor</dt>
-            <dd><span class="counter" data-target="50" data-suffix="K+">50K+</span></dd>
-          </div>
-          <div class="metric">
-            <dt>ANPR accuracy</dt>
-            <dd><span class="counter" data-target="90" data-suffix="%+">90%+</span></dd>
-          </div>
-          <div class="metric">
-            <dt>Cameras on one GPU · VIDS</dt>
-            <dd><span class="counter" data-target="12" data-suffix="">12</span></dd>
-          </div>
-          <div class="metric">
-            <dt>Concurrent streams · TMCS</dt>
-            <dd><span class="counter" data-target="26" data-suffix="">26</span></dd>
-          </div>
-          <div class="metric">
-            <dt>Forensic queries / day</dt>
-            <dd><span class="counter" data-target="150" data-suffix="K+">150K+</span></dd>
-          </div>
-          <div class="metric">
-            <dt>Automated tests · VIDS + TMCS</dt>
-            <dd><span class="counter" data-target="2500" data-suffix="+">2,500+</span></dd>
-          </div>
-        </dl>
-      </div>
-    </section>
+      <!-- 2. Field evaluation -->
+      <section class="sec" id="evaluation" aria-labelledby="eval-t">
+        <h2 id="eval-t" class="sec-t">Field evaluation</h2>
+        <p class="lead">Numbers from production. Each one says how it was measured.</p>
+        <p class="lens-note" hidden><span data-lens-text></span> <button type="button" class="textbtn" data-set-lens="all">Show everything</button></p>
+        <table class="tbl eval">
+          <caption>VIDS and TMCS are proprietary Arya Omnitalk systems. These are the figures I'm allowed to share.</caption>
+          <thead><tr><th scope="col">Metric</th><th scope="col">Result</th><th scope="col">How it was measured</th><th scope="col">System</th></tr></thead>
+          <tbody>
+            <tr id="ev-vehicles" data-lens="cv mle"><td data-label="Metric">Unique vehicles logged a day</td><td class="res" data-label="Result">50,000+</td><td class="how" data-label="Measured">~100 km corridor, a gantry every ~10 km, repeat sightings counted once</td><td data-label="System">VIDS</td></tr>
+            <tr id="ev-anpr" data-lens="cv"><td data-label="Metric">ANPR accuracy</td><td class="res" data-label="Result">90%+</td><td class="how" data-label="Measured">Plates read correctly, measured in the field</td><td data-label="System">VIDS</td></tr>
+            <tr data-lens="cv mle"><td data-label="Metric">Cameras on one GPU</td><td class="res" data-label="Result">12</td><td class="how" data-label="Measured">1080p, every detector on, one RTX 5060 Ti</td><td data-label="System">VIDS</td></tr>
+            <tr data-lens="backend mle"><td data-label="Metric">Detection to operator alert</td><td class="res" data-label="Result">under 150 ms</td><td class="how" data-label="Measured">SSE to Socket.IO, from detection to the dashboard</td><td data-label="System">VIDS</td></tr>
+            <tr data-depth="full" data-lens="cv mle backend"><td data-label="Metric">Concurrent camera streams</td><td class="res" data-label="Result">26</td><td class="how" data-label="Measured">One GPU server</td><td data-label="System">TMCS</td></tr>
+            <tr data-depth="full" data-lens="cv mle"><td data-label="Metric">Detections from one gantry in 30 days</td><td class="res" data-label="Result">620,000+</td><td class="how" data-label="Measured">A single Jetson Orin Nano</td><td data-label="System">VIDS</td></tr>
+            <tr data-depth="full" data-lens="cv mle"><td data-label="Metric">Detect and track, per frame</td><td class="res" data-label="Result">126 ms median</td><td class="how" data-label="Measured">Jetson Orin Nano, 3 ANPR cameras sharing the GPU</td><td data-label="System">VIDS</td></tr>
+            <tr data-depth="full" data-lens="mle backend"><td data-label="Metric">Tracking and rules, per frame</td><td class="res" data-label="Result">10.3 ms at 80 objects</td><td class="how" data-label="Measured">Median on a CPU-only dev machine, model time excluded; grows linearly (1.5 ms at 10 objects)</td><td data-label="System">TMCS</td></tr>
+            <tr data-depth="full" data-lens="backend"><td data-label="Metric">PTZ preset loading</td><td class="res" data-label="Result">2,500 ms to under 10 ms</td><td class="how" data-label="Measured">One batched SQL upsert instead of one round trip per preset</td><td data-label="System">TMCS</td></tr>
+            <tr data-depth="full" data-lens="mle backend"><td data-label="Metric">Automated tests I wrote and maintain</td><td class="res" data-label="Result">2,500+</td><td class="how" data-label="Measured">About 2,100 across the VIDS services, 459 in TMCS</td><td data-label="System">VIDS, TMCS</td></tr>
+            <tr data-depth="full" data-lens="cv mle genai"><td data-label="Metric">Re-identification search</td><td class="res" data-label="Result">under 100 ms per search</td><td class="how" data-label="Measured">FAISS IVF index over 150,000+ candidate vehicle crops; 30× faster retrieval</td><td data-label="System">Re-ID</td></tr>
+          </tbody>
+        </table>
+        <p class="more" data-brief-only hidden><button type="button" class="textbtn" data-set-view="full">Show all 11 measurements</button></p>
+      </section>
 
-    <!-- ═══ ABOUT ═══ -->
-    <section class="sec" id="about" aria-labelledby="about-t">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <p class="sec-idx"><span>01</span> About</p>
-          <h2 id="about-t" class="sec-title">A demo is easy. I care about what still works <em>at 2 a.m. on a
-              highway.</em></h2>
-        </header>
-        <div class="about-grid">
-          <figure class="portrait rv">
-            <div class="portrait-frame">
-              <img src="Asset/sk_b.jpg" alt="Portrait of Shubham Kulkarni" width="1186" height="1254" loading="eager">
+      <!-- 3. Systems -->
+      <section class="sec" id="systems" aria-labelledby="sys-t">
+        <h2 id="sys-t" class="sec-t">Systems I build at Arya Omnitalk</h2>
+        <p class="lead">Two production systems on national highways, and the forensic search service beside them. I own them from model training to on-site deployment.</p>
+
+        <!-- VIDS -->
+        <article class="sys" id="vids" data-lens="cv mle backend">
+          <header class="sys-head">
+            <h3>VIDS: edge AI that logs every vehicle, not only the violators</h3>
+            <p class="sys-links"><a href="work/vides.html">Read the case study</a><a href="blog/vids-12-cameras-one-gpu.html">Twelve cameras, one GPU</a></p>
+          </header>
+          <div class="sys-grid">
+            <div class="sys-col"><h4>Problem</h4><p>Highway operators need every vehicle on a ~100 km corridor detected, plate-read, speed-checked and checked for 18 violation and incident types, around the clock. The records are used as legal evidence, so being correct and staying up come before new features.</p></div>
+            <div class="sys-col" data-depth="full"><h4>Constraints</h4>
+              <ul class="plain">
+                <li>A Jetson Orin Nano with 8 GB at each gantry, and no hardware video encoder</li>
+                <li>Seven models on one GPU: 6 TensorRT FP16 engines plus PP-OCRv4</li>
+                <li>Evidence must survive audit: nothing deleted, one vehicle one record</li>
+                <li>Links to the control room drop, and data must still arrive</li>
+              </ul></div>
+            <div class="sys-col" data-depth="full"><h4>My role</h4><p>Developer of the AI backend service, the operator dashboard and the ATMS sync service.</p></div>
+          </div>
+
+          <div class="flow-wrap" data-depth="full">
+            <h4 class="flow-h">How one frame moves through VIDS. Select a stage.</h4>
+            <div class="flow" id="flow">
+              <div class="tier tier-main" role="group" aria-label="Main path">
+                <button type="button" class="node" data-node="ingest" aria-pressed="true" aria-controls="flowPanel">Ingest</button>
+                <button type="button" class="node" data-node="detect" aria-pressed="false" aria-controls="flowPanel">Detect</button>
+                <button type="button" class="node" data-node="track" aria-pressed="false" aria-controls="flowPanel">Track</button>
+                <button type="button" class="node" data-node="filter" aria-pressed="false" aria-controls="flowPanel">Filter</button>
+              </div>
+              <div class="tier tier-branches">
+                <div class="branch" role="group" aria-label="Lane cameras: enforcement">
+                  <p class="branch-h">Lane cameras: enforcement</p>
+                  <div class="branch-nodes">
+                    <button type="button" class="node" data-node="anpr" aria-pressed="false" aria-controls="flowPanel">ANPR</button>
+                    <button type="button" class="node" data-node="helmet" aria-pressed="false" aria-controls="flowPanel">Helmet and triple riding</button>
+                    <button type="button" class="node" data-node="seatbelt" aria-pressed="false" aria-controls="flowPanel">Seatbelt</button>
+                    <button type="button" class="node" data-node="speedrules" aria-pressed="false" aria-controls="flowPanel">Speed and lane rules</button>
+                  </div>
+                </div>
+                <div class="branch" role="group" aria-label="Overview camera: incidents">
+                  <p class="branch-h">Overview camera: incidents</p>
+                  <div class="branch-nodes">
+                    <button type="button" class="node" data-node="trajectory" aria-pressed="false" aria-controls="flowPanel">Trajectory rules</button>
+                    <button type="button" class="node" data-node="rtdetr" aria-pressed="false" aria-controls="flowPanel">RT-DETR</button>
+                    <button type="button" class="node" data-node="visibility" aria-pressed="false" aria-controls="flowPanel">Visibility, fire and smoke</button>
+                  </div>
+                </div>
+              </div>
+              <div class="tier tier-main" role="group" aria-label="Output path">
+                <button type="button" class="node" data-node="finalize" aria-pressed="false" aria-controls="flowPanel">Finalize</button>
+                <button type="button" class="node" data-node="store" aria-pressed="false" aria-controls="flowPanel">Store</button>
+                <button type="button" class="node" data-node="deliver" aria-pressed="false" aria-controls="flowPanel">Deliver</button>
+              </div>
+              <div class="flow-panel" id="flowPanel" role="region" aria-live="polite" aria-label="Stage details">
+                <h5>Ingest</h5>
+                <div class="fp-grid">
+                  <div><h6>What it does</h6><p>RTSP streams decode straight into GPU memory with GStreamer. Each camera keeps only its newest frame.</p></div>
+                  <div><h6>Decision</h6><p>Drop old frames instead of queuing them, so latency can't drift.</p></div>
+                  <div><h6>Number</h6><p>126 ms median detect-and-track on an Orin Nano</p></div>
+                </div>
+              </div>
             </div>
-            <figcaption>fig. 01 — Pune, Maharashtra</figcaption>
-          </figure>
+          </div>
 
-          <div class="about-body rv">
-            <p class="about-lead">I'm a Software Engineer (AI/ML) at <strong>Arya Omnitalk Wireless Solutions</strong>,
-              part of the Arvind Group. I build computer vision systems for India's highways that run around the clock
-              on real cameras.</p>
-            <p>Most of my work is about the messy parts: PTZ cameras that move, headlights at night, riders who look like
-              pedestrians, small objects far from the camera, cameras that drop off the network. My VIDS deployment sees
-              <strong>50,000+ unique vehicles a day</strong> across a ~100 km corridor at <strong>90%+ ANPR
-              accuracy</strong>. I've also scaled it from a small Jetson at one gantry to <strong>12 cameras on one RTX
-              5060 Ti</strong>, and TMCS runs <strong>26 camera streams at once</strong>.</p>
-            <p>Before this I led my team to <strong>AIR 1</strong> at Smart India Hackathon 2023, interned at
-              <strong>IBM</strong> and <strong>MathWorks</strong>, and built an alumni portal my college still uses. B.E.
-              in Electronics &amp; Telecommunication, SPPU, 2025. On the side I run <a class="inline-link" href="https://mhadaexplore.app" target="_blank" rel="noopener noreferrer">MHADA Pune Explorer</a>, a housing-lottery guide that got 141K Google clicks in its first three months.</p>
+          <div class="sys-log" data-depth="full">
+            <h4>Decision log</h4>
+            <table class="tbl dlog">
+              <thead><tr><th scope="col">Decision</th><th scope="col">Instead of</th><th scope="col">Why</th><th scope="col">Cost</th></tr></thead>
+              <tbody>
+                <tr><td data-label="Decision">Keep only the newest frame per camera; drop, never queue</td><td data-label="Instead of">Queuing every frame</td><td data-label="Why">The system stays near real time instead of falling minutes behind when inference slows</td><td data-label="Cost">Some frames are never analysed</td></tr>
+                <tr><td data-label="Decision">Cheap filters first (ROI, lane, direction, size, track quality), models later</td><td data-label="Instead of">Running every model on every vehicle</td><td data-label="Why">Seven models fit one small GPU; idle rules cost nothing</td><td data-label="Cost">A filter bug can hide detections, so every drop is now counted per minute</td></tr>
+                <tr><td data-label="Decision">A plate is final only after 2 matching reads, with a blur penalty and O/0, I/1 fixes by position</td><td data-label="Instead of">Taking the single best read</td><td data-label="Why">Plates are legal evidence</td><td data-label="Cost">A plate locks a few frames later</td></tr>
+                <tr><td data-label="Decision">ANPR, helmet and seatbelt in parallel worker pools on bounded queues, joined by a finalizer with a timeout</td><td data-label="Instead of">One model after another</td><td data-label="Why">One slow model can never hold up a vehicle's record</td><td data-label="Cost">More moving parts to test</td></tr>
+                <tr><td data-label="Decision">A shared pool of RT-DETR engines, one per gantry plus a spare</td><td data-label="Instead of">One engine per camera</td><td data-label="Why">Profiling showed ~90% of frame time spent waiting on the GPU lock at 12 cameras</td><td data-label="Cost">Results arrive a frame later; stale results older than 1 s are dropped</td></tr>
+                <tr><td data-label="Decision">Three services with no shared code, talking only through PostgreSQL, SSE and an HTTP control API</td><td data-label="Instead of">One application</td><td data-label="Why">Any service can be restarted or upgraded on site without touching the others</td><td data-label="Cost">Contracts between services must be versioned</td></tr>
+                <tr><td data-label="Decision">Decide at the edge</td><td data-label="Instead of">Sending video to a central server</td><td data-label="Why">No network round trip, events instead of raw video, footage stays on site</td><td data-label="Cost">Hardware at every gantry</td></tr>
+              </tbody>
+            </table>
+          </div>
 
-            <dl class="facts">
-              <div><dt>Current</dt><dd>Software Engineer, AI/ML · Arya Omnitalk</dd></div>
-              <div><dt>Focus</dt><dd>Computer vision · Tracking · Edge AI · RAG</dd></div>
-              <div><dt>Education</dt><dd>B.E. E&amp;TC, SPPU '25</dd></div>
-              <div><dt>Recognition</dt><dd>AIR 1 — Smart India Hackathon 2023</dd></div>
-            </dl>
-
-            <ul class="chips" aria-label="Areas of expertise">
-              <li>Computer Vision</li><li>Multi-Object Tracking</li><li>ANPR</li><li>Edge AI</li>
-              <li>TensorRT</li><li>RAG &amp; Agents</li><li>Backend &amp; Streaming</li><li>Testing</li>
+          <div class="ev" data-depth="full">
+            <h4>Evidence frames</h4>
+            <ul class="ev-strip" tabindex="0" aria-label="Evidence frames from the running system, scrolls sideways">
+              <li><figure><img src="Asset/vides/ev-seatbelt-anpr.jpg" alt="Seatbelt missing, plate read with OCR confidence" width="1186" height="618" loading="lazy"><figcaption>Seatbelt missing, plate read with OCR confidence</figcaption></figure></li>
+              <li><figure><img src="Asset/vides/ev-triple-riding.jpg" alt="Triple riding and no helmet on one record" width="1186" height="616" loading="lazy"><figcaption>Triple riding and no helmet on one record</figcaption></figure></li>
+              <li><figure><img src="Asset/vides/ev-wrong-way.jpg" alt="Wrong-way driving, one track ID for the whole event" width="1186" height="616" loading="lazy"><figcaption>Wrong-way driving, one track ID for the whole event</figcaption></figure></li>
+              <li><figure><img src="Asset/vides/ev-animal.jpg" alt="Animal on the carriageway" width="1186" height="616" loading="lazy"><figcaption>Animal on the carriageway</figcaption></figure></li>
             </ul>
+            <p class="small muted">Evidence frames from the running system. Plates, faces and site labels are blurred.</p>
           </div>
+        </article>
+
+        <!-- TMCS -->
+        <article class="sys" id="tmcs" data-lens="cv mle backend">
+          <header class="sys-head">
+            <h3>TMCS: turning existing highway cameras into automatic incident detectors</h3>
+            <p class="sys-links"><a href="work/tmcs.html">Read the case study</a><a href="Asset/TMCS_Client_Solution_Overview.pdf" target="_blank" rel="noopener">Solution overview (PDF)</a></p>
+          </header>
+          <div class="sys-grid">
+            <div class="sys-col"><h4>Problem</h4><p>NHAI's ATMS standards (2023) put a monitoring camera roughly every kilometre, and a control room can't add an operator for every camera. TMCS watches live PTZ feeds and raises stopped vehicles, wrong-way driving, people, animals, debris and queues by itself, with evidence.</p></div>
+            <div class="sys-col" data-depth="full"><h4>Constraints</h4>
+              <ul class="plain">
+                <li>Cameras from different vendors, already on the poles</li>
+                <li>Operators move PTZ cameras at any time</li>
+                <li>Night glare, wet roads, and riders who look like pedestrians</li>
+                <li>Must share the company's existing VMS/ATCC database and users</li>
+              </ul></div>
+            <div class="sys-col" data-depth="full"><h4>My role</h4><p>Core engineer: vision pipeline, tracking, rule engine, PTZ handling, evidence and access control.</p></div>
+          </div>
+          <div class="sys-log" data-depth="full">
+            <h4>Decision log</h4>
+            <table class="tbl dlog">
+              <thead><tr><th scope="col">Decision</th><th scope="col">Instead of</th><th scope="col">Why</th><th scope="col">Cost</th></tr></thead>
+              <tbody>
+                <tr><td data-label="Decision">YOLO for vehicles, RT-DETR for people, animals and debris; one stateless detector shared by all cameras</td><td data-label="Instead of">One model for everything</td><td data-label="Why">Each model does the job it's best at</td><td data-label="Cost">Two models to version; every event records which versions fired it</td></tr>
+                <tr><td data-label="Decision">Incident rules run on frame capture time, not frame counts</td><td data-label="Instead of">Counting frames</td><td data-label="Why">Dropped frames can't change whether a vehicle "stopped for 40 s"</td><td data-label="Cost">Timestamps must be trustworthy end to end</td></tr>
+                <tr><td data-label="Decision">Link riders to their vehicle by geometry</td><td data-label="Instead of">Treating every person as a pedestrian</td><td data-label="Why">Riders stop raising pedestrian alarms; someone standing beside a vehicle still does</td><td data-label="Cost">Extra geometry checks per frame</td></tr>
+                <tr><td data-label="Decision">Every PTZ move clears tracks and pauses analytics until the view settles, then loads that preset's zones</td><td data-label="Instead of">Keeping zones fixed</td><td data-label="Why">Old zones never match a moved picture</td><td data-label="Cost">A short blind window after each move</td></tr>
+                <tr><td data-label="Decision">Write-once evidence with a SHA-256 hash; boxes drawn as an overlay</td><td data-label="Instead of">Drawing on the original image</td><td data-label="Why">Evidence can be verified and never silently edited</td><td data-label="Cost">More storage</td></tr>
+                <tr><td data-label="Decision">An ONVIF supervisor with a circuit breaker</td><td data-label="Instead of">Waiting on dead cameras</td><td data-label="Why">A dead camera used to block a worker for 10 to 30 s; now it's skipped at once</td><td data-label="Cost">Breaker thresholds to tune</td></tr>
+                <tr><td data-label="Decision">Share the main database through a device-scoped view</td><td data-label="Instead of">A separate TMCS database</td><td data-label="Why">Same users and roles; permission changes apply on the next request</td><td data-label="Cost">Tighter coupling to the host schema</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Re-ID -->
+        <article class="sys sys-short" id="reid" data-lens="cv mle genai">
+          <header class="sys-head">
+            <h3>Vehicle re-identification and forensic search</h3>
+            <p class="sys-links"><a href="blog/vehicle-re-identification.html">Write-up</a></p>
+          </header>
+          <p>Finds the same vehicle across cameras that don't overlap, so an investigator can search with a photo instead of scrubbing hours of video. OSNet and ResNet appearance embeddings (512-d) combined with plate reads, indexed with FAISS IVF: 30× faster retrieval and under 100 ms per search across 150,000+ candidates.</p>
+          <p class="small muted" data-depth="full">PyTorch, YOLO, OSNet, ResNet, FAISS IVF, FastAPI, Docker</p>
+        </article>
+        <p class="small muted sys-note">Code, sites and customers are confidential.</p>
+      </section>
+
+      <!-- 4. Incident reports -->
+      <section class="sec" id="incidents" aria-labelledby="inc-t" data-depth="full">
+        <h2 id="inc-t" class="sec-t">Incident reports</h2>
+        <p class="lead">Two field problems, written up the way I write them at work: what happened, why, and what stops it happening again.</p>
+
+        <article class="pm" data-lens="cv mle">
+          <header class="pm-head">
+            <div><h3>The dog that never raised an alert</h3><p class="small muted">VIDS, field report</p></div>
+            <div class="pm-side"><p class="sev">Severity: safety-relevant miss</p><a href="blog/dog-that-never-alerted.html">Full write-up</a></div>
+          </header>
+          <dl class="pm-body">
+            <div><dt>Symptom</dt><dd>On site, a dog stood still in a lane and people walked on the road, and VIDS raised nothing. TMCS, running the same model on the same view, did alert.</dd></div>
+            <div><dt>Root cause</dt><dd><ol class="plain-ol">
+              <li>The tracker never started a track. Its default score fusion needs a fairly strong score to start a track and drops a new track after one miss. The dog scored about 0.4, never got an ID, and VIDS only looks at tracked objects.</li>
+              <li>It was too small for the model. Squeezing the lane area into a 640 px input shrank the dog to about 14×20 px: read as a person at 0.43 on the full view, but a dog at 0.85 when cropped.</li></ol></dd></div>
+            <div><dt>Fix</dt><dd>A config hotfix shipped the same day. Then I ported the TMCS tracker, which keeps a weak new track alive for one miss, and cut wide areas into tiles no wider than 960 px with merged detections.</dd></div>
+            <div><dt>Prevention</dt><dd>Every step that drops a detection is now counted in a per-minute log line, so the next silent miss shows up in the logs, not in the field.</dd></div>
+          </dl>
+        </article>
+
+        <article class="pm" data-lens="cv mle">
+          <header class="pm-head">
+            <div><h3>Twelve cameras, one GPU: the lock that ate 90% of frame time</h3><p class="small muted">VIDS, scale-up</p></div>
+            <div class="pm-side"><p class="sev">Severity: capacity blocker</p><a href="blog/vids-12-cameras-one-gpu.html">Full write-up</a></div>
+          </header>
+          <dl class="pm-body">
+            <div><dt>Symptom</dt><dd>Moving a multi-camera site to a GPU server, the first 12-camera run at 1080p with every detector on could not keep up.</dd></div>
+            <div><dt>Root cause</dt><dd>Profiling showed about 90% of each camera's frame time was spent waiting for the GPU lock. Every overview camera loaded its own RT-DETR engine (about 12 engines) inside its own loop, so the cameras queued behind each other.</dd></div>
+            <div><dt>Fix</dt><dd>A shared pool of RT-DETR engines, one per gantry plus a spare. Cameras hand a request to the pool and pick up the result on a later frame, keep only their newest request, and drop results older than 1 second. A hung or crashed engine is replaced automatically while vehicle detection carries on.</dd></div>
+            <div><dt>Prevention</dt><dd>A per-camera frame-rate target (at least 7 fps at an 8 fps cap on all 12 cameras) checked on every capacity test. The Jetson setup is unchanged.</dd></div>
+          </dl>
+        </article>
+      </section>
+
+      <!-- 5. Independent work -->
+      <section class="sec" id="work" aria-labelledby="work-t">
+        <div class="sec-row">
+          <h2 id="work-t" class="sec-t">Independent work</h2>
+          <p class="count" id="projCount">11 projects</p>
         </div>
-      </div>
-    </section>
+        <label class="lens-inline" for="lensInline">Tune to a role
+          <select id="lensInline" data-lens-select>
+            <option value="all">Everything</option>
+            <option value="cv">Computer vision</option>
+            <option value="mle">ML engineering</option>
+            <option value="genai">GenAI and LLMs</option>
+            <option value="backend">Backend for AI</option>
+          </select>
+        </label>
+        <p class="lens-note" hidden><span data-lens-text></span> <button type="button" class="textbtn" data-set-lens="all">Show everything</button></p>
 
-    <!-- ═══ EXPERIENCE ═══ -->
-    <section class="sec sec-tint" id="experience" aria-labelledby="exp-t">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <p class="sec-idx"><span>02</span> Experience</p>
-          <h2 id="exp-t" class="sec-title">From internships at IBM &amp; MathWorks to <em>production AI on live
-              roads.</em></h2>
-        </header>
+        <div class="projs" id="projList">
+          <div class="projs-head" aria-hidden="true"><span>Project</span><span>What it is</span><span>Proof</span><span>Status</span></div>
 
-        <ol class="timeline">
-          <li class="job job-lead rv">
-            <div class="job-when">Aug 2025 — Present</div>
-            <div class="job-main">
+          <details class="proj" id="p-mhada" data-lens="web genai">
+            <summary><span class="p-name">MHADA Pune Explorer</span><span class="p-what">Housing-lottery guide in English and Marathi, built and run by me</span><span class="p-proof">141K Google clicks in 3 months</span><span class="p-status"><i class="dot" aria-hidden="true"></i>Live</span></summary>
+            <div class="p-body">
+              <p>A scheme finder, search across 2.68 lakh draft-list applications, and an EMI and eligibility calculator. Static pages on Cloudflare's edge, built to rank. 1.56M impressions and an average position of 4.9 in 3 months, 108K visits in 30 days, and 34.8K citations in Microsoft Copilot answers.</p>
+              <p class="small muted">Built with: JavaScript, Cloudflare Workers, Schema.org, SEO, PWA</p>
+              <p class="p-links"><a href="https://mhadaexplore.app" target="_blank" rel="noopener noreferrer">Live<svg><use href="#i-out"/></svg></a><a href="blog/mhada-explorer-141k-clicks.html">Write-up</a></p>
+            </div>
+          </details>
+
+          <details class="proj" id="p-annotation" data-lens="cv mle">
+            <summary><span class="p-name">Data Annotation Studio</span><span class="p-what">Offline labelling tool with YOLO auto-labelling</span><span class="p-proof">100K images labelled in 30 min</span><span class="p-status">Open source</span></summary>
+            <div class="p-body">
+              <p>Box and polygon labels, a 7-check dataset health report, YOLO and COCO export, and training from the browser with live logs. Auto-labels 100,000 images in 30 minutes on a Jetson Orin NX 16 GB. 74 tests.</p>
+              <p class="small muted">Built with: Python, Flask, Ultralytics, SQLite, Canvas, PyInstaller</p>
+              <p class="p-links"><a href="https://github.com/kulkarnishub377/Data_Annotation_Tool" target="_blank" rel="noopener noreferrer">Code<svg><use href="#i-out"/></svg></a><a href="blog/data-annotation-tool.html">Write-up</a></p>
+            </div>
+          </details>
+
+          <details class="proj" id="p-docuai" data-lens="genai backend">
+            <summary><span class="p-name">DocuAI Studio v3.1</span><span class="p-what">Local document Q&amp;A with cited answers</span><span class="p-proof">Hybrid retrieval with reranking</span><span class="p-status">Open source</span></summary>
+            <div class="p-body">
+              <p>Upload documents or links and get answers with citations. FAISS and BM25 results merged with RRF, then a cross-encoder reranker; OCR for scanned pages; a knowledge-graph view; Mistral running locally through Ollama. 48 API endpoints.</p>
+              <p class="small muted">Built with: FastAPI, LangChain, FAISS, BM25, PaddleOCR, Ollama, Docker</p>
+              <p class="p-links"><a href="https://github.com/kulkarnishub377/Document-AI---RAG-Pipeline" target="_blank" rel="noopener noreferrer">Code<svg><use href="#i-out"/></svg></a><a href="blog/docuai-studio-v3-1.html">Write-up</a></p>
+            </div>
+          </details>
+
+          <details class="proj" id="p-civicmind" data-lens="genai backend">
+            <summary><span class="p-name">CivicMind</span><span class="p-what">Decision support for city teams on Google Cloud</span><span class="p-proof">4 Gemini agents, 30 endpoints</span><span class="p-status"><i class="dot" aria-hidden="true"></i>Live</span></summary>
+            <div class="p-body">
+              <p>Four Gemini agents on Vertex AI assess risk, a forecasting model looks ahead, and a RAG assistant explains every recommendation in plain language. FastAPI with Pydantic validation, pytest and GitHub Actions CI.</p>
+              <p class="small muted">Built with: Gemini, Vertex AI, BigQuery, FastAPI, scikit-learn, Docker, GitHub Actions</p>
+              <p class="p-links"><a href="https://shubhamkulkarni.me/CivicMind/" target="_blank" rel="noopener noreferrer">Live<svg><use href="#i-out"/></svg></a><a href="https://github.com/kulkarnishub377/CivicMind" target="_blank" rel="noopener noreferrer">Code<svg><use href="#i-out"/></svg></a><a href="blog/civicmind.html">Write-up</a></p>
+            </div>
+          </details>
+
+          <details class="proj" id="p-omnisight" data-lens="genai cv backend">
+            <summary><span class="p-name">OmniSight</span><span class="p-what">Incident platform where an agent investigates each event</span><span class="p-proof">4 signal types, 29 endpoints</span><span class="p-status"><i class="dot" aria-hidden="true"></i>Live</span></summary>
+            <div class="p-body">
+              <p>Takes signals from cameras, IoT sensors, audio and procedure documents, then runs an agent that investigates each event using Qdrant vector memory and the relevant procedures. Prometheus monitoring.</p>
+              <p class="small muted">Built with: FastAPI, PostgreSQL, Qdrant, Redis, Prometheus, Docker Compose</p>
+              <p class="p-links"><a href="https://shubhamkulkarni.me/OmniSight/" target="_blank" rel="noopener noreferrer">Live<svg><use href="#i-out"/></svg></a><a href="https://github.com/kulkarnishub377/OmniSight" target="_blank" rel="noopener noreferrer">Code<svg><use href="#i-out"/></svg></a><a href="blog/omnisight.html">Write-up</a></p>
+            </div>
+          </details>
+
+          <details class="proj" id="p-agronex" data-lens="cv mle">
+            <summary><span class="p-name">AgroNex AI</span><span class="p-what">Crop disease detection from one leaf photo</span><span class="p-proof">94.8% top-1, 99.4% top-3</span><span class="p-status"><i class="dot" aria-hidden="true"></i>Live</span></summary>
+            <div class="p-body">
+              <p>Farmer decision support in English, Hindi and Marathi. Suggests the 3 most likely of 38 crop diseases with an honest confidence level, so "not sure" is a real answer. Also recommends crops and plans irrigation. 90 tests.</p>
+              <p class="small muted">Built with: PyTorch, MobileNetV2, Transformers, scikit-learn, FastAPI, SQLite, JavaScript</p>
+              <p class="p-links"><a href="https://shubhamkulkarni.me/AgroNex-AI/" target="_blank" rel="noopener noreferrer">Live<svg><use href="#i-out"/></svg></a><a href="https://github.com/kulkarnishub377/AgroNex-AI" target="_blank" rel="noopener noreferrer">Code<svg><use href="#i-out"/></svg></a><a href="blog/agronex-crop-disease-detection.html">Write-up</a></p>
+            </div>
+          </details>
+
+          <details class="proj" id="p-alumni" data-lens="backend web">
+            <summary><span class="p-name">Alumni Management Portal</span><span class="p-what">Alumni and mentoring platform adopted by my college</span><span class="p-proof">Slowest query 3,200 ms to 12 ms</span><span class="p-status"><i class="dot" aria-hidden="true"></i>Live</span></summary>
+            <div class="p-body">
+              <p>Serves 500+ alumni with four role-based dashboards, JWT auth, 19 models and 50+ REST APIs. Composite indexes and query profiling cut the slowest query from 3,200 ms to 12 ms.</p>
+              <p class="small muted">Built with: Django 5.2, DRF, PostgreSQL, JWT, JavaScript</p>
+              <p class="p-links"><a href="https://shubhamkulkarni.me/Alumni_Management_portal/" target="_blank" rel="noopener noreferrer">Live<svg><use href="#i-out"/></svg></a><a href="https://github.com/kulkarnishub377/Alumni_Management_portal" target="_blank" rel="noopener noreferrer">Code<svg><use href="#i-out"/></svg></a><a href="blog/alumni-portal.html">Write-up</a></p>
+            </div>
+          </details>
+
+          <details class="proj" id="p-keyflow" data-lens="genai web">
+            <summary><span class="p-name">KeyFlow AI</span><span class="p-what">Offline typing coach with 10 rule-based agents</span><span class="p-proof">~18 MB single Windows app</span><span class="p-status"><i class="dot" aria-hidden="true"></i>Live</span></summary>
+            <div class="p-body">
+              <p>Records keystroke timing, and a pipeline of 10 small rule-based agents picks the next drill from your weak keys, with optional coaching from a local LLM.</p>
+              <p class="small muted">Built with: Python 3.11, pywebview, JavaScript, SQLite, PyInstaller</p>
+              <p class="p-links"><a href="https://shubhamkulkarni.me/keyflow-ai-typing/" target="_blank" rel="noopener noreferrer">Live<svg><use href="#i-out"/></svg></a><a href="https://github.com/kulkarnishub377/keyflow-ai-typing" target="_blank" rel="noopener noreferrer">Code<svg><use href="#i-out"/></svg></a><a href="blog/keyflow-ai-typing.html">Write-up</a></p>
+            </div>
+          </details>
+
+          <details class="proj" id="p-ezero" data-lens="iot cv">
+            <summary><span class="p-name">E-Zero</span><span class="p-what">AI e-waste sorting and collection</span><span class="p-proof">AIR 1, Smart India Hackathon 2023</span><span class="p-status">Winner</span></summary>
+            <div class="p-body">
+              <p>Smart bins that identify devices and track fill level and weight, collection-route planning, and a citizen app with rewards. I led the team.</p>
+              <p class="small muted">Built with: ESP32, Django, AWS IoT, MQTT, PWA</p>
+              <p class="p-links"><a href="https://shubhamkulkarni.me/e_waste/" target="_blank" rel="noopener noreferrer">Live<svg><use href="#i-out"/></svg></a><a href="blog/e-waste-management.html">Write-up</a></p>
+            </div>
+          </details>
+
+          <details class="proj" id="p-jaltantra" data-lens="iot mle">
+            <summary><span class="p-name">JalTantra</span><span class="p-what">IoT irrigation by soil moisture and weather</span><span class="p-proof">30% water saved; University Rank 2</span><span class="p-status"><i class="dot" aria-hidden="true"></i>Live</span></summary>
+            <div class="p-body">
+              <p>Waters by soil moisture and weather, with crop-disease detection and an advice chatbot in Hindi, Marathi and English. University Rank 2 at SPPU Startup Olympiad 2025.</p>
+              <p class="small muted">Built with: Python, Raspberry Pi, scikit-learn, Flask</p>
+              <p class="p-links"><a href="https://shubhamkulkarni.me/JalTantra/" target="_blank" rel="noopener noreferrer">Live<svg><use href="#i-out"/></svg></a><a href="blog/smart-irrigation.html">Write-up</a></p>
+            </div>
+          </details>
+
+          <details class="proj" id="p-mental" data-lens="genai mle">
+            <summary><span class="p-name">Mental Health AI Tracker</span><span class="p-what">On-device stress and distress detection in text</span><span class="p-proof">90% accuracy (IBM internship work)</span><span class="p-status">Personal project</span></summary>
+            <div class="p-body">
+              <p>Grew out of my IBM internship, where I fine-tuned BERT, DistilBERT and RoBERTa classifiers to detect stress and distress in text at 90% accuracy. Runs fully on the device.</p>
+              <p class="small muted">Built with: Python, Hugging Face Transformers</p>
+              <p class="p-links"><a href="blog/mental-health-ai.html">Write-up</a></p>
+            </div>
+          </details>
+        </div>
+        <p class="more" data-brief-only hidden><button type="button" class="textbtn" data-set-view="full">Show all 11 projects</button></p>
+      </section>
+
+      <!-- 6. Experience -->
+      <section class="sec" id="experience" aria-labelledby="exp-t">
+        <h2 id="exp-t" class="sec-t">Experience</h2>
+        <ol class="exp">
+          <li data-lens="cv mle backend">
+            <p class="when">Aug 2025 to now</p>
+            <div>
               <h3>Software Engineer, AI/ML</h3>
-              <p class="job-co">Arya Omnitalk Wireless Solutions Pvt. Ltd. (Arvind Group) · Pune · Full-time</p>
-              <ul class="job-points">
-                <li>Developer of <strong>VIDS</strong>, an edge AI system for highway enforcement and incidents: 7 models
-                  per node, <strong>18 violation &amp; incident types</strong>, plus ANPR and speed on every vehicle. It
-                  logs <strong>50K+ unique vehicles a day</strong> across a ~100 km corridor at <strong>90%+ ANPR
-                  accuracy</strong>. <a href="work/vides.html" class="inline-link">Case study →</a></li>
-                <li>Scaled VIDS from a Jetson Orin Nano (3 lane cameras + 1 overview, 126 ms median detect-and-track) to
-                  <strong>12 cameras with every detector on, on one RTX 5060 Ti</strong>. Profiling showed cameras spent
-                  ~90% of their frame time waiting for the GPU, so I replaced the per-camera RT-DETR engines with a
-                  shared engine pool.</li>
-                <li>Built the ANPR path (plate detector, PP-OCRv4, blur penalty, 2-read consensus), the parallel helmet
-                  and seatbelt pipelines, and the ATMS sync service that sends every finished detection to the
-                  customer's traffic management system.</li>
-                <li>Core engineer on <strong>TMCS</strong>, incident detection for NHAI ATMS corridors:
-                  <strong>26 concurrent camera streams</strong>, 7 incident rules, PTZ-aware analytics and write-once
-                  SHA-256 evidence. <a href="work/tmcs.html" class="inline-link">Case study →</a></li>
-                <li>Built the vehicle re-identification and forensic search service: OSNet embeddings and FAISS IVF
-                  indexing, <strong>30× faster retrieval</strong>, 150K+ queries a day, under 100 ms per search.</li>
-                <li>Wrote and maintain <strong>2,500+ automated tests</strong> across VIDS and TMCS; deploy with systemd
-                  on Jetson devices and Linux GPU servers.</li>
+              <p class="org">Arya Omnitalk Wireless Solutions Pvt. Ltd. (Arvind Group), Pune</p>
+              <ul class="bul">
+                <li>Developer of VIDS (edge enforcement, 7 models per node, 18 violation and incident types) and core engineer on TMCS (26 concurrent streams on NHAI ATMS corridors).</li>
+                <li data-depth="full">Took VIDS from 4 cameras on a Jetson Orin Nano to 12 cameras on one RTX 5060 Ti by replacing per-camera RT-DETR engines with a shared engine pool.</li>
+                <li data-depth="full">Built the ANPR path, the parallel helmet and seatbelt pipelines, the operator dashboard and the ATMS sync service; built the re-identification search service.</li>
+                <li data-depth="full">Wrote and maintain 2,500+ automated tests; deploy with systemd on Jetson devices and Linux GPU servers.</li>
               </ul>
-              <ul class="tags"><li>Computer Vision</li><li>Edge AI</li><li>TensorRT</li><li>Backend</li><li>Testing</li></ul>
             </div>
           </li>
-
-          <li class="job rv">
-            <div class="job-when">Oct — Dec 2024</div>
-            <div class="job-main">
-              <h3>Data Analytics &amp; GenAI Trainee</h3>
-              <p class="job-co">AICTE · VOIS for Tech · Vodafone Idea Foundation · Remote</p>
-              <ul class="job-points">
-                <li>Built Python and Pandas pipelines that cleaned and merged soil-moisture, temperature and weather
-                  data for farm monitoring.</li>
-                <li>Used open-source LLMs with LangChain to turn that data into plain-language crop and irrigation
-                  advice.</li>
-              </ul>
-              <ul class="tags"><li>Pandas</li><li>LangChain</li><li>LLMs</li></ul>
+          <li data-lens="genai">
+            <p class="when">Oct to Dec 2024</p>
+            <div>
+              <h3>Data Analytics and GenAI Trainee</h3>
+              <p class="org">AICTE, VOIS for Tech, Vodafone Idea Foundation (remote)</p>
+              <ul class="bul" data-depth="full"><li>Python and Pandas pipelines for farm sensor and weather data, turned into plain-language advice with open-source LLMs and LangChain.</li></ul>
             </div>
           </li>
-
-          <li class="job rv">
-            <div class="job-when">Aug 2023 — Aug 2024</div>
-            <div class="job-main">
+          <li data-lens="none">
+            <p class="when">Aug 2023 to Aug 2024</p>
+            <div>
               <h3>Campus Ambassador</h3>
-              <p class="job-co">GeeksforGeeks · Dr. VVP College of Engineering</p>
-              <ul class="job-points">
-                <li>Ran the college GeeksforGeeks chapter: 5+ hackathons and coding contests, plus ML and computer
-                  vision workshops.</li>
-                <li>Mentored 200+ students in data structures, algorithms and interview prep.</li>
-              </ul>
-              <ul class="tags"><li>Mentoring</li><li>Community</li></ul>
+              <p class="org">GeeksforGeeks, Dr. VVP College of Engineering</p>
+              <ul class="bul" data-depth="full"><li>Ran 5+ hackathons and coding contests and ML workshops; mentored 200+ students in data structures and interview prep.</li></ul>
             </div>
           </li>
-
-          <li class="job rv">
-            <div class="job-when">Jun — Aug 2023</div>
-            <div class="job-main">
+          <li data-lens="genai mle">
+            <p class="when">Jun to Aug 2023</p>
+            <div>
               <h3>AI Intern</h3>
-              <p class="job-co">IBM India · Remote</p>
-              <ul class="job-points">
-                <li>Fine-tuned transformer text classifiers (BERT, DistilBERT, RoBERTa) to detect stress and distress in
-                  text, reaching <strong>90% accuracy</strong>.</li>
-                <li>The work led to my Mental Health AI Tracker project, which runs fully on the device.
-                  <a href="blog/mental-health-ai.html" class="inline-link">Write-up →</a></li>
-              </ul>
-              <ul class="tags"><li>NLP</li><li>Transformers</li><li>Hugging Face</li></ul>
+              <p class="org">IBM India (remote)</p>
+              <ul class="bul" data-depth="full"><li>Fine-tuned BERT, DistilBERT and RoBERTa text classifiers for stress and distress detection at 90% accuracy.</li></ul>
             </div>
           </li>
-
-          <li class="job rv">
-            <div class="job-when">May — Sep 2023</div>
-            <div class="job-main">
+          <li data-lens="cv">
+            <p class="when">May to Sep 2023</p>
+            <div>
               <h3>Computer Vision Intern</h3>
-              <p class="job-co">MathWorks</p>
-              <ul class="job-points">
-                <li>Built CNN image-classification workflows in MATLAB for visual inspection, with preprocessing (CLAHE,
-                  filtering, morphology) for low-contrast images.</li>
-                <li>Added data augmentation that improved model generalisation by <strong>14%</strong>, and profiled
-                  layer cost and latency for embedded targets.</li>
-              </ul>
-              <ul class="tags"><li>MATLAB</li><li>CNNs</li><li>Image Processing</li></ul>
+              <p class="org">MathWorks</p>
+              <ul class="bul" data-depth="full"><li>CNN image-classification workflows in MATLAB for visual inspection; augmentation improved generalisation by 14%.</li></ul>
             </div>
           </li>
-
-          <li class="job job-edu rv">
-            <div class="job-when">2021 — 2025</div>
-            <div class="job-main">
-              <h3>B.E. in Electronics &amp; Telecommunication</h3>
-              <p class="job-co">Dr. Vithalrao Vikhe Patil College of Engineering · Savitribai Phule Pune University · First Class</p>
-              <ul class="job-points">
-                <li><strong>AIR 1, Smart India Hackathon 2023:</strong> team lead for an AI e-waste sorting and
-                  collection system. <a href="blog/sih-win-2023.html" class="inline-link">The story →</a></li>
-                <li><strong>Alumni Management Portal:</strong> built and shipped the portal the college adopted (Django,
-                  PostgreSQL, 50+ REST endpoints). <a href="blog/alumni-portal.html" class="inline-link">Deep dive →</a></li>
-                <li><strong>JalTantra:</strong> IoT + ML irrigation project, University Rank 2 at SPPU Startup Olympiad
-                  2025. <a href="blog/smart-irrigation.html" class="inline-link">Overview →</a></li>
-              </ul>
-              <ul class="tags"><li>SPPU</li><li>SIH 2023 AIR 1</li><li>Full Stack</li><li>IoT</li></ul>
+          <li>
+            <p class="when">2021 to 2025</p>
+            <div>
+              <h3>B.E. Electronics &amp; Telecommunication, first class</h3>
+              <p class="org">Dr. Vithalrao Vikhe Patil College of Engineering, Savitribai Phule Pune University</p>
+              <ul class="bul" data-depth="full"><li>Team lead, AIR 1 at Smart India Hackathon 2023. Built the alumni portal the college adopted.</li></ul>
             </div>
           </li>
         </ol>
-      </div>
-    </section>
+      </section>
 
-    <!-- ═══ FLAGSHIP ═══ -->
-    <section class="sec band" id="flagship" aria-labelledby="flag-t">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <p class="sec-idx"><span>03</span> Flagship work · Arya Omnitalk</p>
-          <h2 id="flag-t" class="sec-title">VIDS — edge AI that logs <em>every vehicle</em> on the highway, not just
-            the violators.</h2>
-        </header>
+      <!-- 7. Capabilities -->
+      <section class="sec" id="capabilities" aria-labelledby="cap-t" data-depth="full">
+        <h2 id="cap-t" class="sec-t">Capabilities, with receipts</h2>
+        <p class="lead">Each capability links to where I used it. "In production" means it runs on a live highway today.</p>
+        <table class="tbl caps">
+          <thead><tr><th scope="col">Capability</th><th scope="col">In production</th><th scope="col">In my projects</th></tr></thead>
+          <tbody>
+            <tr data-lens="cv"><td data-label="Capability">Object detection and tracking</td><td data-label="In production">YOLO, RT-DETR, ByteTrack and Kalman filtering in <a href="#vids">VIDS</a> and <a href="#tmcs">TMCS</a></td><td data-label="In my projects"><a href="#p-annotation">Data Annotation Studio</a>, <a href="#p-agronex">AgroNex AI</a></td></tr>
+            <tr data-lens="cv"><td data-label="Capability">OCR and ANPR</td><td data-label="In production">PaddleOCR PP-OCRv4 with 2-read consensus in <a href="#vids">VIDS</a></td><td data-label="In my projects">Not applicable</td></tr>
+            <tr data-lens="cv mle"><td data-label="Capability">Edge and GPU inference</td><td data-label="In production">TensorRT FP16 engines, CUDA, Jetson Orin Nano and NX, RTX 5060 Ti in <a href="#vids">VIDS</a></td><td data-label="In my projects">Auto-labelling on a Jetson Orin NX in <a href="#p-annotation">Data Annotation Studio</a></td></tr>
+            <tr data-lens="cv backend"><td data-label="Capability">Video pipelines</td><td data-label="In production">GStreamer, RTSP, ONVIF and PTZ control, MediaMTX in <a href="#vids">VIDS</a> and <a href="#tmcs">TMCS</a></td><td data-label="In my projects">Not applicable</td></tr>
+            <tr data-lens="cv mle"><td data-label="Capability">Model training and evaluation</td><td data-label="In production">Custom-trained YOLO detectors for <a href="#vids">VIDS</a> and <a href="#tmcs">TMCS</a></td><td data-label="In my projects"><a href="#p-agronex">AgroNex AI</a> (MobileNetV2), <a href="#p-mental">Mental Health AI Tracker</a> (BERT family)</td></tr>
+            <tr data-lens="genai"><td data-label="Capability">Retrieval, RAG and agents</td><td data-label="In production">Not applicable</td><td data-label="In my projects"><a href="#p-docuai">DocuAI Studio</a> (FAISS + BM25 + RRF + reranking), <a href="#p-civicmind">CivicMind</a> (Gemini agents on Vertex AI), <a href="#p-omnisight">OmniSight</a> (Qdrant memory), <a href="#p-keyflow">KeyFlow AI</a></td></tr>
+            <tr data-lens="genai cv"><td data-label="Capability">Embeddings and vector search</td><td data-label="In production">OSNet embeddings with FAISS IVF in <a href="#reid">Re-ID search</a></td><td data-label="In my projects"><a href="#p-docuai">DocuAI Studio</a>, <a href="#p-omnisight">OmniSight</a></td></tr>
+            <tr data-lens="backend"><td data-label="Capability">Backend and APIs</td><td data-label="In production">FastAPI and asyncpg in <a href="#tmcs">TMCS</a>; Flask, Socket.IO and SSE in <a href="#vids">VIDS</a></td><td data-label="In my projects"><a href="#p-alumni">Alumni Portal</a> (Django REST), <a href="#p-docuai">DocuAI Studio</a>, <a href="#p-civicmind">CivicMind</a></td></tr>
+            <tr data-lens="backend"><td data-label="Capability">Databases</td><td data-label="In production">PostgreSQL with status triggers, batched upserts and async writers</td><td data-label="In my projects">Redis, SQLite, BigQuery</td></tr>
+            <tr data-lens="mle backend"><td data-label="Capability">Testing and operations</td><td data-label="In production">2,500+ pytest tests, systemd deployments on Jetson and Linux GPU servers</td><td data-label="In my projects">GitHub Actions CI in <a href="#p-civicmind">CivicMind</a>, Docker Compose in <a href="#p-omnisight">OmniSight</a></td></tr>
+            <tr><td data-label="Capability">Languages</td><td data-label="In production">Python, SQL</td><td data-label="In my projects">JavaScript, MATLAB</td></tr>
+          </tbody>
+        </table>
+      </section>
 
-        <span id="vides" aria-hidden="true"></span>
-        <div class="cs-intro rv">
-          <div>
-            <p class="cs-lead">VIDS (Video Incident Detection System) is the highway enforcement and incident system I
-              build at Arya Omnitalk. A GPU box at each gantry reads the cameras, detects and tracks every vehicle, reads
-              its plate, measures its speed and checks it for violations. The control room gets checked events with
-              evidence, not raw video.</p>
-            <p>It records every vehicle that passes, not only violators, so the road operator gets full traffic counts
-              and a way to audit toll records. The records are used as legal evidence, so being correct comes first.</p>
-          </div>
-          <dl class="cs-kv">
-            <div><dt>Role</dt><dd>Developer: backend AI service, dashboard, ATMS sync</dd></div>
-            <div><dt>Edge</dt><dd>Jetson Orin Nano / NX · TensorRT FP16</dd></div>
-            <div><dt>GPU server</dt><dd>12 cameras, every detector on, one RTX 5060 Ti</dd></div>
-            <div><dt>Status</dt><dd>In production · proprietary</dd></div>
-          </dl>
+      <!-- 8. Writing -->
+      <section class="sec" id="writing" aria-labelledby="writing-t" data-depth="full">
+        <div class="sec-row">
+          <h2 id="writing-t" class="sec-t">Writing</h2>
+          <a class="textlink" href="blog/index.html">All 27 articles</a>
         </div>
+        <ol class="posts">
+          <li><a href="blog/vids-12-cameras-one-gpu.html"><span class="topic">Performance</span><b>Twelve cameras, one GPU: the lock that ate 90% of our frame time</b><span class="rt">5 min</span></a></li>
+          <li><a href="blog/dog-that-never-alerted.html"><span class="topic">Debugging</span><b>The dog that never raised an alert: debugging a silent miss</b><span class="rt">4 min</span></a></li>
+          <li><a href="blog/mhada-explorer-141k-clicks.html"><span class="topic">Side project</span><b>141K Google clicks in three months: building MHADA Pune Explorer</b><span class="rt">5 min</span></a></li>
+          <li><a href="blog/vehicle-detection-system.html"><span class="topic">Computer vision</span><b>AI in traffic management: building VIDS</b><span class="rt">5 min</span></a></li>
+          <li><a href="blog/vehicle-re-identification.html"><span class="topic">Computer vision</span><b>Vehicle re-identification and forensic search</b><span class="rt">5 min</span></a></li>
+          <li><a href="blog/data-annotation-tool.html"><span class="topic">Open source</span><b>Building an open-source data annotation platform for CV</b><span class="rt">4 min</span></a></li>
+        </ol>
+      </section>
 
-        <div class="bench rv">
-          <div class="bench-grid bench-stats">
-            <div class="b-cell"><p class="b-k">Unique vehicles a day</p><p class="b-v">50K<small>+</small></p><p class="b-note">~100 km corridor, repeats counted once</p></div>
-            <div class="b-cell"><p class="b-k">ANPR accuracy</p><p class="b-v">90<small>%+</small></p><p class="b-note">measured in the field</p></div>
-            <div class="b-cell"><p class="b-k">Cameras on one GPU</p><p class="b-v">12</p><p class="b-note">RTX 5060 Ti · capacity depends on the device</p></div>
-            <div class="b-cell"><p class="b-k">Violation &amp; incident types</p><p class="b-v">18</p><p class="b-note">plus ANPR and speed on every vehicle</p></div>
-            <div class="b-cell"><p class="b-k">Models on one node</p><p class="b-v">7</p><p class="b-note">6 TensorRT FP16 engines + PP-OCRv4</p></div>
-            <div class="b-cell"><p class="b-k">Detect + track, Orin Nano</p><p class="b-v">126<small>ms</small></p><p class="b-note">median per frame</p></div>
-            <div class="b-cell"><p class="b-k">Edge → operator</p><p class="b-v">&lt;150<small>ms</small></p><p class="b-note">SSE → Socket.IO alert</p></div>
-            <div class="b-cell"><p class="b-k">Automated tests</p><p class="b-v">2,100<small>+</small></p><p class="b-note">backend, dashboard, sync</p></div>
-          </div>
-        </div>
-
-        <div class="pipe rv" aria-label="VIDS pipeline">
-          <ol class="pipe-steps">
-            <li><span class="ps-n">01</span><b>RTSP → GPU</b><small>newest frame only</small></li>
-            <li class="hot"><span class="ps-n">02</span><b>Detect</b><small>YOLO · TensorRT</small></li>
-            <li class="hot"><span class="ps-n">03</span><b>Track</b><small>ByteTrack · speed</small></li>
-            <li><span class="ps-n">04</span><b>Filter</b><small>ROI · lane · direction</small></li>
-            <li><span class="ps-n">05</span><b>Check</b><small>ANPR · helmet · seatbelt · incidents</small></li>
-            <li><span class="ps-n">06</span><b>Finalize</b><small>one record per vehicle</small></li>
-            <li><span class="ps-n">07</span><b>Store</b><small>PostgreSQL · evidence</small></li>
-            <li><span class="ps-n">08</span><b>Deliver</b><small>dashboard · customer ATMS</small></li>
-          </ol>
-        </div>
-
-        <div class="flag-cta rv">
-          <a class="btn btn-solid" href="work/vides.html">Read the full VIDS case study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-          <a class="btn btn-ghost" href="blog/vehicle-detection-system.html"><i class="fas fa-book-open" aria-hidden="true"></i> Article</a>
-        </div>
-        <p class="flag-note rv">The case study covers the architecture, the 12-camera scale-up (and the GPU lock that
-          blocked it), and a field bug where a dog on the road raised no alert.</p>
-
-        <div class="flag-second rv" id="tmcs">
-          <div class="cs-intro">
-            <div>
-              <p class="sec-idx"><span>Also</span> Arya Omnitalk</p>
-              <h3 class="sub-h" style="font-size:clamp(1.4rem,2.4vw,1.9rem)">TMCS — turning existing highway cameras into
-                automatic incident detectors</h3>
-              <p>TMCS watches live PTZ camera feeds along NHAI ATMS corridors and raises incidents on its own: stopped or
-                parked vehicles, wrong-way driving, people, animals and debris on the road, and queues. It handles moving
-                PTZ cameras, glare at night and riders who look like pedestrians, and every event comes with write-once,
-                SHA-256-hashed evidence.</p>
-              <div class="flag-cta" style="margin-top:20px">
-                <a class="btn btn-solid" href="work/tmcs.html">TMCS case study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                <a class="btn btn-ghost" href="Asset/TMCS_Client_Solution_Overview.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf" aria-hidden="true"></i> Overview PDF</a>
-              </div>
-            </div>
-            <div class="bench-grid bench-stats" style="grid-template-columns:repeat(2,minmax(0,1fr));align-self:start">
-              <div class="b-cell"><p class="b-k">Concurrent streams</p><p class="b-v">26</p><p class="b-note">one GPU server</p></div>
-              <div class="b-cell"><p class="b-k">Incident rules</p><p class="b-v">7</p><p class="b-note">time-based</p></div>
-              <div class="b-cell"><p class="b-k">Object classes</p><p class="b-v">11</p><p class="b-note">vehicles, people, animals, debris</p></div>
-              <div class="b-cell"><p class="b-k">Automated tests</p><p class="b-v">459</p><p class="b-note">API, PTZ, RBAC and tracker rules, all passing</p></div>
-            </div>
-          </div>
-        </div>
-
-        <p class="confidential rv"><i class="fas fa-lock" aria-hidden="true"></i> VIDS and TMCS are proprietary Arya
-          Omnitalk systems. Code, sites and customers are confidential; the figures here are shared at a level that's
-          fine to discuss in public.</p>
-      </div>
-    </section>
-
-    <!-- ═══ PROJECTS ═══ -->
-    <section class="sec" id="projects" aria-labelledby="proj-t">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <p class="sec-idx"><span>04</span> Selected work</p>
-          <h2 id="proj-t" class="sec-title">More things I've built and <em>shipped.</em></h2>
-        </header>
-
-        <div class="filters rv" role="group" aria-label="Filter projects">
-          <button type="button" class="filter on" data-filter="all" aria-pressed="true">All <span>11</span></button>
-          <button type="button" class="filter" data-filter="cv" aria-pressed="false">Computer vision</button>
-          <button type="button" class="filter" data-filter="genai" aria-pressed="false">GenAI &amp; agents</button>
-          <button type="button" class="filter" data-filter="iot" aria-pressed="false">IoT &amp; hardware</button>
-          <button type="button" class="filter" data-filter="web" aria-pressed="false">Full stack</button>
-        </div>
-
-        <div class="proj-grid" id="projGrid" data-f="all">
-
-          <article class="proj proj-feature rv" data-cat="cv">
-            <div class="proj-top"><span class="proj-no">01</span><span class="badge badge-accent">Arya Omnitalk · Production</span></div>
-            <h3>Vehicle Re-Identification &amp; Forensic Search</h3>
-            <p>Finds the same vehicle across cameras that don't overlap, so an investigator can search by a photo instead
-              of scrubbing hours of video. Combines OSNet and ResNet appearance embeddings with plate reads, and FAISS IVF
-              indexing made retrieval <strong>30× faster</strong>. Company work.</p>
-            <dl class="kpis">
-              <div><dt>Search</dt><dd>&lt;100 ms</dd></div>
-              <div><dt>Queries/day</dt><dd>150K+</dd></div>
-              <div><dt>Speed-up</dt><dd>30×</dd></div>
-              <div><dt>Embedding</dt><dd>512-d</dd></div>
-            </dl>
-            <ul class="stack"><li>PyTorch</li><li>YOLO</li><li>OSNet</li><li>ResNet</li><li>FAISS IVF</li><li>FastAPI</li><li>Docker</li></ul>
-            <div class="proj-links"><a href="blog/vehicle-re-identification.html"><i class="fas fa-book-open" aria-hidden="true"></i> Article</a><span class="muted-s">Proprietary</span></div>
-          </article>
-
-          <article class="proj rv" data-cat="web">
-            <div class="proj-top"><span class="proj-no">02</span><span class="badge badge-live">Live · Real users</span></div>
-            <h3>MHADA Pune Explorer</h3>
-            <p>An independent English/Marathi guide to the MHADA Pune 2026 housing lottery, which I built and run on my
-              own. It has a scheme finder, search across <strong>2.68 lakh</strong> draft-list applications, and an EMI
-              and eligibility calculator. Built to rank in search, with structured data, a sitemap and fast static pages
-              served from Cloudflare's edge. In its first three months it got <strong>141K clicks from Google</strong>, and
-              AI search noticed too: <strong>34.8K citations</strong> in Microsoft Copilot answers and 238K impressions in
-              Google's AI features.</p>
-            <dl class="kpis">
-              <div><dt>Clicks · 3 mo</dt><dd>141K</dd></div>
-              <div><dt>Impr. · 3 mo</dt><dd>1.56M</dd></div>
-              <div><dt>Avg. rank</dt><dd>4.9</dd></div>
-              <div><dt>Visits · 30 d</dt><dd>108K</dd></div>
-            </dl>
-            <ul class="stack"><li>JavaScript</li><li>Cloudflare Workers</li><li>Schema.org</li><li>SEO</li><li>PWA</li></ul>
-            <div class="proj-links">
-              <a href="https://mhadaexplore.app" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live</a>
-              <a href="blog/mhada-explorer-141k-clicks.html"><i class="fas fa-book-open" aria-hidden="true"></i> Write-up</a>
-              <span class="muted-s">Search Console, Bing &amp; Cloudflare, Aug–Nov 2026</span>
-            </div>
-          </article>
-
-          <article class="proj rv" data-cat="cv web">
-            <div class="proj-top"><span class="proj-no">03</span><span class="badge">Open source · v1.1</span></div>
-            <h3>Data Annotation Studio for CV</h3>
-            <p>Offline labelling tool with YOLO auto-labelling, box and polygon labels, a 7-check dataset health report,
-              YOLO/COCO export and training from the browser with live logs. Auto-labels <strong>100,000 images in 30
-              minutes</strong> on a Jetson Orin NX 16 GB.</p>
-            <dl class="kpis"><div><dt>Throughput</dt><dd>100K / 30 min</dd></div><div><dt>Tests</dt><dd>74</dd></div><div><dt>Models</dt><dd>YOLOv8/11/26</dd></div></dl>
-            <ul class="stack"><li>Python</li><li>Flask</li><li>Ultralytics</li><li>SQLite</li><li>Canvas</li><li>PyInstaller</li></ul>
-            <div class="proj-links">
-              <a href="https://github.com/kulkarnishub377/Data_Annotation_Tool" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-              <a href="blog/data-annotation-tool.html"><i class="fas fa-book-open" aria-hidden="true"></i> Write-up</a>
-            </div>
-          </article>
-
-          <article class="proj rv" data-cat="genai">
-            <div class="proj-top"><span class="proj-no">04</span><span class="badge">Open source</span></div>
-            <h3>DocuAI Studio v3.1</h3>
-            <p>Local RAG app: upload documents or links and get answers with citations. Hybrid retrieval (FAISS + BM25
-              merged with RRF, then a cross-encoder reranker), OCR for scanned pages, a knowledge-graph view, and Mistral
-              running locally through Ollama.</p>
-            <dl class="kpis"><div><dt>API endpoints</dt><dd>48</dd></div><div><dt>Retrieval</dt><dd>Hybrid + rerank</dd></div><div><dt>Formats</dt><dd>PDF · Office · images · URLs</dd></div></dl>
-            <ul class="stack"><li>FastAPI</li><li>LangChain</li><li>FAISS</li><li>BM25</li><li>PaddleOCR</li><li>Ollama</li><li>Docker</li></ul>
-            <div class="proj-links">
-              <a href="https://github.com/kulkarnishub377/Document-AI---RAG-Pipeline" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-              <a href="blog/docuai-studio-v3-1.html"><i class="fas fa-book-open" aria-hidden="true"></i> Write-up</a>
-            </div>
-          </article>
-
-          <article class="proj rv" data-cat="genai cv">
-            <div class="proj-top"><span class="proj-no">05</span><span class="badge badge-live">Live</span></div>
-            <h3>OmniSight</h3>
-            <p>Event-driven incident platform: takes signals from cameras, IoT sensors, audio and procedure documents,
-              then runs an agent that investigates each event using vector memory and the relevant procedures.</p>
-            <dl class="kpis"><div><dt>API endpoints</dt><dd>29</dd></div><div><dt>Memory</dt><dd>Qdrant</dd></div></dl>
-            <ul class="stack"><li>FastAPI</li><li>PostgreSQL</li><li>Qdrant</li><li>Redis</li><li>Prometheus</li><li>Docker Compose</li></ul>
-            <div class="proj-links">
-              <a href="https://shubhamkulkarni.me/OmniSight/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live</a>
-              <a href="https://github.com/kulkarnishub377/OmniSight" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-              <a href="blog/omnisight.html"><i class="fas fa-book-open" aria-hidden="true"></i> Write-up</a>
-            </div>
-          </article>
-
-          <article class="proj rv" data-cat="cv web">
-            <div class="proj-top"><span class="proj-no">06</span><span class="badge badge-live">Live · Research</span></div>
-            <h3>AgroNex AI — crop disease detection</h3>
-            <p>Farmer decision-support app in English, Hindi and Marathi, grown out of JalTantra. Its main tool reads a photo
-              of one leaf and suggests the <strong>3 most likely diseases</strong> across 38 crop-disease classes, with an
-              honest confidence level, so "not sure" is a real answer. It also recommends crops, plans irrigation, and
-              explains every suggestion.</p>
-            <dl class="kpis"><div><dt>Top-1 / top-3</dt><dd>94.8% / 99.4%</dd></div><div><dt>Classes</dt><dd>38</dd></div><div><dt>Languages</dt><dd>3</dd></div><div><dt>Tests</dt><dd>90</dd></div></dl>
-            <ul class="stack"><li>PyTorch</li><li>MobileNetV2</li><li>Transformers</li><li>scikit-learn</li><li>FastAPI</li><li>SQLite</li><li>JavaScript</li></ul>
-            <div class="proj-links">
-              <a href="https://shubhamkulkarni.me/AgroNex-AI/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live</a>
-              <a href="https://github.com/kulkarnishub377/AgroNex-AI" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-              <a href="blog/agronex-crop-disease-detection.html"><i class="fas fa-book-open" aria-hidden="true"></i> Write-up</a>
-            </div>
-          </article>
-
-          <article class="proj rv" data-cat="genai">
-            <div class="proj-top"><span class="proj-no">07</span><span class="badge badge-live">Live</span></div>
-            <h3>CivicMind</h3>
-            <p>Decision-support tool for city teams: several Gemini agents assess risk, a forecasting model looks ahead,
-              and a RAG assistant explains each recommendation in plain language.</p>
-            <dl class="kpis"><div><dt>API endpoints</dt><dd>30</dd></div><div><dt>Cloud</dt><dd>Google Cloud</dd></div></dl>
-            <ul class="stack"><li>Gemini</li><li>Vertex AI</li><li>BigQuery</li><li>FastAPI</li><li>scikit-learn</li></ul>
-            <div class="proj-links">
-              <a href="https://shubhamkulkarni.me/CivicMind/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live</a>
-              <a href="https://github.com/kulkarnishub377/CivicMind" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-              <a href="blog/civicmind.html"><i class="fas fa-book-open" aria-hidden="true"></i> Write-up</a>
-            </div>
-          </article>
-
-
-          <article class="proj rv" data-cat="genai web">
-            <div class="proj-top"><span class="proj-no">08</span><span class="badge badge-live">Live</span></div>
-            <h3>KeyFlow AI — typing coach</h3>
-            <p>Offline typing coach. It records keystroke timing, and a pipeline of 10 small rule-based agents picks the
-              next drill from your weak keys. Optional local LLM coaching, and it ships as a single ~18 MB Windows app.</p>
-            <dl class="kpis"><div><dt>Agents</dt><dd>10</dd></div><div><dt>App size</dt><dd>~18 MB</dd></div></dl>
-            <ul class="stack"><li>Python 3.11</li><li>pywebview</li><li>JavaScript</li><li>SQLite</li><li>PyInstaller</li></ul>
-            <div class="proj-links">
-              <a href="https://shubhamkulkarni.me/keyflow-ai-typing/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live</a>
-              <a href="https://github.com/kulkarnishub377/keyflow-ai-typing" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-              <a href="blog/keyflow-ai-typing.html"><i class="fas fa-book-open" aria-hidden="true"></i> Write-up</a>
-            </div>
-          </article>
-
-          <article class="proj rv" data-cat="web">
-            <div class="proj-top"><span class="proj-no">09</span><span class="badge badge-live">Live · Adopted</span></div>
-            <h3>Alumni Management Portal</h3>
-            <p>Alumni and mentoring platform my college adopted, serving 500+ alumni. Four role-based dashboards, JWT
-              auth, and query time cut from 3,200 ms to 12 ms with the right indexes.</p>
-            <dl class="kpis"><div><dt>DB models</dt><dd>19</dd></div><div><dt>REST APIs</dt><dd>50+</dd></div><div><dt>Dashboards</dt><dd>4</dd></div></dl>
-            <ul class="stack"><li>Django 5.2</li><li>DRF</li><li>PostgreSQL</li><li>JWT</li><li>JavaScript</li></ul>
-            <div class="proj-links">
-              <a href="https://shubhamkulkarni.me/Alumni_Management_portal/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live</a>
-              <a href="https://github.com/kulkarnishub377/Alumni_Management_portal" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-              <a href="blog/alumni-portal.html"><i class="fas fa-book-open" aria-hidden="true"></i> Write-up</a>
-            </div>
-          </article>
-
-          <article class="proj rv" data-cat="iot">
-            <div class="proj-top"><span class="proj-no">10</span><span class="badge badge-accent">AIR 1 · SIH 2023</span></div>
-            <h3>E-Zero — AI e-waste management</h3>
-            <p>Our winning Smart India Hackathon 2023 entry: smart bins that identify devices, track fill level and
-              weight, plan collection routes, and a citizen app with rewards.</p>
-            <dl class="kpis"><div><dt>Result</dt><dd>AIR 1</dd></div></dl>
-            <ul class="stack"><li>ESP32</li><li>Django</li><li>AWS IoT</li><li>MQTT</li><li>PWA</li></ul>
-            <div class="proj-links">
-              <a href="https://shubhamkulkarni.me/e_waste/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live</a>
-              <a href="blog/e-waste-management.html"><i class="fas fa-book-open" aria-hidden="true"></i> Write-up</a>
-            </div>
-          </article>
-
-          <article class="proj rv" data-cat="iot">
-            <div class="proj-top"><span class="proj-no">11</span><span class="badge badge-live">Live</span></div>
-            <h3>JalTantra — smart irrigation</h3>
-            <p>IoT irrigation that waters by soil moisture and weather, with crop-disease detection and an advice chatbot
-              in Hindi, Marathi and English. <strong>University Rank 2, SPPU Startup Olympiad 2025.</strong></p>
-            <dl class="kpis"><div><dt>Water saved</dt><dd>30%</dd></div><div><dt>Olympiad</dt><dd>Rank 2</dd></div></dl>
-            <ul class="stack"><li>Python</li><li>Raspberry Pi</li><li>scikit-learn</li><li>Flask</li></ul>
-            <div class="proj-links">
-              <a href="https://shubhamkulkarni.me/JalTantra/" target="_blank" rel="noopener noreferrer"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Live</a>
-              <a href="blog/smart-irrigation.html"><i class="fas fa-book-open" aria-hidden="true"></i> Write-up</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ SKILLS ═══ -->
-    <section class="sec sec-tint" id="skills" aria-labelledby="skills-t">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <p class="sec-idx"><span>05</span> Toolkit</p>
-          <h2 id="skills-t" class="sec-title">What I use day to day, from training a model to running it <em>on the
-              edge.</em></h2>
-        </header>
-        <div class="skills">
-          <div class="sk-row rv"><h3><i class="fas fa-eye" aria-hidden="true"></i> Computer vision</h3>
-            <ul><li>YOLO (v5 / v8 / 11 / 26)</li><li>RT-DETR</li><li>ByteTrack</li><li>Kalman filtering</li><li>OpenCV</li><li>ANPR</li><li>PaddleOCR PP-OCRv4</li><li>OSNet / ResNet re-ID</li><li>Dataset labelling &amp; training</li></ul></div>
-          <div class="sk-row rv"><h3><i class="fas fa-microchip" aria-hidden="true"></i> Inference &amp; edge</h3>
-            <ul><li>TensorRT FP16</li><li>ONNX</li><li>CUDA</li><li>NVIDIA Jetson Orin Nano / NX</li><li>RTX GPU servers</li><li>GStreamer</li><li>Raspberry Pi</li><li>ESP32</li></ul></div>
-          <div class="sk-row rv"><h3><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> GenAI &amp; LLMs</h3>
-            <ul><li>RAG</li><li>Hybrid retrieval (BM25 + RRF)</li><li>Reranking</li><li>LangChain</li><li>LangGraph</li><li>Google ADK</li><li>FAISS</li><li>Qdrant</li><li>Ollama</li><li>Gemini</li><li>OpenAI API</li><li>Hugging Face</li></ul></div>
-          <div class="sk-row rv"><h3><i class="fas fa-brain" aria-hidden="true"></i> ML</h3>
-            <ul><li>Python</li><li>PyTorch</li><li>scikit-learn</li><li>NumPy</li><li>Pandas</li><li>TensorFlow</li><li>MATLAB</li></ul></div>
-          <div class="sk-row rv"><h3><i class="fas fa-tower-broadcast" aria-hidden="true"></i> Backend &amp; streaming</h3>
-            <ul><li>FastAPI</li><li>Flask</li><li>Django / DRF</li><li>asyncio</li><li>REST</li><li>RTSP</li><li>ONVIF</li><li>Server-Sent Events</li><li>Socket.IO</li><li>MediaMTX</li><li>Multithreading</li></ul></div>
-          <div class="sk-row rv"><h3><i class="fas fa-database" aria-hidden="true"></i> Data &amp; ops</h3>
-            <ul><li>PostgreSQL</li><li>Redis</li><li>SQLite</li><li>Docker</li><li>systemd</li><li>Linux</li><li>Git</li><li>pytest</li><li>GCP (Vertex AI, BigQuery)</li><li>AWS IoT</li></ul></div>
-          <div class="sk-row rv"><h3><i class="fas fa-code" aria-hidden="true"></i> Frontend</h3>
-            <ul><li>JavaScript</li><li>HTML5 Canvas</li><li>CSS</li><li>React</li><li>PWA</li></ul></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ AWARDS & CERTS ═══ -->
-    <section class="sec" id="awards" aria-labelledby="awards-t">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <p class="sec-idx"><span>06</span> Recognition</p>
-          <h2 id="awards-t" class="sec-title">National and global <em>hackathon wins.</em></h2>
-        </header>
+      <!-- 9. Recognition -->
+      <section class="sec" id="recognition" aria-labelledby="rcg-t">
+        <h2 id="rcg-t" class="sec-t">Recognition</h2>
         <div class="awards">
-          <article class="award award-top rv">
-            <p class="award-rank">AIR 1</p>
-            <div>
-              <h3>Smart India Hackathon 2023 — National Champion</h3>
-              <p class="award-ev">Team Lead · AI E-Waste Management System</p>
-              <p>I led the team that built an AI e-waste sorting and collection system. It was picked as the best
-                solution nationally for its problem statement.</p>
-            </div>
-          </article>
-          <article class="award rv">
-            <p class="award-rank">Rank 2</p>
-            <div>
-              <h3>SPPU Startup Olympiad 2025</h3>
-              <p class="award-ev">University level · AI Smart Irrigation (JalTantra)</p>
-              <p>IoT sensors and an ML model that decide when and how much to water.</p>
-            </div>
-          </article>
-          <article class="award rv">
-            <p class="award-rank">Runner-up</p>
-            <div>
-              <h3>TIAA Global AI Hackathon</h3>
-              <p class="award-ev">Global · AI Investment Intelligence</p>
-              <p>An AI tool that scores investment risk and suggests portfolio changes.</p>
-            </div>
-          </article>
+          <article class="award award-first"><p class="rank">AIR 1</p><h3>Smart India Hackathon 2023, National Champion</h3><p>Team lead for an AI e-waste sorting and collection system, chosen as the best solution in India for its problem statement.</p></article>
+          <article class="award"><p class="rank">Rank 2</p><h3>SPPU Startup Olympiad 2025</h3><p>JalTantra: IoT sensors and an ML model that decide when and how much to water.</p></article>
+          <article class="award"><p class="rank">Runner-up</p><h3>TIAA Global AI Hackathon</h3><p>An AI tool that scores investment risk and suggests portfolio changes.</p></article>
         </div>
+        <div data-depth="full">
+          <h3 class="sub-t">Certifications</h3>
+          <ul class="certs">
+            <li><a href="https://certificate.hack2skill.com/verify/2026H2S07GCGENAIAPACC2-P00181" target="_blank" rel="noopener noreferrer"><b>Google Cloud Gen AI Academy APAC 2026, Cohort 2</b><span>Hack2skill and Google Cloud</span><time>Jul 2026</time></a></li>
+            <li><a href="https://www.credly.com/badges/9e084ba0-2dc4-4f5f-a57e-ecde1305e6a9" target="_blank" rel="noopener noreferrer"><b>Deploy Multi-Agent Architectures</b><span>Google</span><time>Apr 2026</time></a></li>
+            <li><a href="https://www.credly.com/badges/a8410873-28e6-4c06-b9e6-eb439ec0ff0b" target="_blank" rel="noopener noreferrer"><b>Engineer AI Agents with Agent Development Kit</b><span>Google</span><time>Apr 2026</time></a></li>
+            <li><a href="https://www.skills.google/public_profiles/4bb39e54-55c3-4437-a645-89bced587c7f/badges/23722350" target="_blank" rel="noopener noreferrer"><b>Build AI Agents with Enterprise Databases</b><span>Google Cloud Skills Boost</span><time>Apr 2026</time></a></li>
+            <li><a href="https://www.skills.google/public_profiles/4bb39e54-55c3-4437-a645-89bced587c7f/badges/23723409" target="_blank" rel="noopener noreferrer"><b>Gen AI Agents: Transform Your Organization</b><span>Google</span><time>Apr 2026</time></a></li>
+            <li><a href="https://www.skills.google/public_profiles/4bb39e54-55c3-4437-a645-89bced587c7f/badges/23722919" target="_blank" rel="noopener noreferrer"><b>Gen AI: Beyond the Chatbot</b><span>Google</span><time>Apr 2026</time></a></li>
+            <li><a href="https://learn.microsoft.com/api/achievements/share/en-us/ShubhamKulkarni-3469/7B7DVUGZ?sharingId=B0D75F5E4C774711" target="_blank" rel="noopener noreferrer"><b>Introduction to Machine Learning Concepts</b><span>Microsoft</span><time>Apr 2026</time></a></li>
+            <li><a href="https://learn.nvidia.com/certificates?id=jl0p8md1RSi6EnGz1grFAg" target="_blank" rel="noopener noreferrer"><b>Getting Started with AI on Jetson Nano</b><span>NVIDIA Deep Learning Institute</span><time>Apr 2025</time></a></li>
+          </ul>
+          <p class="small muted">Earlier: Career Essentials in Generative AI (Microsoft and LinkedIn, 2024), Deep Learning Onramp and Statistics Onramp (MathWorks, 2024), Geodata Processing using Python and GNSS (ISRO, 2023).</p>
+        </div>
+      </section>
 
-        <h3 class="sub-h sub-h-certs rv" id="certs">Certifications <span>recent · verifiable</span></h3>
-        <ul class="certs certs-recent">
-          <li class="rv"><a href="https://certificate.hack2skill.com/verify/2026H2S07GCGENAIAPACC2-P00181" target="_blank" rel="noopener noreferrer"><b>Google Cloud Gen AI Academy APAC 2026 — Cohort 2</b><span>Hack2skill · Google Cloud</span><time>Jul 2026</time><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-          <li class="rv"><a href="https://www.credly.com/badges/9e084ba0-2dc4-4f5f-a57e-ecde1305e6a9" target="_blank" rel="noopener noreferrer"><b>Deploy Multi-Agent Architectures</b><span>Google</span><time>Apr 2026</time><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-          <li class="rv"><a href="https://www.credly.com/badges/a8410873-28e6-4c06-b9e6-eb439ec0ff0b" target="_blank" rel="noopener noreferrer"><b>Engineer AI Agents with Agent Development Kit (ADK)</b><span>Google</span><time>Apr 2026</time><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-          <li class="rv"><a href="https://www.skills.google/public_profiles/4bb39e54-55c3-4437-a645-89bced587c7f/badges/23722350" target="_blank" rel="noopener noreferrer"><b>Build AI Agents with Enterprise Databases</b><span>Google Cloud Skills Boost</span><time>Apr 2026</time><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-          <li class="rv"><a href="https://www.skills.google/public_profiles/4bb39e54-55c3-4437-a645-89bced587c7f/badges/23723409" target="_blank" rel="noopener noreferrer"><b>Gen AI Agents: Transform Your Organization</b><span>Google</span><time>Apr 2026</time><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-          <li class="rv"><a href="https://www.skills.google/public_profiles/4bb39e54-55c3-4437-a645-89bced587c7f/badges/23722919" target="_blank" rel="noopener noreferrer"><b>Gen AI: Beyond the Chatbot</b><span>Google</span><time>Apr 2026</time><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-          <li class="rv"><a href="https://learn.microsoft.com/api/achievements/share/en-us/ShubhamKulkarni-3469/7B7DVUGZ?sharingId=B0D75F5E4C774711" target="_blank" rel="noopener noreferrer"><b>Introduction to Machine Learning Concepts</b><span>Microsoft</span><time>Apr 2026</time><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-          <li class="rv"><a href="https://learn.nvidia.com/certificates?id=jl0p8md1RSi6EnGz1grFAg" target="_blank" rel="noopener noreferrer"><b>Getting Started with AI on Jetson Nano</b><span>NVIDIA Deep Learning Institute</span><time>Apr 2025</time><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></li>
-        </ul>
-        <h3 class="sub-h sub-h-found rv">Foundations</h3>
-        <ul class="certs">
-          <li class="rv"><b>Career Essentials in Generative AI</b><span>Microsoft + LinkedIn Learning</span><time>2024</time></li>
-          <li class="rv"><b>Deep Learning Onramp</b><span>MathWorks</span><time>2024</time></li>
-          <li class="rv"><b>Statistics Onramp</b><span>MathWorks</span><time>2024</time></li>
-          <li class="rv"><b>Geodata Processing using Python</b><span>ISRO</span><time>2023</time></li>
-          <li class="rv"><b>GNSS — Satellite Navigation</b><span>ISRO</span><time>2023</time></li>
-        </ul>
-      </div>
-    </section>
+      <p class="brief-end" data-brief-only hidden>This is the 60-second brief. <button type="button" class="textbtn" data-set-view="full">Switch to the full page</button></p>
 
-    <!-- ═══ WRITING ═══ -->
-    <section class="sec sec-tint" id="writing" aria-labelledby="writing-t">
-      <div class="wrap">
-        <header class="sec-head sec-head-row rv">
-          <div>
-            <p class="sec-idx"><span>07</span> Writing</p>
-            <h2 id="writing-t" class="sec-title">Notes from the <em>build log.</em></h2>
-          </div>
-          <a class="btn btn-ghost" href="blog/index.html">All articles <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-        </header>
-        <ul class="posts">
-          <li class="rv"><a href="blog/vids-12-cameras-one-gpu.html"><span class="post-tag">Performance</span><b>Twelve cameras, one GPU: the lock that ate 90% of our frame time</b><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li class="rv"><a href="blog/dog-that-never-alerted.html"><span class="post-tag">Debugging</span><b>The dog that never raised an alert: debugging a silent miss</b><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li class="rv"><a href="blog/mhada-explorer-141k-clicks.html"><span class="post-tag">Side project</span><b>141K Google clicks in three months: building MHADA Pune Explorer</b><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li class="rv"><a href="blog/vehicle-detection-system.html"><span class="post-tag">Computer vision</span><b>AI in Traffic Management: building VIDES</b><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li class="rv"><a href="blog/vehicle-re-identification.html"><span class="post-tag">Computer vision</span><b>Vehicle Re-Identification at 150K queries a day</b><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li class="rv"><a href="blog/data-annotation-tool.html"><span class="post-tag">Open source</span><b>Building an open-source data annotation platform for CV</b><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-          <li class="rv"><a href="blog/rag-pipeline.html"><span class="post-tag">GenAI</span><b>Building a production RAG pipeline: LangChain + ChromaDB</b><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ═══ CONTACT ═══ -->
-    <section class="sec contact" id="contact" aria-labelledby="contact-t">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <p class="sec-idx"><span>08</span> Contact</p>
-          <h2 id="contact-t" class="sec-title contact-title">Let's build something that works in the <em>real
-              world.</em></h2>
-        </header>
-        <div class="contact-grid">
-          <div class="contact-info rv">
-            <p>Open to AI/ML and computer vision roles. I usually reply within 24 hours.</p>
-            <ul class="c-list">
-              <li><a href="mailto:kulkarnishub377@gmail.com"><span>Email</span><b>kulkarnishub377@gmail.com</b></a></li>
-              <li><a href="mailto:21shubhamkulkarni@gmail.com"><span>Email (alt.)</span><b>21shubhamkulkarni@gmail.com</b></a></li>
-              <li><a href="tel:+918308003684"><span>Phone</span><b>+91 83080 03684</b></a></li>
-              <li><a href="https://wa.me/918308003684" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><b>Message me</b></a></li>
-              <li><a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><b>in/shubhkulk21</b></a></li>
-              <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer"><span>GitHub</span><b>kulkarnishub377</b></a></li>
-            </ul>
+      <!-- 10. Contact -->
+      <section class="sec" id="contact" aria-labelledby="ct-t">
+        <div class="ct">
+          <div class="ct-info">
+            <h2 id="ct-t" class="sec-t">Hiring for computer vision, ML or GenAI engineering?</h2>
+            <p class="lead">Open to relocation and remote work. I reply within 24 hours.</p>
+            <div class="mail-row">
+              <a class="mail" href="mailto:kulkarnishub377@gmail.com">kulkarnishub377@gmail.com</a>
+              <button class="btn btn-line btn-sm" type="button" id="copyMail" data-copy="kulkarnishub377@gmail.com"><svg><use href="#i-copy"/></svg><span>Copy</span></button>
+            </div>
+            <dl class="channels">
+              <div><dt>Phone</dt><dd><a href="tel:+918308003684">+91 83080 03684</a></dd></div>
+              <div><dt>WhatsApp</dt><dd><a href="https://wa.me/918308003684" target="_blank" rel="noopener noreferrer">Message me</a></dd></div>
+              <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">in/shubhkulk21</a></dd></div>
+              <div><dt>GitHub</dt><dd><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">kulkarnishub377</a></dd></div>
+              <div><dt>Résumé</dt><dd><a href="Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Download PDF</a></dd></div>
+            </dl>
           </div>
 
-          <form class="form rv" id="contactForm" action="https://formsubmit.co/kulkarnishub377@gmail.com" method="POST" novalidate>
+          <form class="form" id="contactForm" action="https://formsubmit.co/kulkarnishub377@gmail.com" method="POST" novalidate>
             <input type="hidden" name="_subject" value="New message from shubhamkulkarni.me">
             <input type="hidden" name="_template" value="box">
             <input type="hidden" name="_next" value="https://shubhamkulkarni.me/?sent=1#contact">
             <input type="hidden" name="_cc" value="21shubhamkulkarni@gmail.com">
             <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="f-row">
-              <label class="field"><span>Name</span><input id="fname" name="name" type="text" autocomplete="name" placeholder="Your full name" required></label>
-              <label class="field"><span>Email</span><input id="femail" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+              <div class="field"><label for="fname">Name</label><input id="fname" name="name" type="text" autocomplete="name" required aria-describedby="e-fname"><p class="ferr" id="e-fname" hidden>Enter your name.</p></div>
+              <div class="field"><label for="femail">Email</label><input id="femail" name="email" type="email" autocomplete="email" required aria-describedby="e-femail"><p class="ferr" id="e-femail" hidden>Enter a valid email address.</p></div>
             </div>
-            <label class="field"><span>Subject</span><input id="fsub" name="topic" type="text" placeholder="Role / project / hello" required></label>
-            <label class="field"><span>Message</span><textarea id="fmsg" name="message" rows="5" placeholder="Tell me about the role or the problem you're solving…" required></textarea></label>
+            <div class="field"><label for="fsub">What's it about?</label><input id="fsub" name="topic" type="text" placeholder="Role, project or a question" required aria-describedby="e-fsub"><p class="ferr" id="e-fsub" hidden>Say what it's about.</p></div>
+            <div class="field"><label for="fmsg">Message</label><textarea id="fmsg" name="message" rows="5" required aria-describedby="e-fmsg"></textarea><p class="ferr" id="e-fmsg" hidden>Write a short message.</p></div>
             <div class="form-foot">
-              <button type="submit" class="btn btn-solid" id="formBtn"><i class="fas fa-paper-plane" aria-hidden="true"></i> Send message</button>
-              <p class="form-note" id="formNote" role="status">Sends straight to my inbox — I usually reply within 24 hours.</p>
+              <button type="submit" class="btn btn-solid" id="formBtn">Send message</button>
+              <p class="form-note" id="formNote" role="status">Goes straight to my inbox.</p>
             </div>
           </form>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <p>© <span id="year">2026</span> Shubham Kulkarni · Designed &amp; built by hand in Pune.</p>
-      <ul>
-        <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
-        <li><a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
-        <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
-        <li><a href="blog/index.html">Blog</a></li>
-        <li><a href="sitemap.xml">Sitemap</a></li>
-      </ul>
-    </div>
-  </footer>
+      <footer class="footer">
+        <p>© <span id="year">2026</span> Shubham Kulkarni. Built by hand with plain HTML, CSS and JavaScript. Set in Atkinson Hyperlegible, a typeface designed so characters like 0 and O can't be confused, the same problem my ANPR system solves on number plates.</p>
+        <p class="footer-links"><a href="blog/index.html">Blog</a><a href="sitemap.xml">Sitemap</a></p>
+      </footer>
+    </main>
+  </div>
 
-  <button class="btt" id="btt" type="button" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+  <!-- Mobile action bar -->
+  <div class="bottombar" id="bottombar">
+    <a class="btn btn-solid" href="Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-down"/></svg>Résumé (PDF)</a>
+    <a class="btn btn-line" href="mailto:kulkarnishub377@gmail.com"><svg><use href="#i-mail"/></svg>Email me</a>
+  </div>
 
-  <script src="js/script.js" defer></script>
+  <script src="js/home.js" defer></script>
 </body>
 
 </html>
