@@ -66,6 +66,13 @@
     "@id": "https://shubhamkulkarni.me/blog/#blog",
     "name": "Shubham Kulkarni Engineering Blog",
     "url": "https://shubhamkulkarni.me/blog/"
+   },
+   "abstract": "Transformer attention compares every token with every other token and mixes their values by similarity. Dividing by the square root of d_k keeps gradients stable, RoPE adds position, GQA shrinks the KV cache, and FlashAttention-2 reduces memory traffic.",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".in-short"
+    ]
    }
   },
   {
@@ -223,6 +230,7 @@
 
     <!-- Prose Article Body -->
     <main class="prose" id="main">
+      <p class="in-short"><strong>In short:</strong> Transformer attention compares every token with every other token and mixes their values by similarity. Dividing by the square root of d_k keeps gradients stable, RoPE adds position, GQA shrinks the KV cache, and FlashAttention-2 reduces memory traffic.</p>
 
       <section id="core-attention">
         <h2>1. Scaled Dot-Product Mechanics</h2>

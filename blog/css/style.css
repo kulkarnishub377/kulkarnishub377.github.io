@@ -1680,3 +1680,4 @@ pre code {
 .art-meta-item b a { color: inherit; text-decoration: none; }
 .art-meta-item b a:hover { text-decoration: underline; }
 @media (max-width: 760px) { .prose, .art-title, .art-lede { overflow-wrap: anywhere; } .callout .katex, .prose li .katex { white-space: normal; } }
+.prose .in-short { margin: 0 0 2rem; padding: 16px 20px; background: var(--surface); border-left: 3px solid var(--accent); border-radius: var(--r); }

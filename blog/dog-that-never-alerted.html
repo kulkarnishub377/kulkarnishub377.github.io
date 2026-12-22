@@ -62,6 +62,13 @@
     "@id": "https://shubhamkulkarni.me/blog/#blog",
     "name": "Shubham Kulkarni Engineering Blog",
     "url": "https://shubhamkulkarni.me/blog/"
+   },
+   "abstract": "ByteTrack can ignore a small object completely: with score fusion on, a low-confidence detection may never start a track. Here the object was also only 14x20 pixels at the model input. Fixing both made the alert fire.",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".in-short"
+    ]
    }
   },
   {
@@ -205,6 +212,7 @@
     </aside>
 
     <main class="prose" id="main">
+      <p class="in-short"><strong>In short:</strong> ByteTrack can ignore a small object completely: with score fusion on, a low-confidence detection may never start a track. Here the object was also only 14x20 pixels at the model input. Fixing both made the alert fire.</p>
       <section id="what">
         <h2>1. What happened</h2>
         <p>

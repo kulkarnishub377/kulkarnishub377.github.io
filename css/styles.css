@@ -767,3 +767,5 @@ em { font-style: italic; }
 .faq summary { cursor: pointer; padding: 18px 0; font-weight: 500; font-size: 1.05rem; }
 .faq summary:hover { color: var(--accent-ink); }
 .faq p { margin: 0; padding: 0 0 20px; color: var(--ink-2); line-height: 1.65; }
+
+.in-short { max-width: 860px; margin: 0 0 32px; padding: 16px 20px; background: var(--surface); border-left: 3px solid var(--accent); border-radius: 10px; line-height: 1.6; }

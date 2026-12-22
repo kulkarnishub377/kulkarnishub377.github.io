@@ -154,7 +154,14 @@
    "publisher": {
     "@id": "https://shubhamkulkarni.me/#person"
    },
-   "inLanguage": "en"
+   "inLanguage": "en",
+   "abstract": "VIDS stands for Video Incident Detection System. It is also called VIDES, short for Video Incident Detection and Enforcement System. It reads the plate and speed of every vehicle, flags violations and incidents, and runs on an NVIDIA Jetson or a GPU server.",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".in-short"
+    ]
+   }
   },
   {
    "@type": "BreadcrumbList",
@@ -220,9 +227,11 @@
             the violators.</h1>
         </header>
 
+        <p class="in-short"><strong>In short:</strong> VIDS stands for Video Incident Detection System. It is also called VIDES, short for Video Incident Detection and Enforcement System. It reads the plate and speed of every vehicle, flags violations and incidents, and runs on an NVIDIA Jetson or a GPU server.</p>
+
         <div class="cs-intro">
           <div>
-            <p class="cs-lead">VIDS (Video Incident Detection System, also VIDES: Video Incident Detection and Enforcement System) is the system I build
+            <p class="cs-lead">VIDS is the system I build
               at Arya Omnitalk for highway enforcement and incident monitoring. Each gantry has its own GPU box. It
               reads the camera streams, detects and tracks every vehicle, reads its number plate, measures its speed,
               checks it for violations, and stores the result as evidence. The control room gets checked events with

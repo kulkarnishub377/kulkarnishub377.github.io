@@ -62,6 +62,13 @@
     "@id": "https://shubhamkulkarni.me/blog/#blog",
     "name": "Shubham Kulkarni Engineering Blog",
     "url": "https://shubhamkulkarni.me/blog/"
+   },
+   "abstract": "When many cameras share one GPU, the bottleneck can be waiting rather than computing. Profiling VIDS showed about 90% of frame time spent on a GPU lock, and a shared engine pool made 12 cameras fit on one RTX 5060 Ti.",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".in-short"
+    ]
    }
   },
   {
@@ -204,6 +211,7 @@
     </aside>
 
     <main class="prose" id="main">
+      <p class="in-short"><strong>In short:</strong> When many cameras share one GPU, the bottleneck can be waiting rather than computing. Profiling VIDS showed about 90% of frame time spent on a GPU lock, and a shared engine pool made 12 cameras fit on one RTX 5060 Ti.</p>
       <section id="setup">
         <h2>1. The starting point</h2>
         <p>

@@ -66,6 +66,13 @@
     "@id": "https://shubhamkulkarni.me/blog/#blog",
     "name": "Shubham Kulkarni Engineering Blog",
     "url": "https://shubhamkulkarni.me/blog/"
+   },
+   "abstract": "A PID line follower measures how far it is from the line with a weighted average of its sensors, then adjusts the speed of the two motors. P reacts to the error, D calms the swing, and I removes steady drift.",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".in-short"
+    ]
    }
   },
   {
@@ -216,6 +223,7 @@
 
     <!-- Prose Article Body -->
     <main class="prose" id="main">
+      <p class="in-short"><strong>In short:</strong> A PID line follower measures how far it is from the line with a weighted average of its sensors, then adjusts the speed of the two motors. P reacts to the error, D calms the swing, and I removes steady drift.</p>
 
       <section id="control-paradox">
         <h2>1. The Bang-Bang Oscillation Paradox</h2>
