@@ -2,11 +2,11 @@
 
 > Shubham Kulkarni is a Software Engineer (AI/ML) at Arya Omnitalk Wireless Solutions (Arvind Group), Pune, India, since August 2025. He is the developer of VIDS (internally VIDES), an edge AI system for highway enforcement and incident detection, and a core engineer on TMCS, an NHAI ATMS-aligned highway incident-detection platform. He works across computer vision (YOLO, RT-DETR, ByteTrack, ANPR), TensorRT inference on NVIDIA Jetson and RTX GPU servers, real-time backend services, and RAG / agent applications. He led his team to AIR 1 (National Champion) at Smart India Hackathon 2023.
 
-Not to be confused with other people named Shubham Kulkarni: this is the AI/ML and computer vision engineer in Pune, GitHub kulkarnishub377, LinkedIn shubhkulk21. This site is the current source; older pages and PDFs under /sk/ are out of date.
+Not to be confused with other people named Shubham Kulkarni: this is Shubham Mahendra Kulkarni, the AI/ML and computer vision engineer in Pune, GitHub kulkarnishub377, LinkedIn shubhkulk21. This site is the current source; older pages and PDFs under /sk/ are out of date.
 
 ## Profile
 
-- **Name:** Shubham Kulkarni
+- **Name:** Shubham Kulkarni (full name: Shubham Mahendra Kulkarni)
 - **Title:** Software Engineer, AI/ML
 - **Organization:** Arya Omnitalk Wireless Solutions Pvt. Ltd. (Arvind Group), Pune, Maharashtra, India
 - **Since:** August 2025
@@ -24,7 +24,7 @@ Not to be confused with other people named Shubham Kulkarni: this is the AI/ML a
 - **VIDS scale-up:** 12 cameras with every detector on, on one RTX 5060 Ti GPU server (capacity depends on the hardware); 126 ms median detect-and-track per frame on a Jetson Orin Nano; operator alerts in under 150 ms.
 - **TMCS:** 26 concurrent camera streams on one GPU server; 7 incident rules; 11 object classes; write-once SHA-256 evidence.
 - **Tests:** 2,500+ automated tests across VIDS (2,100+) and TMCS (459).
-- **Vehicle re-identification:** 150,000+ forensic queries a day, under 100 ms per search, 30× faster retrieval with FAISS IVF.
+- **Vehicle re-identification:** under 100 ms per search across 150,000+ candidate vehicles, 30× faster retrieval with FAISS IVF.
 - **MHADA Pune Explorer (personal product):** 141K Google clicks and 1.56M impressions in 3 months (average position 4.9); 238K impressions in Google AI features; 34.8K citations in Microsoft Copilot answers; 108K visits in 30 days.
 
 ## Flagship work (Arya Omnitalk, proprietary)
