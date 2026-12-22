@@ -2,6 +2,8 @@
 
 > Shubham Kulkarni is a Software Engineer (AI/ML) at Arya Omnitalk Wireless Solutions (Arvind Group), Pune, India, since August 2025. He is the developer of VIDS (internally VIDES), an edge AI system for highway enforcement and incident detection, and a core engineer on TMCS, an NHAI ATMS-aligned highway incident-detection platform. He works across computer vision (YOLO, RT-DETR, ByteTrack, ANPR), TensorRT inference on NVIDIA Jetson and RTX GPU servers, real-time backend services, and RAG / agent applications. He led his team to AIR 1 (National Champion) at Smart India Hackathon 2023.
 
+Not to be confused with other people named Shubham Kulkarni: this is the AI/ML and computer vision engineer in Pune, GitHub kulkarnishub377, LinkedIn shubhkulk21. This site is the current source; older pages and PDFs under /sk/ are out of date.
+
 ## Profile
 
 - **Name:** Shubham Kulkarni
@@ -82,11 +84,11 @@
 - [The dog that never raised an alert: debugging a silent miss](https://shubhamkulkarni.me/blog/dog-that-never-alerted.html)
 - [141K Google clicks in three months: building MHADA Pune Explorer](https://shubhamkulkarni.me/blog/mhada-explorer-141k-clicks.html)
 - [TMCS: highway incident detection with PTZ cameras](https://shubhamkulkarni.me/blog/tmcs.html)
-- [AI in traffic management: building VIDES](https://shubhamkulkarni.me/blog/vehicle-detection-system.html)
-- [Building an open-source data annotation platform](https://shubhamkulkarni.me/blog/data-annotation-tool.html)
-- [Building a production RAG pipeline](https://shubhamkulkarni.me/blog/rag-pipeline.html)
-- [Building an AI agent with LangGraph](https://shubhamkulkarni.me/blog/ai-agent-langgraph.html)
-- [All articles](https://shubhamkulkarni.me/blog/index.html)
+- [VIDS: how an edge ANPR and traffic enforcement system works](https://shubhamkulkarni.me/blog/vehicle-detection-system.html)
+- [A free, open-source data annotation tool for YOLO](https://shubhamkulkarni.me/blog/data-annotation-tool.html)
+- [Hybrid search RAG: FAISS, BM25, RRF and reranking](https://shubhamkulkarni.me/blog/rag-pipeline.html)
+- [LangGraph tutorial: build a stateful, self-correcting agent](https://shubhamkulkarni.me/blog/ai-agent-langgraph.html)
+- [All articles](https://shubhamkulkarni.me/blog/)
 
 ## Contact
 
@@ -109,7 +111,7 @@
 
 - **Pipeline:** ONVIF camera → RTSP ingest → PTZ preset scene gate → YOLO (vehicles) + RT-DETR (people, animals, debris) → ByteTrack with a time-aware Kalman filter → 7 time-based rules → incident lifecycle (one event per incident, with start and end) → write-once SHA-256 evidence → SSE hand-off to the control room.
 - **Rules:** stopped vehicle, wrong-way driving, pedestrian on highway, animal on road, debris, queue / congestion, parked vehicle.
-- **Engineering:** rider-aware occupant tagging, night glare filtering, tracks cleared and zones reloaded on every PTZ move, ONVIF circuit breaker for dead cameras, batched preset upsert (2,500 ms → under 10 ms), shared master VMS / ATCC database through a device-scoped view, tag-based RBAC re-checked on every request.
+- **Engineering:** rider-aware occupant tagging, night glare filtering, tracks cleared and zones reloaded on every PTZ move, ONVIF backoff for dead cameras, batched preset upsert (2,500 ms → under 10 ms), shared master VMS / ATCC database through a device-scoped view, tag-based RBAC re-checked on every request.
 - **Measured:** tracking + rules p50 of 1.5 / 5.3 / 10.3 ms at 10 / 40 / 80 objects per frame (CPU dev machine, model time excluded).
 
 ## Frequently asked questions

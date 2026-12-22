@@ -3,47 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Building Stateful AI Agents with LangGraph | Shubham Kulkarni</title>
-  <meta name="description" content="Technical guide to architecting stateful, cyclic autonomous AI agents using LangGraph: state schemas, conditional routing, tool calling, persistence checkpoints, and Human-in-the-Loop validation.">
-  <meta name="keywords" content="LangGraph, AI Agents, Multi-Agent Systems, LangChain, Python, Cyclical Graphs, Tool Calling, Human-in-the-Loop, Shubham Kulkarni">
+  <title>LangGraph Tutorial: Build a Stateful, Self-Correcting Agent</title>
+  <meta name="description" content="LangGraph tutorial in Python: state schemas and reducers, conditional edges, a self-correcting agent, checkpoints and human-in-the-loop approval.">
   <meta name="author" content="Shubham Kulkarni">
   <meta name="theme-color" content="#EA4B12">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/ai-agent-langgraph.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/ai-agent-langgraph.html">
-  <meta property="og:title" content="Building Stateful AI Agents with LangGraph | Shubham Kulkarni">
-  <meta property="og:description" content="Move beyond linear chains. Build autonomous AI agents with cyclic graphs, memory checkpointers, and human approval in Python.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:title" content="LangGraph Tutorial: Build a Stateful, Self-Correcting Agent">
+  <meta property="og:description" content="LangGraph tutorial in Python: state schemas and reducers, conditional edges, a self-correcting agent, checkpoints and human-in-the-loop approval.">
+  <meta property="og:site_name" content="Shubham Kulkarni">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/ai-agent-langgraph.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="LangGraph Tutorial: Build a Stateful, Self-Correcting Agent">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Building Stateful AI Agents with LangGraph">
-  <meta name="twitter:description" content="Architecting cyclic stateful AI agents with memory persistence and Human-in-the-Loop checkpoints.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:title" content="LangGraph Tutorial: Build a Stateful, Self-Correcting Agent">
+  <meta name="twitter:description" content="LangGraph tutorial in Python: state schemas and reducers, conditional edges, a self-correcting agent, checkpoints and human-in-the-loop approval.">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/ai-agent-langgraph.jpg">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
   {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "Building Stateful AI Agents with LangGraph",
-    "description": "A comprehensive guide on building stateful, autonomous AI agents using LangGraph, tool calling, cyclic graphs, memory persistence, and Human-in-the-Loop validation.",
-    "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-    "author": {
-      "@type": "Person",
-      "name": "Shubham Kulkarni",
-      "url": "https://shubhamkulkarni.me/"
+   "@type": "TechArticle",
+   "@id": "https://shubhamkulkarni.me/blog/ai-agent-langgraph.html#article",
+   "mainEntityOfPage": "https://shubhamkulkarni.me/blog/ai-agent-langgraph.html",
+   "url": "https://shubhamkulkarni.me/blog/ai-agent-langgraph.html",
+   "headline": "LangGraph Tutorial: Build a Stateful, Self-Correcting Agent",
+   "description": "LangGraph tutorial in Python: state schemas and reducers, conditional edges, a self-correcting agent, checkpoints and human-in-the-loop approval.",
+   "image": [
+    "https://shubhamkulkarni.me/blog/images/og/ai-agent-langgraph.jpg"
+   ],
+   "datePublished": "2026-02-12",
+   "dateModified": "2026-12-22",
+   "author": {
+    "@type": "Person",
+    "@id": "https://shubhamkulkarni.me/#person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/",
+    "jobTitle": "Software Engineer, AI/ML",
+    "sameAs": [
+     "https://github.com/kulkarnishub377",
+     "https://www.linkedin.com/in/shubhkulk21/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://shubhamkulkarni.me/#person"
+   },
+   "inLanguage": "en",
+   "wordCount": 733,
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://shubhamkulkarni.me/blog/#blog",
+    "name": "Shubham Kulkarni Engineering Blog",
+    "url": "https://shubhamkulkarni.me/blog/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://shubhamkulkarni.me/"
     },
-    "publisher": {
-      "@type": "Person",
-      "name": "Shubham Kulkarni",
-      "url": "https://shubhamkulkarni.me/"
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://shubhamkulkarni.me/blog/"
     },
-    "datePublished": "2026-02-12",
-    "dateModified": "2026-09-22"
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Generative AI",
+     "item": "https://shubhamkulkarni.me/blog/generative-ai-hub.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "LangGraph Tutorial: Build a Stateful, Self-Correcting Agent",
+     "item": "https://shubhamkulkarni.me/blog/ai-agent-langgraph.html"
+    }
+   ]
   }
+ ]
+}
   </script>
 
   <!-- Typography & Icons -->
@@ -65,6 +120,9 @@
       }
     })();
   </script>
+  <meta property="article:published_time" content="2026-02-12">
+  <meta property="article:modified_time" content="2026-12-22">
+  <meta property="article:author" content="Shubham Kulkarni">
 </head>
 <body>
 
@@ -77,13 +135,13 @@
   <!-- Navigation -->
   <nav class="nav" id="mainNav">
     <div class="wrap nav-inner">
-      <a href="../index.html" class="brand" aria-label="Shubham Kulkarni Homepage">
+      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
         <span class="brand-mark">SK</span>
         <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
       </a>
 
       <div class="nav-actions">
-        <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
+        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
         <span class="read-badge"><i class="far fa-clock"></i> <span>12 min read</span></span>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
           <i class="fas fa-moon i-dark"></i>
@@ -96,25 +154,26 @@
   <!-- Article Header -->
   <header class="art-header">
     <div class="wrap-prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="generative-ai-hub.html">Generative AI</a></nav>
       <span class="art-tag"><i class="fas fa-project-diagram"></i> Agentic Systems &bull; LangGraph</span>
-      <h1 class="art-title">Building Stateful AI Agents with <em>LangGraph</em></h1>
+      <h1 class="art-title">LangGraph Tutorial: Build a <em>Stateful, Self-Correcting Agent</em></h1>
       <p class="art-lede">
-        Linear chains are obsolete. The future of autonomous AI is cyclic state machines. An architectural guide to building self-correcting agents with state reducers, checkpoint persistence, and Human-in-the-Loop control gates.
+        A linear chain can't recover when a tool call fails. A graph can loop back and try again. This tutorial builds a self-correcting agent in LangGraph with typed state, checkpoints and a human approval step.
       </p>
 
       <div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="36" height="36">
           <div>
-            <b>Shubham Kulkarni</b>
-            <span>Lead AI Systems Engineer</span>
+            <b><a href="../" rel="author">Shubham Kulkarni</a></b>
+            <span>Software Engineer, AI/ML</span>
           </div>
         </div>
         <div class="art-meta-sep"></div>
         <div class="art-meta-item">
           <div>
             <b>Published</b>
-            <span>February 2026 &bull; Updated Sep 2026</span>
+            <span>February 2026 &bull; Updated Dec 2026</span>
           </div>
         </div>
       </div>
@@ -150,7 +209,7 @@
 
     <!-- Main Content -->
     <main class="prose" id="main">
-      <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" alt="Abstract neural network state machine representation" style="border-radius:var(--r);border:1px solid var(--line);margin-bottom:2rem;box-shadow:var(--shadow);">
+      <img fetchpriority="high" width="1200" height="675" src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&amp;fit=crop&amp;w=1200&amp;h=675&amp;q=75" alt="Abstract neural network state machine representation" style="border-radius:var(--r);border:1px solid var(--line);margin-bottom:2rem;box-shadow:var(--shadow);">
 
       <p class="dropcap">
         Most LLM tutorials teach developers how to construct linear execution chains: <code>Prompt &rarr; Model &rarr; Output Parser</code>. In simple classification or document summarization tasks, this Directed Acyclic Graph (DAG) pattern works adequately. But real-world business problems are fundamentally non-linear. When an API call fails with a 429 rate limit, when a generated SQL query contains a syntax error, or when an extracted invoice balance doesn't match line items, a linear chain breaks fatally.
@@ -471,7 +530,7 @@ guarded_app.invoke(None, config)
           <div>
             <dt>Repository</dt>
             <dd>
-              <a href="https://github.com/kulkarnishub377" class="inline-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> github.com/kulkarnishub377/LangGraph-Agent-Framework</a>
+              <a href="https://github.com/kulkarnishub377" class="inline-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> github.com/kulkarnishub377</a>
             </dd>
           </div>
         </dl>
@@ -480,8 +539,18 @@ guarded_app.invoke(None, config)
           <i class="fas fa-shield-halved"></i>
           <span>Architecture engineered and documented by Shubham Kulkarni. Built using the modern LangGraph 0.2+ specifications.</span>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <aside class="related" aria-labelledby="related-t">
+        <h2 id="related-t">Read next</h2>
+        <ul>
+          <li><a href="rag-pipeline.html">Hybrid Search RAG: FAISS, BM25, RRF and Reranking</a></li>
+          <li><a href="omnisight.html">OmniSight: Multi-Agent AI for Incident Detection and Triage</a></li>
+          <li><a href="civicmind.html">CivicMind: Multi-Agent Decision Support for Smart Cities</a></li>
+        </ul>
+        <p>More in <a class="inline-link" href="generative-ai-hub.html">Generative AI articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+      </aside>
+    </main>
   </div>
 
   <!-- Unified Footer -->
@@ -494,7 +563,7 @@ guarded_app.invoke(None, config)
         <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
         <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
         <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="index.html" class="inline-link">&larr; Back to All Posts</a></li>
+        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
       </ul>
     </div>
   </footer>

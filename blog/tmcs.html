@@ -3,47 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TMCS: Highway Incident Detection on Live PTZ Cameras | Shubham Kulkarni</title>
-  <meta name="description" content="An exhaustive engineering breakdown of TMCS (Traffic Monitoring Camera System): building NHAI ATMS-compliant automated incident detection across multi-vendor ONVIF PTZ cameras, dual-model TensorRT inference, and occlusion-resilient tracking.">
-  <meta name="keywords" content="TMCS, Traffic Monitoring Camera System, ATMS, NHAI ATMS Standards, Highway Incident Detection, YOLOv8, RT-DETR, ByteTrack, ONVIF, TensorRT, Computer Vision, Shubham Kulkarni">
+  <title>Highway Incident Detection on PTZ Cameras: TMCS Deep Dive</title>
+  <meta name="description" content="How TMCS detects stopped vehicles, wrong-way driving, people and animals on live PTZ highway cameras: YOLO + RT-DETR, ByteTrack and a 7-rule engine.">
   <meta name="author" content="Shubham Kulkarni">
   <meta name="theme-color" content="#EA4B12">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/tmcs.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/tmcs.html">
-  <meta property="og:title" content="TMCS: Highway Incident Detection on Live PTZ Cameras | Shubham Kulkarni">
-  <meta property="og:description" content="Engineering NHAI ATMS-aligned incident detection: dual-model YOLOv8 + RT-DETR, occlusion-resilient tracking, 7 incident rules, and SHA-256 evidence integrity.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:title" content="Highway Incident Detection on PTZ Cameras: TMCS Deep Dive">
+  <meta property="og:description" content="How TMCS detects stopped vehicles, wrong-way driving, people and animals on live PTZ highway cameras: YOLO + RT-DETR, ByteTrack and a 7-rule engine.">
+  <meta property="og:site_name" content="Shubham Kulkarni">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/tmcs.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Automated Highway Incident Detection on Live PTZ Cameras">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="TMCS: Highway Incident Detection on Live PTZ Cameras">
-  <meta name="twitter:description" content="Turning highway PTZ cameras into automated incident detectors: dual-model vision, 1.5ms tracking, and court-grade evidence.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:title" content="Highway Incident Detection on PTZ Cameras: TMCS Deep Dive">
+  <meta name="twitter:description" content="How TMCS detects stopped vehicles, wrong-way driving, people and animals on live PTZ highway cameras: YOLO + RT-DETR, ByteTrack and a 7-rule engine.">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/tmcs.jpg">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
   {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "TMCS: Highway Incident Detection on Live PTZ Cameras",
-    "description": "An exhaustive engineering case study on TMCS (Traffic Monitoring Camera System), built against NHAI's 2023 ATMS Standards for multi-vendor PTZ incident detection.",
-    "image": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80",
-    "author": {
-      "@type": "Person",
-      "name": "Shubham Kulkarni",
-      "url": "https://shubhamkulkarni.me/"
+   "@type": "TechArticle",
+   "@id": "https://shubhamkulkarni.me/blog/tmcs.html#article",
+   "mainEntityOfPage": "https://shubhamkulkarni.me/blog/tmcs.html",
+   "url": "https://shubhamkulkarni.me/blog/tmcs.html",
+   "headline": "Automated Highway Incident Detection on Live PTZ Cameras",
+   "description": "How TMCS detects stopped vehicles, wrong-way driving, people and animals on live PTZ highway cameras: YOLO + RT-DETR, ByteTrack and a 7-rule engine.",
+   "image": [
+    "https://shubhamkulkarni.me/blog/images/og/tmcs.jpg"
+   ],
+   "datePublished": "2026-03-12",
+   "dateModified": "2026-12-22",
+   "author": {
+    "@type": "Person",
+    "@id": "https://shubhamkulkarni.me/#person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/",
+    "jobTitle": "Software Engineer, AI/ML",
+    "sameAs": [
+     "https://github.com/kulkarnishub377",
+     "https://www.linkedin.com/in/shubhkulk21/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://shubhamkulkarni.me/#person"
+   },
+   "inLanguage": "en",
+   "wordCount": 1556,
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://shubhamkulkarni.me/blog/#blog",
+    "name": "Shubham Kulkarni Engineering Blog",
+    "url": "https://shubhamkulkarni.me/blog/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://shubhamkulkarni.me/"
     },
-    "publisher": {
-      "@type": "Person",
-      "name": "Shubham Kulkarni",
-      "url": "https://shubhamkulkarni.me/"
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://shubhamkulkarni.me/blog/"
     },
-    "datePublished": "2026-03-12",
-    "dateModified": "2026-09-29"
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Computer Vision",
+     "item": "https://shubhamkulkarni.me/blog/computer-vision.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Highway Incident Detection on Live PTZ Cameras (TMCS)",
+     "item": "https://shubhamkulkarni.me/blog/tmcs.html"
+    }
+   ]
   }
+ ]
+}
   </script>
 
   <!-- Typography & Icons -->
@@ -67,6 +122,12 @@
       } catch (e) {}
     })();
   </script>
+  <meta property="article:published_time" content="2026-03-12">
+  <meta property="article:modified_time" content="2026-12-22">
+  <meta property="article:author" content="Shubham Kulkarni">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
 </head>
 <body>
 
@@ -79,13 +140,13 @@
   <!-- Navigation -->
   <nav class="nav" id="mainNav">
     <div class="wrap nav-inner">
-      <a href="../index.html" class="brand" aria-label="Shubham Kulkarni Homepage">
+      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
         <span class="brand-mark">SK</span>
         <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
       </a>
 
       <div class="nav-actions">
-        <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
+        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
         <span class="read-badge"><i class="far fa-clock"></i> <span>18 min read</span></span>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
           <i class="fas fa-moon i-dark"></i>
@@ -98,25 +159,26 @@
   <!-- Article Header -->
   <header class="art-header">
     <div class="wrap-prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer Vision</a></nav>
       <span class="art-tag"><i class="fas fa-video"></i> Production Case Study &bull; Arya Omnitalk</span>
-      <h1 class="art-title">TMCS: <em>Automated Highway Incident Detection</em> on Live PTZ Cameras</h1>
+      <h1 class="art-title">Automated <em>Highway Incident Detection</em> on Live PTZ Cameras</h1>
       <p class="art-lede">
-        A national highway control room cannot scale headcount linearly with camera count. Here is the full engineering architecture of TMCS (Traffic Monitoring Camera System): converting multi-vendor ONVIF PTZ video streams into explainable, evidence-backed incident alerts under NHAI's 2023 ATMS Standards.
+        A control room can't watch every camera at once. TMCS turns existing PTZ streams into incident alerts with evidence attached. This is the technical deep dive: dual-model detection, time-aware tracking, PTZ handling and the rules engine.
       </p>
 
       <div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="38" height="38">
           <div>
-            <b>Shubham Kulkarni</b>
-            <span>Core Vision &amp; Systems Engineer</span>
+            <b><a href="../" rel="author">Shubham Kulkarni</a></b>
+            <span>Software Engineer, AI/ML</span>
           </div>
         </div>
         <div class="art-meta-item">
           <i class="far fa-calendar-alt"></i>
           <div>
             <b>Published</b>
-            <span>March 2026 (Updated Sep 2026)</span>
+            <span>March 2026 (Updated Dec 2026)</span>
           </div>
         </div>
         <div class="art-meta-item">
@@ -153,7 +215,7 @@
             <li><a href="#dual-model-detection">3. Dual-Model: YOLOv8 + RT-DETR</a></li>
             <li><a href="#kalman-occlusion">4. dt-Aware Kalman &amp; Occlusion</a></li>
             <li><a href="#rider-tagging-math">5. Rider-Aware Occupant Tagging</a></li>
-            <li><a href="#ptz-circuit-breaker">6. PTZ Safety &amp; ONVIF Breaker</a></li>
+            <li><a href="#ptz-circuit-breaker">6. PTZ Safety &amp; ONVIF Backoff</a></li>
             <li><a href="#production-code">7. Production Tracker &amp; Rules Engine</a></li>
             <li><a href="#benchmarks">8. Internal Engineering Benchmarks</a></li>
             <li><a href="#court-grade-evidence">9. SHA-256 Court-Grade Evidence</a></li>
@@ -179,7 +241,7 @@
           <li><strong>Raw Video vs. Structured Audit Trails:</strong> Handing a control room an unindexed video feed forces retroactive investigation after a fatal collision has already occurred.</li>
         </ul>
         <p>
-          <strong>TMCS (Traffic Monitoring Camera System)</strong> was engineered at Arya Omnitalk (Arvind Group) to serve as the autonomous detection foundation beneath the ATMS: watching every video stream continuously, executing 7 deterministic incident verification rules across 11 object classes, and emitting cryptographically signed, version-traceable incident events to operators within seconds.
+          <strong>TMCS (Traffic Monitoring Camera System)</strong> was engineered at Arya Omnitalk (Arvind Group) to serve as the autonomous detection foundation beneath the ATMS: watching every video stream continuously, executing 7 deterministic incident verification rules across 11 object classes, and emitting SHA-256-hashed, version-traceable incident events to operators within seconds.
         </p>
 
         <!-- KPI Grid -->
@@ -222,7 +284,7 @@
             <div class="p-num">02</div>
             <div>
               <strong>RTSP Ingest &amp; Frame Synchronization</strong>
-              <p>25–30 FPS hardware-accelerated GStreamer/MediaMTX decode with frame timestamp monotonicity enforcement and a circuit breaker that skips dead cameras instead of waiting on socket timeouts.</p>
+              <p>25–30 FPS hardware-accelerated GStreamer/MediaMTX decode with frame timestamp monotonicity enforcement and a backoff that leaves dead cameras alone instead of waiting on socket timeouts.</p>
             </div>
           </div>
           <div class="pipe-step">
@@ -264,7 +326,7 @@
             <div class="p-num">08</div>
             <div>
               <strong>Court-Grade Evidence &amp; ATMS Dispatch Hand-off</strong>
-              <p>Generates immutable Write-Once-Read-Many (WORM) packages containing the raw frame, SVG bounding overlay, SHA-256 digest, and SSE JSON streams dispatching directly to highway patrol.</p>
+              <p>Generates immutable Write-Once-Read-Many (WORM) packages with a clean frame and its SHA-256 digest, then pushes the event to operators over SSE.</p>
             </div>
           </div>
         </div>
@@ -294,16 +356,14 @@
         </p>
 
         <div class="code-label">Continuous-to-Discrete Kalman State Transition Formulation</div>
-        <pre><code>$$\mathbf{x} = \begin{bmatrix} x_c & y_c & a & h & \dot{x}_c & \dot{y}_c & \dot{a} & \dot{h} \end{bmatrix}^T$$
-
+        <div class="math">$$\mathbf{x} = \begin{bmatrix} x_c & y_c & a & h & \dot{x}_c & \dot{y}_c & \dot{a} & \dot{h} \end{bmatrix}^T$$
 $$\mathbf{F}(\Delta t_k) = \begin{bmatrix}
 \mathbf{I}_{4 \times 4} & \Delta t_k \cdot \mathbf{I}_{4 \times 4} \\
 \mathbf{0}_{4 \times 4} & \mathbf{I}_{4 \times 4}
 \end{bmatrix}, \quad
 \mathbf{Q}(\Delta t_k) = \mathbf{G} \mathbf{Q}_c \mathbf{G}^T$$
-
 $$\mathbf{x}_{k|k-1} = \mathbf{F}(\Delta t_k) \mathbf{x}_{k-1|k-1}$$
-$$\mathbf{P}_{k|k-1} = \mathbf{F}(\Delta t_k) \mathbf{P}_{k-1|k-1} \mathbf{F}^T(\Delta t_k) + \mathbf{Q}(\Delta t_k)$$</code></pre>
+$$\mathbf{P}_{k|k-1} = \mathbf{F}(\Delta t_k) \mathbf{P}_{k-1|k-1} \mathbf{F}^T(\Delta t_k) + \mathbf{Q}(\Delta t_k)$$</div>
 
         <p>
           Where:
@@ -325,12 +385,11 @@ $$\mathbf{P}_{k|k-1} = \mathbf{F}(\Delta t_k) \mathbf{P}_{k-1|k-1} \mathbf{F}^T(
         </p>
 
         <div class="code-label">Rider-Vehicle Geometric Containment Criterion</div>
-        <pre><code>$$\text{Containment}(P_i, V_j) = \frac{\text{Area}(B_{P_i} \cap B_{V_j})}{\text{Area}(B_{P_i})}$$
-
+        <div class="math">$$\text{Containment}(P_i, V_j) = \frac{\text{Area}(B_{P_i} \cap B_{V_j})}{\text{Area}(B_{P_i})}$$
 $$\text{IsOccupant}(P_i) = \begin{cases}
 \text{True}, & \text{if } \max_{j} \text{Containment}(P_i, V_j) \ge 0.55 \text{ and } y_{\text{bottom}, P_i} \le y_{\text{bottom}, V_j} + 0.15 h_{V_j} \\
 \text{False}, & \text{otherwise}
-\end{cases}$$</code></pre>
+\end{cases}$$</div>
 
         <p>
           If a detected person's bounding box is more than 55% contained inside a two-wheeler, tractor, or auto-rickshaw bounding box, and the person's feet do not extend below the vehicle's road contact patch, the person is tagged as an `occupant`. <strong>Only unparented persons</strong> can trigger the "Pedestrian on Highway" incident rule, so a passing motorcycle no longer raises a pedestrian alarm.
@@ -338,7 +397,7 @@ $$\text{IsOccupant}(P_i) = \begin{cases}
       </section>
 
       <section id="ptz-circuit-breaker">
-        <h2>6. PTZ Safety &amp; ONVIF Circuit Breaker</h2>
+        <h2>6. PTZ Safety &amp; ONVIF Backoff</h2>
         <p>
           Unlike static gantry cameras (like VIDES), PTZ cameras move physically. If an operator uses a joystick to pan the camera 90 degrees to inspect a toll plaza lane, a naive analytics engine would evaluate moving road pixels against old static ROI polygons, triggering dozens of false "Wrong-Way Driving" alarms.
         </p>
@@ -362,7 +421,7 @@ $$\text{IsOccupant}(P_i) = \begin{cases}
           <div class="pipe-step">
             <div class="p-num">Auto</div>
             <div>
-              <strong>Automatic Surveillance Guard Dog Return</strong>
+              <strong>Automatic Return to the Watch Position</strong>
               <p>If an operator manually moves a PTZ camera for inspection and forgets to return it, an automated watchdog timer expires after 120 seconds, issuing an ONVIF AbsoluteMove command to return the camera to its primary surveillance preset.</p>
             </div>
           </div>
@@ -537,7 +596,7 @@ class TMCSIncidentEngine:
               <td><strong>Evidence Authentication</strong></td>
               <td>Mutable JPEG files on filesystem</td>
               <td><strong>WORM storage with SHA-256 digest</strong></td>
-              <td>Court-admissible tamper-evident proof</td>
+              <td>Later edits are detectable</td>
             </tr>
           </tbody>
         </table>
@@ -553,17 +612,16 @@ class TMCSIncidentEngine:
         <pre><code>{
   "event_id": "tmcs_inc_2026_0312_98412",
   "incident_type": "STOPPED_VEHICLE",
-  "camera_id": "PTZ_NH48_KM_142_NORTH",
+  "camera_id": "PTZ_EXAMPLE_01",
   "preset_id": 2,
   "timestamp_utc": "2026-03-12T14:22:18.421Z",
   "model_checkpoint_sha256": "8f3b2a19c...d4e8",
   "rule_config_version": "v2.4.1",
-  "raw_frame_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "svg_overlay_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+  "raw_frame_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 }</code></pre>
 
         <p>
-          TMCS writes evidence to <strong>Write-Once-Read-Many (WORM)</strong> storage. The underlying raw video frame is never compressed or edited. Bounding boxes, track vectors, and timestamp metadata are stored as a separate cryptographically linked SVG overlay layer, ensuring 100% legal admissibility.
+          TMCS writes evidence to <strong>Write-Once-Read-Many (WORM)</strong> storage. Each frame is saved as a clean JPEG with no boxes drawn on it. The file is opened in create-only mode, so an existing image can never be overwritten, and the SHA-256 of the saved bytes is stored with the event. If anyone changes the image later, the hash no longer matches.
         </p>
       </section>
 
@@ -580,11 +638,7 @@ class TMCSIncidentEngine:
           </div>
           <div>
             <strong>ONVIF Socket Lockup &amp; Thread Starvation:</strong>
-            When a highway lightning strike knocks out a roadside POE switch, standard ONVIF Python client libraries block on TCP sockets for 30 seconds. A single dead camera would lock the worker thread pool. We implemented non-blocking asynchronous socket wrappers with a <strong>circuit breaker</strong> that skips unresponsive cameras immediately.
-          </div>
-          <div>
-            <strong>Camera Mast Vibration in Monsoon Winds:</strong>
-            30-meter high highway camera masts oscillate by up to 5 degrees during heavy windstorms. This visual jitter causes stationary parked vehicles to read as moving objects. We added optical flow background stabilization to cancel camera sway before evaluating tracking velocity vectors.
+            When a highway lightning strike knocks out a roadside POE switch, standard ONVIF Python client libraries block on TCP sockets for 30 seconds. A single dead camera would lock the worker thread pool. After a failure, TMCS now leaves that camera alone for 20 seconds and doubles the wait each time, up to 5 minutes, so one dead camera no longer holds up the rest.
           </div>
         </div>
 
@@ -593,6 +647,16 @@ class TMCSIncidentEngine:
         </div>
       </section>
 
+      <aside class="related" aria-labelledby="related-t">
+        <h2 id="related-t">Read next</h2>
+        <ul>
+          <li><a href="dog-that-never-alerted.html">The dog that never raised an alert: debugging a silent miss in the field</a></li>
+          <li><a href="vehicle-detection-system.html">Building a Highway ANPR and Vehicle Detection System</a></li>
+          <li><a href="object-detection.html">YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge</a></li>
+          <li><a href="../work/tmcs.html">TMCS case study: highway incident detection</a></li>
+        </ul>
+        <p>More in <a class="inline-link" href="computer-vision.html">Computer Vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+      </aside>
     </main>
   </div>
 
@@ -606,7 +670,7 @@ class TMCSIncidentEngine:
         <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
         <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
         <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="index.html" class="inline-link">&larr; Back to All Posts</a></li>
+        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
       </ul>
     </div>
   </footer>

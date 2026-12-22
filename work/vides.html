@@ -4,26 +4,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>VIDS case study — Shubham Kulkarni</title>
+  <title>VIDS: Video Incident Detection &amp; Enforcement System (VIDES)</title>
   <script>
     document.documentElement.classList.add('js');
     (function () { try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { } })();
   </script>
-  <meta name="description"
-    content="Case study: VIDS (VIDES), an edge AI system for highway enforcement and incident detection. 7 models per node, 18 violation and incident types, ANPR and speed on every vehicle, from a Jetson Orin Nano at one gantry to 12 cameras on one RTX 5060 Ti.">
+  <meta name="description" content="VIDS (VIDES) is a video incident detection and enforcement system for highways: ANPR and speed on every vehicle, 18 violation types, 12 cameras on one GPU.">
   <link rel="canonical" href="https://shubhamkulkarni.me/work/vides.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Shubham Kulkarni">
-  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#F3F1EB" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/work/vides.html">
-  <meta property="og:title" content="VIDS — edge AI for highway enforcement and incidents">
-  <meta property="og:description"
-    content="How I built and scaled VIDS: 7 models per node, ANPR and speed on every vehicle, 18 violation and incident types, from one Jetson to 12 cameras on one GPU.">
-  <meta property="og:image" content="https://shubhamkulkarni.me/Asset/og-image.jpg">
+  <meta property="og:title" content="VIDS: Video Incident Detection &amp; Enforcement System (VIDES)">
+  <meta property="og:description" content="VIDS (VIDES) is a video incident detection and enforcement system for highways: ANPR and speed on every vehicle, 18 violation types, 12 cameras on one GPU.">
+  <meta property="og:site_name" content="Shubham Kulkarni">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/work-vides.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VIDS: Video Incident Detection &amp; Enforcement System (VIDES)">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VIDS: Video Incident Detection &amp; Enforcement System (VIDES)">
+  <meta name="twitter:description" content="VIDS (VIDES) is a video incident detection and enforcement system for highways: ANPR and speed on every vehicle, 18 violation types, 12 cameras on one GPU.">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/work-vides.jpg">
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
@@ -118,6 +124,58 @@
     .cs-page .geo { margin-top: 16px; padding: 16px 18px; gap: 20px; }
     .cs-page .confidential { margin-top: 20px; }
   </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://shubhamkulkarni.me/work/vides.html#article",
+   "mainEntityOfPage": "https://shubhamkulkarni.me/work/vides.html",
+   "url": "https://shubhamkulkarni.me/work/vides.html",
+   "headline": "VIDS: a video incident detection system that logs every vehicle, not just the violators",
+   "description": "VIDS (VIDES) is a video incident detection and enforcement system for highways: ANPR and speed on every vehicle, 18 violation types, 12 cameras on one GPU.",
+   "image": [
+    "https://shubhamkulkarni.me/blog/images/og/work-vides.jpg"
+   ],
+   "datePublished": "2026-11-25",
+   "dateModified": "2026-12-22",
+   "author": {
+    "@type": "Person",
+    "@id": "https://shubhamkulkarni.me/#person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/",
+    "jobTitle": "Software Engineer, AI/ML",
+    "sameAs": [
+     "https://github.com/kulkarnishub377",
+     "https://www.linkedin.com/in/shubhkulk21/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://shubhamkulkarni.me/#person"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://shubhamkulkarni.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "VIDS case study",
+     "item": "https://shubhamkulkarni.me/work/vides.html"
+    }
+   ]
+  }
+ ]
+}
+  </script>
 </head>
 
 <body class="cs-page">
@@ -126,17 +184,17 @@
 
   <header class="nav" id="nav">
     <div class="wrap nav-inner">
-      <a href="../index.html" class="brand" aria-label="Shubham Kulkarni — home">
+      <a href="../" class="brand" aria-label="Shubham Kulkarni — home">
         <span class="brand-mark">SK</span>
         <span class="brand-name">Shubham Kulkarni</span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Primary">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#experience">Experience</a>
-        <a href="../index.html#flagship">Flagship</a>
+        <a href="../#about">About</a>
+        <a href="../#experience">Experience</a>
+        <a href="../#flagship">Flagship</a>
         <a href="tmcs.html">TMCS</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../index.html#contact">Contact</a>
+        <a href="../#projects">Projects</a>
+        <a href="../#contact">Contact</a>
       </nav>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle colour theme">
@@ -155,16 +213,16 @@
   <main id="main">
     <section class="sec band hero-cs" aria-labelledby="vides-t">
       <div class="wrap">
-        <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#flagship">Flagship work</a> / VIDS</p>
+        <p class="crumbs"><a href="../">Home</a> / <a href="../#flagship">Flagship work</a> / VIDS</p>
         <header class="sec-head">
           <p class="sec-idx"><span>Case study</span> Arya Omnitalk · production</p>
-          <h1 id="vides-t" class="sec-title">VIDS — edge AI that logs <em>every vehicle</em> on the highway, not just
+          <h1 id="vides-t" class="sec-title">VIDS — a video incident detection system that logs <em>every vehicle</em>, not just
             the violators.</h1>
         </header>
 
         <div class="cs-intro">
           <div>
-            <p class="cs-lead">VIDS (Video Incident Detection System, VIDES inside the company) is the system I build
+            <p class="cs-lead">VIDS (Video Incident Detection System, also VIDES: Video Incident Detection and Enforcement System) is the system I build
               at Arya Omnitalk for highway enforcement and incident monitoring. Each gantry has its own GPU box. It
               reads the camera streams, detects and tracks every vehicle, reads its number plate, measures its speed,
               checks it for violations, and stores the result as evidence. The control room gets checked events with
@@ -507,7 +565,7 @@
     <section class="sec band band-next" aria-labelledby="scale-t">
       <div class="wrap">
         <h2 class="sub-h" id="scale-t">Scaling up: from one gantry to 12 cameras on one GPU</h2>
-        <p class="flag-note" style="margin:-8px 0 24px">Longer write-ups: <a class="inline-link" href="../blog/vids-12-cameras-one-gpu.html">the 12-camera scale-up</a> and <a class="inline-link" href="../blog/dog-that-never-alerted.html">the dog that never raised an alert</a>.</p>
+        <p class="flag-note" style="margin:-8px 0 24px">Longer write-ups: <a class="inline-link" href="../blog/vehicle-detection-system.html">how the ANPR and vehicle detection pipeline works</a>, <a class="inline-link" href="../blog/vids-12-cameras-one-gpu.html">the 12-camera scale-up</a> and <a class="inline-link" href="../blog/dog-that-never-alerted.html">the dog that never raised an alert</a>.</p>
         <div class="cs-duo">
           <div class="story">
             <p>VIDS started on a Jetson Orin Nano at each gantry: 3 lane cameras and 1 overview camera. Some sites need
@@ -574,7 +632,7 @@
           at a level that's fine to share in public.</p>
 
         <div class="cs-next">
-          <a class="btn btn-ghost" href="../index.html#flagship"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to the portfolio</a>
+          <a class="btn btn-ghost" href="../#flagship"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to the portfolio</a>
           <a class="btn btn-solid" href="tmcs.html">Next: TMCS case study <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
@@ -588,7 +646,7 @@
         <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
         <li><a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
         <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
-        <li><a href="../blog/index.html">Blog</a></li>
+        <li><a href="../blog/">Blog</a></li>
       </ul>
     </div>
   </footer>

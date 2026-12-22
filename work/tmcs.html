@@ -4,26 +4,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>TMCS case study — Shubham Kulkarni</title>
+  <title>TMCS: Video Incident Detection for Highways | Case Study</title>
   <script>
     document.documentElement.classList.add('js');
     (function () { try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) { } })();
   </script>
-  <meta name="description"
-    content="Case study: TMCS, a highway incident-detection platform that turns existing PTZ cameras into automated incident detectors. 26 concurrent camera streams, 7 incident rules, tamper-evident evidence, 459 automated tests.">
+  <meta name="description" content="Case study of TMCS, which turns existing highway PTZ cameras into automatic incident detectors: 26 concurrent streams, 7 rules, tamper-evident evidence.">
   <link rel="canonical" href="https://shubhamkulkarni.me/work/tmcs.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Shubham Kulkarni">
-  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#F3F1EB" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/work/tmcs.html">
-  <meta property="og:title" content="TMCS — turning highway cameras into incident detectors">
-  <meta property="og:description"
-    content="26 concurrent camera streams, 7 incident rules, PTZ-aware analytics and tamper-evident evidence for highway control rooms.">
-  <meta property="og:image" content="https://shubhamkulkarni.me/Asset/og-image.jpg">
+  <meta property="og:title" content="TMCS: Video Incident Detection for Highways | Case Study">
+  <meta property="og:description" content="Case study of TMCS, which turns existing highway PTZ cameras into automatic incident detectors: 26 concurrent streams, 7 rules, tamper-evident evidence.">
+  <meta property="og:site_name" content="Shubham Kulkarni">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/work-tmcs.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TMCS: Video Incident Detection for Highways | Case Study">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TMCS: Video Incident Detection for Highways | Case Study">
+  <meta name="twitter:description" content="Case study of TMCS, which turns existing highway PTZ cameras into automatic incident detectors: 26 concurrent streams, 7 rules, tamper-evident evidence.">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/work-tmcs.jpg">
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
@@ -34,6 +40,58 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="../css/styles.css">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://shubhamkulkarni.me/work/tmcs.html#article",
+   "mainEntityOfPage": "https://shubhamkulkarni.me/work/tmcs.html",
+   "url": "https://shubhamkulkarni.me/work/tmcs.html",
+   "headline": "TMCS — turning the highway cameras already installed into automatic incident detectors.",
+   "description": "Case study of TMCS, which turns existing highway PTZ cameras into automatic incident detectors: 26 concurrent streams, 7 rules, tamper-evident evidence.",
+   "image": [
+    "https://shubhamkulkarni.me/blog/images/og/work-tmcs.jpg"
+   ],
+   "datePublished": "2026-11-25",
+   "dateModified": "2026-12-22",
+   "author": {
+    "@type": "Person",
+    "@id": "https://shubhamkulkarni.me/#person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/",
+    "jobTitle": "Software Engineer, AI/ML",
+    "sameAs": [
+     "https://github.com/kulkarnishub377",
+     "https://www.linkedin.com/in/shubhkulk21/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://shubhamkulkarni.me/#person"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://shubhamkulkarni.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "TMCS case study",
+     "item": "https://shubhamkulkarni.me/work/tmcs.html"
+    }
+   ]
+  }
+ ]
+}
+  </script>
 </head>
 
 <body class="cs-page">
@@ -42,17 +100,17 @@
 
   <header class="nav" id="nav">
     <div class="wrap nav-inner">
-      <a href="../index.html" class="brand" aria-label="Shubham Kulkarni — home">
+      <a href="../" class="brand" aria-label="Shubham Kulkarni — home">
         <span class="brand-mark">SK</span>
         <span class="brand-name">Shubham Kulkarni</span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Primary">
-        <a href="../index.html#about">About</a>
-        <a href="../index.html#experience">Experience</a>
-        <a href="../index.html#flagship">Flagship</a>
+        <a href="../#about">About</a>
+        <a href="../#experience">Experience</a>
+        <a href="../#flagship">Flagship</a>
         <a href="vides.html">VIDS</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../index.html#contact">Contact</a>
+        <a href="../#projects">Projects</a>
+        <a href="../#contact">Contact</a>
       </nav>
       <div class="nav-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle colour theme">
@@ -71,7 +129,7 @@
   <main id="main">
     <section class="sec band hero-cs" aria-labelledby="tmcs-t">
       <div class="wrap">
-        <p class="crumbs"><a href="../index.html">Home</a> / <a href="../index.html#flagship">Flagship work</a> / TMCS</p>
+        <p class="crumbs"><a href="../">Home</a> / <a href="../#flagship">Flagship work</a> / TMCS</p>
         <header class="sec-head">
           <p class="sec-idx"><span>Case study</span> Arya Omnitalk · production</p>
           <h1 id="tmcs-t" class="sec-title">TMCS — turning the highway cameras already installed into <em>automatic
@@ -188,8 +246,8 @@
           <article class="hl">
             <p class="hl-n">F</p>
             <h4>Dead cameras fail fast</h4>
-            <p>A camera that drops off the network used to block a worker for 10–30 s. An ONVIF supervisor with a
-              circuit breaker now skips dead cameras right away, and shutdown is clean and predictable.</p>
+            <p>A camera that drops off the network used to block a worker for 10–30 s. An ONVIF supervisor now
+              backs off from a dead camera, from 20 seconds up to 5 minutes, and shutdown is clean and predictable.</p>
           </article>
           <article class="hl">
             <p class="hl-n">G</p>
@@ -249,13 +307,15 @@
           </div>
         </div>
 
+        <p class="flag-note">Read more: <a class="inline-link" href="../blog/tmcs.html">highway incident detection on PTZ cameras, the technical deep dive</a> and <a class="inline-link" href="../blog/dog-that-never-alerted.html">debugging ByteTrack on small objects</a>.</p>
+
         <p class="confidential"><i class="fas fa-lock" aria-hidden="true"></i> TMCS is a proprietary Arya Omnitalk
           system. The linked PDF is Arya Omnitalk's client-facing overview. Source code and client details are
           confidential, and the numbers above are internal engineering measurements.</p>
 
         <div class="cs-next">
           <a class="btn btn-ghost" href="vides.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> VIDS case study</a>
-          <a class="btn btn-solid" href="../index.html#projects">More projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn-solid" href="../#projects">More projects <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
@@ -268,7 +328,7 @@
         <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a></li>
         <li><a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
         <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
-        <li><a href="../blog/index.html">Blog</a></li>
+        <li><a href="../blog/">Blog</a></li>
       </ul>
     </div>
   </footer>

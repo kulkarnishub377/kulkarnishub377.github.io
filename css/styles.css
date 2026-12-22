@@ -760,3 +760,10 @@ em { font-style: italic; }
   .js .rv { opacity: 1; transform: none; }
   .band { background: none; color: #000; }
 }
+
+/* ── FAQ ── */
+.faq { max-width: 860px; border-top: 1px solid var(--line-2); }
+.faq details { border-bottom: 1px solid var(--line-2); }
+.faq summary { cursor: pointer; padding: 18px 0; font-weight: 500; font-size: 1.05rem; }
+.faq summary:hover { color: var(--accent-ink); }
+.faq p { margin: 0; padding: 0 0 20px; color: var(--ink-2); line-height: 1.65; }

@@ -3,47 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Demystifying Transformers: Scaled Dot-Product, RoPE &amp; FlashAttention-2 | Shubham Kulkarni</title>
-  <meta name="description" content="An exhaustive mathematical and GPU architectural deep dive into Transformer Self-Attention, Rotary Position Embeddings (RoPE), Grouped-Query Attention (GQA), and FlashAttention-2 IO tiling.">
-  <meta name="keywords" content="Transformers, LLM Architecture, Self-Attention, RoPE, Rotary Position Embedding, FlashAttention, Grouped-Query Attention, GQA, PyTorch, Shubham Kulkarni">
+  <title>Transformer Attention Explained: RoPE, GQA, FlashAttention-2</title>
+  <meta name="description" content="Transformer attention explained with the maths and PyTorch code: scaled dot-product, why we divide by sqrt(d_k), RoPE, GQA and FlashAttention-2.">
   <meta name="author" content="Shubham Kulkarni">
   <meta name="theme-color" content="#EA4B12">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/generative-ai.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/generative-ai.html">
-  <meta property="og:title" content="Demystifying Transformers: Scaled Dot-Product, RoPE &amp; FlashAttention-2 | Shubham Kulkarni">
-  <meta property="og:description" content="Mathematical derivations and GPU IO engineering: Scaled Dot-Product Attention, RoPE, Grouped-Query Attention, and FlashAttention-2 tiling.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:title" content="Transformer Attention Explained: RoPE, GQA, FlashAttention-2">
+  <meta property="og:description" content="Transformer attention explained with the maths and PyTorch code: scaled dot-product, why we divide by sqrt(d_k), RoPE, GQA and FlashAttention-2.">
+  <meta property="og:site_name" content="Shubham Kulkarni">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/generative-ai.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Transformer Attention Explained: RoPE, GQA and FlashAttention-2">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Demystifying Transformers: Scaled Dot-Product, RoPE &amp; FlashAttention-2">
-  <meta name="twitter:description" content="An exhaustive engineering breakdown of modern Transformer attention, RoPE, GQA, and FlashAttention-2 SRAM tiling.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:title" content="Transformer Attention Explained: RoPE, GQA, FlashAttention-2">
+  <meta name="twitter:description" content="Transformer attention explained with the maths and PyTorch code: scaled dot-product, why we divide by sqrt(d_k), RoPE, GQA and FlashAttention-2.">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/generative-ai.jpg">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
   {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "Demystifying Transformers: Scaled Dot-Product, RoPE & FlashAttention-2",
-    "description": "A comprehensive engineering dive into the mathematical mechanisms of Transformer attention, rotational position embeddings, and hardware IO-aware acceleration.",
-    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
-    "author": {
-      "@type": "Person",
-      "name": "Shubham Kulkarni",
-      "url": "https://shubhamkulkarni.me/"
+   "@type": "TechArticle",
+   "@id": "https://shubhamkulkarni.me/blog/generative-ai.html#article",
+   "mainEntityOfPage": "https://shubhamkulkarni.me/blog/generative-ai.html",
+   "url": "https://shubhamkulkarni.me/blog/generative-ai.html",
+   "headline": "Transformer Attention Explained: RoPE, GQA and FlashAttention-2",
+   "description": "Transformer attention explained with the maths and PyTorch code: scaled dot-product, why we divide by sqrt(d_k), RoPE, GQA and FlashAttention-2.",
+   "image": [
+    "https://shubhamkulkarni.me/blog/images/og/generative-ai.jpg"
+   ],
+   "datePublished": "2026-02-18",
+   "dateModified": "2026-12-22",
+   "author": {
+    "@type": "Person",
+    "@id": "https://shubhamkulkarni.me/#person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/",
+    "jobTitle": "Software Engineer, AI/ML",
+    "sameAs": [
+     "https://github.com/kulkarnishub377",
+     "https://www.linkedin.com/in/shubhkulk21/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://shubhamkulkarni.me/#person"
+   },
+   "inLanguage": "en",
+   "wordCount": 1045,
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://shubhamkulkarni.me/blog/#blog",
+    "name": "Shubham Kulkarni Engineering Blog",
+    "url": "https://shubhamkulkarni.me/blog/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://shubhamkulkarni.me/"
     },
-    "publisher": {
-      "@type": "Person",
-      "name": "Shubham Kulkarni",
-      "url": "https://shubhamkulkarni.me/"
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://shubhamkulkarni.me/blog/"
     },
-    "datePublished": "2026-02-18",
-    "dateModified": "2026-09-24"
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Generative AI",
+     "item": "https://shubhamkulkarni.me/blog/generative-ai-hub.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Transformer Attention Explained: RoPE, GQA and FlashAttention-2",
+     "item": "https://shubhamkulkarni.me/blog/generative-ai.html"
+    }
+   ]
   }
+ ]
+}
   </script>
 
   <!-- Typography & Icons -->
@@ -65,6 +120,12 @@
       }
     })();
   </script>
+  <meta property="article:published_time" content="2026-02-18">
+  <meta property="article:modified_time" content="2026-12-22">
+  <meta property="article:author" content="Shubham Kulkarni">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
 </head>
 <body>
 
@@ -77,13 +138,13 @@
   <!-- Navigation -->
   <nav class="nav" id="mainNav">
     <div class="wrap nav-inner">
-      <a href="../index.html" class="brand" aria-label="Shubham Kulkarni Homepage">
+      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
         <span class="brand-mark">SK</span>
         <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
       </a>
 
       <div class="nav-actions">
-        <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
+        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
         <span class="read-badge"><i class="far fa-clock"></i> <span>16 min read</span></span>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
           <i class="fas fa-moon i-dark"></i>
@@ -96,25 +157,26 @@
   <!-- Article Header -->
   <header class="art-header">
     <div class="wrap-prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="generative-ai-hub.html">Generative AI</a></nav>
       <span class="art-tag"><i class="fas fa-microchip"></i> Deep Learning Foundations &bull; GPU Acceleration</span>
-      <h1 class="art-title">Demystifying Transformers: <em>Scaled Dot-Product, RoPE &amp; FlashAttention-2</em></h1>
+      <h1 class="art-title">Transformer Attention Explained: <em>RoPE, GQA and FlashAttention-2</em></h1>
       <p class="art-lede">
-        Beyond superficial "Attention is All You Need" recaps. An exhaustive mathematical derivation and GPU SRAM IO breakdown of Query-Key-Value projections, Rotary Position Embeddings (RoPE), Grouped-Query Attention (GQA), and how FlashAttention-2 bypasses quadratic memory bottlenecks.
+        What actually happens inside an attention layer, and why modern LLMs changed it. We go from scaled dot-product attention and the sqrt(d_k) proof to rotary embeddings, grouped-query attention and FlashAttention-2, with PyTorch code.
       </p>
 
       <div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="36" height="36">
           <div>
-            <b>Shubham Kulkarni</b>
-            <span>Lead AI Systems Engineer</span>
+            <b><a href="../" rel="author">Shubham Kulkarni</a></b>
+            <span>Software Engineer, AI/ML</span>
           </div>
         </div>
         <div class="art-meta-item">
           <i class="far fa-calendar-alt"></i>
           <div>
             <b>Published</b>
-            <span>February 2026 (Updated Sep 2026)</span>
+            <span>February 2026 (Updated Dec 2026)</span>
           </div>
         </div>
         <div class="art-meta-item">
@@ -169,9 +231,8 @@
         </p>
 
         <div class="code-label">Attention Formulation</div>
-        <pre><code>$$Q = X W_Q, \quad K = X W_K, \quad V = X W_V$$
-
-$$\text{Attention}(Q, K, V) = \text{softmax}\left( \frac{Q K^T}{\sqrt{d_k}} + M \right) V$$</code></pre>
+        <div class="math">$$Q = X W_Q, \quad K = X W_K, \quad V = X W_V$$
+$$\text{Attention}(Q, K, V) = \text{softmax}\left( \frac{Q K^T}{\sqrt{d_k}} + M \right) V$$</div>
 
         <p>
           Where:
@@ -213,10 +274,9 @@ $$\text{Attention}(Q, K, V) = \text{softmax}\left( \frac{Q K^T}{\sqrt{d_k}} + M 
         </p>
 
         <div class="code-label">Variance Derivation</div>
-        <pre><code>$$\mathbb{E}[z] = \sum_{i=1}^{d_k} \mathbb{E}[q_i k_i] = \sum_{i=1}^{d_k} \mathbb{E}[q_i]\mathbb{E}[k_i] = 0$$
-
+        <div class="math">$$\mathbb{E}[z] = \sum_{i=1}^{d_k} \mathbb{E}[q_i k_i] = \sum_{i=1}^{d_k} \mathbb{E}[q_i]\mathbb{E}[k_i] = 0$$
 $$\text{Var}(z) = \sum_{i=1}^{d_k} \text{Var}(q_i k_i) = \sum_{i=1}^{d_k} \big( \mathbb{E}[q_i^2 k_i^2] - (\mathbb{E}[q_i k_i])^2 \big)$$
-$$\text{Var}(z) = \sum_{i=1}^{d_k} \mathbb{E}[q_i^2] \mathbb{E}[k_i^2] = \sum_{i=1}^{d_k} 1 \cdot 1 = d_k$$</code></pre>
+$$\text{Var}(z) = \sum_{i=1}^{d_k} \mathbb{E}[q_i^2] \mathbb{E}[k_i^2] = \sum_{i=1}^{d_k} 1 \cdot 1 = d_k$$</div>
 
         <p>
           The standard deviation of the dot product is $\sigma = \sqrt{d_k}$. For large head dimensions (e.g., $d_k = 128$), $z$ can take values in magnitude $|z| &gt; 30$. Passing large inputs into the $\text{softmax}(z)_i = \frac{e^{z_i}}{\sum_j e^{z_j}}$ pushes the exponential function into extreme saturation regions where the derivative $\frac{\partial \text{softmax}}{\partial z} \to 0$.
@@ -236,14 +296,13 @@ $$\text{Var}(z) = \sum_{i=1}^{d_k} \mathbb{E}[q_i^2] \mathbb{E}[k_i^2] = \sum_{i
         </p>
 
         <div class="code-label">RoPE Matrix Form</div>
-        <pre><code>$$R_{\Theta, m}^{2D} = \begin{pmatrix} \cos(m\theta) & -\sin(m\theta) \\ \sin(m\theta) & \cos(m\theta) \end{pmatrix}$$
-
-$$\langle R_{\Theta, m} q, \ R_{\Theta, n} k \rangle = q^T R_{\Theta, m}^T R_{\Theta, n} k = q^T R_{\Theta, n - m} k$$</code></pre>
+        <div class="math">$$R_{\Theta, m}^{2D} = \begin{pmatrix} \cos(m\theta) & -\sin(m\theta) \\ \sin(m\theta) & \cos(m\theta) \end{pmatrix}$$
+$$\langle R_{\Theta, m} q, \ R_{\Theta, n} k \rangle = q^T R_{\Theta, m}^T R_{\Theta, n} k = q^T R_{\Theta, n - m} k$$</div>
 
         <p>
           Notice the key property: the inner product between rotated query $m$ and key $n$ depends <em>strictly on the relative distance $(n - m)$</em> rather than absolute positions. For $d_k$-dimensional vectors, RoPE decomposes the space into $d_k / 2$ orthogonal 2D subspaces with decaying frequency bands:
         </p>
-        <pre><code>$$\theta_i = 10000^{-2(i-1)/d_k}, \quad i \in \left\{1, 2, \dots, \frac{d_k}{2}\right\}$$</code></pre>
+        <div class="math">$$\theta_i = 10000^{-2(i-1)/d_k}, \quad i \in \left\{1, 2, \dots, \frac{d_k}{2}\right\}$$</div>
       </section>
 
       <section id="mha-mqa-gqa">
@@ -474,6 +533,15 @@ class GroupedQueryAttention(nn.Module):
         </div>
       </section>
 
+      <aside class="related" aria-labelledby="related-t">
+        <h2 id="related-t">Read next</h2>
+        <ul>
+          <li><a href="ai-ml-trends.html">AI Trends 2026: Test-Time Compute, BitNet and Speculative Decoding</a></li>
+          <li><a href="rag-pipeline.html">Hybrid Search RAG: FAISS, BM25, RRF and Reranking</a></li>
+          <li><a href="trending-ai-langs.html">Python vs Mojo vs Rust vs C++: Which Language for AI?</a></li>
+        </ul>
+        <p>More in <a class="inline-link" href="generative-ai-hub.html">Generative AI articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+      </aside>
     </main>
   </div>
 
@@ -487,7 +555,7 @@ class GroupedQueryAttention(nn.Module):
         <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
         <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
         <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="index.html" class="inline-link">&larr; Back to All Posts</a></li>
+        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
       </ul>
     </div>
   </footer>

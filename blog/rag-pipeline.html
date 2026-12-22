@@ -3,47 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Production RAG Pipeline with LangChain &amp; FAISS | Shubham Kulkarni</title>
-  <meta name="description" content="Stop building toy RAGs. An exhaustive engineering guide to implementing production-grade Hybrid Search (Dense + Sparse BM25), Reciprocal Rank Fusion, Cross-Encoder reranking, and Ragas evaluations in Python.">
-  <meta name="keywords" content="RAG, LangChain, FAISS, Hybrid Search, Reciprocal Rank Fusion, Cross-Encoder, Reranker, Ragas, Vector Database, Python, Shubham Kulkarni">
+  <title>Hybrid Search RAG Pipeline: FAISS, BM25, RRF and Reranking</title>
+  <meta name="description" content="Build a hybrid search RAG pipeline in Python: FAISS dense vectors plus BM25, Reciprocal Rank Fusion, cross-encoder reranking and Ragas evaluation.">
   <meta name="author" content="Shubham Kulkarni">
   <meta name="theme-color" content="#EA4B12">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/rag-pipeline.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/rag-pipeline.html">
-  <meta property="og:title" content="Production RAG Pipeline with LangChain &amp; FAISS | Shubham Kulkarni">
-  <meta property="og:description" content="Stop building toy RAGs. Implement Hybrid Search, Reciprocal Rank Fusion, Cross-Encoder reranking, and Ragas evaluations in Python.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:title" content="Hybrid Search RAG Pipeline: FAISS, BM25, RRF and Reranking">
+  <meta property="og:description" content="Build a hybrid search RAG pipeline in Python: FAISS dense vectors plus BM25, Reciprocal Rank Fusion, cross-encoder reranking and Ragas evaluation.">
+  <meta property="og:site_name" content="Shubham Kulkarni">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/rag-pipeline.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hybrid Search RAG: FAISS, BM25, RRF and Reranking">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Production RAG Pipeline with LangChain &amp; FAISS">
-  <meta name="twitter:description" content="Hybrid Search, Reciprocal Rank Fusion, Cross-Encoders, and Ragas evaluations in Python.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:title" content="Hybrid Search RAG Pipeline: FAISS, BM25, RRF and Reranking">
+  <meta name="twitter:description" content="Build a hybrid search RAG pipeline in Python: FAISS dense vectors plus BM25, Reciprocal Rank Fusion, cross-encoder reranking and Ragas evaluation.">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/rag-pipeline.jpg">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
   {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "Production RAG Pipeline with LangChain & FAISS",
-    "description": "A comprehensive guide to building Production-Grade Retrieval-Augmented Generation (RAG) systems with Hybrid Search, Reciprocal Rank Fusion, and Ragas evaluations.",
-    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
-    "author": {
-      "@type": "Person",
-      "name": "Shubham Kulkarni",
-      "url": "https://shubhamkulkarni.me/"
+   "@type": "TechArticle",
+   "@id": "https://shubhamkulkarni.me/blog/rag-pipeline.html#article",
+   "mainEntityOfPage": "https://shubhamkulkarni.me/blog/rag-pipeline.html",
+   "url": "https://shubhamkulkarni.me/blog/rag-pipeline.html",
+   "headline": "Hybrid Search RAG: FAISS, BM25, RRF and Reranking",
+   "description": "Build a hybrid search RAG pipeline in Python: FAISS dense vectors plus BM25, Reciprocal Rank Fusion, cross-encoder reranking and Ragas evaluation.",
+   "image": [
+    "https://shubhamkulkarni.me/blog/images/og/rag-pipeline.jpg"
+   ],
+   "datePublished": "2026-02-10",
+   "dateModified": "2026-12-22",
+   "author": {
+    "@type": "Person",
+    "@id": "https://shubhamkulkarni.me/#person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/",
+    "jobTitle": "Software Engineer, AI/ML",
+    "sameAs": [
+     "https://github.com/kulkarnishub377",
+     "https://www.linkedin.com/in/shubhkulk21/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://shubhamkulkarni.me/#person"
+   },
+   "inLanguage": "en",
+   "wordCount": 941,
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://shubhamkulkarni.me/blog/#blog",
+    "name": "Shubham Kulkarni Engineering Blog",
+    "url": "https://shubhamkulkarni.me/blog/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://shubhamkulkarni.me/"
     },
-    "publisher": {
-      "@type": "Person",
-      "name": "Shubham Kulkarni",
-      "url": "https://shubhamkulkarni.me/"
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://shubhamkulkarni.me/blog/"
     },
-    "datePublished": "2026-02-10",
-    "dateModified": "2026-09-22"
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Generative AI",
+     "item": "https://shubhamkulkarni.me/blog/generative-ai-hub.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Hybrid Search RAG: FAISS, BM25, RRF and Reranking",
+     "item": "https://shubhamkulkarni.me/blog/rag-pipeline.html"
+    }
+   ]
   }
+ ]
+}
   </script>
 
   <!-- Typography & Icons -->
@@ -65,6 +120,9 @@
       }
     })();
   </script>
+  <meta property="article:published_time" content="2026-02-10">
+  <meta property="article:modified_time" content="2026-12-22">
+  <meta property="article:author" content="Shubham Kulkarni">
 </head>
 <body>
 
@@ -77,13 +135,13 @@
   <!-- Navigation -->
   <nav class="nav" id="mainNav">
     <div class="wrap nav-inner">
-      <a href="../index.html" class="brand" aria-label="Shubham Kulkarni Homepage">
+      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
         <span class="brand-mark">SK</span>
         <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
       </a>
 
       <div class="nav-actions">
-        <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
+        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
         <span class="read-badge"><i class="far fa-clock"></i> <span>13 min read</span></span>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
           <i class="fas fa-moon i-dark"></i>
@@ -96,25 +154,26 @@
   <!-- Article Header -->
   <header class="art-header">
     <div class="wrap-prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="generative-ai-hub.html">Generative AI</a></nav>
       <span class="art-tag"><i class="fas fa-database"></i> Production GenAI &bull; Retrieval Systems</span>
-      <h1 class="art-title">Production RAG: <em>Hybrid Search, RRF &amp; Rerankers</em></h1>
+      <h1 class="art-title">Hybrid Search RAG: <em>FAISS, BM25, RRF and Reranking</em></h1>
       <p class="art-lede">
-        Stop deploying fragile prototype RAG pipelines. An exhaustive architectural breakdown of dual-track sparse (BM25) and dense (FAISS) retrieval, Reciprocal Rank Fusion, Cross-Encoder reranking, and quantitative Ragas hallucination evaluations in Python.
+        Most RAG problems are retrieval problems. This guide builds a hybrid pipeline in Python: dense search with FAISS, keyword search with BM25, Reciprocal Rank Fusion to merge them, and a cross-encoder to rerank the results.
       </p>
 
       <div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="36" height="36">
           <div>
-            <b>Shubham Kulkarni</b>
-            <span>Lead AI Systems Engineer</span>
+            <b><a href="../" rel="author">Shubham Kulkarni</a></b>
+            <span>Software Engineer, AI/ML</span>
           </div>
         </div>
         <div class="art-meta-sep"></div>
         <div class="art-meta-item">
           <div>
             <b>Published</b>
-            <span>February 2026 &bull; Updated Sep 2026</span>
+            <span>February 2026 &bull; Updated Dec 2026</span>
           </div>
         </div>
       </div>
@@ -150,7 +209,7 @@
 
     <!-- Main Content -->
     <main class="prose" id="main">
-      <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80" alt="Server room hardware representing production RAG infrastructure" style="border-radius:var(--r);border:1px solid var(--line);margin-bottom:2rem;box-shadow:var(--shadow);">
+      <img fetchpriority="high" width="1200" height="675" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;h=675&amp;q=75" alt="Server room hardware representing production RAG infrastructure" style="border-radius:var(--r);border:1px solid var(--line);margin-bottom:2rem;box-shadow:var(--shadow);">
 
       <p class="dropcap">
         Retrieval-Augmented Generation (RAG) is the most widely adopted enterprise LLM architecture, yet over 80% of enterprise RAG prototypes fail their initial user acceptance tests. The culprit is rarely the language model itself. The failure invariably traces back to the retrieval layer: naive chunking chops critical clauses in half, bi-encoder dense vector models miss exact numerical identifiers, and unranked context dumps drown the LLM in irrelevant noise, triggering confident hallucinations.
@@ -262,7 +321,7 @@ where:
           Why do we need a reranker if we already have vector embeddings?
         </p>
         <p>
-          <strong>Bi-Encoders</strong> (standard embedding models) process the query and document independently into fixed-length vectors, computing similarity via dot product. They are fast ($O(1)$ lookup via FAISS), but cannot model complex cross-attention token interactions.
+          <strong>Bi-Encoders</strong> (standard embedding models) process the query and document independently into fixed-length vectors, computing similarity via dot product. They are fast (O(1) lookup via FAISS), but cannot model complex cross-attention token interactions.
         </p>
         <p>
           <strong>Cross-Encoders</strong> feed the query and document together into the transformer simultaneously (<code>[CLS] Query [SEP] Document [SEP]</code>), allowing full bidirectional attention between every query word and every document word. While too slow to run on millions of documents, running a Cross-Encoder over the top-25 RRF candidates delivers state-of-the-art precision in under 60ms.
@@ -477,7 +536,7 @@ class ProductionHybridRAG:
           <div>
             <dt>Repository</dt>
             <dd>
-              <a href="https://github.com/kulkarnishub377" class="inline-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> github.com/kulkarnishub377/Production-RAG-Framework</a>
+              <a href="https://github.com/kulkarnishub377/Document-AI---RAG-Pipeline" class="inline-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> github.com/kulkarnishub377/Document-AI---RAG-Pipeline</a>
             </dd>
           </div>
         </dl>
@@ -486,8 +545,18 @@ class ProductionHybridRAG:
           <i class="fas fa-shield-halved"></i>
           <span>Architecture engineered and benchmarked by Shubham Kulkarni. Reference implementations comply with open Apache 2.0 evaluation standards.</span>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <aside class="related" aria-labelledby="related-t">
+        <h2 id="related-t">Read next</h2>
+        <ul>
+          <li><a href="docuai-studio-v3-1.html">DocuAI Studio: A Local RAG App That Cites Its Sources</a></li>
+          <li><a href="ai-agent-langgraph.html">LangGraph Tutorial: Build a Stateful, Self-Correcting Agent</a></li>
+          <li><a href="generative-ai.html">Transformer Attention Explained: RoPE, GQA and FlashAttention-2</a></li>
+        </ul>
+        <p>More in <a class="inline-link" href="generative-ai-hub.html">Generative AI articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+      </aside>
+    </main>
   </div>
 
   <!-- Unified Footer -->
@@ -500,7 +569,7 @@ class ProductionHybridRAG:
         <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
         <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
         <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="index.html" class="inline-link">&larr; Back to All Posts</a></li>
+        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
       </ul>
     </div>
   </footer>

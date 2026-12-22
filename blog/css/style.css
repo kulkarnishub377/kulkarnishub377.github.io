@@ -1649,3 +1649,34 @@ pre code {
   gap: 9px;
   color: var(--ink);
 }
+
+/* ── SEO/reading aids: breadcrumbs, related posts, maths ── */
+.crumbs { font-family: var(--f-mono); font-size: 0.76rem; color: var(--muted); margin-bottom: 1.1rem; }
+.crumbs a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.crumbs a:hover { color: var(--accent-ink); }
+.related { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.related h2 { margin: 0 0 1rem; padding: 0; border: 0; font-size: 1.35rem; letter-spacing: -0.02em; }
+.related ul { list-style: none; margin: 0 0 1.2rem; padding: 0; }
+.related ul li { margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.related ul li::before { content: none; }
+.related ul a { display: block; padding: 13px 0; color: var(--ink); font-weight: 500; text-decoration: none; }
+.related ul a:hover { color: var(--accent-ink); }
+.math { overflow-x: auto; overflow-y: hidden; padding: 14px 20px; margin-bottom: 1.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); color: var(--ink); }
+.code-label + .math { border-radius: 0 0 var(--r) var(--r); }
+.prose .pipe-steps li::before { content: none; }
+.prose :is(p, li) > a.inline-link, .callout a.inline-link, .hero-lede a.inline-link { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.why tbody th { text-align: left; }
+.card-excerpt { flex-grow: 0; margin-bottom: auto; }
+.card-foot { margin-top: 16px; }
+
+/* ── Small screens: nothing may push the page sideways ── */
+@media (max-width: 760px) {
+  .prose table.why { display: block; max-width: 100%; overflow-x: auto; }
+  .prose :is(a, span, code, strong, td) { overflow-wrap: anywhere; }
+  .prose pre :is(code, span) { overflow-wrap: normal; }
+  .prose .why td { overflow-wrap: normal; }
+  .prose .katex :is(span, a) { overflow-wrap: normal; }
+}
+.art-meta-item b a { color: inherit; text-decoration: none; }
+.art-meta-item b a:hover { text-decoration: underline; }
+@media (max-width: 760px) { .prose, .art-title, .art-lede { overflow-wrap: anywhere; } .callout .katex, .prose li .katex { white-space: normal; } }

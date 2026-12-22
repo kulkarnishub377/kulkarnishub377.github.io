@@ -3,47 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Systems Languages: Python vs Mojo vs Rust vs C++ CUDA | Shubham Kulkarni</title>
-  <meta name="description" content="An exhaustive systems-level benchmark and compiler architectural teardown: comparing Python (Triton), Mojo (MLIR SIMD), Rust (Burn/Candle), and C++/CUDA for production AI workloads.">
-  <meta name="keywords" content="AI Programming Languages, Mojo vs Rust, Python AI, CUDA, MLIR, Triton, Candle, Rust AI, High Performance Computing, Shubham Kulkarni">
+  <title>Python vs Mojo vs Rust vs C++ for AI: Which to Use?</title>
+  <meta name="description" content="Python vs Mojo vs Rust vs C++/CUDA for AI work: memory models, compilers, matrix multiply code in each, and which language fits research, serving or edge.">
   <meta name="author" content="Shubham Kulkarni">
   <meta name="theme-color" content="#EA4B12">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/trending-ai-langs.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/trending-ai-langs.html">
-  <meta property="og:title" content="AI Systems Languages: Python vs Mojo vs Rust vs C++ CUDA | Shubham Kulkarni">
-  <meta property="og:description" content="Systems-level analysis of AI languages: SIMD vectorization, MLIR compilation, memory layout, and GEMM benchmarks.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:title" content="Python vs Mojo vs Rust vs C++ for AI: Which to Use?">
+  <meta property="og:description" content="Python vs Mojo vs Rust vs C++/CUDA for AI work: memory models, compilers, matrix multiply code in each, and which language fits research, serving or edge.">
+  <meta property="og:site_name" content="Shubham Kulkarni">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/trending-ai-langs.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Python vs Mojo vs Rust vs C++: Which Language for AI?">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI Systems Languages: Python vs Mojo vs Rust vs C++ CUDA">
-  <meta name="twitter:description" content="Compiler pipelines, SIMD hardware acceleration, and GEMM benchmarks across Python, Mojo, Rust, and CUDA.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:title" content="Python vs Mojo vs Rust vs C++ for AI: Which to Use?">
+  <meta name="twitter:description" content="Python vs Mojo vs Rust vs C++/CUDA for AI work: memory models, compilers, matrix multiply code in each, and which language fits research, serving or edge.">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/trending-ai-langs.jpg">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
   {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "AI Systems Languages: Python vs Mojo vs Rust vs C++ CUDA",
-    "description": "An exhaustive technical comparison of systems-level programming languages for AI engineering, focusing on SIMD primitives, compiler intermediate representations, and matrix multiplication throughput.",
-    "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80",
-    "author": {
-      "@type": "Person",
-      "name": "Shubham Kulkarni",
-      "url": "https://shubhamkulkarni.me/"
+   "@type": "TechArticle",
+   "@id": "https://shubhamkulkarni.me/blog/trending-ai-langs.html#article",
+   "mainEntityOfPage": "https://shubhamkulkarni.me/blog/trending-ai-langs.html",
+   "url": "https://shubhamkulkarni.me/blog/trending-ai-langs.html",
+   "headline": "Python vs Mojo vs Rust vs C++: Which Language for AI?",
+   "description": "Python vs Mojo vs Rust vs C++/CUDA for AI work: memory models, compilers, matrix multiply code in each, and which language fits research, serving or edge.",
+   "image": [
+    "https://shubhamkulkarni.me/blog/images/og/trending-ai-langs.jpg"
+   ],
+   "datePublished": "2026-02-06",
+   "dateModified": "2026-12-22",
+   "author": {
+    "@type": "Person",
+    "@id": "https://shubhamkulkarni.me/#person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/",
+    "jobTitle": "Software Engineer, AI/ML",
+    "sameAs": [
+     "https://github.com/kulkarnishub377",
+     "https://www.linkedin.com/in/shubhkulk21/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://shubhamkulkarni.me/#person"
+   },
+   "inLanguage": "en",
+   "wordCount": 878,
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://shubhamkulkarni.me/blog/#blog",
+    "name": "Shubham Kulkarni Engineering Blog",
+    "url": "https://shubhamkulkarni.me/blog/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://shubhamkulkarni.me/"
     },
-    "publisher": {
-      "@type": "Person",
-      "name": "Shubham Kulkarni",
-      "url": "https://shubhamkulkarni.me/"
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://shubhamkulkarni.me/blog/"
     },
-    "datePublished": "2026-02-06",
-    "dateModified": "2026-09-24"
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Generative AI",
+     "item": "https://shubhamkulkarni.me/blog/generative-ai-hub.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Python vs Mojo vs Rust vs C++: Which Language for AI?",
+     "item": "https://shubhamkulkarni.me/blog/trending-ai-langs.html"
+    }
+   ]
   }
+ ]
+}
   </script>
 
   <!-- Typography & Icons -->
@@ -65,6 +120,12 @@
       }
     })();
   </script>
+  <meta property="article:published_time" content="2026-02-06">
+  <meta property="article:modified_time" content="2026-12-22">
+  <meta property="article:author" content="Shubham Kulkarni">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
 </head>
 <body>
 
@@ -77,13 +138,13 @@
   <!-- Navigation -->
   <nav class="nav" id="mainNav">
     <div class="wrap nav-inner">
-      <a href="../index.html" class="brand" aria-label="Shubham Kulkarni Homepage">
+      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
         <span class="brand-mark">SK</span>
         <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
       </a>
 
       <div class="nav-actions">
-        <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
+        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
         <span class="read-badge"><i class="far fa-clock"></i> <span>15 min read</span></span>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
           <i class="fas fa-moon i-dark"></i>
@@ -96,25 +157,26 @@
   <!-- Article Header -->
   <header class="art-header">
     <div class="wrap-prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="generative-ai-hub.html">Generative AI</a></nav>
       <span class="art-tag"><i class="fas fa-code"></i> Systems Programming &bull; High Performance Computing</span>
-      <h1 class="art-title">AI Systems Languages: <em>Python vs Mojo vs Rust vs C++ CUDA</em></h1>
+      <h1 class="art-title">Python vs Mojo vs Rust vs C++: <em>Which Language for AI?</em></h1>
       <p class="art-lede">
-        Beyond flame wars and syntax aesthetics. A rigorous systems-level teardown of the "Two-Language Problem," memory layout paradigms, SIMD hardware acceleration, MLIR compiler intermediate representations, and raw GEMM benchmarks across the four dominant AI languages.
+        Python runs the research, but something else runs the maths. This post compares Python, Mojo, Rust and C++/CUDA on memory, compilers and code, and says where each one fits.
       </p>
 
       <div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="36" height="36">
           <div>
-            <b>Shubham Kulkarni</b>
-            <span>Lead AI Systems Engineer</span>
+            <b><a href="../" rel="author">Shubham Kulkarni</a></b>
+            <span>Software Engineer, AI/ML</span>
           </div>
         </div>
         <div class="art-meta-item">
           <i class="far fa-calendar-alt"></i>
           <div>
             <b>Published</b>
-            <span>February 2026 (Updated Sep 2026)</span>
+            <span>February 2026 (Updated Dec 2026)</span>
           </div>
         </div>
         <div class="art-meta-item">
@@ -260,9 +322,8 @@
         </p>
 
         <div class="code-label">Tiled Cache Optimization Formula</div>
-        <pre><code>$$\text{Block Tiling: } A_{i:i+B_m, \ k:k+B_k} \times B_{k:k+B_k, \ j:j+B_n} \to C_{i:i+B_m, \ j:j+B_n}$$
-
-$$\text{Arithmetic Intensity}_{\text{tiled}} = \frac{2 B_m B_n B_k}{B_m B_k + B_k B_n} \approx \frac{2 B}{2} = B \text{ FLOPs / Byte}$$</code></pre>
+        <div class="math">$$\text{Block Tiling: } A_{i:i+B_m, \ k:k+B_k} \times B_{k:k+B_k, \ j:j+B_n} \to C_{i:i+B_m, \ j:j+B_n}$$
+$$\text{Arithmetic Intensity}_{\text{tiled}} = \frac{2 B_m B_n B_k}{B_m B_k + B_k B_n} \approx \frac{2 B}{2} = B \text{ FLOPs / Byte}$$</div>
 
         <p>
           By sizing tile dimensions $(B_m, B_n, B_k)$ to fit exactly within L1 Data Cache (32 KB per core), data is reused $B$ times before eviction, transforming a memory-bound kernel into a compute-bound kernel that saturates hardware vector units.
@@ -432,6 +493,15 @@ fn compute_layer_norm_linear(x: &Tensor, weight: &Tensor, bias: &Tensor) -> Resu
         </div>
       </section>
 
+      <aside class="related" aria-labelledby="related-t">
+        <h2 id="related-t">Read next</h2>
+        <ul>
+          <li><a href="generative-ai.html">Transformer Attention Explained: RoPE, GQA and FlashAttention-2</a></li>
+          <li><a href="ai-ml-trends.html">AI Trends 2026: Test-Time Compute, BitNet and Speculative Decoding</a></li>
+          <li><a href="object-detection.html">YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge</a></li>
+        </ul>
+        <p>More in <a class="inline-link" href="generative-ai-hub.html">Generative AI articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+      </aside>
     </main>
   </div>
 
@@ -445,7 +515,7 @@ fn compute_layer_norm_linear(x: &Tensor, weight: &Tensor, bias: &Tensor) -> Resu
         <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
         <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
         <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="index.html" class="inline-link">&larr; Back to All Posts</a></li>
+        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
       </ul>
     </div>
   </footer>

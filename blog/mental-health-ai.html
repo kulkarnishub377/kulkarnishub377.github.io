@@ -3,47 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mental Health AI: Predictive Burnout Detection &amp; On-Device NLP | Shubham Kulkarni</title>
-  <meta name="description" content="Technical teardown of a privacy-preserving mental health AI system: detecting cognitive burnout via lexical valence drift, circadian keystroke biometrics, and differential privacy on edge transformers.">
-  <meta name="keywords" content="Mental Health AI, Burnout Detection, NLP, Sentiment Analysis, RoBERTa, Differential Privacy, Behavioral Biometrics, Healthcare AI, IBM Internship, Shubham Kulkarni">
+  <title>Mental Health AI: Detecting Stress in Text with RoBERTa</title>
+  <meta name="description" content="How a stress-detection project works: RoBERTa and VADER sentiment, EWMA drift over time, on-device privacy and crisis guardrails. Not a diagnostic tool.">
   <meta name="author" content="Shubham Kulkarni">
   <meta name="theme-color" content="#EA4B12">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/mental-health-ai.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/mental-health-ai.html">
-  <meta property="og:title" content="Mental Health AI: Predictive Burnout Detection &amp; On-Device NLP | Shubham Kulkarni">
-  <meta property="og:description" content="Privacy-preserving behavioral anomaly detection using lexical valence drift, circadian dynamics, and clinical triage guardrails.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1527137342181-19aab11a8ee8?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:title" content="Mental Health AI: Detecting Stress in Text with RoBERTa">
+  <meta property="og:description" content="How a stress-detection project works: RoBERTa and VADER sentiment, EWMA drift over time, on-device privacy and crisis guardrails. Not a diagnostic tool.">
+  <meta property="og:site_name" content="Shubham Kulkarni">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/mental-health-ai.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mental Health AI: Detecting Stress in Text, On the Device">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mental Health AI: Predictive Burnout Detection &amp; On-Device NLP">
-  <meta name="twitter:description" content="On-device NLP, EWMA drift modeling, and clinical safety guardrails for mental well-being monitoring.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1527137342181-19aab11a8ee8?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:title" content="Mental Health AI: Detecting Stress in Text with RoBERTa">
+  <meta name="twitter:description" content="How a stress-detection project works: RoBERTa and VADER sentiment, EWMA drift over time, on-device privacy and crisis guardrails. Not a diagnostic tool.">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/mental-health-ai.jpg">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
   {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "Mental Health AI: Predictive Burnout Detection & On-Device NLP",
-    "description": "Engineering an on-device behavioral telemetry and NLP system for early burnout detection without compromising patient privacy.",
-    "image": "https://images.unsplash.com/photo-1527137342181-19aab11a8ee8?auto=format&fit=crop&w=1200&q=80",
-    "author": {
-      "@type": "Person",
-      "name": "Shubham Kulkarni",
-      "url": "https://shubhamkulkarni.me/"
+   "@type": "TechArticle",
+   "@id": "https://shubhamkulkarni.me/blog/mental-health-ai.html#article",
+   "mainEntityOfPage": "https://shubhamkulkarni.me/blog/mental-health-ai.html",
+   "url": "https://shubhamkulkarni.me/blog/mental-health-ai.html",
+   "headline": "Mental Health AI: Detecting Stress in Text, On the Device",
+   "description": "How a stress-detection project works: RoBERTa and VADER sentiment, EWMA drift over time, on-device privacy and crisis guardrails. Not a diagnostic tool.",
+   "image": [
+    "https://shubhamkulkarni.me/blog/images/og/mental-health-ai.jpg"
+   ],
+   "datePublished": "2026-01-28",
+   "dateModified": "2026-12-22",
+   "author": {
+    "@type": "Person",
+    "@id": "https://shubhamkulkarni.me/#person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/",
+    "jobTitle": "Software Engineer, AI/ML",
+    "sameAs": [
+     "https://github.com/kulkarnishub377",
+     "https://www.linkedin.com/in/shubhkulk21/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://shubhamkulkarni.me/#person"
+   },
+   "inLanguage": "en",
+   "wordCount": 820,
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://shubhamkulkarni.me/blog/#blog",
+    "name": "Shubham Kulkarni Engineering Blog",
+    "url": "https://shubhamkulkarni.me/blog/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://shubhamkulkarni.me/"
     },
-    "publisher": {
-      "@type": "Person",
-      "name": "Shubham Kulkarni",
-      "url": "https://shubhamkulkarni.me/"
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://shubhamkulkarni.me/blog/"
     },
-    "datePublished": "2026-01-28",
-    "dateModified": "2026-09-24"
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Generative AI",
+     "item": "https://shubhamkulkarni.me/blog/generative-ai-hub.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Mental Health AI: Detecting Stress in Text, On the Device",
+     "item": "https://shubhamkulkarni.me/blog/mental-health-ai.html"
+    }
+   ]
   }
+ ]
+}
   </script>
 
   <!-- Typography & Icons -->
@@ -65,6 +120,12 @@
       }
     })();
   </script>
+  <meta property="article:published_time" content="2026-01-28">
+  <meta property="article:modified_time" content="2026-12-22">
+  <meta property="article:author" content="Shubham Kulkarni">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
 </head>
 <body>
 
@@ -77,13 +138,13 @@
   <!-- Navigation -->
   <nav class="nav" id="mainNav">
     <div class="wrap nav-inner">
-      <a href="../index.html" class="brand" aria-label="Shubham Kulkarni Homepage">
+      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
         <span class="brand-mark">SK</span>
         <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
       </a>
 
       <div class="nav-actions">
-        <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
+        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
         <span class="read-badge"><i class="far fa-clock"></i> <span>14 min read</span></span>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
           <i class="fas fa-moon i-dark"></i>
@@ -96,25 +157,26 @@
   <!-- Article Header -->
   <header class="art-header">
     <div class="wrap-prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="generative-ai-hub.html">Generative AI</a></nav>
       <span class="art-tag"><i class="fas fa-brain"></i> Applied NLP &bull; Privacy-Preserving Health AI</span>
-      <h1 class="art-title">Mental Health AI: <em>Predictive Burnout Detection</em> &amp; On-Device NLP</h1>
+      <h1 class="art-title">Mental Health AI: <em>Detecting Stress in Text</em>, On the Device</h1>
       <p class="art-lede">
-        Clinical burnout does not occur instantaneously; it is preceded by weeks of subtle lexical compression, sentiment valence degradation, and circadian sleep-work schedule drift. Developed during my IBM engineering tenure, here is the architecture of an on-device NLP pipeline providing early burnout intervention with zero cloud data leakage.
+        This project grew out of my AI internship at IBM, where I fine-tuned transformers to detect stress in text. It covers the model, tracking change over time instead of reacting to one bad day, and the guardrails such a tool needs. It is not a diagnostic tool.
       </p>
 
       <div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="36" height="36">
           <div>
-            <b>Shubham Kulkarni</b>
-            <span>Lead AI Systems Engineer</span>
+            <b><a href="../" rel="author">Shubham Kulkarni</a></b>
+            <span>Software Engineer, AI/ML</span>
           </div>
         </div>
         <div class="art-meta-item">
           <i class="far fa-calendar-alt"></i>
           <div>
             <b>Published</b>
-            <span>January 2026 (Updated Sep 2026)</span>
+            <span>January 2026 (Updated Dec 2026)</span>
           </div>
         </div>
         <div class="art-meta-item">
@@ -248,11 +310,9 @@
         </p>
 
         <div class="code-label">EWMA Formulation</div>
-        <pre><code>$$\bar{S}_t = \lambda \bar{S}_{t-1} + (1 - \lambda) V_t$$
-
+        <div class="math">$$\bar{S}_t = \lambda \bar{S}_{t-1} + (1 - \lambda) V_t$$
 $$\sigma_t^2 = \lambda \sigma_{t-1}^2 + (1 - \lambda) (V_t - \bar{S}_t)^2$$
-
-$$Z_{\text{burnout}}(t) = \frac{\bar{S}_t - \mu_{\text{historical}}}{\sqrt{\sigma_t^2 + \epsilon_0}}$$</code></pre>
+$$Z_{\text{burnout}}(t) = \frac{\bar{S}_t - \mu_{\text{historical}}}{\sqrt{\sigma_t^2 + \epsilon_0}}$$</div>
 
         <p>
           Where:
@@ -271,8 +331,8 @@ $$Z_{\text{burnout}}(t) = \frac{\bar{S}_t - \mu_{\text{historical}}}{\sqrt{\sigm
         </p>
 
         <div class="code-label">Differential Privacy Guarantee</div>
-        <pre><code>$$\mathcal{M}(x) = f(x) + \text{Lap}\left( \frac{\Delta f}{\epsilon} \right)$$
-$$P\left( \text{Lap}(b) = z \right) = \frac{1}{2b} \exp\left( -\frac{|z|}{b} \right), \quad b = \frac{\Delta f}{\epsilon}$$</code></pre>
+        <div class="math">$$\mathcal{M}(x) = f(x) + \text{Lap}\left( \frac{\Delta f}{\epsilon} \right)$$
+$$P\left( \text{Lap}(b) = z \right) = \frac{1}{2b} \exp\left( -\frac{|z|}{b} \right), \quad b = \frac{\Delta f}{\epsilon}$$</div>
 
         <p>
           With an $L_1$ sensitivity $\Delta f = 2.0$ (bounded valence swing) and a privacy loss budget $\epsilon = 1.15$, our mathematical guarantee ensures that an attacker cannot determine whether a specific distressing entry was logged with confidence greater than $e^{1.15} \approx 3.15$.
@@ -461,10 +521,19 @@ class BurnoutAnomalyEngine:
         </div>
 
         <div class="confidential">
-          <strong>Compliance &amp; IRB Disclosure:</strong> The methodologies, mathematical thresholds, and differential privacy calibrations described were developed and evaluated in accordance with institutional research protocols during the author's IBM internship initiative.
+          <strong>Please note:</strong> This is a project write-up, not a validated clinical tool. If you or someone you know is struggling, please contact a professional. In India, Tele-MANAS is available on 14416.
         </div>
       </section>
 
+      <aside class="related" aria-labelledby="related-t">
+        <h2 id="related-t">Read next</h2>
+        <ul>
+          <li><a href="generative-ai.html">Transformer Attention Explained: RoPE, GQA and FlashAttention-2</a></li>
+          <li><a href="rag-pipeline.html">Hybrid Search RAG: FAISS, BM25, RRF and Reranking</a></li>
+          <li><a href="agronex-crop-disease-detection.html">Crop Disease Detection from One Leaf Photo with MobileNetV2</a></li>
+        </ul>
+        <p>More in <a class="inline-link" href="generative-ai-hub.html">Generative AI articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+      </aside>
     </main>
   </div>
 
@@ -478,7 +547,7 @@ class BurnoutAnomalyEngine:
         <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
         <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
         <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="index.html" class="inline-link">&larr; Back to All Posts</a></li>
+        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
       </ul>
     </div>
   </footer>

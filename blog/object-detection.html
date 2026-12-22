@@ -3,47 +3,102 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real-Time Edge Object Detection: YOLOv8, RT-DETR &amp; TensorRT | Shubham Kulkarni</title>
-  <meta name="description" content="An exhaustive engineering guide to real-time edge computer vision: comparing anchor-free YOLOv8, real-time transformer RT-DETR, CIoU/DFL loss mechanics, and TensorRT FP16/INT8 deployment on edge silicon.">
-  <meta name="keywords" content="Object Detection, YOLOv8, RT-DETR, TensorRT, MobileNet SSD, Edge AI, Jetson Orin Nano, CIoU Loss, Computer Vision, Shubham Kulkarni">
+  <title>YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge</title>
+  <meta name="description" content="YOLOv8 vs RT-DETR for real-time object detection on edge devices: anchor-free heads, CIoU and DFL loss, NMS-free decoding and TensorRT on Jetson.">
   <meta name="author" content="Shubham Kulkarni">
   <meta name="theme-color" content="#EA4B12">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/object-detection.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/object-detection.html">
-  <meta property="og:title" content="Real-Time Edge Object Detection: YOLOv8, RT-DETR &amp; TensorRT | Shubham Kulkarni">
-  <meta property="og:description" content="Engineering real-time edge CV pipelines at 60+ FPS: CIoU loss mathematics, TensorRT CUDA acceleration, and architectural trade-offs.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:title" content="YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge">
+  <meta property="og:description" content="YOLOv8 vs RT-DETR for real-time object detection on edge devices: anchor-free heads, CIoU and DFL loss, NMS-free decoding and TensorRT on Jetson.">
+  <meta property="og:site_name" content="Shubham Kulkarni">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/object-detection.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Real-Time Edge Object Detection: YOLOv8, RT-DETR &amp; TensorRT">
-  <meta name="twitter:description" content="Comprehensive benchmark and architecture teardown of edge object detection: YOLOv8, RT-DETR, and TensorRT optimization.">
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:title" content="YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge">
+  <meta name="twitter:description" content="YOLOv8 vs RT-DETR for real-time object detection on edge devices: anchor-free heads, CIoU and DFL loss, NMS-free decoding and TensorRT on Jetson.">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/object-detection.jpg">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
   {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "Real-Time Edge Object Detection: YOLOv8, RT-DETR & TensorRT",
-    "description": "An exhaustive engineering guide to deploying real-time edge computer vision models with TensorRT optimization and deep architectural loss derivations.",
-    "image": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
-    "author": {
-      "@type": "Person",
-      "name": "Shubham Kulkarni",
-      "url": "https://shubhamkulkarni.me/"
+   "@type": "TechArticle",
+   "@id": "https://shubhamkulkarni.me/blog/object-detection.html#article",
+   "mainEntityOfPage": "https://shubhamkulkarni.me/blog/object-detection.html",
+   "url": "https://shubhamkulkarni.me/blog/object-detection.html",
+   "headline": "YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge",
+   "description": "YOLOv8 vs RT-DETR for real-time object detection on edge devices: anchor-free heads, CIoU and DFL loss, NMS-free decoding and TensorRT on Jetson.",
+   "image": [
+    "https://shubhamkulkarni.me/blog/images/og/object-detection.jpg"
+   ],
+   "datePublished": "2026-02-15",
+   "dateModified": "2026-12-22",
+   "author": {
+    "@type": "Person",
+    "@id": "https://shubhamkulkarni.me/#person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/",
+    "jobTitle": "Software Engineer, AI/ML",
+    "sameAs": [
+     "https://github.com/kulkarnishub377",
+     "https://www.linkedin.com/in/shubhkulk21/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://shubhamkulkarni.me/#person"
+   },
+   "inLanguage": "en",
+   "wordCount": 1020,
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://shubhamkulkarni.me/blog/#blog",
+    "name": "Shubham Kulkarni Engineering Blog",
+    "url": "https://shubhamkulkarni.me/blog/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://shubhamkulkarni.me/"
     },
-    "publisher": {
-      "@type": "Person",
-      "name": "Shubham Kulkarni",
-      "url": "https://shubhamkulkarni.me/"
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://shubhamkulkarni.me/blog/"
     },
-    "datePublished": "2026-02-15",
-    "dateModified": "2026-09-24"
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Computer Vision",
+     "item": "https://shubhamkulkarni.me/blog/computer-vision.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge",
+     "item": "https://shubhamkulkarni.me/blog/object-detection.html"
+    }
+   ]
   }
+ ]
+}
   </script>
 
   <!-- Typography & Icons -->
@@ -65,6 +120,12 @@
       }
     })();
   </script>
+  <meta property="article:published_time" content="2026-02-15">
+  <meta property="article:modified_time" content="2026-12-22">
+  <meta property="article:author" content="Shubham Kulkarni">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
 </head>
 <body>
 
@@ -77,13 +138,13 @@
   <!-- Navigation -->
   <nav class="nav" id="mainNav">
     <div class="wrap nav-inner">
-      <a href="../index.html" class="brand" aria-label="Shubham Kulkarni Homepage">
+      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
         <span class="brand-mark">SK</span>
         <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
       </a>
 
       <div class="nav-actions">
-        <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
+        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
         <span class="read-badge"><i class="far fa-clock"></i> <span>16 min read</span></span>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
           <i class="fas fa-moon i-dark"></i>
@@ -96,25 +157,26 @@
   <!-- Article Header -->
   <header class="art-header">
     <div class="wrap-prose">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer Vision</a></nav>
       <span class="art-tag"><i class="fas fa-eye"></i> Edge Computer Vision &bull; TensorRT Deployment</span>
-      <h1 class="art-title">Real-Time Edge Detection: <em>YOLOv8, RT-DETR &amp; TensorRT</em></h1>
+      <h1 class="art-title">YOLOv8 vs RT-DETR: <em>Real-Time Object Detection</em> on the Edge</h1>
       <p class="art-lede">
-        Achieving deterministic 60+ FPS video analytics on constrained edge silicon is not solved by simply lowering frame resolution. An exhaustive architectural guide covering anchor-free Task-Aligned Assignment, CIoU and Distribution Focal Loss derivations, TensorRT FP16 engine compilation, and edge CPU/NPU hardware benchmarks.
+        Which detector should you run on an edge device, and how do you make it fast? This guide compares YOLOv8 and RT-DETR, explains the losses behind them, and shows how to deploy with TensorRT.
       </p>
 
       <div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="36" height="36">
           <div>
-            <b>Shubham Kulkarni</b>
-            <span>Lead AI Systems Engineer</span>
+            <b><a href="../" rel="author">Shubham Kulkarni</a></b>
+            <span>Software Engineer, AI/ML</span>
           </div>
         </div>
         <div class="art-meta-item">
           <i class="far fa-calendar-alt"></i>
           <div>
             <b>Published</b>
-            <span>February 2026 (Updated Sep 2026)</span>
+            <span>February 2026 (Updated Dec 2026)</span>
           </div>
         </div>
         <div class="art-meta-item">
@@ -201,9 +263,8 @@
         </p>
 
         <div class="code-label">CIoU Loss Formulation</div>
-        <pre><code>$$\mathcal{L}_{\text{CIoU}} = 1 - \text{IoU} + \frac{\rho^2(b, b^{gt})}{c^2} + \alpha v$$
-
-$$v = \frac{4}{\pi^2}\left( \arctan\frac{w^{gt}}{h^{gt}} - \arctan\frac{w}{h} \right)^2, \quad \alpha = \frac{v}{(1 - \text{IoU}) + v}$$</code></pre>
+        <div class="math">$$\mathcal{L}_{\text{CIoU}} = 1 - \text{IoU} + \frac{\rho^2(b, b^{gt})}{c^2} + \alpha v$$
+$$v = \frac{4}{\pi^2}\left( \arctan\frac{w^{gt}}{h^{gt}} - \arctan\frac{w}{h} \right)^2, \quad \alpha = \frac{v}{(1 - \text{IoU}) + v}$$</div>
 
         <p>
           Where:
@@ -218,8 +279,8 @@ $$v = \frac{4}{\pi^2}\left( \arctan\frac{w^{gt}}{h^{gt}} - \arctan\frac{w}{h} \r
         <p>
           Real-world edge targets frequently have ambiguous or blurred boundaries (e.g., a pedestrian occluded by foliage). Predicting a single deterministic coordinate scalar assumes zero boundary uncertainty. <strong>DFL</strong> models box edges as continuous probability distributions over a discrete set of bins $\{y_0, y_1, \dots, y_n\}$:
         </p>
-        <pre><code>$$\mathcal{L}_{\text{DFL}}(S_i, S_{i+1}) = - \Big( (y_{i+1} - y)\log(S_i) + (y - y_i)\log(S_{i+1}) \Big)$$
-$$\hat{y} = \sum_{i=0}^{n} S_i \cdot y_i, \quad S_i = \frac{e^{z_i}}{\sum_j e^{z_j}}$$</code></pre>
+        <div class="math">$$\mathcal{L}_{\text{DFL}}(S_i, S_{i+1}) = - \Big( (y_{i+1} - y)\log(S_i) + (y - y_i)\log(S_{i+1}) \Big)$$
+$$\hat{y} = \sum_{i=0}^{n} S_i \cdot y_i, \quad S_i = \frac{e^{z_i}}{\sum_j e^{z_j}}$$</div>
       </section>
 
       <section id="task-aligned">
@@ -232,7 +293,7 @@ $$\hat{y} = \sum_{i=0}^{n} S_i \cdot y_i, \quad S_i = \frac{e^{z_i}}{\sum_j e^{z
         </p>
 
         <div class="code-label">Task Alignment Metric</div>
-        <pre><code>$$t = s^\alpha \times \text{IoU}^\beta$$</code></pre>
+        <div class="math">$$t = s^\alpha \times \text{IoU}^\beta$$</div>
 
         <p>
           Where $s$ is the predicted class score and $\text{IoU}$ is the bounding box overlap with ground truth. By setting $\alpha = 0.5$ and $\beta = 6.0$, the network explicitly forces high classification scores to correlate strictly with high IoU overlap.
@@ -463,6 +524,16 @@ class TensorRTDetector:
         </div>
       </section>
 
+      <aside class="related" aria-labelledby="related-t">
+        <h2 id="related-t">Read next</h2>
+        <ul>
+          <li><a href="vids-12-cameras-one-gpu.html">Twelve cameras, one GPU: the lock that ate 90% of our frame time</a></li>
+          <li><a href="dog-that-never-alerted.html">The dog that never raised an alert: debugging a silent miss in the field</a></li>
+          <li><a href="data-annotation-tool.html">A Free, Open-Source Data Annotation Tool for YOLO</a></li>
+          <li><a href="agronex-crop-disease-detection.html">Crop Disease Detection from One Leaf Photo with MobileNetV2</a></li>
+        </ul>
+        <p>More in <a class="inline-link" href="computer-vision.html">Computer Vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+      </aside>
     </main>
   </div>
 
@@ -476,7 +547,7 @@ class TensorRTDetector:
         <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
         <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
         <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="index.html" class="inline-link">&larr; Back to All Posts</a></li>
+        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
       </ul>
     </div>
   </footer>
