@@ -15,7 +15,8 @@ Personal portfolio of **Shubham Kulkarni**, Software Engineer (AI/ML) building r
 | Page | What it covers |
 |---|---|
 | [Home](https://shubhamkulkarni.me) | Profile, key numbers, experience, projects, skills, awards, contact form |
-| [VIDS case study](https://shubhamkulkarni.me/work/vides.html) | Edge AI highway enforcement: 50K+ vehicles a day, 12 cameras on one GPU, screenshots and evidence gallery |
+| [VIDES case study](https://shubhamkulkarni.me/work/vides.html) | ANPR traffic enforcement: 50,000+ vehicles a day, 12 cameras on one GPU, screenshots and evidence |
+| [VIDS case study](https://shubhamkulkarni.me/work/vids.html) | Video incident detection for highways: 11 incidents seen by wide overview cameras |
 | [TMCS case study](https://shubhamkulkarni.me/work/tmcs.html) | NHAI ATMS-aligned incident detection on existing PTZ cameras |
 | [Blog](https://shubhamkulkarni.me/blog/index.html) | 25+ write-ups on computer vision, edge AI, RAG, agents and side projects |
 
@@ -23,7 +24,7 @@ Personal portfolio of **Shubham Kulkarni**, Software Engineer (AI/ML) building r
 
 Plain **HTML, CSS and vanilla JavaScript**: no framework and no build step. Hosted on **GitHub Pages** with a custom domain.
 
-- **Fonts and icons:** Geist (Google Fonts), Font Awesome
+- **Font:** Archivo (Google Fonts)
 - **Contact form:** FormSubmit
 - **Discoverability:** `sitemap.xml`, `robots.txt`, JSON-LD structured data, Open Graph tags, and `llms.txt` / `llms-full.txt` for AI assistants
 
@@ -31,7 +32,7 @@ Plain **HTML, CSS and vanilla JavaScript**: no framework and no build step. Host
 
 ```text
 index.html          home page
-work/               case studies (VIDS, TMCS)
+work/               case studies (VIDES, VIDS, TMCS)
 blog/               articles, blog index, blog styles and scripts
 css/ · js/          site styles and scripts
 Asset/              résumé PDF, images, case-study screenshots
