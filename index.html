@@ -415,6 +415,153 @@
         </div>
       </div>
     </section>
+    <!-- Work: VIDES and VIDS, TMCS and two field stories -->
+    <section class="work" id="work" aria-labelledby="work-t">
+      <div class="wrap work-top">
+        <h2 id="work-t">VIDES and VIDS, two systems that watch the highway</h2>
+        <p class="lead">I develop both at Arya Omnitalk. VIDES handles traffic violations and VIDS handles incidents on the road. Choose one and pick something for its cameras to catch.</p>
+      </div>
+
+      <div class="wrap">
+        <div class="work-choose" role="group" aria-label="Choose a product">
+          <button type="button" id="vides" data-mode="vides" aria-pressed="true"><b>VIDES</b><small>Video Incident Detection and Enforcement System</small><span>Reads every plate and gives an operator the evidence for a challan.</span></button>
+          <button type="button" id="vids" data-mode="vids" aria-pressed="false"><b>VIDS</b><small>Video Incident Detection System</small><span>Watches the whole road and tells the control room about trouble.</span></button>
+        </div>
+
+        <div class="work-demo" id="workDemo" data-mode="vides">
+          <div class="work-view">
+            <div class="work-stage">
+              <canvas id="feedCanvas" role="img" aria-label="Simulated four-lane highway. Vehicles are tracked, plates are read, and violations and incidents are marked as they happen."></canvas>
+              <p class="work-note" id="workNote">Simulation, sample number plates</p>
+            </div>
+            <figure class="work-lane" id="laneFig">
+              <canvas id="laneCanvas" aria-hidden="true"></canvas>
+              <figcaption><b id="lanePlate">Reading plate</b><span id="laneVerdict">Checking</span><small id="laneMeta">Lane camera</small></figcaption>
+            </figure>
+          </div>
+          <div class="work-side">
+            <div class="work-pick">
+              <p class="work-state" id="workState" role="status">Pick something for it to catch.</p>
+              <div class="work-only" role="group" aria-labelledby="work-g1"><h3 id="work-g1">Lane cameras</h3><div class="work-btns"><button type="button" data-ev="PLATE" aria-pressed="false">Number plate</button><button type="button" data-ev="SEATBELT" aria-pressed="false">No seatbelt</button><button type="button" data-ev="HELMET" aria-pressed="false">No helmet</button><button type="button" data-ev="TRIPLE" aria-pressed="false">Triple riding</button><button type="button" data-ev="OVERSPEED" aria-pressed="false">Overspeed</button><button type="button" data-ev="SLOW" aria-pressed="false">Slow moving</button><button type="button" data-ev="WRONG_LANE" aria-pressed="false">Wrong lane</button><button type="button" data-ev="WRONG_WAY" aria-pressed="false">Wrong way</button><button type="button" data-ev="BANNED" aria-pressed="false">Banned vehicle</button></div></div>
+              <div role="group" aria-labelledby="work-g2"><h3 id="work-g2">Overview camera</h3><div class="work-btns"><button type="button" data-ev="STOPPED" aria-pressed="false">Stopped vehicle</button><button type="button" data-ev="PARKING" aria-pressed="false">Illegal parking</button><button type="button" data-ev="ACCIDENT" aria-pressed="false">Accident</button><button type="button" data-ev="QUEUE" aria-pressed="false">Queue</button><button type="button" data-ev="PEDESTRIAN" aria-pressed="false">Pedestrian</button><button type="button" data-ev="ANIMAL" aria-pressed="false">Animal</button><button type="button" data-ev="DEBRIS" aria-pressed="false">Debris</button><button type="button" data-ev="POTHOLE" aria-pressed="false">Pothole</button><button type="button" data-ev="FOG" aria-pressed="false">Low visibility</button><button type="button" data-ev="SMOKE" aria-pressed="false">Smoke</button><button type="button" data-ev="FIRE" aria-pressed="false">Fire</button></div></div>
+            </div>
+            <div class="work-live">
+              <div class="work-live-h"><h3>Event log</h3><p><span id="hudTracks">0</span> vehicles tracked</p><button type="button" id="workPause">Pause</button></div>
+              <ol id="feedLog" aria-live="off"></ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-cmp">
+          <article aria-labelledby="work-c1">
+            <h3 id="work-c1">VIDES, for traffic violations</h3>
+            <dl>
+              <div><dt>Purpose</dt><dd>Enforcing traffic rules, and spotting incidents on the same road.</dd></div>
+              <div><dt>Cameras</dt><dd>One number plate (ANPR) camera per lane on a gantry, plus an overview camera.</dd></div>
+              <div><dt>Detects</dt><dd>Seven violations: helmet missing, triple riding, seatbelt missing, overspeed or slow moving, wrong lane, wrong way and banned vehicle. It also detects the 11 incidents listed under VIDS.</dd></div>
+              <div><dt>Output</dt><dd>A record of every vehicle with its plate, class, lane and speed. An operator reviews the evidence before a challan (traffic fine) is issued.</dd></div>
+            </dl>
+            <p><a href="work/vides.html">Read the VIDES case study</a></p>
+          </article>
+          <article aria-labelledby="work-c2">
+            <h3 id="work-c2">VIDS, for incidents on the road</h3>
+            <dl>
+              <div><dt>Purpose</dt><dd>Telling the control room about a problem on the road while it is happening.</dd></div>
+              <div><dt>Cameras</dt><dd>Overview cameras that see all the lanes. There are no lane cameras.</dd></div>
+              <div><dt>Detects</dt><dd>Eleven incidents: stopped vehicle, illegal parking, accident, queue, pedestrian, animal, debris, pothole, low visibility, fire and smoke.</dd></div>
+              <div><dt>Output</dt><dd>An alert with a picture for each incident. VIDS does not read plates or measure speed, and it plays no part in challans.</dd></div>
+            </dl>
+            <p><a href="work/vids.html">Read the VIDS case study</a></p>
+          </article>
+        </div>
+
+        <div class="work-real">
+          <div>
+            <h3 class="work-h">VIDES in the field</h3>
+            <p class="work-say">It logs <b>50,000+</b> unique vehicles a day on a corridor of about 100 km and reads plates with <b>90%+</b> accuracy. It looks for <b>18</b> kinds of violation and incident with <b>7</b> AI models on one roadside box, and a detection reaches the operator's screen in under <b>150&nbsp;ms</b>. A Jetson Orin Nano detects and tracks a frame in <b>126&nbsp;ms</b>. One RTX 5060 Ti runs <b>12</b> cameras with every detector on. <b>2,100+</b> automated tests check every change.</p>
+            <p>The records are used as legal evidence. I build the backend AI service, the operator dashboard and the sync to the customer's traffic management system.</p>
+          </div>
+          <div>
+            <h3 class="work-h">What VIDES does with one car</h3>
+            <ol class="work-steps">
+              <li>The GPU decodes the RTSP stream and keeps only the newest frame.</li>
+              <li>A custom YOLO model in TensorRT finds the vehicle.</li>
+              <li>ByteTrack gives it one ID and measures its speed.</li>
+              <li>Lane, direction and region are checked before any costly model runs.</li>
+              <li>The plate, helmet, seatbelt and incident models run.</li>
+              <li>All their results are joined into one record.</li>
+              <li>PostgreSQL stores the record with photo and video evidence.</li>
+              <li>The operator sees it on the dashboard and the customer's ATMS gets a copy.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="work-ev">
+          <div class="work-ev-h"><h3 class="work-h">Caught on real roads</h3><p class="soft">Open a photo to see the full record. Plates, faces and sites are blurred.</p></div>
+          <h4 id="work-e1">Violations found by VIDES</h4>
+          <ul class="work-shots" data-p="VIDES" aria-labelledby="work-e1">
+            <li><button type="button" data-src="Asset/vides/ev-seatbelt-anpr.jpg" data-cap="Seatbelt missing and plate read, with OCR confidence, speed, lane and camera."><span class="work-crop"><img src="Asset/vides/crop/ev-seatbelt-anpr.webp" width="624" height="500" alt="" loading="lazy"></span><b>No seatbelt</b></button></li>
+            <li><button type="button" data-src="Asset/vides/ev-triple-riding.jpg" data-cap="Triple riding, no helmet and wrong lane, all on a single record."><span class="work-crop"><img src="Asset/vides/crop/ev-triple-riding.webp" width="624" height="498" alt="" loading="lazy"></span><b>Triple riding</b></button></li>
+            <li><button type="button" data-src="Asset/vides/ev-helmet-wrong-lane.jpg" data-cap="Helmet missing and wrong lane, shown in the full frame for context."><span class="work-crop"><img src="Asset/vides/crop/ev-helmet-wrong-lane.webp" width="676" height="425" alt="" loading="lazy"></span><b>No helmet</b></button></li>
+            <li><button type="button" data-src="Asset/vides/ev-wrong-way.jpg" data-cap="A car moving against the lane direction, with one track ID for the whole event."><span class="work-crop"><img src="Asset/vides/crop/ev-wrong-way.webp" width="676" height="425" alt="" loading="lazy"></span><b>Wrong-way driving</b></button></li>
+            <li><button type="button" data-src="Asset/vides/ev-banned-vehicle.jpg" data-cap="A tractor on a stretch where that vehicle class is not allowed."><span class="work-crop"><img src="Asset/vides/crop/ev-banned-vehicle.webp" width="676" height="425" alt="" loading="lazy"></span><b>Banned vehicle</b></button></li>
+          </ul>
+          <h4 id="work-e2">Incidents found by VIDS</h4>
+          <ul class="work-shots seven" data-p="VIDS" aria-labelledby="work-e2">
+            <li><button type="button" data-src="Asset/vides/ev-animal.jpg" data-cap="A large animal on the carriageway, detected as its own class."><span class="work-crop"><img src="Asset/vides/crop/ev-animal.webp" width="676" height="425" alt="" loading="lazy"></span><b>Animal on the road</b></button></li>
+            <li><button type="button" data-src="Asset/vides/ev-stopped-vehicle.jpg" data-cap="A car halted at the edge of the carriageway, caught by the overview camera."><span class="work-crop"><img src="Asset/vides/crop/ev-stopped-vehicle.webp" width="676" height="425" alt="" loading="lazy"></span><b>Stopped vehicle</b></button></li>
+            <li><button type="button" data-src="Asset/vides/ev-pedestrian.jpg" data-cap="A person crossing live lanes, flagged within moments."><span class="work-crop"><img src="Asset/vides/crop/ev-pedestrian.webp" width="676" height="425" alt="" loading="lazy"></span><b>Pedestrian</b></button></li>
+            <li><button type="button" data-src="Asset/vides/ev-fire.jpg" data-cap="Flames beside the barrier, boxed and labelled on the evidence frame."><span class="work-crop"><img src="Asset/vides/crop/ev-fire.webp" width="676" height="425" alt="" loading="lazy"></span><b>Fire</b></button></li>
+            <li><button type="button" data-src="Asset/vides/ev-smoke.jpg" data-cap="A smoke plume beside the highway, raised when no flames are visible."><span class="work-crop"><img src="Asset/vides/crop/ev-smoke.webp" width="676" height="425" alt="" loading="lazy"></span><b>Smoke</b></button></li>
+            <li><button type="button" data-src="Asset/vides/ev-illegal-parking.jpg" data-cap="A motorcycle left standing beside the barrier."><span class="work-crop"><img src="Asset/vides/crop/ev-illegal-parking.webp" width="676" height="425" alt="" loading="lazy"></span><b>Illegal parking</b></button></li>
+            <li><button type="button" data-src="Asset/vides/ev-low-visibility-night.jpg" data-cap="A night frame with almost no usable image, flagged so operators know the camera is blind."><span class="work-crop"><img src="Asset/vides/crop/ev-low-visibility-night.webp" width="676" height="425" alt="" loading="lazy"></span><b>Low visibility</b></button></li>
+          </ul>
+        </div>
+      </div>
+
+      <dialog class="work-dlg" id="workDlg" aria-labelledby="workDlgT">
+        <img id="workDlgImg" src="data:," alt="">
+        <div><p><b id="workDlgT"></b> <span id="workDlgC"></span></p><button type="button" class="btn" id="workDlgX">Close</button></div>
+      </dialog>
+
+      <div class="work-tmcs" id="tmcs">
+        <div class="wrap">
+          <div class="work-tm-text">
+            <h2>TMCS turns cameras already on the highway into incident detectors</h2>
+            <p class="lead">It watches live PTZ feeds along NHAI corridors and raises incidents by itself. One GPU server runs 26 camera streams at once, with 11 object classes and 459 automated tests.</p>
+            <p>It copes with cameras that move, glare at night and riders who look like pedestrians. Every event comes with write-once evidence and a SHA-256 hash, so nobody can quietly edit it later.</p>
+            <p class="work-links"><a class="btn hot" href="work/tmcs.html">Read the TMCS case study</a> <a class="btn" href="Asset/TMCS_Client_Solution_Overview.pdf" target="_blank" rel="noopener">Solution overview (PDF)</a></p>
+          </div>
+          <figure class="work-wall">
+            <div id="workWall" role="img" aria-label="26 camera streams side by side, with one raising an incident at a time"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <figcaption>26 streams, one server. Seven rules: stopped vehicle, wrong way, pedestrian, animal, debris, queue and parked vehicle.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="wrap work-stories">
+        <h2>Two things that broke, and how I fixed them</h2>
+        <div class="work-two">
+          <article>
+            <div class="work-wait" role="img" aria-label="Bar: about 90 percent of each frame's time was spent waiting for the GPU"><span>Waiting for the GPU, about 90%</span><i>Work</i></div>
+            <div>
+              <h3>Twelve cameras spent 90% of their time in a queue</h3>
+              <p>Every overview camera had loaded its own RT-DETR engine, so they all queued behind one GPU lock. I replaced them with a small shared pool. Cameras drop off a request and collect the answer on a later frame, so nobody waits.</p>
+              <p><a href="blog/vids-12-cameras-one-gpu.html">Read about the GPU lock</a></p>
+            </div>
+          </article>
+          <article>
+            <div class="work-dog"><canvas id="workDog" width="20" height="14" role="img" aria-label="A dog drawn with only a few pixels, barely recognisable"></canvas><p>All the model had to work with: about 14&nbsp;×&nbsp;20 pixels of dog. <span class="soft">Illustration, enlarged.</span></p></div>
+            <div>
+              <h3>A dog stood in a live lane and nothing alerted</h3>
+              <p>It had shrunk to almost nothing, and the tracker ignores weak detections. I shipped a config fix the same day, then a better tracker and image tiling. Every dropped detection is now counted, so the next silent miss shows up in the logs.</p>
+              <p><a href="blog/dog-that-never-alerted.html">Read about the dog</a></p>
+            </div>
+          </article>
+        </div>
+        <p class="soft work-fine">VIDES, VIDS and TMCS are proprietary Arya Omnitalk systems. Code, sites and customers are confidential, and the figures here are shared at a level that's fine to discuss in public.</p>
+      </div>
+    </section>
   </main>
   <footer class="foot">
     <div class="wrap foot-in">

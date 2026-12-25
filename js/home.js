@@ -134,3 +134,108 @@
     if (by === 'scroll') follow(scrollY > 40 ? 0.12 : 0.34);
   }, 650));
 })();
+
+// ── Work: VIDES / VIDS switch, highway simulation (loaded when it comes near), evidence viewer, stream wall ──
+(function () {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const demo = $('#workDemo');
+  if (!demo) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isNight = () => document.documentElement.dataset.theme === 'dark';
+  const state = $('#workState'), pause = $('#workPause'), picks = $$('.work-btns button');
+  let wanted = null; // picked before the simulation had loaded
+
+  // Two products: the stage, the picker and the log follow the choice
+  const choices = $$('.work-choose button'), feed = $('#feedCanvas');
+  const SAY = {
+    vides: ['Pick something for it to catch.', 'Simulation, sample number plates', feed.getAttribute('aria-label')],
+    vids: ['Pick an incident for it to spot.', 'Simulation', 'Simulated four-lane highway seen by one overview camera on a pole. Vehicles are tracked and incidents are marked as they happen.']
+  };
+  const choose = name => {
+    if (demo.dataset.mode === name) return;
+    demo.dataset.mode = name;
+    choices.forEach(c => c.setAttribute('aria-pressed', c.dataset.mode === name));
+    picks.forEach(p => { p.setAttribute('aria-pressed', false); p.classList.remove('seen'); });
+    state.textContent = SAY[name][0]; $('#workNote').textContent = SAY[name][1]; feed.setAttribute('aria-label', SAY[name][2]);
+    if (name === 'vids' && wanted && picks.find(p => p.dataset.ev === wanted).closest('.work-only')) wanted = null;
+    if (window.highway) highway.mode(name);
+  };
+  const fromLink = () => { const n = location.hash.slice(1); if (SAY[n]) choose(n); };
+  choices.forEach(c => c.addEventListener('click', () => {
+    choose(c.dataset.mode);
+    history.replaceState(history.state, '', location.pathname + location.search + '#' + c.dataset.mode);
+  }));
+  addEventListener('hashchange', fromLink);
+  // a second click on the same link does not change the address, so listen for the click as well
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href$="#vides"],a[href$="#vids"]'); if (a && a.pathname === location.pathname) choose(a.hash.slice(1)); });
+  fromLink();
+
+  const showPause = () => { pause.textContent = window.highway && highway.paused ? 'Play' : 'Pause'; };
+  const load = () => {
+    if (load.done) return;
+    load.done = true;
+    window.highwayReady = () => {
+      highway.mode(demo.dataset.mode);
+      highway.night(isNight());
+      highway.onAsk(a => {
+        const b = picks.find(p => p.dataset.ev === a.name);
+        if (demo.dataset.mode === 'vids' && b.closest('.work-only')) return;
+        picks.forEach(p => { p.setAttribute('aria-pressed', p === b); p.classList.toggle('seen', p === b && a.state === 'detected'); });
+        state.textContent = a.state === 'waiting' ? `${b.textContent}: waiting for a gap in traffic` : a.state === 'playing' ? `${b.textContent}: happening now` : `${b.textContent}: detected and logged`;
+      });
+      showPause();
+      if (wanted) { highway.pause(false); showPause(); highway.play(wanted); }
+    };
+    for (const src of ['js/vehicles.js', 'js/highway.js']) { // in this order: the demo uses the vehicle drawings
+      if (src === 'js/vehicles.js' && window.vehicleArt) continue;
+      const s = document.createElement('script');
+      s.src = src; s.async = false;
+      document.body.append(s);
+    }
+  };
+  new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '700px 0px' }).observe(demo);
+  document.addEventListener('themechange', () => window.highway && highway.night(isNight()));
+
+  picks.forEach(b => b.addEventListener('click', () => {
+    if (!window.highway) { wanted = b.dataset.ev; load(); return; }
+    if (highway.paused) { highway.pause(false); showPause(); }
+    highway.play(b.dataset.ev);
+  }));
+  pause.addEventListener('click', () => { if (window.highway) { highway.pause(!highway.paused); showPause(); } });
+
+  // Evidence: open the full record
+  const dlg = $('#workDlg'), img = $('#workDlgImg');
+  $$('.work-shots button').forEach(b => b.addEventListener('click', () => {
+    const name = b.querySelector('b').textContent;
+    img.src = b.dataset.src; img.alt = `${b.closest('ul').dataset.p} event record: ${name}`;
+    $('#workDlgT').textContent = `${name}.`; $('#workDlgC').textContent = b.dataset.cap;
+    dlg.showModal();
+  }));
+  $('#workDlgX').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  // TMCS wall: one stream at a time raises an incident
+  const wall = $('#workWall'), cells = [...wall.children], tones = ['#17384A', '#24587A', '#2E7794', '#1F6A7A', '#21918C', '#2B6884'];
+  const rules = ['Stopped vehicle', 'Wrong way', 'Pedestrian', 'Animal', 'Debris', 'Queue', 'Parked vehicle'], big = [0, 15, 25];
+  cells.forEach((c, i) => c.style.setProperty('--c', tones[(i * 5 + (i >> 2)) % tones.length]));
+  let n = 0, timer = 0;
+  const raise = () => {
+    cells.forEach(c => { c.classList.remove('on'); c.textContent = ''; });
+    const c = cells[n % 2 ? (n * 7 + 3) % 26 : big[(n >> 1) % 3]], e = document.createElement('em');
+    e.textContent = rules[n % rules.length]; c.append(e); c.classList.add('on'); n++;
+  };
+  raise();
+  if (!still) new IntersectionObserver(es => { clearInterval(timer); if (es[0].isIntersecting) timer = setInterval(raise, 2600); }).observe(wall);
+
+  // The dog as the detector saw it
+  const d = $('#workDog').getContext('2d'), tone = { '.': 96, a: 150, b: 186, s: 74 };
+  let seed = 7;
+  ['....................', '..............aa....', '.............abba...', '.a...........bbbbaa.', '.ab..........bbbbba.',
+    '..bb..aabbbbbbbb....', '...bbbbbbbbbbbb.....', '....bbbbbbbbbbb.....', '....bbbbbbbbbba.....', '....bba..aabb.......',
+    '....bb.....bb.......', '....ba.....ba.......', '...sab.ss..ab.ss....', '..ssssssssssssss....'].forEach((r, y) => [...r].forEach((ch, x) => {
+    seed = (seed * 16807) % 2147483647;
+    const v = tone[ch] + (seed % 17) - 8, warm = ch === 'a' || ch === 'b';
+    d.fillStyle = `rgb(${v + (warm ? 10 : 0)},${v},${v - (warm ? 26 : -3)})`;
+    d.fillRect(x, y, 1, 1);
+  }));
+})();
