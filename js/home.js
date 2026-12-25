@@ -24,7 +24,7 @@
   addEventListener('load', measure);
   measure();
 
-  const links = [...document.querySelectorAll('#menu a')];
+  const links = [...document.querySelectorAll('#menu a[href^="#"]')];
   const spy = new IntersectionObserver(es => es.forEach(en => {
     const a = links.find(l => l.hash === '#' + en.target.id);
     if (a) en.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
@@ -225,7 +225,13 @@
     e.textContent = rules[n % rules.length]; c.append(e); c.classList.add('on'); n++;
   };
   raise();
-  if (!still) new IntersectionObserver(es => { clearInterval(timer); if (es[0].isIntersecting) timer = setInterval(raise, 2600); }).observe(wall);
+  if (!still) {
+    const stop = $('#wallPause');
+    let near = false, held = false;
+    const tick = () => { clearInterval(timer); if (near && !held) timer = setInterval(raise, 2600); };
+    new IntersectionObserver(es => { near = es[0].isIntersecting; tick(); }).observe(wall);
+    stop.addEventListener('click', () => { held = !held; stop.textContent = held ? 'Play' : 'Pause'; tick(); });
+  }
 
   // The dog as the detector saw it
   const d = $('#workDog').getContext('2d'), tone = { '.': 96, a: 150, b: 186, s: 74 };
@@ -993,7 +999,7 @@
     function reset() { level = 0.47; counts = [5, 7, 3, 4]; drive = null; now = null; t = 0; auto = 0; BINS.forEach((b, i) => { b[3] = i ? b[2] : level; }); van.textContent = 'Van: waiting at the depot'; share(); }
     function draw() {
       if (!W || !H) return;
-      c.drawImage(tray.bg, 0, 0, tray.w, H); c.fillStyle = '#E9EAEE'; c.fillRect(tray.w, 0, 10, H);
+      c.drawImage(tray.bg, 0, 0, tray.w, H); c.clearRect(tray.w, 0, 10, H); // the gap shows the panel colour
       if (now) { // falls in, is recognised, is pushed into its box
         const { k, v } = now, s = sprite(k, v), u = s.u, home = [tray.w * (0.5 + (seeded(v + k) - 0.5) * 0.14), H * 0.39], to = chute(k), f = clamp(t / 0.42, 0, 1), fall = 1 + (1 - f * f) * 0.85, g = clamp((t - 1.65) / 0.6, 0, 1), e = g * g, spin = (seeded(v + k * 3) - 0.5) * 1.3 + (1 - f) * 0.5 + e * 0.7, zoom = fall * (1 - 0.55 * Math.max(0, e - 0.35) / 0.65);
         const x = mix(home[0], to[0], Math.min(1, e * 1.05)), y = mix(home[1], to[1], e); c.save(); c.beginPath(); c.rect(0, 0, tray.w, H); c.clip();
@@ -1057,7 +1063,16 @@
 
   // ── Opening slices, and running only the demo that is on screen ──
   const MAKE = { count, reid: withArt(toll), label: withArt(annotate), leaf, docs, ezero, emi }, made = new Map();
-  let now = -1, seen = false, raf = 0, last = 0;
+  let now = -1, seen = false, raf = 0, last = 0, paused = false;
+  // One pause button per demo, all with the same state. Using a paused demo starts it again.
+  const ICON = ['<path d="M5 3h4v14H5zM11 3h4v14h-4z"/>', '<path d="M5 3l12 7-12 7z"/>'], stops = [];
+  const pause = on => { paused = on; stops.forEach(b => { b.setAttribute('aria-label', on ? 'Play the demo' : 'Pause the demo'); b.firstElementChild.innerHTML = ICON[+on]; }); run(); };
+  if (!calm) slices.forEach(s => {
+    const b = document.createElement('button'), box = s.querySelector('.proj-demo');
+    b.type = 'button'; b.className = 'proj-stop'; b.innerHTML = '<svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"></svg>';
+    b.addEventListener('click', () => pause(!paused)); stops.push(b); box.querySelector('.proj-bar').prepend(b);
+    ['pointerdown', 'click', 'submit'].forEach(n => box.addEventListener(n, e => { if (paused && !b.contains(e.target) && e.target.closest('button,canvas,input,form')) pause(false); }));
+  });
   const demo = i => {
     const key = slices[i].dataset.proj, box = slices[i].querySelector('.proj-demo');
     if (!made.has(i)) { const m = MAKE[key](box), cv = box.querySelector('.proj-cv'); made.set(i, m); if (m.size) { m.size(); let w = cv.clientWidth, h = cv.clientHeight; new ResizeObserver(() => { if (cv.clientWidth && cv.clientHeight && (cv.clientWidth !== w || cv.clientHeight !== h)) { w = cv.clientWidth; h = cv.clientHeight; m.size(); m.still(); } }).observe(cv); } }
@@ -1068,7 +1083,7 @@
     cancelAnimationFrame(raf); raf = 0;
     if (!seen || document.hidden || now < 0) return;
     const m = demo(now); m.still();
-    if (m.frame && !calm) { last = performance.now(); raf = requestAnimationFrame(loop); }
+    if (m.frame && !calm && !paused) { last = performance.now(); raf = requestAnimationFrame(loop); }
     const next = now + 1;
     if (next < slices.length && !made.has(next)) setTimeout(() => demo(next).still(), cards() ? 200 : 900); // the next one is drawn before it opens, after this one has finished sliding
   }
@@ -1123,6 +1138,7 @@
       if (to !== undefined) { e.preventDefault(); go((to + n) % n, true); }
     });
   });
+  if (!calm) pause(false);
   open(0);
   wide.addEventListener('change', () => { const i = now; now = -1; open(i); });
   new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen !== was) run(); }, { rootMargin: '120px' }).observe(root.querySelector('.proj-row'));

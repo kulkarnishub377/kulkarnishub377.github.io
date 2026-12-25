@@ -358,6 +358,7 @@
       <a href="#skills">Skills</a>
       <a href="#writing">Writing</a>
       <a href="#contact">Contact</a>
+      <a class="nav-cv-in" href="Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
     </nav>
     <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
     <a class="nav-cv" href="Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
@@ -497,7 +498,7 @@
         </div>
 
         <div class="work-ev">
-          <div class="work-ev-h"><h3 class="work-h">Caught on real roads</h3><p class="soft">Open a photo to see the full record. Plates, faces and sites are blurred.</p></div>
+          <div class="work-ev-h"><h3 class="work-h">Caught on the road</h3><p class="soft">Open a photo to see the full record. Plates, faces and sites are blurred.</p></div>
           <h4 id="work-e1">Violations found by VIDES</h4>
           <ul class="work-shots" data-p="VIDES" aria-labelledby="work-e1">
             <li><button type="button" data-src="Asset/vides/ev-seatbelt-anpr.jpg" data-cap="Seatbelt missing and plate read, with OCR confidence, speed, lane and camera."><span class="work-crop"><img src="Asset/vides/crop/ev-seatbelt-anpr.webp" width="624" height="500" alt="" loading="lazy"></span><b>No seatbelt</b></button></li>
@@ -529,12 +530,12 @@
           <div class="work-tm-text">
             <h2>TMCS turns cameras already on the highway into incident detectors</h2>
             <p class="lead">It watches live PTZ feeds along NHAI corridors and raises incidents by itself. One GPU server runs 26 camera streams at once, with 11 object classes and 459 automated tests.</p>
-            <p>It copes with cameras that move, glare at night and riders who look like pedestrians. Every event comes with write-once evidence and a SHA-256 hash, so nobody can quietly edit it later.</p>
+            <p>It copes with cameras that move, glare at night and riders who look like pedestrians. Every event comes with write-once evidence and a SHA-256 hash, so any later edit can be detected.</p>
             <p class="work-links"><a class="btn hot" href="work/tmcs.html">Read the TMCS case study</a> <a class="btn" href="Asset/TMCS_Client_Solution_Overview.pdf" target="_blank" rel="noopener">Solution overview (PDF)</a></p>
           </div>
           <figure class="work-wall">
             <div id="workWall" role="img" aria-label="26 camera streams side by side, with one raising an incident at a time"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <figcaption>26 streams, one server. Seven rules: stopped vehicle, wrong way, pedestrian, animal, debris, queue and parked vehicle.</figcaption>
+            <figcaption>26 streams, one server. Seven rules: stopped vehicle, wrong way, pedestrian, animal, debris, queue and parked vehicle. <button type="button" id="wallPause">Pause</button></figcaption>
           </figure>
         </div>
       </div>
@@ -610,9 +611,9 @@
             <div class="proj-in">
               <div class="proj-demo proj-leaf"><div class="proj-stage"><canvas class="proj-cv" role="img" aria-label="A tomato leaf with diseased spots. A phone moves over it, takes a photo and shows the three most likely diseases."></canvas><div class="proj-top3"><p class="proj-verdict">Late blight</p><ol></ol><p class="proj-advice"></p></div></div><div class="proj-bar"><p class="proj-hint" aria-live="off">Move the phone over the leaf.</p><div class="proj-lang" role="group" aria-label="Language of the advice"><button type="button" class="proj-btn" data-lang="en" aria-pressed="true">English</button><button type="button" class="proj-btn" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button><button type="button" class="proj-btn" data-lang="mr" lang="mr" aria-pressed="false">मराठी</button></div></div></div>
               <div class="proj-text">
-                <div><p>Reads a photo of one leaf and suggests the three most likely diseases with an honest confidence level, so "not sure" is a real answer. For farmers, in English, Hindi and Marathi.</p>
+                <div><p>Reads a photo of one leaf and suggests the three most likely diseases with its confidence level, so "not sure" is a real answer. For farmers, in English, Hindi and Marathi.</p>
                 <ul class="proj-links"><li><a href="https://shubhamkulkarni.me/AgroNex-AI/" target="_blank" rel="noopener noreferrer">Open the app</a></li><li><a href="https://github.com/kulkarnishub377/AgroNex-AI" target="_blank" rel="noopener noreferrer">Code</a></li><li><a href="blog/agronex-crop-disease-detection.html">Write-up</a></li></ul></div>
-                <div><ul class="proj-facts"><li><b>94.8%</b> top-1 on 988 images</li><li><b>38</b> classes</li><li><b>90</b> tests</li></ul><p class="proj-tech">PyTorch, MobileNetV2, scikit-learn, FastAPI, SQLite</p><p class="proj-note">Demo: a drawn leaf. The answer comes from the colours in the photo, not from the real model. The advice is the text the app shows.</p></div>
+                <div><ul class="proj-facts"><li><b>94.8%</b> top-1 on 988 images</li><li><b>38</b> classes</li><li><b>90</b> tests</li></ul><p class="proj-tech">PyTorch, MobileNetV2, scikit-learn, FastAPI, SQLite</p><p class="proj-note">Demo: a drawn leaf. The answer comes from the colours in the photo, not from the trained model. The advice is the text the app shows.</p></div>
               </div>
             </div>
           </div>
@@ -647,7 +648,7 @@
           <h3 class="proj-h"><button type="button" id="proj-b7" aria-expanded="false" aria-controls="proj-p7"><span>MHADA Pune Explorer</span></button></h3>
           <div class="proj-p" id="proj-p7" role="region" aria-labelledby="proj-b7">
             <div class="proj-in">
-              <div class="proj-demo proj-emi"><div class="proj-stage"><div class="proj-shot"><img src="Asset/projects/mhada.webp" width="1280" height="740" alt="MHADA Pune Explorer home page" loading="lazy"></div><form class="proj-loan" onsubmit="return false"><p>Home loan calculator</p><label><span>Home price<output></output></span><input type="range" name="price" min="10" max="60" step="1" value="26"></label><label><span>Down payment<output></output></span><input type="range" name="down" min="10" max="60" step="5" value="20"></label><label><span>Interest a year<output></output></span><input type="range" name="rate" min="7" max="12" step="0.1" value="8.5"></label><label><span>Years<output></output></span><input type="range" name="years" min="5" max="30" step="1" value="20"></label><p class="proj-emi-r"><b></b> a month</p><p class="proj-split"><span></span><span></span></p></form></div><div class="proj-bar"><p class="proj-hint">The real site, and the sum its EMI calculator does. Move a slider.</p></div></div>
+              <div class="proj-demo proj-emi"><div class="proj-stage"><div class="proj-shot"><img src="Asset/projects/mhada.webp" width="1280" height="740" alt="MHADA Pune Explorer home page" loading="lazy"></div><form class="proj-loan" onsubmit="return false"><p>Home loan calculator</p><label><span>Home price<output></output></span><input type="range" name="price" min="10" max="60" step="1" value="26"></label><label><span>Down payment<output></output></span><input type="range" name="down" min="10" max="60" step="5" value="20"></label><label><span>Interest a year<output></output></span><input type="range" name="rate" min="7" max="12" step="0.1" value="8.5"></label><label><span>Years<output></output></span><input type="range" name="years" min="5" max="30" step="1" value="20"></label><p class="proj-emi-r"><b></b> a month</p><p class="proj-split"><span></span><span></span></p></form></div><div class="proj-bar"><p class="proj-hint">The live site, and the sum its EMI calculator does. Move a slider.</p></div></div>
               <div class="proj-text">
                 <div><p>My own product, with real users. An independent English and Marathi guide to the MHADA Pune 2026 housing lottery: a scheme finder, search across 2.68 lakh draft-list applications, and an EMI and eligibility calculator. Fast static pages, structured data and no backend.</p>
                 <ul class="proj-links"><li><a href="https://mhadaexplore.app" target="_blank" rel="noopener noreferrer">Open the site</a></li><li><a href="blog/mhada-explorer-141k-clicks.html">How I built it</a></li></ul></div>
@@ -671,7 +672,7 @@
                 <span class="job-d">Aug 2025 to now</span>
                 <span class="job-bar" aria-hidden="true"><i style="left:76.39%;width:23.61%"></i></span>
               </summary>
-              <ul><li>Developer of <a href="work/vides.html">VIDES</a>, the enforcement system: 7 models per node, 18 violation and incident types, plus plate and speed on every vehicle.</li><li>Developer of <a href="work/vids.html">VIDS</a>, the incident system: overview cameras, 11 incident types, and an alert with a snapshot and clip for the control room.</li><li>Scaled VIDES from a Jetson Orin Nano with 4 cameras to 12 cameras on one RTX 5060 Ti by replacing per-camera RT-DETR engines with a shared pool.</li><li>Built the plate reading path (plate detector, PP-OCRv4, blur penalty, two matching reads), the parallel helmet and seatbelt pipelines, and the ATMS sync service.</li><li>Core engineer on <a href="work/tmcs.html">TMCS</a>: 26 camera streams, 7 incident rules, PTZ-aware analytics and write-once evidence.</li><li>Built vehicle re-identification for toll plazas. It matches a vehicle at the exit with its entry photo in under 100 ms across 150,000+ vehicles, 30× faster with a FAISS IVF index.</li><li>Wrote and maintain 2,500+ automated tests across VIDES and TMCS, deployed with systemd on Jetson devices and Linux GPU servers.</li></ul>
+              <ul><li>Developer of <a href="work/vides.html">VIDES</a>, the enforcement system: 7 models per node, 18 violation and incident types, plus plate and speed on every vehicle. I took it from 4 cameras on a Jetson Orin Nano to 12 on one RTX 5060 Ti by sharing a pool of RT-DETR engines.</li><li>Developer of <a href="work/vids.html">VIDS</a>, the incident system: overview cameras, 11 incident types, and an alert with a snapshot and clip for the control room.</li><li>Built the plate reading path (plate detector, PP-OCRv4, blur penalty, two matching reads), the parallel helmet and seatbelt pipelines, and the ATMS sync service.</li><li>Core engineer on <a href="work/tmcs.html">TMCS</a>: 26 camera streams, 7 incident rules, PTZ-aware analytics and write-once evidence.</li><li>Built vehicle re-identification for toll plazas. It matches a vehicle at the exit with its entry photo in under 100 ms across 150,000+ vehicles, 30× faster with a FAISS IVF index.</li><li>Wrote and maintain 2,500+ automated tests across VIDES and TMCS, deployed with systemd on Jetson devices and Linux GPU servers.</li></ul>
             </details>
           </li>
           <li class="job ">
@@ -799,8 +800,8 @@
           <li><a href="blog/vehicle-detection-system.html"><b>How a highway ANPR and vehicle detection system works</b><span>Computer vision</span></a></li>
           <li><a href="blog/anpr-indian-number-plates.html"><b>How to read Indian number plates from a roadside camera</b><span>Computer vision</span></a></li>
           <li><a href="blog/vehicle-re-identification.html"><b>Vehicle re-identification for toll plazas: matching an exit to its entry</b><span>Computer vision</span></a></li>
-          <li><a href="blog/rag-pipeline.html"><b>Hybrid Search RAG: FAISS, BM25, RRF and Reranking</b><span>GenAI</span></a></li>
-          <li><a href="blog/ai-agent-langgraph.html"><b>LangGraph Tutorial: Build a Stateful, Self-Correcting Agent</b><span>Agents</span></a></li>
+          <li><a href="blog/rag-pipeline.html"><b>Hybrid search RAG: FAISS, BM25, RRF and reranking</b><span>GenAI</span></a></li>
+          <li><a href="blog/ai-agent-langgraph.html"><b>LangGraph tutorial: build a stateful, self-correcting agent</b><span>Agents</span></a></li>
           <li><a href="blog/yolo-tensorrt-jetson-orin.html"><b>How to run YOLO with TensorRT on a Jetson Orin and live cameras</b><span>Edge devices</span></a></li>
           <li><a href="blog/mhada-explorer-141k-clicks.html"><b>141K Google clicks in three months: building MHADA Pune Explorer</b><span>Side project</span></a></li>
         </ul>
