@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YOLO on Jetson Orin: TensorRT FP16 and Live RTSP Cameras</title>
+  <meta name="description" content="Export a YOLO model to a TensorRT FP16 engine on a Jetson Orin, match the JetPack version, decode RTSP cameras with GStreamer, and measure what matters.">
+  <meta name="author" content="Shubham Kulkarni">
+  <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202226" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://shubhamkulkarni.me/blog/yolo-tensorrt-jetson-orin.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://shubhamkulkarni.me/blog/yolo-tensorrt-jetson-orin.html">
+  <meta property="og:title" content="YOLO on Jetson Orin: TensorRT FP16 and Live RTSP Cameras">
+  <meta property="og:description" content="Export a YOLO model to a TensorRT FP16 engine on a Jetson Orin, match the JetPack version, decode RTSP cameras with GStreamer, and measure what matters.">
+  <meta property="og:site_name" content="Shubham Kulkarni">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/yolo-tensorrt-jetson-orin.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="YOLO on Jetson Orin: TensorRT FP16 and Live RTSP Cameras">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="YOLO on Jetson Orin: TensorRT FP16 and Live RTSP Cameras">
+  <meta name="twitter:description" content="Export a YOLO model to a TensorRT FP16 engine on a Jetson Orin, match the JetPack version, decode RTSP cameras with GStreamer, and measure what matters.">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/yolo-tensorrt-jetson-orin.jpg">
+
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://shubhamkulkarni.me/blog/yolo-tensorrt-jetson-orin.html#article",
+   "mainEntityOfPage": "https://shubhamkulkarni.me/blog/yolo-tensorrt-jetson-orin.html",
+   "url": "https://shubhamkulkarni.me/blog/yolo-tensorrt-jetson-orin.html",
+   "headline": "How to run YOLO with TensorRT on a Jetson Orin and live cameras",
+   "description": "Export a YOLO model to a TensorRT FP16 engine on a Jetson Orin, match the JetPack version, decode RTSP cameras with GStreamer, and measure what matters.",
+   "image": [
+    "https://shubhamkulkarni.me/blog/images/og/yolo-tensorrt-jetson-orin.jpg"
+   ],
+   "datePublished": "2026-12-25T09:00:00+05:30",
+   "dateModified": "2026-12-25T09:00:00+05:30",
+   "author": {
+    "@type": "Person",
+    "@id": "https://shubhamkulkarni.me/#person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/",
+    "jobTitle": "Software Engineer, AI/ML",
+    "sameAs": [
+     "https://github.com/kulkarnishub377",
+     "https://www.linkedin.com/in/shubhkulk21/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://shubhamkulkarni.me/#person"
+   },
+   "inLanguage": "en",
+   "wordCount": 1379,
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://shubhamkulkarni.me/blog/#blog",
+    "name": "Shubham Kulkarni Engineering Blog",
+    "url": "https://shubhamkulkarni.me/blog/"
+   },
+   "abstract": "Export the .pt file on the Jetson itself with format=\"engine\" and FP16 precision, using the TensorRT version that came with JetPack. Decode each RTSP camera in hardware through GStreamer and keep only the newest frame. On an Orin Nano Super, Ultralytics measured 22.8 ms for YOLO26s in PyTorch and 7.2 ms as an FP16 engine.",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".in-short"
+    ]
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "TensorRT"
+    },
+    {
+     "@type": "Thing",
+     "name": "NVIDIA Jetson Orin"
+    },
+    {
+     "@type": "Thing",
+     "name": "YOLO"
+    },
+    {
+     "@type": "Thing",
+     "name": "GStreamer"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://shubhamkulkarni.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://shubhamkulkarni.me/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Computer Vision",
+     "item": "https://shubhamkulkarni.me/blog/computer-vision.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "How to run YOLO with TensorRT on a Jetson Orin and live cameras",
+     "item": "https://shubhamkulkarni.me/blog/yolo-tensorrt-jetson-orin.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://shubhamkulkarni.me/blog/yolo-tensorrt-jetson-orin.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I copy a .engine file from one Jetson to another?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only to the same module with the same JetPack, and even then test it there. TensorRT tunes an engine for the GPU and the TensorRT version it was built with. Copy the .pt file and build on the device."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does PyTorch not find the GPU on my Jetson?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most often pip has installed a build for another CUDA version. JetPack 6.2 comes with CUDA 12.6, so a CUDA 13 build cannot use the GPU. Install the wheel made for your JetPack release."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many cameras can a Jetson Orin Nano handle?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NVIDIA's video recorder example supports 4 H.265 streams with detection and tracking on the 8 GB module. The first VIDES version also ran 4 cameras on one Orin Nano. Your number depends on the model, the frame rate and the other work on the board."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does YOLO need NMS after a TensorRT export?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "By default, yes, and Ultralytics runs it for you when you load the engine with YOLO(\"model.engine\"). YOLO26 can also be exported with nms=False, which returns one box per object."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+
+  <script>
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) { } if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
+  </script>
+  <meta property="article:published_time" content="2026-12-25T09:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-25T09:00:00+05:30">
+  <meta property="article:author" content="Shubham Kulkarni">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav" id="nav">
+    <a class="nav-name" href="../">Shubham Kulkarni</a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#projects">Projects</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#skills">Skills</a>
+      <a href="./" aria-current="true">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+    <a class="nav-cv" href="../Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="nav-menu" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="progress" id="readProgress" aria-hidden="true"></div>
+  </div>
+
+  <header class="art-header">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer Vision</a></nav>
+      <h1 class="art-title">How to run YOLO with TensorRT on a Jetson Orin and live cameras</h1>
+      <p class="art-lede">The export is one line of Python. The rest of the work is around it: Python packages that hide the GPU, a video buffer two seconds deep, and a power mode number that means something else on every board.</p>
+
+      <div class="art-bar"><div class="art-meta">
+        <div class="art-meta-item">
+          <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="38" height="38">
+          <div>
+            <b><a href="../" rel="author">Shubham Kulkarni</a></b>
+            <span>Software Engineer, AI/ML</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Published</b>
+            <span><time datetime="2026-12-25">25 December 2026</time></span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Hardware</b>
+            <span>Jetson Orin Nano and Orin NX</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Reading time</b>
+            <span>7 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="share-bar">
+        <span>Share</span>
+        <button type="button" class="share-btn" data-platform="linkedin">LinkedIn</button>
+        <button type="button" class="share-btn" data-platform="twitter">X</button>
+        <button type="button" class="share-btn" data-platform="whatsapp">WhatsApp</button>
+        <button type="button" class="share-btn copy-link-btn">Copy link</button>
+      </div></div>
+    </div>
+  </header>
+
+  <div class="wrap art-layout">
+    <aside class="art-sidebar">
+      <details class="toc">
+        <summary>Contents</summary>
+        <nav class="toc-list" aria-label="Contents">
+          <a href="#versions">1. Which JetPack and TensorRT versions belong together?</a>
+          <a href="#export">2. How do you export the model?</a>
+          <a href="#precision">3. Is FP16 or INT8 better on a Jetson?</a>
+          <a href="#video">4. How do you decode RTSP cameras in hardware?</a>
+          <a href="#cameras">5. Should several cameras share one engine or one batch?</a>
+          <a href="#measure">6. What should you measure before it goes to the roadside?</a>
+          <a href="#faq">7. Common questions</a>
+        </nav>
+      </details>
+    </aside>
+
+    <main class="prose" id="main">
+      <p class="in-short"><strong>In short:</strong> Export the .pt file on the Jetson itself with <code>format="engine"</code> and FP16 precision, using the TensorRT version that came with JetPack. Decode each RTSP camera in hardware through GStreamer and keep only the newest frame. On an Orin Nano Super, Ultralytics measured 22.8 ms for YOLO26s in PyTorch and 7.2 ms as an FP16 engine.</p>
+      <figure>
+        <img width="800" height="450" src="images/yolo-tensorrt-jetson-orin.svg" alt="The way of a frame through a Jetson. Three cameras are decoded by the video decoder, converted by the image unit and copied to the CPU, where only the newest frame waits. One TensorRT engine on the GPU serves all cameras.">
+        <figcaption>Each step runs on a different part of the chip. Between camera and model, only the newest frame waits.</figcaption>
+      </figure>
+      <section id="versions">
+        <h2>1. Which JetPack and TensorRT versions belong together?</h2>
+        <p>JetPack decides. <a class="inline-link" href="https://developer.nvidia.com/embedded/jetpack-sdk-62" target="_blank" rel="noopener noreferrer">JetPack 6.2</a> brings Jetson Linux 36.4.3, CUDA 12.6 and TensorRT 10.3. For JetPack 7.2, Ultralytics lists CUDA 13.2 and TensorRT 10.16.2. Their <a class="inline-link" href="https://docs.ultralytics.com/guides/nvidia-jetson/" target="_blank" rel="noopener noreferrer">Jetson guide</a> says to stay on TensorRT 10 on both and to leave version 11 alone.</p>
+        <p>Python packages are the usual trouble. On one Orin NX with JetPack 6, pip had installed a PyTorch build for CUDA 13. It imported without an error and never saw the GPU. OpenCV has a similar trap: Ultralytics pulls in the pip version, which has no GStreamer support and hides the JetPack version that does.</p>
+        <p>I create the environment on top of the system packages, install the PyTorch wheel made for that JetPack, and remove the OpenCV from pip. Then I check all three before doing anything else:</p>
+        <div class="code-label"><span>Check the environment</span><span>Bash</span></div>
+        <pre tabindex="0"><code>python3 -m venv --system-site-packages ~/yolo &amp;&amp; source ~/yolo/bin/activate
+pip install ultralytics
+# JetPack 6: now install the PyTorch wheel for your JetPack release
+pip uninstall -y opencv-python opencv-python-headless
+
+cat /etc/nv_tegra_release                      # R36 is JetPack 6
+python -c "import tensorrt; print(tensorrt.__version__)"
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+python -c "import cv2; print(cv2.getBuildInformation())" | grep GStreamer
+</code></pre>
+        <p>You want a TensorRT 10 version, <code>True</code> and <code>YES</code>.</p>
+      </section>
+
+      <section id="export">
+        <h2>2. How do you export the model?</h2>
+        <div class="code-label"><span>Build the engine on the Jetson</span><span>Python</span></div>
+        <pre tabindex="0"><code>from ultralytics import YOLO
+
+YOLO("yolo26s.pt").export(
+    format="engine", imgsz=640, batch=1, device=0,
+    quantize=16,          # FP16. Older Ultralytics releases: half=True
+)
+</code></pre>
+        <p>The build takes a while. Ultralytics reports about 7 minutes for an FP16 YOLO26n on an Orin Nano Super. Three rules have saved me time since:</p>
+        <ul>
+          <li>Build on the device that will run it. TensorRT tunes the engine for that GPU. Engines that we copied from an Orin Nano to an Orin NX loaded with a warning every time, so we rebuilt them there.</li>
+          <li>The input size is fixed. An engine built for 640 pixels runs at 640, and a different <code>imgsz</code> at prediction time is ignored.</li>
+          <li>Delete the old engine when the weights change. If the new model has the same file name, a script that only checks for the file keeps running the old one.</li>
+        </ul>
+        <p>Keep the .pt file on the device as well. After a JetPack update every engine has to be built again.</p>
+      </section>
+
+      <section id="precision">
+        <h2>3. Is FP16 or INT8 better on a Jetson?</h2>
+        <p>Start with FP16. These are the figures Ultralytics measured on an Orin Nano Super, for the model alone, without resizing the picture or cleaning up the boxes:</p>
+        <div class="table" role="region" aria-label="Inference time on a Jetson Orin Nano Super" tabindex="0"><table>
+          <thead><tr><th>Model</th><th>PyTorch</th><th>TensorRT FP16</th><th>TensorRT INT8</th><th>mAP, FP16 to INT8</th></tr></thead>
+          <tbody>
+            <tr><td>YOLO26n</td><td>15.6 ms</td><td>4.6 ms</td><td>3.8 ms</td><td>48.0 to 44.9</td></tr>
+            <tr><td>YOLO26s</td><td>22.8 ms</td><td>7.2 ms</td><td>5.3 ms</td><td>56.5 to 54.7</td></tr>
+            <tr><td>YOLO26m</td><td>44.4 ms</td><td>13.6 ms</td><td>9.3 ms</td><td>62.3 to 58.2</td></tr>
+          </tbody>
+        </table></div>
+        <p>Source: <a class="inline-link" href="https://docs.ultralytics.com/guides/nvidia-jetson/" target="_blank" rel="noopener noreferrer">Ultralytics Jetson benchmarks</a>, release 8.4.33. The accuracy comes from the 128 pictures of COCO128, so read it as a rough guide.</p>
+        <p>FP16 keeps the accuracy of the original model and runs about three times as fast. INT8 saves another 17 to 32% and costs two to four points. That differs from the <a class="inline-link" href="object-detection.html">large server GPU in my YOLO and RT-DETR comparison</a>, where INT8 was rarely faster at all.</p>
+        <p>INT8 also needs calibration pictures. NVIDIA recommends at least 500 that look like your own cameras, including the night. Without a <code>data</code> argument the <a class="inline-link" href="https://docs.ultralytics.com/integrations/tensorrt/" target="_blank" rel="noopener noreferrer">exporter</a> falls back to a sample set with 4 pictures. On JetPack 6 there is one more limit: TensorRT 10.3 cannot build INT8 engines with the NMS-free output of YOLO26. The systems in my other articles run on FP16.</p>
+      </section>
+
+      <section id="video">
+        <h2>4. How do you decode RTSP cameras in hardware?</h2>
+        <p>The Orin has a separate video decoder. OpenCV uses it when you hand it a GStreamer pipeline instead of a plain address:</p>
+        <div class="code-label"><span>Open an RTSP camera on a Jetson</span><span>Python</span></div>
+        <pre tabindex="0"><code>import cv2
+
+def open_camera(url, codec="h264", latency_ms=200):      # codec: h264 or h265
+    steps = [
+        f'rtspsrc location="{url}" protocols=tcp latency={latency_ms} drop-on-latency=true',
+        f"rtp{codec}depay", f"{codec}parse",
+        "nvv4l2decoder",                                 # video decoder
+        "nvvidconv", "video/x-raw,format=BGRx",          # image unit
+        "videoconvert", "video/x-raw,format=BGR",        # CPU, for OpenCV
+        "appsink drop=true max-buffers=1 sync=false",    # newest frame only
+    ]
+    return cv2.VideoCapture(" ! ".join(steps), cv2.CAP_GSTREAMER)
+</code></pre>
+        <p>Two settings decide how old your picture is. <code>rtspsrc</code> buffers <a class="inline-link" href="https://gstreamer.freedesktop.org/documentation/rtsp/rtspsrc.html" target="_blank" rel="noopener noreferrer">2,000 ms by default</a>, so a system with the standard value reacts two seconds late. <code>appsink</code> with one buffer and <code>drop=true</code> throws away a frame that nobody fetched in time.</p>
+        <p>Read each camera in its own thread, and let that same thread close it. Releasing a capture from another thread while a read is blocked can crash the whole process. If the pipeline does not open, fall back to FFmpeg and write it to the log, because the CPU load will rise.</p>
+        <p>The decoder is seldom the limit. NVIDIA lists <a class="inline-link" href="https://developer.nvidia.com/blog/solving-entry-level-edge-ai-challenges-with-nvidia-jetson-orin-nano/" target="_blank" rel="noopener noreferrer">11 streams of 1080p at 30 fps in H.265</a> for the Orin Nano. Its own <a class="inline-link" href="https://docs.nvidia.com/jetson/jps/setup/ai-nvr.html" target="_blank" rel="noopener noreferrer">video recorder example</a> with detection and tracking supports 4 on that board, at 72% CPU and 60% GPU load.</p>
+      </section>
+
+      <section id="cameras">
+        <h2>5. Should several cameras share one engine or one batch?</h2>
+        <p>I use one engine with batch size 1 for all cameras. Each camera thread waits for its turn, in order of arrival. The picture is resized before the wait, so the GPU never idles while a CPU core scales an image. Our <a class="inline-link" href="vehicle-counting-free-flow-tolling.html">vehicle counting for free-flow tolling</a> works this way.</p>
+        <p>The other way is a batch. Export with <code>dynamic=True, batch=4</code> and pass a list of four frames. The GPU then handles them in one go. The price is waiting: cameras do not deliver at the same moment, so the batch starts when the slowest one is ready, and a camera that drops out needs special treatment. On a server with many cameras that can pay off. With three or four cameras on a Jetson, start without it and measure first.</p>
+        <p>A rough budget helps before you buy. Four cameras at 8 frames a second are 32 frames. At 7.2 ms each, the model keeps the GPU busy for 230 ms of every second. That looks like plenty of room, and real systems use it up. In <a class="inline-link" href="../work/vides.html">VIDES</a>, seven models share an Orin Nano, and detection with tracking takes a median of 126 ms per frame with three cameras.</p>
+      </section>
+
+      <section id="measure">
+        <h2>6. What should you measure before it goes to the roadside?</h2>
+        <h3>The power mode</h3>
+        <p>Write it down with every benchmark. The numbers differ between boards: <code>nvpmodel -m 0</code> is the fastest mode on AGX Orin and Orin NX, and the 15 W mode on an Orin Nano Super. There the fastest one is 2, and it raises the <a class="inline-link" href="https://docs.nvidia.com/jetson/archives/r36.4.3/DeveloperGuide/SD/PlatformPowerAndPerformance/JetsonOrinNanoSeriesJetsonOrinNxSeriesAndJetsonAgxOrinSeries.html" target="_blank" rel="noopener noreferrer">GPU clock from 612 to 1,020 MHz</a>. List the modes of your board with <code>grep "POWER_MODEL ID" /etc/nvpmodel.conf</code>.</p>
+        <h3>The age of the result</h3>
+        <p>Note the time when a frame arrives and compare it when its result comes out. Look at the median and at the slowest 5%. A system can show a good frame rate and still be a second behind the road.</p>
+        <h3>Frames processed per camera</h3>
+        <p>An average over all cameras hides the one that gets no turn. Count the dropped frames too. Some are normal, and a sudden rise tells you that something is wrong.</p>
+        <h3>Heat</h3>
+        <p>Run the full load for hours in the real housing and watch <code>tegrastats</code>. A chip that stays cool on a desk can slow down in a closed cabinet in the sun, so test where it will really stand.</p>
+        <p>When these numbers are good and the cameras still wait, look for a lock. That was the case when we moved to <a class="inline-link" href="vids-12-cameras-one-gpu.html">12 cameras on one server GPU</a>.</p>
+      </section>
+
+      <section class="art-sec" id="faq">
+        <h2>7. Common questions</h2>
+        <h3>Can I copy a .engine file from one Jetson to another?</h3>
+        <p>Only to the same module with the same JetPack, and even then test it there. TensorRT tunes an engine for the GPU and the TensorRT version it was built with. Copy the .pt file and build on the device.</p>
+        <h3>Why does PyTorch not find the GPU on my Jetson?</h3>
+        <p>Most often pip has installed a build for another CUDA version. JetPack 6.2 comes with CUDA 12.6, so a CUDA 13 build cannot use the GPU. Install the wheel made for your JetPack release.</p>
+        <h3>How many cameras can a Jetson Orin Nano handle?</h3>
+        <p>NVIDIA's video recorder example supports 4 H.265 streams with detection and tracking on the 8 GB module. The first VIDES version also ran 4 cameras on one Orin Nano. Your number depends on the model, the frame rate and the other work on the board.</p>
+        <h3>Does YOLO need NMS after a TensorRT export?</h3>
+        <p>By default, yes, and Ultralytics runs it for you when you load the engine with YOLO("model.engine"). YOLO26 can also be exported with nms=False, which returns one box per object.</p>
+      </section>
+
+      <aside class="related" aria-labelledby="related-t">
+        <h2 id="related-t">Read next</h2>
+        <ul>
+          <li><a href="vids-12-cameras-one-gpu.html">Twelve cameras, one GPU: the lock that ate 90% of our frame time</a></li>
+          <li><a href="object-detection.html">YOLO vs RT-DETR: choosing an object detector for edge devices</a></li>
+          <li><a href="anpr-indian-number-plates.html">How to read Indian number plates from a roadside camera</a></li>
+          <li><a href="../work/vides.html">VIDES case study: highway enforcement and ANPR</a></li>
+        </ul>
+        <p>More in <a class="inline-link" href="computer-vision.html">computer vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+      </aside>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> Shubham Kulkarni. Designed and built in Pune.</p>
+      <p><a href="./">All articles</a> <a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:kulkarnishub377@gmail.com">Email</a> <a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

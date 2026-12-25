@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capture YOLO Training Images from an RTSP Camera, Once Each</title>
+  <meta name="description" content="Collect YOLO training images from an RTSP camera: one clean picture per vehicle, the best view kept in memory, and tracker ID changes linked back.">
+  <meta name="author" content="Shubham Kulkarni">
+  <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202226" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://shubhamkulkarni.me/blog/capture-training-images-from-live-camera.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://shubhamkulkarni.me/blog/capture-training-images-from-live-camera.html">
+  <meta property="og:title" content="Capture YOLO Training Images from an RTSP Camera, Once Each">
+  <meta property="og:description" content="Collect YOLO training images from an RTSP camera: one clean picture per vehicle, the best view kept in memory, and tracker ID changes linked back.">
+  <meta property="og:site_name" content="Shubham Kulkarni">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/capture-training-images-from-live-camera.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Capture YOLO Training Images from an RTSP Camera, Once Each">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Capture YOLO Training Images from an RTSP Camera, Once Each">
+  <meta name="twitter:description" content="Collect YOLO training images from an RTSP camera: one clean picture per vehicle, the best view kept in memory, and tracker ID changes linked back.">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/capture-training-images-from-live-camera.jpg">
+
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://shubhamkulkarni.me/blog/capture-training-images-from-live-camera.html#article",
+   "mainEntityOfPage": "https://shubhamkulkarni.me/blog/capture-training-images-from-live-camera.html",
+   "url": "https://shubhamkulkarni.me/blog/capture-training-images-from-live-camera.html",
+   "headline": "How to capture training images from a live camera without duplicates",
+   "description": "Collect YOLO training images from an RTSP camera: one clean picture per vehicle, the best view kept in memory, and tracker ID changes linked back.",
+   "image": [
+    "https://shubhamkulkarni.me/blog/images/og/capture-training-images-from-live-camera.jpg"
+   ],
+   "datePublished": "2026-12-25T09:00:00+05:30",
+   "dateModified": "2026-12-25T09:00:00+05:30",
+   "author": {
+    "@type": "Person",
+    "@id": "https://shubhamkulkarni.me/#person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/",
+    "jobTitle": "Software Engineer, AI/ML",
+    "sameAs": [
+     "https://github.com/kulkarnishub377",
+     "https://www.linkedin.com/in/shubhkulk21/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://shubhamkulkarni.me/#person"
+   },
+   "inLanguage": "en",
+   "wordCount": 1494,
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://shubhamkulkarni.me/blog/#blog",
+    "name": "Shubham Kulkarni Engineering Blog",
+    "url": "https://shubhamkulkarni.me/blog/"
+   },
+   "abstract": "To collect training images from a live camera, save one picture per vehicle. Draw an area in the picture, track each vehicle through it, keep only its best view in memory, and write the file when it leaves. If the tracker changes the ID on the way, link the new ID to the old one by position and speed.",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".in-short"
+    ]
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Training data collection"
+    },
+    {
+     "@type": "Thing",
+     "name": "RTSP cameras"
+    },
+    {
+     "@type": "Thing",
+     "name": "YOLO"
+    },
+    {
+     "@type": "Thing",
+     "name": "Object tracking"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://shubhamkulkarni.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://shubhamkulkarni.me/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Computer Vision",
+     "item": "https://shubhamkulkarni.me/blog/computer-vision.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "How to capture training images from a live camera without duplicates",
+     "item": "https://shubhamkulkarni.me/blog/capture-training-images-from-live-camera.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://shubhamkulkarni.me/blog/capture-training-images-from-live-camera.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Should I save full frames or crops?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Save full frames to train a detector. It learns from vehicles at their real size with the road around them. Crops are useful for a classifier or a re-identification model."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many images do I need per class?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ultralytics suggests at least 1,500 images per class for YOLO. Count different vehicles, since a hundred pictures of one car teach the model little more than one does."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the tool work with my own YOLO model?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It loads .pt, .onnx and TensorRT .engine files, and it can also use the standard COCO models from Ultralytics."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it need a GPU?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It also runs on a CPU, only slower. The saving rules allow for a low frame rate, where the tracker changes IDs more often."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "Data Capture Tool",
+   "codeRepository": "https://github.com/kulkarnishub377/Data_capture_tool",
+   "programmingLanguage": "Python",
+   "author": {
+    "@id": "https://shubhamkulkarni.me/#person"
+   }
+  }
+ ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+
+  <script>
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) { } if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
+  </script>
+  <meta property="article:published_time" content="2026-12-25T09:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-25T09:00:00+05:30">
+  <meta property="article:author" content="Shubham Kulkarni">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav" id="nav">
+    <a class="nav-name" href="../">Shubham Kulkarni</a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#projects">Projects</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#skills">Skills</a>
+      <a href="./" aria-current="true">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+    <a class="nav-cv" href="../Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="nav-menu" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="progress" id="readProgress" aria-hidden="true"></div>
+  </div>
+
+  <header class="art-header">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer Vision</a></nav>
+      <h1 class="art-title">How to capture training images from a live camera without duplicates</h1>
+      <p class="art-lede">Point a script at a traffic camera and by evening you have thousands of pictures of the same few vehicles. This is how my capture tool gets one good picture of each vehicle, even when the tracker loses it halfway.</p>
+
+      <div class="art-bar"><div class="art-meta">
+        <div class="art-meta-item">
+          <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="38" height="38">
+          <div>
+            <b><a href="../" rel="author">Shubham Kulkarni</a></b>
+            <span>Software Engineer, AI/ML</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Published</b>
+            <span><time datetime="2026-12-25">25 December 2026</time></span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Built with</b>
+            <span>Python, Flask, YOLO, ByteTrack</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Reading time</b>
+            <span>7 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="share-bar">
+        <span>Share</span>
+        <button type="button" class="share-btn" data-platform="linkedin">LinkedIn</button>
+        <button type="button" class="share-btn" data-platform="twitter">X</button>
+        <button type="button" class="share-btn" data-platform="whatsapp">WhatsApp</button>
+        <button type="button" class="share-btn copy-link-btn">Copy link</button>
+      </div></div>
+    </div>
+  </header>
+
+  <div class="wrap art-layout">
+    <aside class="art-sidebar">
+      <details class="toc">
+        <summary>Contents</summary>
+        <nav class="toc-list" aria-label="Contents">
+          <a href="#why">1. Why not save every frame?</a>
+          <a href="#zone">2. When is a vehicle worth a picture?</a>
+          <a href="#best">3. How is the best view picked?</a>
+          <a href="#ids">4. What happens when the tracker changes the ID?</a>
+          <a href="#files">5. Where do the pictures go?</a>
+          <a href="#gpu">6. Two cameras and one confusing CUDA error</a>
+          <a href="#run">7. How do I run it?</a>
+          <a href="#limits">8. What it can't do for you</a>
+          <a href="#faq">9. Common questions</a>
+        </nav>
+      </details>
+    </aside>
+
+    <main class="prose" id="main">
+      <p class="in-short"><strong>In short:</strong> To collect training images from a live camera, save one picture per vehicle. Draw an area in the picture, track each vehicle through it, keep only its best view in memory, and write the file when it leaves. If the tracker changes the ID on the way, link the new ID to the old one by position and speed.</p>
+      <figure>
+        <img width="800" height="450" src="images/capture-best-view.svg" alt="Five frames of one car. The tracker calls it ID 6, loses it for a frame and then calls it ID 9. The fourth frame has the highest score and is the only one saved.">
+        <figcaption>One car in five frames, with a missed detection and a new ID in the middle. The tool still writes one file.</figcaption>
+      </figure>
+
+      <section id="why">
+        <h2>1. Why not save every frame?</h2>
+        <p>A camera at 25 frames a second delivers 90,000 frames an hour. Many show an empty road, and the others show the same vehicles again and again.</p>
+        <p>Near-copies cost you twice. Somebody has to label or check each one. And if pictures of one vehicle land in both the training set and the validation set, the validation score looks better than the model is.</p>
+        <p>Ultralytics suggests <a class="inline-link" href="https://docs.ultralytics.com/yolov5/tutorials/tips_for_best_training_results" target="_blank" rel="noopener noreferrer">at least 1,500 images per class</a>. That advice only helps if they show different vehicles, in different light and weather.</p>
+        <p>I wrote the <a class="inline-link" href="https://github.com/kulkarnishub377/Data_capture_tool" target="_blank" rel="noopener noreferrer">Data Capture Tool</a> for this. It reads live RTSP cameras and saves one clean picture per vehicle. It runs on your own machine, and you control it from a browser page.</p>
+      </section>
+
+      <section id="zone">
+        <h2>2. When is a vehicle worth a picture?</h2>
+        <p>You draw one or more areas on a snapshot from the camera. A vehicle becomes a candidate when all of these are true:</p>
+        <ul>
+          <li>its class is one of those you chose,</li>
+          <li>the detection score is above your limit,</li>
+          <li>its shorter side is at least 40 pixels,</li>
+          <li>its centre is inside the area, together with at least half of its box.</li>
+        </ul>
+        <p>The numbers are defaults and can be changed on the settings page. The detector looks at the area plus a 30% margin, so a vehicle that is half outside is still seen whole.</p>
+        <p>Place the area where vehicles are large and sharp. The far end of the road gives you many small, soft pictures that are hard to label.</p>
+      </section>
+
+      <section id="best">
+        <h2>3. How is the best view picked?</h2>
+        <p>While a vehicle is inside the area, nothing is written to disk. Every frame gets a score, and only the frame with the highest score stays in memory. This is the scoring function from the repository:</p>
+        <div class="code-label"><span>backend/capture_logic.py</span><span>Python</span></div>
+        <pre tabindex="0"><code>def _score(self, d: Detection, overlap: float) -&gt; float:
+    """Bigger, more confident, fully inside the ROI
+    and not cut by the frame edge is better."""
+    x1, y1, x2, y2 = d.box
+    w, h = self.size
+    cut = 0.6 if (x1 &lt;= 1 or y1 &lt;= 1 or x2 &gt;= w - 1 or y2 &gt;= h - 1) else 1.0
+    return d.conf * (x2 - x1) * (y2 - y1) * overlap ** 2 * cut
+</code></pre>
+        <p><code>overlap</code> is the part of the box inside the area. It is squared, so a vehicle that is half inside keeps only a quarter of its score. A box that touches the edge of the picture is probably cut off and loses 40%.</p>
+        <p>The picture is written once, at one of four moments:</p>
+        <div class="table" role="region" aria-label="When a picture is written" tabindex="0"><table>
+          <thead><tr><th>Moment</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>The vehicle leaves the area</td><td>The normal case. No better view will come</td></tr>
+            <tr><td>It has not been seen for 2 seconds</td><td>It is gone, or hidden for good</td></tr>
+            <tr><td>It has been a candidate for 10 seconds</td><td>It is parked or stuck in traffic</td></tr>
+            <tr><td>You stop the camera</td><td>Whatever is in memory is saved first</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="ids">
+        <h2>4. What happens when the tracker changes the ID?</h2>
+        <p>This is where duplicates come from. A detection is missed, or a fast car moves too far between two frames, and the tracker hands out a new ID. A script that saves one picture per ID now saves the same car twice.</p>
+        <p>The tool keeps its own list of vehicles on top of the tracker's IDs. When an unknown ID appears, it checks whether a vehicle was lost a moment ago that should be about here by now. The expected place is the last position plus speed times the time since then. The allowed error grows with that time, and after 2 seconds the link is no longer made.</p>
+        <p>Two rules keep this from going too far:</p>
+        <ul>
+          <li>A vehicle that is still being detected never takes over another track. Two cars driving close together stay two cars.</li>
+          <li>A vehicle that has been saved stays on the list for a few seconds more, so another ID change doesn't save it again.</li>
+        </ul>
+        <p>One of the tests plays the worst case: a frame rate so low that every single detection gets a new ID. The result still has to be one picture.</p>
+        <h3>One vehicle with two boxes</h3>
+        <p>A detector can also draw two boxes on one vehicle in the same frame, one as a car and one as a truck. If they overlap strongly, or if the smaller one lies mostly inside the other and is similar in size, the weaker box is dropped. The size check protects a motorcycle in front of a truck. It lies fully inside the truck's box and is still a vehicle of its own.</p>
+      </section>
+
+      <section id="files">
+        <h2>5. Where do the pictures go?</h2>
+        <p>Into plain folders: <code>captures/camera/date/frame/</code>, with the camera, the class and the time to the millisecond in the file name. There is no database. You can copy a day to another disk or delete it like any other folder.</p>
+        <p>You can save the full frame, a crop, or both. For training a detector, keep the full frame. It shows the vehicle at its real size with the road around it, which is what the model will see later. If you switch on metadata, a small JSON file beside each picture holds the class, score, box, time and model.</p>
+        <p>Files are written by their own thread, so a slow disk does not hold up the camera.</p>
+      </section>
+
+      <section id="gpu">
+        <h2>6. Two cameras and one confusing CUDA error</h2>
+        <p>One camera worked. Two cameras started together failed with this message:</p>
+        <pre tabindex="0"><code>CUDA error: operation not permitted when stream is capturing</code></pre>
+        <p>The word "capturing" has nothing to do with cameras here. When Ultralytics loads a TensorRT engine, the warm-up records a CUDA graph, and other CUDA calls may not run during that time. The second camera was making such calls.</p>
+        <p>The fix is one lock around all GPU work: loading a model, running it, and copying the results back to the CPU. That last part is easy to forget, because it looks like ordinary Python. For a handful of cameras one lock is enough. With many cameras it can become the slowest part of the system, as I found with <a class="inline-link" href="vids-12-cameras-one-gpu.html">twelve cameras on one GPU</a>.</p>
+      </section>
+
+      <section id="run">
+        <h2>7. How do I run it?</h2>
+        <p>You need Python 3.10 or newer, on Windows or Linux. A GPU is optional.</p>
+        <div class="code-label"><span>Start the tool</span><span>Opens on port 5100</span></div>
+        <pre tabindex="0"><code>git clone https://github.com/kulkarnishub377/Data_capture_tool
+cd Data_capture_tool
+pip install -r requirements.txt
+python backend/app.py</code></pre>
+        <p>Set the folder with your models in <code>config.ini</code>, add a camera, draw an area on its snapshot and press Start. It works with your own YOLO weights and with standard ones such as <code>yolov8s.pt</code>. On a Jetson it can use the hardware video decoder and TensorRT <code>.engine</code> files.</p>
+        <p>The page has no login, so run it only on a network you trust.</p>
+      </section>
+
+      <section id="limits">
+        <h2>8. What it can't do for you</h2>
+        <ul>
+          <li>It saves only what the model already detects. A vehicle type that the model misses never gets a picture, so the gap stays in your data. For those, save full frames at intervals and label them by hand. <a class="inline-link" href="dog-that-never-alerted.html">The dog that never raised an alert</a> is about one such miss.</li>
+          <li>The class in the file name is the model's guess. Someone has to check it.</li>
+          <li>The score does not measure blur. If pictures are smeared, set a shorter exposure time in the camera.</li>
+          <li>The pictures can show number plates and faces. Check which privacy rules apply before you share a dataset.</li>
+        </ul>
+        <p>The next step is labelling. I described that part in the post about my <a class="inline-link" href="data-annotation-tool.html">annotation tool for YOLO datasets</a>, which opens a folder of pictures and lets a model draw the first boxes. For an example of what a trained detector does on the road, see <a class="inline-link" href="vehicle-counting-free-flow-tolling.html">vehicle counting for free-flow tolling</a>.</p>
+      </section>
+
+      <section class="art-sec" id="faq">
+        <h2>9. Common questions</h2>
+        <h3>Should I save full frames or crops?</h3>
+        <p>Save full frames to train a detector. It learns from vehicles at their real size with the road around them. Crops are useful for a classifier or a re-identification model.</p>
+        <h3>How many images do I need per class?</h3>
+        <p>Ultralytics suggests at least 1,500 images per class for YOLO. Count different vehicles, since a hundred pictures of one car teach the model little more than one does.</p>
+        <h3>Does the tool work with my own YOLO model?</h3>
+        <p>Yes. It loads .pt, .onnx and TensorRT .engine files, and it can also use the standard COCO models from Ultralytics.</p>
+        <h3>Does it need a GPU?</h3>
+        <p>No. It also runs on a CPU, only slower. The saving rules allow for a low frame rate, where the tracker changes IDs more often.</p>
+      </section>
+
+      <aside class="related" aria-labelledby="related-t">
+        <h2 id="related-t">Read next</h2>
+        <ul>
+          <li><a href="data-annotation-tool.html">A Self-Hosted, Open-Source Data Annotation Tool for YOLO</a></li>
+          <li><a href="vehicle-counting-free-flow-tolling.html">How to count vehicles at a toll point with no booth</a></li>
+          <li><a href="object-detection.html">YOLO vs RT-DETR: choosing an object detector for edge devices</a></li>
+          <li><a href="dog-that-never-alerted.html">The dog that never raised an alert: debugging a silent miss in the field</a></li>
+        </ul>
+        <p>More in <a class="inline-link" href="computer-vision.html">computer vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+      </aside>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> Shubham Kulkarni. Designed and built in Pune.</p>
+      <p><a href="./">All articles</a> <a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:kulkarnishub377@gmail.com">Email</a> <a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

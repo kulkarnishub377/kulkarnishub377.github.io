@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vehicle Counting for Free-Flow Tolling: One Vehicle, One Count</title>
+  <meta name="description" content="How to count and classify vehicles on a multi-lane free-flow toll road: a tracker that never reuses an ID, one count per lane, and wrong-way marking.">
+  <meta name="author" content="Shubham Kulkarni">
+  <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202226" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://shubhamkulkarni.me/blog/vehicle-counting-free-flow-tolling.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://shubhamkulkarni.me/blog/vehicle-counting-free-flow-tolling.html">
+  <meta property="og:title" content="Vehicle Counting for Free-Flow Tolling: One Vehicle, One Count">
+  <meta property="og:description" content="How to count and classify vehicles on a multi-lane free-flow toll road: a tracker that never reuses an ID, one count per lane, and wrong-way marking.">
+  <meta property="og:site_name" content="Shubham Kulkarni">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/vehicle-counting-free-flow-tolling.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vehicle Counting for Free-Flow Tolling: One Vehicle, One Count">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vehicle Counting for Free-Flow Tolling: One Vehicle, One Count">
+  <meta name="twitter:description" content="How to count and classify vehicles on a multi-lane free-flow toll road: a tracker that never reuses an ID, one count per lane, and wrong-way marking.">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/vehicle-counting-free-flow-tolling.jpg">
+
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://shubhamkulkarni.me/blog/vehicle-counting-free-flow-tolling.html#article",
+   "mainEntityOfPage": "https://shubhamkulkarni.me/blog/vehicle-counting-free-flow-tolling.html",
+   "url": "https://shubhamkulkarni.me/blog/vehicle-counting-free-flow-tolling.html",
+   "headline": "How to count vehicles at a toll point with no booth",
+   "description": "How to count and classify vehicles on a multi-lane free-flow toll road: a tracker that never reuses an ID, one count per lane, and wrong-way marking.",
+   "image": [
+    "https://shubhamkulkarni.me/blog/images/og/vehicle-counting-free-flow-tolling.jpg"
+   ],
+   "datePublished": "2026-12-25T09:00:00+05:30",
+   "dateModified": "2026-12-25T09:00:00+05:30",
+   "author": {
+    "@type": "Person",
+    "@id": "https://shubhamkulkarni.me/#person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/",
+    "jobTitle": "Software Engineer, AI/ML",
+    "sameAs": [
+     "https://github.com/kulkarnishub377",
+     "https://www.linkedin.com/in/shubhkulk21/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://shubhamkulkarni.me/#person"
+   },
+   "inLanguage": "en",
+   "wordCount": 1690,
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://shubhamkulkarni.me/blog/#blog",
+    "name": "Shubham Kulkarni Engineering Blog",
+    "url": "https://shubhamkulkarni.me/blog/"
+   },
+   "abstract": "To count vehicles where there is no booth, draw one zone per lane in the camera picture, track every vehicle through it, and count each track ID once. The ID has to survive a missed detection and must never go to a second vehicle. The lane is the zone where the vehicle spent the most frames.",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".in-short"
+    ]
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Vehicle counting"
+    },
+    {
+     "@type": "Thing",
+     "name": "Multi-lane free flow tolling"
+    },
+    {
+     "@type": "Thing",
+     "name": "Multi-object tracking"
+    },
+    {
+     "@type": "Thing",
+     "name": "ByteTrack"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://shubhamkulkarni.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://shubhamkulkarni.me/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Computer Vision",
+     "item": "https://shubhamkulkarni.me/blog/computer-vision.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "How to count vehicles at a toll point with no booth",
+     "item": "https://shubhamkulkarni.me/blog/vehicle-counting-free-flow-tolling.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://shubhamkulkarni.me/blog/vehicle-counting-free-flow-tolling.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is multi-lane free flow (MLFF) tolling?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is tolling without booths or barriers. Vehicles drive under a gantry at normal speed, and RFID readers and number-plate cameras identify them for payment."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you stop a vehicle from being counted twice?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Give each vehicle a track ID and remember which IDs are already counted. When a vehicle reappears after a missed detection, the tracker has to give it the old ID back. An ID must never be used for a second vehicle."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a count line or a zone better?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A line counts a vehicle at the moment it crosses, which is simple to set up. A zone sees the vehicle in many frames, so the lane can be decided by a vote. For several lanes side by side I use zones."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can vehicle counting run on a Jetson?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. This service runs on an Orin-class NVIDIA Jetson with a YOLO model exported to TensorRT FP16. Do the export on the Jetson itself, because a TensorRT engine is built for one device."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+
+  <script>
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) { } if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
+  </script>
+  <meta property="article:published_time" content="2026-12-25T09:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-25T09:00:00+05:30">
+  <meta property="article:author" content="Shubham Kulkarni">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav" id="nav">
+    <a class="nav-name" href="../">Shubham Kulkarni</a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#projects">Projects</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#skills">Skills</a>
+      <a href="./" aria-current="true">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+    <a class="nav-cv" href="../Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="nav-menu" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="progress" id="readProgress" aria-hidden="true"></div>
+  </div>
+
+  <header class="art-header">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer Vision</a></nav>
+      <h1 class="art-title">How to count vehicles at a toll point with no booth</h1>
+      <p class="art-lede">On a free-flow toll road nobody stops, vehicles pass side by side and lanes are changed under the camera. Each vehicle still has to be counted once, in the right lane. These are the rules I ended up with, and the traffic that made them necessary.</p>
+
+      <div class="art-bar"><div class="art-meta">
+        <div class="art-meta-item">
+          <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="38" height="38">
+          <div>
+            <b><a href="../" rel="author">Shubham Kulkarni</a></b>
+            <span>Software Engineer, AI/ML</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Published</b>
+            <span><time datetime="2026-12-25">25 December 2026</time></span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Runs on</b>
+            <span>NVIDIA Jetson, TensorRT FP16</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Reading time</b>
+            <span>8 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="share-bar">
+        <span>Share</span>
+        <button type="button" class="share-btn" data-platform="linkedin">LinkedIn</button>
+        <button type="button" class="share-btn" data-platform="twitter">X</button>
+        <button type="button" class="share-btn" data-platform="whatsapp">WhatsApp</button>
+        <button type="button" class="share-btn copy-link-btn">Copy link</button>
+      </div></div>
+    </div>
+  </header>
+
+  <div class="wrap art-layout">
+    <aside class="art-sidebar">
+      <details class="toc">
+        <summary>Contents</summary>
+        <nav class="toc-list" aria-label="Contents">
+          <a href="#booth">1. What changes when there is no booth?</a>
+          <a href="#steps">2. From camera to count</a>
+          <a href="#tracker">3. Why did I write my own tracker?</a>
+          <a href="#lane">4. Which lane does a vehicle belong to?</a>
+          <a href="#wrong-way">5. How is a wrong-way driver marked?</a>
+          <a href="#failures">6. What if the disk fills up or a camera drops out?</a>
+          <a href="#check">7. How do you check the count?</a>
+          <a href="#limits">8. What it leaves out</a>
+          <a href="#faq">9. Common questions</a>
+        </nav>
+      </details>
+    </aside>
+
+    <main class="prose" id="main">
+      <p class="in-short"><strong>In short:</strong> To count vehicles where there is no booth, draw one zone per lane in the camera picture, track every vehicle through it, and count each track ID once. The ID has to survive a missed detection and must never go to a second vehicle. The lane is the zone where the vehicle spent the most frames.</p>
+      <figure>
+        <img width="800" height="450" src="images/vehicle-counting-lanes.svg" alt="A road with three lanes seen from a gantry camera. Vehicle 27 enters in lane 1 and moves to lane 2. Three frames vote for lane 1 and eleven for lane 2, so it is counted once, in lane 2.">
+        <figcaption>Every frame votes for the lane the vehicle is in. The vehicle is counted once, in the lane with the most votes.</figcaption>
+      </figure>
+
+      <section id="booth">
+        <h2>1. What changes when there is no booth?</h2>
+        <p>At a toll booth the lane does half the work. Vehicles come one at a time, they stop, and a barrier separates one from the next. Multi-lane free flow (MLFF) tolling puts a gantry over an open road. RFID readers and number-plate cameras charge the vehicles as they drive through. India opened its <a class="inline-link" href="https://www.tribuneindia.com/news/business/no-congestion-no-waiting-india-launches-first-barrier-less-tolling-system-on-nh-48-in-gujarat/" target="_blank" rel="noopener noreferrer">first barrier-free toll system</a> in 2026.</p>
+        <p>For a camera that counts, all the help from the booth is gone:</p>
+        <ul>
+          <li>Several vehicles pass side by side.</li>
+          <li>They change lanes under the camera.</li>
+          <li>Motorcycles ride on the lane markings and disappear behind trucks.</li>
+          <li>Nobody slows down, so each vehicle is seen in only a few frames.</li>
+        </ul>
+        <p>I build a counting service for these sites at Arya Omnitalk. It runs on an NVIDIA Jetson, reads several cameras at once, and stores a class, a crop, the full picture and the time for every vehicle. It knows seven classes: car, two wheeler, auto rickshaw, bus, mini bus, truck and tractor.</p>
+      </section>
+
+      <section id="steps">
+        <h2>2. From camera to count</h2>
+        <div class="pipe-steps few">
+          <div class="pipe-step"><div class="p-num">1</div><div><strong>Grab</strong><p>Only the newest frame of each camera is kept. If the GPU is busy, older frames are dropped, so the count never runs behind the road.</p></div></div>
+          <div class="pipe-step"><div class="p-num">2</div><div><strong>Detect</strong><p>One YOLO model, converted to TensorRT with FP16 numbers, serves all cameras. A camera with no lanes drawn on it is not processed at all.</p></div></div>
+          <div class="pipe-step"><div class="p-num">3</div><div><strong>Track</strong><p>Each camera has its own tracker. It gives every vehicle a number that stays with it through the picture.</p></div></div>
+          <div class="pipe-step"><div class="p-num">4</div><div><strong>Count</strong><p>The lane rules decide when a track becomes a count, and in which lane.</p></div></div>
+          <div class="pipe-step"><div class="p-num">5</div><div><strong>Save</strong><p>Separate threads write the pictures and the database row, so a slow disk can't hold up a camera.</p></div></div>
+        </div>
+      </section>
+
+      <section id="tracker">
+        <h2>3. Why did I write my own tracker?</h2>
+        <p><a class="inline-link" href="https://arxiv.org/abs/2110.06864" target="_blank" rel="noopener noreferrer">ByteTrack</a> suits traffic well. It matches the confident boxes first. Then it uses the weak ones to keep existing tracks alive, so a car that is half hidden behind a truck keeps its ID.</p>
+        <p>The version in the Ultralytics package works fine on a video file. A service that runs day and night needs one more promise: an ID is never given to a second vehicle. The package sets its ID counter back to zero whenever a tracker is created or reset. My counter remembers which IDs it has already counted. If ID 12 came round again after a camera reconnects, the new vehicle would look like one that was counted before, and it would be missed.</p>
+        <p>So the tracker is now part of the service. Each camera has one ID counter that only goes up while the program runs. Every start of the program gets its own run number, which keeps the stored records apart as well.</p>
+        <p>The other changes came from the ways a count goes wrong:</p>
+        <div class="table" role="region" aria-label="Tracking problems and their effect on the count" tabindex="0"><table>
+          <thead><tr><th>On the road</th><th>Effect on the count</th><th>What the tracker does</th></tr></thead>
+          <tbody>
+            <tr><td>A vehicle is hidden for a moment</td><td>It gets a new ID and is counted twice</td><td>Keeps the lost track for a short time and gives the old ID back</td></tr>
+            <tr><td>A motorcycle moves almost its own length between two frames</td><td>The boxes stop overlapping and every frame gets a new ID</td><td>Enlarges both boxes before comparing them (<a class="inline-link" href="https://arxiv.org/abs/2211.14317" target="_blank" rel="noopener noreferrer">buffered IoU</a>)</td></tr>
+            <tr><td>One truck is detected as a truck and as a car</td><td>Two tracks, two counts</td><td>Merges boxes on the same vehicle before tracking</td></tr>
+            <tr><td>A motorcycle rides beside a bus, inside its box</td><td>It is merged into the bus and missed</td><td>Keeps a small box that lies inside a much bigger one</td></tr>
+            <tr><td>The video breaks off and comes back</td><td>The next vehicle takes over an old ID and is missed</td><td>Drops the old tracks, unless the vehicle clearly never moved</td></tr>
+          </tbody>
+        </table></div>
+        <p>The second row is easy to underestimate. At 60 km/h a vehicle covers about 1.7 metres between two frames when ten frames a second are processed. A motorcycle is about two metres long.</p>
+      </section>
+
+      <section id="lane">
+        <h2>4. Which lane does a vehicle belong to?</h2>
+        <p>You draw one zone per lane on the live picture and give it a name. After that, it is a vote. In every frame the vehicle votes for the zone it is in, and the zone with the most votes gets the count. This small example shows the idea:</p>
+        <div class="code-label"><span>One vehicle, one lane</span><span>Python, written for this post</span></div>
+        <pre tabindex="0"><code>from collections import Counter
+
+counted = set()     # track IDs that are already in the total
+votes = {}          # track ID -&gt; frames seen in each lane
+
+def seen(track_id, lane):                # once per frame and vehicle
+    if lane is not None:
+        votes.setdefault(track_id, Counter())[lane] += 1
+
+def left(track_id, min_frames):          # the vehicle has left the zones
+    lanes = votes.pop(track_id, Counter())
+    if track_id in counted or sum(lanes.values()) &lt; min_frames:
+        return None
+    counted.add(track_id)
+    return lanes.most_common(1)[0][0]    # the lane it spent most frames in
+</code></pre>
+        <p>The service counts a vehicle soon after it enters a zone and settles the lane a little later, so the dashboard stays live. A few cases need extra rules:</p>
+        <ul>
+          <li>Riding on the marking. If a vehicle is between two zones, it goes to the one that covers more of its lower part, where it meets the road.</li>
+          <li>A lane nobody drew. A vehicle there touches the next zone only a little, so it stays uncounted.</li>
+          <li>Very fast vehicles. If a vehicle was before the zone in one frame and past it in the next, its path crossed the zone, and it is counted.</li>
+        </ul>
+        <p>The class is decided the same way. Each confident frame votes with its detection score. A pickup that looks like a car in one frame and a truck in the next ends up with one class.</p>
+      </section>
+
+      <section id="wrong-way">
+        <h2>5. How is a wrong-way driver marked?</h2>
+        <p>Each lane has an allowed direction: towards the camera or away from it. The obvious check compares the first position with the last. Real traffic breaks it in four ways:</p>
+        <ul>
+          <li>In a queue, the next vehicle can take over the track of the one in front. The box jumps back up the road.</li>
+          <li>The detector sees a whole truck in one frame and only its cab in the next.</li>
+          <li>A vehicle leaves at the side of the picture. The last visible part is its rear end, which is farther up the road.</li>
+          <li>A tall truck grows as it comes closer, so its top edge can move up while the truck drives down the picture.</li>
+        </ul>
+        <p>So the service adds up small steps. A step is valid only when the edges of the box agree on the direction. A jump or a sudden change of size starts the measurement again. A vehicle is marked after several clear steps against its lane. If the direction is uncertain, it is counted without a mark, because a wrong-way mark accuses a driver.</p>
+        <p>A wrong-way vehicle stays in the total of its lane. It used the road like everyone else.</p>
+      </section>
+
+      <section id="failures">
+        <h2>6. What if the disk fills up or a camera drops out?</h2>
+        <ul>
+          <li>The disk is nearly full: pictures are skipped and counting goes on.</li>
+          <li>A queue is full: every queue has a limit, and each loss is counted and logged.</li>
+          <li>A vehicle can't be stored: it is taken back out of the live total, so the dashboard and the report show the same number.</li>
+          <li>A camera reconnects: old tracks are dropped and the IDs carry on from where they were.</li>
+        </ul>
+      </section>
+
+      <section id="check">
+        <h2>7. How do you check the count?</h2>
+        <p>Take one hour of video, count each lane by hand, and compare lane by lane. A correct total can hide two wrong lanes. I give no accuracy figure here, because it depends on the height, angle and light of each camera and has to be measured there.</p>
+        <p>The rules are tested without any camera. The tracker and the counter are plain Python with no GPU code in them, so a test can drive a box down an imaginary road. One test does this at five speeds and three vehicle sizes, in both directions. The whole service has more than 300 automated tests.</p>
+      </section>
+
+      <section id="limits">
+        <h2>8. What it leaves out</h2>
+        <ul>
+          <li>It reads no number plates. That is the job of an <a class="inline-link" href="vehicle-detection-system.html">ANPR and vehicle detection system</a>, and our enforcement product is described in the <a class="inline-link" href="../work/vides.html">VIDES case study</a>.</li>
+          <li>Two cameras that see the same lane both count the vehicle, so a report should use one camera per lane. Recognising a vehicle across cameras is a separate problem, covered in <a class="inline-link" href="vehicle-re-identification.html">vehicle re-identification</a>.</li>
+          <li>The model has to know the vehicle. New classes need new training images. I wrote about <a class="inline-link" href="capture-training-images-from-live-camera.html">collecting them from a live camera</a> separately.</li>
+        </ul>
+        <div class="confidential">
+          <strong>Note:</strong> the counting service is a proprietary Arya Omnitalk system. This post explains the design. Sites, customers, settings and code are confidential.
+        </div>
+      </section>
+
+      <section class="art-sec" id="faq">
+        <h2>9. Common questions</h2>
+        <h3>What is multi-lane free flow (MLFF) tolling?</h3>
+        <p>It is tolling without booths or barriers. Vehicles drive under a gantry at normal speed, and RFID readers and number-plate cameras identify them for payment.</p>
+        <h3>How do you stop a vehicle from being counted twice?</h3>
+        <p>Give each vehicle a track ID and remember which IDs are already counted. When a vehicle reappears after a missed detection, the tracker has to give it the old ID back. An ID must never be used for a second vehicle.</p>
+        <h3>Is a count line or a zone better?</h3>
+        <p>A line counts a vehicle at the moment it crosses, which is simple to set up. A zone sees the vehicle in many frames, so the lane can be decided by a vote. For several lanes side by side I use zones.</p>
+        <h3>Can vehicle counting run on a Jetson?</h3>
+        <p>Yes. This service runs on an Orin-class NVIDIA Jetson with a YOLO model exported to TensorRT FP16. Do the export <a class="inline-link" href="yolo-tensorrt-jetson-orin.html">on the Jetson itself</a>, because a TensorRT engine is built for one device.</p>
+      </section>
+
+      <aside class="related" aria-labelledby="related-t">
+        <h2 id="related-t">Read next</h2>
+        <ul>
+          <li><a href="capture-training-images-from-live-camera.html">How to capture training images from a live camera without duplicates</a></li>
+          <li><a href="vehicle-detection-system.html">How a highway ANPR and vehicle detection system works</a></li>
+          <li><a href="vehicle-re-identification.html">Vehicle re-identification for toll plazas: matching an exit to its entry</a></li>
+          <li><a href="../work/vides.html">VIDES, the ANPR enforcement system that records every vehicle</a></li>
+        </ul>
+        <p>More in <a class="inline-link" href="computer-vision.html">computer vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+      </aside>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> Shubham Kulkarni. Designed and built in Pune.</p>
+      <p><a href="./">All articles</a> <a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:kulkarnishub377@gmail.com">Email</a> <a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

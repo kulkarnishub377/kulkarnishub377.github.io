@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">Vehicle 27 gets 3 votes for lane 1 and 11 votes for lane 2, so it is counted once, in lane 2</title>
+  <rect width="800" height="450" fill="#1D2025"/>
+  <text x="40" y="56" fill="#F6F7F8" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700">One vehicle, one count, one lane</text>
+  <polygon points="190.7,96 289.3,96 486.4,450 -6.4,450" fill="#33373D"/>
+  <polygon points="151.4,190 207.6,190 166.0,424 37.9,424" fill="#2E7794" fill-opacity="0.3" stroke="#2E7794" stroke-width="2.5"/>
+  <polygon points="211.9,190 268.1,190 304.1,424 175.9,424" fill="#35B779" fill-opacity="0.42" stroke="#35B779" stroke-width="2.5"/>
+  <polygon points="272.4,190 328.6,190 442.1,424 314.0,424" fill="#2E7794" fill-opacity="0.3" stroke="#2E7794" stroke-width="2.5"/>
+  <line x1="196.0" y1="96" x2="20.0" y2="450" stroke="#E8EBEE" stroke-width="3"/>
+  <line x1="284.0" y1="96" x2="460.0" y2="450" stroke="#E8EBEE" stroke-width="3"/>
+  <line x1="225.3" y1="96" x2="209.8" y2="190" stroke="#E8EBEE" stroke-width="2" stroke-dasharray="12 10"/>
+  <line x1="254.7" y1="96" x2="270.2" y2="190" stroke="#E8EBEE" stroke-width="2" stroke-dasharray="12 10"/>
+  <circle cx="180.0" cy="202.0" r="2.6" fill="#8FC7DA"/>
+  <circle cx="179.6" cy="207.6" r="2.9" fill="#8FC7DA"/>
+  <circle cx="190.1" cy="215.3" r="3.2" fill="#8FC7DA"/>
+  <circle cx="208.8" cy="224.1" r="3.4" fill="#FDE725"/>
+  <circle cx="228.2" cy="233.6" r="3.7" fill="#FDE725"/>
+  <circle cx="239.6" cy="243.8" r="4.0" fill="#FDE725"/>
+  <circle cx="240.0" cy="254.5" r="4.3" fill="#FDE725"/>
+  <circle cx="240.0" cy="265.7" r="4.5" fill="#FDE725"/>
+  <circle cx="240.0" cy="277.2" r="4.8" fill="#FDE725"/>
+  <circle cx="240.0" cy="289.1" r="5.1" fill="#FDE725"/>
+  <circle cx="240.0" cy="301.4" r="5.4" fill="#FDE725"/>
+  <circle cx="240.0" cy="314.0" r="5.6" fill="#FDE725"/>
+  <circle cx="240.0" cy="326.9" r="5.9" fill="#FDE725"/>
+  <circle cx="240.0" cy="340.0" r="6.2" fill="#FDE725"/>
+  <g transform="translate(194.0 348.6) scale(0.9200)" opacity="1"><ellipse cx="50" cy="80" rx="52" ry="7" fill="#000" opacity=".35"/><rect x="8" y="62" width="17" height="20" rx="4" fill="#0E1013"/><rect x="75" y="62" width="17" height="20" rx="4" fill="#0E1013"/><path d="M24 4Q50 -1 76 4L87 33H13Z" fill="#C9CDD1"/><path d="M28 9Q50 5 72 9L80 32H20Z" fill="#20303A"/><path d="M34 9L44 8L34 32H24Z" fill="#fff" opacity=".12"/><path d="M7 38Q8 31 16 31H84Q92 31 93 38L96 60Q96 70 88 70H12Q4 70 4 60Z" fill="#C9CDD1"/><path d="M7 38Q8 31 16 31H84Q92 31 93 38L94 43H6Z" fill="#fff" opacity=".14"/><path d="M9 44L27 47V54H8Z" fill="#F2F6F7"/><path d="M91 44L73 47V54H92Z" fill="#F2F6F7"/><rect x="32" y="46" width="36" height="7" rx="2" fill="#14171A"/><rect x="36" y="57" width="28" height="8" rx="1" fill="#F6F7F8"/></g>
+  <rect x="186" y="340" width="108" height="92" fill="none" stroke="#FDE725" stroke-width="3"/><rect x="184.5" y="310" width="82" height="31" fill="#FDE725"/><text x="192" y="334" fill="#1D2025" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">ID 27</text>
+  <text x="183" y="174" text-anchor="middle" fill="#F6F7F8" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600">1</text>
+  <text x="240" y="174" text-anchor="middle" fill="#F6F7F8" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600">2</text>
+  <text x="297" y="174" text-anchor="middle" fill="#F6F7F8" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600">3</text>
+  <text x="500" y="142" fill="#B9BEC6" font-family="Segoe UI, Arial, sans-serif" font-size="26">Frames in each lane</text>
+  <text x="500" y="197" fill="#F6F7F8" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600">Lane 1</text><rect x="592" y="170" width="160" height="36" fill="#2B2F35"/><rect x="592" y="170" width="44" height="36" fill="#8FC7DA"/><text x="646" y="197"  fill="#F6F7F8" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">3</text>
+  <text x="500" y="253" fill="#F6F7F8" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600">Lane 2</text><rect x="592" y="226" width="160" height="36" fill="#2B2F35"/><rect x="592" y="226" width="160" height="36" fill="#FDE725"/><text x="744" y="253" text-anchor="end" fill="#1D2025" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">11</text>
+  <text x="500" y="309" fill="#F6F7F8" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600">Lane 3</text><rect x="592" y="282" width="160" height="36" fill="#2B2F35"/><text x="602" y="309"  fill="#F6F7F8" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="700">0</text>
+  <text x="500" y="382" fill="#F6F7F8" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">Counted once,</text><text x="500" y="416" fill="#F6F7F8" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700">in lane 2</text>
+</svg>

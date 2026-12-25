@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indian Number Plate Recognition: Formats, OCR and Voting</title>
+  <meta name="description" content="How to read Indian number plates with a camera: standard, BH series and two-line plates, letter size in pixels, OCR correction, voting, and what fails at night.">
+  <meta name="author" content="Shubham Kulkarni">
+  <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202226" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://shubhamkulkarni.me/blog/anpr-indian-number-plates.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://shubhamkulkarni.me/blog/anpr-indian-number-plates.html">
+  <meta property="og:title" content="Indian Number Plate Recognition: Formats, OCR and Voting">
+  <meta property="og:description" content="How to read Indian number plates with a camera: standard, BH series and two-line plates, letter size in pixels, OCR correction, voting, and what fails at night.">
+  <meta property="og:site_name" content="Shubham Kulkarni">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/anpr-indian-number-plates.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Indian Number Plate Recognition: Formats, OCR and Voting">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Indian Number Plate Recognition: Formats, OCR and Voting">
+  <meta name="twitter:description" content="How to read Indian number plates with a camera: standard, BH series and two-line plates, letter size in pixels, OCR correction, voting, and what fails at night.">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/anpr-indian-number-plates.jpg">
+
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://shubhamkulkarni.me/blog/anpr-indian-number-plates.html#article",
+   "mainEntityOfPage": "https://shubhamkulkarni.me/blog/anpr-indian-number-plates.html",
+   "url": "https://shubhamkulkarni.me/blog/anpr-indian-number-plates.html",
+   "headline": "How to read Indian number plates from a roadside camera",
+   "description": "How to read Indian number plates with a camera: standard, BH series and two-line plates, letter size in pixels, OCR correction, voting, and what fails at night.",
+   "image": [
+    "https://shubhamkulkarni.me/blog/images/og/anpr-indian-number-plates.jpg"
+   ],
+   "datePublished": "2026-12-25T09:00:00+05:30",
+   "dateModified": "2026-12-25T09:00:00+05:30",
+   "author": {
+    "@type": "Person",
+    "@id": "https://shubhamkulkarni.me/#person",
+    "name": "Shubham Kulkarni",
+    "url": "https://shubhamkulkarni.me/",
+    "jobTitle": "Software Engineer, AI/ML",
+    "sameAs": [
+     "https://github.com/kulkarnishub377",
+     "https://www.linkedin.com/in/shubhkulk21/"
+    ]
+   },
+   "publisher": {
+    "@id": "https://shubhamkulkarni.me/#person"
+   },
+   "inLanguage": "en",
+   "wordCount": 1491,
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://shubhamkulkarni.me/blog/#blog",
+    "name": "Shubham Kulkarni Engineering Blog",
+    "url": "https://shubhamkulkarni.me/blog/"
+   },
+   "abstract": "To read Indian number plates with a camera, find the plate inside each vehicle, split two-line plates into rows and run OCR on several frames. Correct letters and digits by their position, check the result against the standard and BH series formats, and accept a number only when two frames agree. The smallest letters need at least 10 pixels of height.",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     ".in-short"
+    ]
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Automatic number plate recognition"
+    },
+    {
+     "@type": "Thing",
+     "name": "Indian vehicle registration plates"
+    },
+    {
+     "@type": "Thing",
+     "name": "Optical character recognition"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://shubhamkulkarni.me/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://shubhamkulkarni.me/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Computer Vision",
+     "item": "https://shubhamkulkarni.me/blog/computer-vision.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "How to read Indian number plates from a roadside camera",
+     "item": "https://shubhamkulkarni.me/blog/anpr-indian-number-plates.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://shubhamkulkarni.me/blog/anpr-indian-number-plates.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the format of a BH series number plate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "YY BH #### XX. A sample is 22 BH 1234 AA: the year of first registration, BH for Bharat, four digits from 0000 to 9999 and two letters."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why do many Indian number plates have two lines?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rule 50 of the Central Motor Vehicles Rules asks for it. The state and office code form the first line and the rest the second. At the front one line is allowed, and at the rear where a vehicle has no room for two."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which OCR works for Indian number plates?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We use PaddleOCR (PP-OCRv4) after a YOLO plate detector. The choice of OCR engine matters less than sharp pictures, split rows and a vote over several frames."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can ANPR read a muddy number plate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only if the characters are still visible. If they are covered, a good system returns no number, because a guessed one can belong to somebody else."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+
+  <script>
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) { } if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
+  </script>
+  <meta property="article:published_time" content="2026-12-25T09:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-25T09:00:00+05:30">
+  <meta property="article:author" content="Shubham Kulkarni">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav" id="nav">
+    <a class="nav-name" href="../">Shubham Kulkarni</a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#projects">Projects</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#skills">Skills</a>
+      <a href="./" aria-current="true">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+    <a class="nav-cv" href="../Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="nav-menu" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="progress" id="readProgress" aria-hidden="true"></div>
+  </div>
+
+  <header class="art-header">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer Vision</a></nav>
+      <h1 class="art-title">How to read Indian number plates from a roadside camera</h1>
+      <p class="art-lede">A plate reader that works in a demo video meets motorcycles with small two-line plates, hand-painted trucks and headlights at night. These are the rules and checks that decide whether the number it returns can be trusted.</p>
+
+      <div class="art-bar"><div class="art-meta">
+        <div class="art-meta-item">
+          <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="38" height="38">
+          <div>
+            <b><a href="../" rel="author">Shubham Kulkarni</a></b>
+            <span>Software Engineer, AI/ML</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Published</b>
+            <span><time datetime="2026-12-25">25 December 2026</time></span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Code</b>
+            <span>Python</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Reading time</b>
+            <span>7 min</span>
+          </div>
+        </div>
+      </div>
+      <div class="share-bar">
+        <span>Share</span>
+        <button type="button" class="share-btn" data-platform="linkedin">LinkedIn</button>
+        <button type="button" class="share-btn" data-platform="twitter">X</button>
+        <button type="button" class="share-btn" data-platform="whatsapp">WhatsApp</button>
+        <button type="button" class="share-btn copy-link-btn">Copy link</button>
+      </div></div>
+    </div>
+  </header>
+
+  <div class="wrap art-layout">
+    <aside class="art-sidebar">
+      <details class="toc">
+        <summary>Contents</summary>
+        <nav class="toc-list" aria-label="Contents">
+          <a href="#formats">1. Which number plate formats are in use in India?</a>
+          <a href="#size">2. How large must a plate be in the picture?</a>
+          <a href="#steps">3. How does the software get from the picture to the text?</a>
+          <a href="#fix">4. How do you correct typical OCR mistakes?</a>
+          <a href="#votes">5. How many frames should agree?</a>
+          <a href="#fail">6. What goes wrong on a real road?</a>
+          <a href="#measure">7. How do you measure the accuracy?</a>
+          <a href="#faq">8. Common questions</a>
+        </nav>
+      </details>
+    </aside>
+
+    <main class="prose" id="main">
+      <p class="in-short"><strong>In short:</strong> To read Indian number plates with a camera, find the plate inside each vehicle, split two-line plates into rows and run OCR on several frames. Correct letters and digits by their position, check the result against the standard and BH series formats, and accept a number only when two frames agree. The smallest letters need at least 10 pixels of height.</p>
+      <figure>
+        <img width="800" height="450" src="images/anpr-indian-number-plates.svg" alt="Three pictures of the same sample plate. The first read has the digit 8 where the letter B belongs. The second and third read MH 12 AB 1234, so that number is accepted.">
+        <figcaption>One vehicle, three reads. The first has an 8 where a letter must be. Two reads agree, so the number is accepted.</figcaption>
+      </figure>
+      <section id="formats">
+        <h2>1. Which number plate formats are in use in India?</h2>
+        <p>Most vehicles carry a standard mark: the state code, the code of the registering authority, a letter series and a number. The Bharat series, introduced in 2021, stays the same when the owner moves to another state. The transport ministry gives its pattern as <a class="inline-link" href="https://pib.gov.in/PressReleasePage.aspx?PRID=1749764" target="_blank" rel="noopener noreferrer">YY BH #### XX</a>, where YY is the year of first registration.</p>
+        <div class="table" role="region" aria-label="Number plate formats" tabindex="0"><table>
+          <thead><tr><th>Format</th><th>Sample</th><th>Order</th><th>What to watch for</th></tr></thead>
+          <tbody>
+            <tr><td>Standard</td><td>MH 12 AB 1234</td><td>State, 1 or 2 digits, 1 to 3 letters, 4 digits</td><td>Some offices have a single digit, as in DL 1 AB 1234</td></tr>
+            <tr><td>Bharat series</td><td>22 BH 1234 AA</td><td>Year, BH, 4 digits, 2 letters</td><td>A check that expects a state code first rejects all of them</td></tr>
+            <tr><td>Temporary, defence and others</td><td></td><td>Their own patterns</td><td>Keep the raw text and let a person read it</td></tr>
+          </tbody>
+        </table></div>
+        <p>State codes change as well. In March 2024 Telangana moved from TS to TG (<a class="inline-link" href="https://morth.gov.in/sites/default/files/notifications_document/8-SO%201306(E)%2012%20March%202024%20TG%20registration%20mark%20Telangana.pdf" target="_blank" rel="noopener noreferrer">S.O. 1306(E)</a>). Vehicles registered before that keep their TS numbers, so the list needs both.</p>
+        <p>The colours tell you something too. Rule 50 asks for black on yellow on transport vehicles and black on white on the others. In daylight that is a useful cross-check for the vehicle class. An infrared camera at night returns a grey picture, and the check is gone.</p>
+      </section>
+
+      <section id="size">
+        <h2>2. How large must a plate be in the picture?</h2>
+        <p>Rule 51 of the <a class="inline-link" href="https://cgtransport.gov.in/Notification/CMVR_1989.pdf" target="_blank" rel="noopener noreferrer">Central Motor Vehicles Rules</a> sets the smallest allowed letters, and rule 50 the size of the plate. The last column is my own arithmetic. It assumes a camera that shows a 500 mm car plate 100 pixels wide.</p>
+        <div class="table" role="region" aria-label="Plate and letter sizes" tabindex="0"><table>
+          <thead><tr><th>Vehicle</th><th>Plate</th><th>Letter height</th><th>Height in that picture</th></tr></thead>
+          <tbody>
+            <tr><td>Car</td><td>500 × 120 or 340 × 200 mm</td><td>65 mm</td><td>13 pixels</td></tr>
+            <tr><td>Truck, bus</td><td>340 × 200 mm</td><td>65 mm</td><td>13 pixels</td></tr>
+            <tr><td>Motorcycle, rear</td><td>200 × 100 mm</td><td>35 mm letters, 40 mm digits</td><td>7 and 8 pixels</td></tr>
+          </tbody>
+        </table></div>
+        <p>OpenText, which sells ANPR software, asks for characters <a class="inline-link" href="https://www.microfocus.com/documentation/idol/IDOL_23_3/MediaServer_23.3_Documentation/Help/Content/Operations/Analyze/Vehicles_ANPR_Requirements.htm" target="_blank" rel="noopener noreferrer">at least 10 pixels high</a>. In this example cars pass and motorcycles fail, with the same camera. To give a 35 mm letter 10 pixels, a lane 3.5 metres wide has to fill 1,000 pixels. A 1080p picture covers less than two such lanes, and OpenText recommends one camera per lane.</p>
+        <p>So plan the zoom for the motorcycle. No later step brings back letters that were never in the picture.</p>
+      </section>
+
+      <section id="steps">
+        <h2>3. How does the software get from the picture to the text?</h2>
+        <div class="pipe-steps few">
+          <div class="pipe-step"><div class="p-num">1</div><div><strong>Crop the vehicle, and some road below it</strong><p>Plates sit low, and the box of a vehicle detector often ends at the bumper.</p></div></div>
+          <div class="pipe-step"><div class="p-num">2</div><div><strong>Find the plate inside the crop</strong><p>A second, small detector does this. Trucks carry phone numbers, names and slogans, and OCR on the whole vehicle reads all of them.</p></div></div>
+          <div class="pipe-step"><div class="p-num">3</div><div><strong>Split two-line plates</strong><p>A 500 × 120 mm plate is about four times as wide as it is high. The 340 × 200 and 200 × 100 mm plates are at most twice as wide. A crop narrower than three to one is therefore treated as two rows.</p></div></div>
+          <div class="pipe-step"><div class="p-num">4</div><div><strong>Read each row</strong><p>Cut where the middle of the plate has the least ink, run OCR on both halves and join the texts.</p></div></div>
+        </div>
+        <p>Two lines are the normal case in the rules. Rule 50 puts the state and office code on the first line and the rest below it, and allows a single line at the front, or at the rear where there is no room. Text recognition models such as PP-OCR expect a single line. Given both rows at once, they return a mixture.</p>
+        <p>High security plates (HSRP) come <a class="inline-link" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1554918" target="_blank" rel="noopener noreferrer">with every vehicle made since April 2019</a>. Rule 50 describes a reflective plate with hot-stamped letters, a hologram and a laser-marked serial number. The blue IND at the left edge sometimes ends up in the OCR text. Remove it before the next step.</p>
+      </section>
+
+      <section id="fix">
+        <h2>4. How do you correct typical OCR mistakes?</h2>
+        <p>OCR confuses 0 with O, 8 with B and 1 with I. On a plate the position settles it, because each place holds either a letter or a digit. This function tries every layout of the right length and keeps the one that needs the fewest changes:</p>
+        <div class="code-label"><span>Correct a read by position</span><span>Python</span></div>
+        <pre tabindex="0"><code>import re
+
+STATES = set("AN AP AR AS BR CG CH DD DL GA GJ HP HR JH JK KA KL LA LD MH ML MN "
+             "MP MZ NL OD PB PY RJ SK TG TN TR TS UK UP WB".split())
+LAYOUTS = ["LLDDLDDDD", "LLDDLLDDDD", "LLDDLLLDDDD",   # MH 12 A 1234 and longer
+           "LLDLLDDDD", "LLDLLLDDDD",                  # one-digit office code
+           "DDLLDDDDLL"]                               # 22 BH 1234 AA
+TO_DIGIT = str.maketrans("OQDIZSGB", "00012568")
+TO_LETTER = str.maketrans("012568", "OIZSGB")
+
+def normalise(raw):
+    """Return (plate, characters changed), or None if no layout fits."""
+    text = re.sub(r"[^A-Z0-9]", "", raw.upper())
+    best = None
+    for layout in LAYOUTS:
+        if len(layout) != len(text):
+            continue
+        plate = "".join(c.translate(TO_LETTER if want == "L" else TO_DIGIT)
+                        for c, want in zip(text, layout))
+        fits = all(c.isalpha() == (want == "L") for c, want in zip(plate, layout))
+        known = plate[2:4] == "BH" if layout[0] == "D" else plate[:2] in STATES
+        changed = sum(a != b for a, b in zip(plate, text))
+        if fits and known and (best is None or changed &lt; best[1]):
+            best = plate, changed
+    return best
+</code></pre>
+        <p><code>MH12A81234</code> becomes <code>MH12AB1234</code> with one change. <code>DL1SAB1234</code> stays as it is. A rule that always wants digits in places three and four would have turned it into <code>DL15AB1234</code>, which is another vehicle. For that reason the number of changes counts.</p>
+        <div class="callout">
+          <p class="callout-title">A valid format proves nothing</p>
+          <p>Cut off the last digit of the sample plate and the function gets <code>MH12AB123</code>. It returns <code>MH12A8123</code>: a correct format and a wrong vehicle. A format check removes nonsense. Only a second look at the same vehicle can confirm the number.</p>
+        </div>
+      </section>
+
+      <section id="votes">
+        <h2>5. How many frames should agree?</h2>
+        <p>Two, in the highway system I work on. <a class="inline-link" href="../work/vides.html">VIDES</a> tracks each vehicle and reads its plate several times while it drives through the picture. The number is locked when the same text has been read twice with high confidence. After that the vehicle needs no more OCR, which leaves the GPU to the other cameras.</p>
+        <ul>
+          <li>A read in a valid format always beats one without, whatever the OCR confidence says.</li>
+          <li>Blurred crops count less. The variance of the Laplacian is a cheap measure of sharpness, and a low value reduces the score.</li>
+          <li>Two plates that differ by one character within a short time on the same gantry are treated as one vehicle.</li>
+          <li>Treat a number that was read only once as unconfirmed. Nobody should get a fine because of a single read.</li>
+        </ul>
+        <p>All votes belong to one track. When the tracker swaps two vehicles, their votes mix, so the tracker needs as much testing as the OCR. The wider pipeline is described in <a class="inline-link" href="vehicle-detection-system.html">how a highway ANPR system works</a>.</p>
+      </section>
+
+      <section id="fail">
+        <h2>6. What goes wrong on a real road?</h2>
+        <h3>Speed</h3>
+        <p>At 100 km/h a car moves 28 mm during an exposure of 1/1000 second. The strokes of its letters are 10 mm wide. A camera looking along the lane sees only part of that movement, but the exposure still has to be short, and short exposures need light.</p>
+        <h3>Night and headlights</h3>
+        <p>Headlights wash out a normal picture. Reflective plates send infrared light straight back, and OpenText recommends infrared lamps for them. Test with trucks as well, since dust covers the reflective sheet.</p>
+        <h3>Mud and damage</h3>
+        <p>Software cannot read what is covered. OCR still returns some text, which is the reason for the votes and the format check. At a toll plaza the vehicle can often be found by its appearance instead, with <a class="inline-link" href="vehicle-re-identification.html">vehicle re-identification</a>.</p>
+        <h3>Fonts and hand-painted plates</h3>
+        <p>The authors of an <a class="inline-link" href="https://arxiv.org/abs/2111.06054" target="_blank" rel="noopener noreferrer">open dataset with 21,683 Indian plates</a> report that models trained on Chinese or Brazilian plates do poorly here, because fonts and designs differ. A <a class="inline-link" href="https://arxiv.org/abs/2211.13194" target="_blank" rel="noopener noreferrer">study of truck plates at weighbridges</a> adds handwriting, dirt and plates behind grills. Pictures from your own cameras fix more than a larger model does. I use my <a class="inline-link" href="data-annotation-tool.html">annotation tool</a> to label them.</p>
+      </section>
+
+      <section id="measure">
+        <h2>7. How do you measure the accuracy?</h2>
+        <p>Count whole plates. A model that gets 98% of the characters right sounds excellent, yet it reads only about 82% of ten-character plates without a mistake (0.98 multiplied by itself ten times).</p>
+        <p>Then report three shares: read correctly, read wrongly and not read. The second one matters most, because a wrong number points to a real person. Keep day and night apart, and list motorcycles separately, or the cars will hide them.</p>
+        <p>A plate with a time and a place shows where somebody has been. Mask the numbers in log files, and set a fixed date after which old records are deleted.</p>
+      </section>
+
+      <section class="art-sec" id="faq">
+        <h2>8. Common questions</h2>
+        <h3>What is the format of a BH series number plate?</h3>
+        <p>YY BH #### XX. A sample is 22 BH 1234 AA: the year of first registration, BH for Bharat, four digits from 0000 to 9999 and two letters.</p>
+        <h3>Why do many Indian number plates have two lines?</h3>
+        <p>Rule 50 of the Central Motor Vehicles Rules asks for it. The state and office code form the first line and the rest the second. At the front one line is allowed, and at the rear where a vehicle has no room for two.</p>
+        <h3>Which OCR works for Indian number plates?</h3>
+        <p>We use PaddleOCR (PP-OCRv4) after a YOLO plate detector. The choice of OCR engine matters less than sharp pictures, split rows and a vote over several frames.</p>
+        <h3>Can ANPR read a muddy number plate?</h3>
+        <p>Only if the characters are still visible. If they are covered, a good system returns no number, because a guessed one can belong to somebody else.</p>
+      </section>
+
+      <aside class="related" aria-labelledby="related-t">
+        <h2 id="related-t">Read next</h2>
+        <ul>
+          <li><a href="vehicle-detection-system.html">How a highway ANPR and vehicle detection system works</a></li>
+          <li><a href="yolo-tensorrt-jetson-orin.html">How to run YOLO with TensorRT on a Jetson Orin</a></li>
+          <li><a href="vehicle-re-identification.html">Vehicle re-identification: finding a vehicle without its plate</a></li>
+          <li><a href="../work/vides.html">VIDES case study: highway enforcement and ANPR</a></li>
+        </ul>
+        <p>More in <a class="inline-link" href="computer-vision.html">computer vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+      </aside>
+    </main>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> Shubham Kulkarni. Designed and built in Pune.</p>
+      <p><a href="./">All articles</a> <a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:kulkarnishub377@gmail.com">Email</a> <a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
