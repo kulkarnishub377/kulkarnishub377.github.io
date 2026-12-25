@@ -317,6 +317,189 @@ section[id]{scroll-margin-top:64px}
   #workWall{grid-template-columns:repeat(5,1fr)}
   #workWall i:nth-child(16){grid-area:3/4/5/6}#workWall i:nth-child(26){grid-area:6/1/8/3}
 }
+/* Projects: seven slices, one open. The demo sits in the open one. */
+.proj-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;margin-bottom:clamp(22px,2.4vw,36px)}
+.proj-how{display:none}
+.proj-s{display:flex;flex-direction:column;position:relative;background:var(--c);color:var(--on)}
+.proj-h{font-size:clamp(23px,1.9vw,30px);line-height:1.1;letter-spacing:0}
+.proj-h button{display:block;width:100%;text-align:left;padding:18px var(--pad);font-weight:650}
+.proj-h span{display:block;font-stretch:var(--wide);transition:font-stretch .55s var(--ease)}
+.proj-h button:focus-visible{outline-color:var(--on);outline-offset:-6px}
+.proj-p{background:var(--surface);color:var(--ink)}
+.proj-text{display:grid;gap:22px;padding:24px var(--pad) 34px;font-size:17px;line-height:1.5}
+.proj-text>div{display:grid;gap:14px;align-content:start}
+.proj-links{display:flex;flex-wrap:wrap;gap:6px 24px;font-weight:600}
+.proj-links a{display:inline-block;padding-block:5px}
+.proj-facts{display:grid;gap:3px}
+.proj-facts b{font-weight:700;font-size:1.18em;letter-spacing:-.01em;margin-right:.18em}
+.proj-tech,.proj-note{font-size:15px;color:var(--soft)}
+
+/* demo frame shared by all seven */
+.proj-demo{display:flex;flex-direction:column;background:#E9EAEE;color:#1D2025;font-size:15px;line-height:1.35}
+.proj-stage{position:relative;min-height:0;flex:1}
+.proj-cv{width:100%;height:260px;touch-action:pan-y}
+.proj-bar{min-height:54px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:9px var(--pad);background:#1D2025;color:#ECEEF0}
+.proj-hint{flex:1 0 100%;min-height:2.7em}
+.proj-btn{min-height:36px;padding:6px 14px;font-weight:600;font-size:15px;color:#1D2025;background:#fff;border-radius:3px}
+.proj-btn:hover{background:var(--hot)}
+.proj-btn:focus-visible,.proj-demo :focus-visible{outline-color:#FDE725;outline-offset:2px}
+
+/* counting */
+.proj-tally{display:grid;grid-template-columns:repeat(2,1fr);gap:0 22px;padding:12px var(--pad);background:#F7F7FA}
+.proj-tally div{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0}
+.proj-tally dd{font-weight:700;font-size:21px;font-variant-numeric:tabular-nums}
+.proj-tally .is-hit dd{animation:proj-hit .7s var(--ease)}
+@keyframes proj-hit{0%{background:var(--hot);box-shadow:0 0 0 5px var(--hot)}}
+
+/* re-identification */
+.proj-picks{display:flex;gap:7px}
+.proj-pick{padding:0;width:54px;border:2px solid transparent;border-radius:3px;overflow:hidden;background:#8d9095}
+.proj-pick canvas{width:100%;aspect-ratio:1;object-fit:cover}
+.proj-pick:hover{border-color:#C9CED4}.proj-pick[aria-pressed="true"]{border-color:#FDE725}
+.proj-reid .proj-cv{height:470px}
+
+/* annotation */
+.proj-label .proj-cv{cursor:crosshair}
+.proj-file{padding:12px var(--pad);background:#F7F7FA}
+.proj-file p{font-weight:650;margin-bottom:4px}
+.proj-file ol{font-variant-numeric:tabular-nums;font-size:14px;min-height:7.6em;max-height:7.6em;overflow:hidden;color:#3C424B}
+.proj-file li{display:flex;gap:.6em}.proj-file li i{width:.72em;height:.72em;align-self:center;flex:none}
+
+/* leaf */
+.proj-leaf .proj-cv{cursor:move}
+.proj-top3{padding:14px var(--pad);background:#F7F7FA}
+.proj-verdict{font-weight:700;font-size:21px;line-height:1.2;min-height:2.4em;letter-spacing:-.01em}
+.proj-top3 ol{display:grid;gap:10px;margin-top:8px}
+.proj-top3 li span{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.proj-top3 li::after{content:"";display:block;height:8px;margin-top:4px;background:linear-gradient(#1F7F86,#1F7F86) 0/calc(var(--v)*100%) 100% no-repeat #DADCE4}
+
+.proj-top3 li::after{transition:background-size .45s var(--ease)}
+.proj-advice{margin-top:12px;font-size:15px;line-height:1.45;min-height:5.8em}
+
+/* documents */
+.proj-docs .proj-stage{display:grid;gap:14px;padding:16px var(--pad)}
+.proj-pages{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.proj-page{flex:1 0 210px;background:#fff;padding:14px 15px 12px;box-shadow:0 1px 3px rgba(29,32,37,.22);display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.35}
+.proj-page b{font-size:15px}.proj-page small{margin-top:auto;text-align:right;color:#555B65;font-size:13px}
+.proj-page i{display:block;height:5px;background:#DFE0E7}
+.proj-rest{display:none}
+.proj-page p{position:relative;padding:2px 4px;margin:0 -4px;background:linear-gradient(#FDE725,#FDE725) 0/0% 100% no-repeat;transition:background-size .5s var(--ease),box-shadow .2s}
+.proj-page p.is-found{box-shadow:inset 0 0 0 1.5px #21918C}
+.proj-page p.is-best{background-size:100% 100%;box-shadow:none}
+.proj-page p[data-n]::after{content:attr(data-n);position:absolute;right:-7px;top:-11px;padding:0 5px;font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;background:#1D2025;color:#fff}
+.proj-ask [role=group]{display:grid;gap:7px}
+.proj-ask .proj-btn{text-align:left;border:1.5px solid #1D2025}
+.proj-ask .proj-btn[aria-pressed="true"]{background:#1D2025;color:#fff}
+.proj-q{display:flex;gap:7px;margin-top:9px}.proj-q input{flex:1;min-width:0;min-height:38px;padding:6px 10px;font:inherit;font-size:16px;color:#1D2025;background:#fff;border:1.5px solid #8A9099;border-radius:3px}
+.proj-ans{margin-top:12px;min-height:7.4em}.proj-ans p{font-size:16.5px;font-weight:550;line-height:1.4}
+.proj-ans span{display:inline-block;margin-top:7px;font-weight:600}.proj-ans span:not(:empty){background:#FDE725;padding:1px 8px}
+
+/* e-waste bin */
+.proj-inc{padding:14px var(--pad);background:#F7F7FA}
+.proj-inc-t{font-weight:700;font-size:20px;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.proj-bins{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 22px;margin-top:9px}
+.proj-bins li{display:flex;justify-content:space-between;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.proj-bins li::after{content:"";flex:0 0 100%;height:7px;margin-top:3px;background:linear-gradient(#21918C,#21918C) 0/calc(var(--v,0)*100%) 100% no-repeat #DADCE4;transition:background-size .4s var(--ease)}
+.proj-van{margin-top:10px;font-weight:600;min-height:2.7em}
+.proj-drops,.proj-lang{display:flex;flex-wrap:wrap;gap:7px}
+.proj-lang .proj-btn[aria-pressed="true"]{background:var(--hot)}
+
+/* MHADA */
+.proj-shot{overflow:hidden;background:#fff}.proj-shot img{width:100%;height:auto}
+form.proj-loan{padding:14px var(--pad) 16px;background:#F7F7FA;display:grid;gap:9px;align-content:center}
+form.proj-loan>p:first-child{font-weight:650;font-size:17px}
+form.proj-loan label span{display:flex;justify-content:space-between}
+form.proj-loan output{font-weight:650;font-variant-numeric:tabular-nums}
+form.proj-loan input{width:100%;height:26px;accent-color:#24587A;display:block}
+.proj-emi-r b{font-size:27px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.proj-split{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-variant-numeric:tabular-nums;padding-top:13px;background:linear-gradient(90deg,#24587A calc(var(--v)*100%),#FDB515 0) 0 0/100% 8px no-repeat}
+
+@media (min-width:640px){
+  .proj-text{grid-template-columns:1.3fr 1fr;gap:clamp(24px,3vw,52px)}
+}
+@media (max-width:1199px){.proj-h button{min-height:60px}}
+/* Phones and tablets: every project is a card. A card stays in place once it has been read and the next one slides over it. */
+@media (max-width:1199px) and (prefers-reduced-motion:no-preference){
+  .proj.is-js .proj-how{display:block}
+  .proj.is-js .proj-s{position:sticky;top:min(var(--nav-h),calc(100svh - var(--card-h,100svh)));min-height:calc(100svh - var(--nav-h));--nav-h:64px}
+  .proj.is-js .proj-p{flex:1;display:flex}.proj.is-js .proj-in{flex:1;display:flex;flex-direction:column;min-width:0}
+  .proj.is-js .proj-demo{flex:1}
+  .proj.is-js .proj-h button{padding-block:14px}
+}
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){.proj.is-js .proj-s{--nav-h:60px}}
+@media (max-width:1199px) and (prefers-reduced-motion:reduce){
+  .proj.is-js .proj-s:not(.is-open) .proj-p{display:none}
+  .proj.is-js .proj-s:not(.is-open) .proj-h span{font-stretch:62%}
+}
+@media (max-width:639px){
+  .proj-text{padding-block:16px 22px;gap:14px;font-size:16px;line-height:1.45}.proj-text>div{gap:10px}
+  .proj-tally,.proj-file,.proj-top3,.proj-inc{padding-block:8px}
+  .proj-cv{height:clamp(190px,27svh,250px)}
+}
+
+@media (min-width:760px){
+  .proj-bar{flex-wrap:nowrap}.proj-hint{flex:1 1 0;min-width:0;min-height:0;line-height:1.25}.proj-bar>:not(.proj-hint){flex:none}
+  .proj-demo .proj-stage{display:grid;grid-template-columns:minmax(0,1fr) 250px}
+  .proj-tally,.proj-file,.proj-top3,.proj-inc{padding:20px 22px}
+  .proj-bins{grid-template-columns:1fr}
+  .proj-tally{grid-template-columns:1fr;align-content:center}
+  .proj-tally div{padding:5px 0;font-size:16px}
+  .proj-top3,.proj-inc{align-content:center;display:grid}
+  .proj-file ol{max-height:none;font-size:14.5px;line-height:1.6}
+  .proj-ask{align-self:center}
+  .proj-demo.proj-emi .proj-stage{grid-template-columns:minmax(0,1fr) 290px}
+  .proj-shot{position:relative}.proj-shot img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:0 0}
+  .proj-cv{height:350px}
+  .proj-demo.proj-docs .proj-stage{grid-template-columns:minmax(0,1fr) 262px;gap:24px;padding-block:20px}
+  .proj-page{flex:1 1 0;min-width:0}
+}
+
+@media (min-width:760px) and (max-width:1199px) and (prefers-reduced-motion:no-preference){.proj.is-js .proj-cv{height:100%;min-height:350px}.proj.is-js .proj-page{max-height:520px;align-self:center}}
+
+@media (min-width:760px){.proj-demo.proj-reid .proj-stage{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1200px) and (max-height:800px){.proj-pick{width:46px}}
+
+/* slices side by side */
+@media (min-width:1200px){
+  .proj.is-js .proj-row{--slim:clamp(58px,5.2vw,86px);position:relative;height:clamp(722px,86vh,800px);container-type:inline-size;overflow:hidden;overflow:clip}
+  /* Every slice is as wide as an open one and the later ones lie on top, so opening is only a slide and nothing in the page is laid out again */
+  .proj.is-js .proj-s{position:absolute;top:0;bottom:0;left:0;width:calc(100cqw - 6*var(--slim));flex-direction:row;overflow:hidden;transform:translateX(calc(var(--i)*var(--slim) + var(--past)*(100cqw - 7*var(--slim))));transition:transform .7s var(--ease);--i:0;--past:0}
+  .proj.is-js .proj-s:nth-child(2){--i:1}.proj.is-js .proj-s:nth-child(3){--i:2}.proj.is-js .proj-s:nth-child(4){--i:3}.proj.is-js .proj-s:nth-child(5){--i:4}.proj.is-js .proj-s:nth-child(6){--i:5}.proj.is-js .proj-s:nth-child(7){--i:6}
+  .proj.is-js .proj-s.is-open~.proj-s{--past:1}
+  .proj.is-js .proj-h{flex:0 0 var(--slim);height:100%;font-size:clamp(23px,2.1vw,34px)}
+  .proj.is-js .proj-h button{height:100%;padding:26px 0;display:flex;align-items:center;justify-content:flex-end;writing-mode:vertical-rl;transform:rotate(180deg);line-height:1;white-space:nowrap}
+  .proj.is-js .proj-s:not(.is-open) .proj-h span{font-stretch:62%}
+  .proj.is-js .proj-s:not(.is-open):hover .proj-h span{font-stretch:78%}
+  .proj.is-js .proj-p{flex:0 0 auto;width:calc(100cqw - 7*var(--slim));height:100%}
+  .proj.is-js .proj-s:not(.is-open) .proj-p{visibility:hidden;transition:visibility 0s .7s}
+  .proj.is-js .proj-in{height:100%;display:flex;flex-direction:column}
+  .proj.is-js .proj-demo{flex:1;min-height:0;--pad:28px}
+  .proj.is-js .proj-text{--pad:28px;padding-block:22px 24px;font-size:16.5px}
+  .proj.is-js .proj-cv{height:100%;min-height:300px}
+  .proj-demo.proj-docs .proj-stage{grid-template-columns:minmax(0,1fr) 262px;gap:24px;padding:20px 28px}
+  .proj-pages{overflow:visible;padding:0;min-height:0}.proj-page{flex:1 1 0;min-width:0;min-height:0}
+  .proj-rest{display:flex;flex-direction:column;gap:7px;flex:1 1 0;min-height:0;overflow:hidden}
+}
+.proj:not(.is-js) .proj-demo:not(.proj-emi){display:none}
+.proj:not(.is-js) :is(.proj-loan,.proj-bar,.proj-note){display:none}
+.proj:not(.is-js) .proj-shot{height:420px}
+
+/* On scroll the slices stay in place under the navigation and open one after another. The extra height is that scroll distance. */
+@media (min-width:1200px) and (min-height:640px) and (scripting:enabled) and (prefers-reduced-motion:no-preference){
+  .proj-how{display:block}
+  .proj-pin{--proj-h:min(calc(100svh - 64px),900px);height:calc(var(--proj-h) + 240svh)}
+  .proj.is-js .proj-pin .proj-row{position:sticky;top:calc(64px + max(0px,(100svh - 64px - var(--proj-h))/2));height:var(--proj-h)}
+}
+/* Laptop screens: a tighter open slice */
+@media (min-width:1200px) and (max-height:800px){
+  .proj.is-js .proj-text{padding-block:14px 16px;font-size:15.5px;line-height:1.42;gap:14px 32px}
+  .proj.is-js .proj-text>div{gap:8px}
+  .proj.is-js .proj-cv{min-height:0}
+  .proj.is-js .proj-tech,.proj.is-js .proj-note{font-size:14px}
+  .proj.is-js .proj-bar{min-height:46px;padding-block:5px;flex:none}
+  .proj-demo.proj-docs .proj-stage{padding-block:12px}
+  form.proj-loan{padding-block:8px;gap:4px;font-size:14px}form.proj-loan input{height:20px}form.proj-loan>p:first-child{font-size:15px}.proj-emi-r b{font-size:22px}
+}
 /* Phones: one column needs no column gaps */
 @media (max-width:900px){.skl-top,.skl-list>div,.rec-certs,.wri-list a,.faq-in{column-gap:0}}
 @media (max-width:350px){.hero .btn{padding-inline:12px;font-size:16px}}

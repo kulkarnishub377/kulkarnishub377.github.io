@@ -562,6 +562,102 @@
         <p class="soft work-fine">VIDES, VIDS and TMCS are proprietary Arya Omnitalk systems. Code, sites and customers are confidential, and the figures here are shared at a level that's fine to discuss in public.</p>
       </div>
     </section>
+    <section class="proj sec" id="projects" aria-labelledby="proj-t">
+      <div class="wrap proj-top"><h2 id="proj-t">Other things I've built</h2><p class="proj-how soft">Keep scrolling and they open one by one.</p></div>
+      <div class="proj-pin"><div class="proj-row">
+        <article class="proj-s is-open" style="--c:var(--v1);--on:#fff;--wide:104%" data-proj="count">
+          <h3 class="proj-h"><button type="button" id="proj-b1" aria-expanded="true" aria-controls="proj-p1"><span>Traffic counting for free-flow tolling</span></button></h3>
+          <div class="proj-p" id="proj-p1" role="region" aria-labelledby="proj-b1">
+            <div class="proj-in">
+              <div class="proj-demo proj-count"><div class="proj-stage"><canvas class="proj-cv" role="img" aria-label="Lanes seen from above. Vehicles cross a counting line and are added to the total of their class."></canvas><dl class="proj-tally"><div data-k="car"><dt>Car</dt><dd>0</dd></div><div data-k="two"><dt>Two wheeler</dt><dd>0</dd></div><div data-k="auto"><dt>Auto rickshaw</dt><dd>0</dd></div><div data-k="bus"><dt>Bus</dt><dd>0</dd></div><div data-k="mini"><dt>Mini bus</dt><dd>0</dd></div><div data-k="truck"><dt>Truck</dt><dd>0</dd></div><div data-k="tractor"><dt>Tractor</dt><dd>0</dd></div></dl></div><div class="proj-bar"><p class="proj-hint" aria-live="polite">Pick a lane to send in a vehicle.</p><button type="button" class="proj-btn" data-act="wrong">Send one the wrong way</button></div></div>
+              <div class="proj-text">
+                <div><p>Counts and classifies every vehicle at multi-lane free-flow sites, where there is no toll booth to slow anyone down. Each vehicle is counted once, in the lane it actually drove in, and wrong-way drivers are marked. I wrote a custom ByteTrack so a track ID is never reused. Company work at Arya Omnitalk.</p>
+                <ul class="proj-links"><li><a href="blog/vehicle-counting-free-flow-tolling.html">Read the article</a></li></ul></div>
+                <div><ul class="proj-facts"><li><b>7</b> vehicle classes</li><li><b>300+</b> automated tests</li><li><b>1</b> command to set up a Jetson</li></ul><p class="proj-tech">YOLO, custom ByteTrack, TensorRT FP16, Jetson, GStreamer, Flask, PostgreSQL</p><p class="proj-note">Demo: simulated traffic.</p></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="proj-s" style="--c:var(--v2);--on:#fff;--wide:125%" data-proj="reid">
+          <h3 class="proj-h"><button type="button" id="proj-b2" aria-expanded="false" aria-controls="proj-p2"><span>Vehicle re-identification</span></button></h3>
+          <div class="proj-p" id="proj-p2" role="region" aria-labelledby="proj-b2">
+            <div class="proj-in">
+              <div class="proj-demo proj-reid"><div class="proj-stage"><canvas class="proj-cv" role="img" aria-label="A toll plaza. A vehicle stops at the exit barrier. Its plate is covered in mud. The photos from four entry lanes are compared with it until its entry is found, then the barrier opens."></canvas></div><div class="proj-bar"><p class="proj-hint" aria-live="off">Pick a vehicle to find its entry.</p><div class="proj-picks" role="group" aria-label="Vehicle to search for"></div></div></div>
+              <div class="proj-text">
+                <div><p>Built for toll plazas. When a vehicle reaches the exit, the system finds the photo taken when it entered. It compares how the vehicle looks and what its plate says, so a dirty or unread plate can still be matched. Company work at Arya Omnitalk.</p>
+                <ul class="proj-links"><li><a href="blog/vehicle-re-identification.html">Read the article</a></li></ul></div>
+                <div><ul class="proj-facts"><li><b>&lt;100 ms</b> per search</li><li><b>150,000+</b> vehicles searched</li><li><b>30×</b> faster with FAISS IVF</li></ul><p class="proj-tech">PyTorch, OSNet, ResNet, FAISS, FastAPI, Docker</p><p class="proj-note">Demo: drawn vehicles. The scores are worked out in your browser from colour and shape, not by the real model.</p></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="proj-s" style="--c:var(--v3);--on:#fff;--wide:108%" data-proj="label">
+          <h3 class="proj-h"><button type="button" id="proj-b3" aria-expanded="false" aria-controls="proj-p3"><span>Data capture and annotation studio</span></button></h3>
+          <div class="proj-p" id="proj-p3" role="region" aria-labelledby="proj-b3">
+            <div class="proj-in">
+              <div class="proj-demo proj-label"><div class="proj-stage"><canvas class="proj-cv" role="img" aria-label="A road seen from a gantry camera. Six vehicles drive through a marked area and one clear picture of each is saved. Then a frame is labelled: a model draws the boxes and a person corrects one of them."></canvas><div class="proj-file"><p>Saved pictures</p><ol></ol></div></div><div class="proj-bar"><p class="proj-hint" aria-live="off">The best view of each vehicle is kept.</p><button type="button" class="proj-btn" data-act="capture">Capture</button><button type="button" class="proj-btn" data-act="auto">Auto-label</button><button type="button" class="proj-btn" data-act="clear">Clear</button></div></div>
+              <div class="proj-text">
+                <div><p>Two tools that turn a live camera into a training set, both on GitHub. The capture tool saves one clean image per vehicle, with no duplicates. The studio lets YOLO do the first pass of labelling, checks dataset health, exports YOLO and COCO, and trains from the browser. Everything stays offline.</p>
+                <ul class="proj-links"><li><a href="https://github.com/kulkarnishub377/Data_Annotation_Tool" target="_blank" rel="noopener noreferrer">Studio code</a></li><li><a href="https://github.com/kulkarnishub377/Data_capture_tool" target="_blank" rel="noopener noreferrer">Capture code</a></li><li><a href="blog/capture-training-images-from-live-camera.html">On capturing</a></li><li><a href="blog/data-annotation-tool.html">On labelling</a></li></ul></div>
+                <div><ul class="proj-facts"><li><b>100,000</b> images auto-labelled in 30 minutes on a Jetson Orin NX</li><li><b>290+</b> automated tests across both</li></ul><p class="proj-tech">Python, Flask, Ultralytics, ByteTrack, SQLite, Canvas, PyInstaller</p><p class="proj-note">Demo: a drawn road. The label file has the format YOLO training reads.</p></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="proj-s" style="--c:var(--v4);--on:#0F1214;--wide:125%" data-proj="leaf">
+          <h3 class="proj-h"><button type="button" id="proj-b4" aria-expanded="false" aria-controls="proj-p4"><span>AgroNex AI</span></button></h3>
+          <div class="proj-p" id="proj-p4" role="region" aria-labelledby="proj-b4">
+            <div class="proj-in">
+              <div class="proj-demo proj-leaf"><div class="proj-stage"><canvas class="proj-cv" role="img" aria-label="A tomato leaf with diseased spots. A phone moves over it, takes a photo and shows the three most likely diseases."></canvas><div class="proj-top3"><p class="proj-verdict">Late blight</p><ol></ol><p class="proj-advice"></p></div></div><div class="proj-bar"><p class="proj-hint" aria-live="off">Move the phone over the leaf.</p><div class="proj-lang" role="group" aria-label="Language of the advice"><button type="button" class="proj-btn" data-lang="en" aria-pressed="true">English</button><button type="button" class="proj-btn" data-lang="hi" lang="hi" aria-pressed="false">हिंदी</button><button type="button" class="proj-btn" data-lang="mr" lang="mr" aria-pressed="false">मराठी</button></div></div></div>
+              <div class="proj-text">
+                <div><p>Reads a photo of one leaf and suggests the three most likely diseases with an honest confidence level, so "not sure" is a real answer. For farmers, in English, Hindi and Marathi.</p>
+                <ul class="proj-links"><li><a href="https://shubhamkulkarni.me/AgroNex-AI/" target="_blank" rel="noopener noreferrer">Open the app</a></li><li><a href="https://github.com/kulkarnishub377/AgroNex-AI" target="_blank" rel="noopener noreferrer">Code</a></li><li><a href="blog/agronex-crop-disease-detection.html">Write-up</a></li></ul></div>
+                <div><ul class="proj-facts"><li><b>94.8%</b> top-1 on 988 images</li><li><b>38</b> classes</li><li><b>90</b> tests</li></ul><p class="proj-tech">PyTorch, MobileNetV2, scikit-learn, FastAPI, SQLite</p><p class="proj-note">Demo: a drawn leaf. The answer comes from the colours in the photo, not from the real model. The advice is the text the app shows.</p></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="proj-s" style="--c:var(--v5);--on:#1D2025;--wide:125%" data-proj="docs">
+          <h3 class="proj-h"><button type="button" id="proj-b5" aria-expanded="false" aria-controls="proj-p5"><span>DocuAI Studio</span></button></h3>
+          <div class="proj-p" id="proj-p5" role="region" aria-labelledby="proj-b5">
+            <div class="proj-in">
+              <div class="proj-demo proj-docs"><div class="proj-stage"><div class="proj-pages" aria-label="Three pages of a sample pump manual"><div class="proj-page" data-page="4"><b>Intake</b><i style="width:90%"></i><p data-s="keep">Keep one spare filter at the site.</p><i style="width:80%"></i><i style="width:60%"></i><p data-s="clean">Clean the intake filter every 250 running hours, or once a month, whichever comes first.</p><i style="width:90%"></i><i style="width:70%"></i><span class="proj-rest"><i style="width:88%"></i><i style="width:94%"></i><i style="width:72%"></i><i style="width:0%"></i><i style="width:91%"></i><i style="width:84%"></i><i style="width:96%"></i><i style="width:60%"></i><i style="width:0%"></i><i style="width:87%"></i><i style="width:93%"></i><i style="width:78%"></i><i style="width:95%"></i><i style="width:54%"></i><i style="width:0%"></i><i style="width:90%"></i><i style="width:86%"></i><i style="width:70%"></i></span><small>4</small></div><div class="proj-page" data-page="9"><b>Fault codes</b><i style="width:70%"></i><p data-s="e7">E7 means the motor is too hot. Switch it off for 30 minutes and check the vents.</p><i style="width:90%"></i><i style="width:80%"></i><p data-s="hot">A blocked filter makes the motor run hot.</p><i style="width:90%"></i><i style="width:50%"></i><span class="proj-rest"><i style="width:88%"></i><i style="width:94%"></i><i style="width:72%"></i><i style="width:0%"></i><i style="width:91%"></i><i style="width:84%"></i><i style="width:96%"></i><i style="width:60%"></i><i style="width:0%"></i><i style="width:87%"></i><i style="width:93%"></i><i style="width:78%"></i><i style="width:95%"></i><i style="width:54%"></i><i style="width:0%"></i><i style="width:90%"></i><i style="width:86%"></i><i style="width:70%"></i></span><small>9</small></div><div class="proj-page" data-page="12"><b>Repairs</b><i style="width:80%"></i><i style="width:90%"></i><p data-s="log">Write every repair in the site register.</p><i style="width:60%"></i><p data-s="buy">Parts above ₹25,000 need approval from the site engineer.</p><i style="width:90%"></i><i style="width:70%"></i><span class="proj-rest"><i style="width:88%"></i><i style="width:94%"></i><i style="width:72%"></i><i style="width:0%"></i><i style="width:91%"></i><i style="width:84%"></i><i style="width:96%"></i><i style="width:60%"></i><i style="width:0%"></i><i style="width:87%"></i><i style="width:93%"></i><i style="width:78%"></i><i style="width:95%"></i><i style="width:54%"></i><i style="width:0%"></i><i style="width:90%"></i><i style="width:86%"></i><i style="width:70%"></i></span><small>12</small></div></div><div class="proj-ask"><div role="group" aria-label="Ask the document"><button type="button" class="proj-btn" data-q="0">How often do I clean the filter?</button><button type="button" class="proj-btn" data-q="1">What does fault E7 mean?</button><button type="button" class="proj-btn" data-q="2">Who approves new parts?</button></div><form class="proj-q"><input type="text" maxlength="80" autocomplete="off" aria-label="Your own question about the pump manual" placeholder="Or type your own"><button type="submit" class="proj-btn">Ask</button></form><div class="proj-ans"><p></p><span></span></div></div></div><div class="proj-bar"><p class="proj-hint" aria-live="off">Ask the sample pump manual a question.</p></div></div>
+              <div class="proj-text">
+                <div><p>Ask your own documents a question and get the answer with its source. Hybrid retrieval merges FAISS and BM25, then a cross-encoder reranks. It reads scanned pages with OCR and runs Mistral locally, so nothing leaves the machine.</p>
+                <ul class="proj-links"><li><a href="https://github.com/kulkarnishub377/Document-AI---RAG-Pipeline" target="_blank" rel="noopener noreferrer">Code</a></li><li><a href="blog/docuai-studio-v3-1.html">Write-up</a></li></ul></div>
+                <div><ul class="proj-facts"><li><b>48</b> API endpoints</li><li><b>4</b> input types: PDF, Office, images, links</li></ul><p class="proj-tech">FastAPI, LangChain, FAISS, BM25, PaddleOCR, Ollama, Docker</p><p class="proj-note">Demo: a made-up manual. Keyword scores are worked out in your browser. There is no language model here, so your own question gets the best passage as its answer.</p></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="proj-s" style="--c:var(--v6);--on:#1D2025;--wide:125%" data-proj="ezero">
+          <h3 class="proj-h"><button type="button" id="proj-b6" aria-expanded="false" aria-controls="proj-p6"><span>E-Zero smart bins</span></button></h3>
+          <div class="proj-p" id="proj-p6" role="region" aria-labelledby="proj-b6">
+            <div class="proj-in">
+              <div class="proj-demo proj-ezero"><div class="proj-stage"><canvas class="proj-cv" role="img" aria-label="Left: the camera inside an e-waste bin recognises a phone, a battery, a circuit board or a charger and drops it into its own box. Right: a town map with eight bins. When enough of them are full, a van drives the shortest round it can find."></canvas><div class="proj-inc"><p class="proj-inc-t">Bin 7 is 47% full</p><ul class="proj-bins"><li><span>Phones</span><b>0</b></li><li><span>Batteries</span><b>0</b></li><li><span>Boards</span><b>0</b></li><li><span>Chargers</span><b>0</b></li></ul><p class="proj-van">Van: waiting at the depot</p></div></div><div class="proj-bar"><p class="proj-hint" aria-live="off">Drop something in and the bin recognises it.</p><div class="proj-drops" role="group" aria-label="Drop into the bin"><button type="button" class="proj-btn" data-drop="0">Phone</button><button type="button" class="proj-btn" data-drop="1">Battery</button><button type="button" class="proj-btn" data-drop="2">Board</button><button type="button" class="proj-btn" data-drop="3">Charger</button></div></div></div>
+              <div class="proj-text">
+                <div><p>Winner of Smart India Hackathon 2023, with a team I led. A bin recognises the electronics dropped into it, measures weight and fill level, and reports over MQTT. Collection is planned around the bins that are full, and people earn points for recycling.</p>
+                <ul class="proj-links"><li><a href="blog/sih-win-2023.html">Read the story</a></li><li><a href="https://github.com/kulkarnishub377/e_waste" target="_blank" rel="noopener noreferrer">Web platform code</a></li></ul></div>
+                <div><ul class="proj-facts"><li><b>All India Rank 1</b> for our problem statement</li><li><b>1,282</b> teams in the 2023 finale</li></ul><p class="proj-tech">ESP32, MQTT with AWS IoT, Django, progressive web app</p><p class="proj-note">Demo: drawn items and a made-up town. The route is worked out in your browser.</p></div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="proj-s" style="--c:var(--v7);--on:#1D2025;--wide:125%" data-proj="emi">
+          <h3 class="proj-h"><button type="button" id="proj-b7" aria-expanded="false" aria-controls="proj-p7"><span>MHADA Pune Explorer</span></button></h3>
+          <div class="proj-p" id="proj-p7" role="region" aria-labelledby="proj-b7">
+            <div class="proj-in">
+              <div class="proj-demo proj-emi"><div class="proj-stage"><div class="proj-shot"><img src="Asset/projects/mhada.webp" width="1280" height="740" alt="MHADA Pune Explorer home page" loading="lazy"></div><form class="proj-loan" onsubmit="return false"><p>Home loan calculator</p><label><span>Home price<output></output></span><input type="range" name="price" min="10" max="60" step="1" value="26"></label><label><span>Down payment<output></output></span><input type="range" name="down" min="10" max="60" step="5" value="20"></label><label><span>Interest a year<output></output></span><input type="range" name="rate" min="7" max="12" step="0.1" value="8.5"></label><label><span>Years<output></output></span><input type="range" name="years" min="5" max="30" step="1" value="20"></label><p class="proj-emi-r"><b></b> a month</p><p class="proj-split"><span></span><span></span></p></form></div><div class="proj-bar"><p class="proj-hint">The real site, and the sum its EMI calculator does. Move a slider.</p></div></div>
+              <div class="proj-text">
+                <div><p>My own product, with real users. An independent English and Marathi guide to the MHADA Pune 2026 housing lottery: a scheme finder, search across 2.68 lakh draft-list applications, and an EMI and eligibility calculator. Fast static pages, structured data and no backend.</p>
+                <ul class="proj-links"><li><a href="https://mhadaexplore.app" target="_blank" rel="noopener noreferrer">Open the site</a></li><li><a href="blog/mhada-explorer-141k-clicks.html">How I built it</a></li></ul></div>
+                <div><ul class="proj-facts"><li><b>141,000</b> Google clicks in three months</li><li><b>1.56M</b> impressions, average position 4.9</li><li><b>34,800</b> citations in Microsoft Copilot answers</li><li><b>108,000</b> visits in 30 days</li></ul><p class="proj-tech">JavaScript, Cloudflare Workers, Schema.org. Figures from Search Console, Bing and Cloudflare, Aug to Nov 2026.</p><p class="proj-note">Demo: a standard loan formula. The numbers are an example.</p></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div></div>
+    </section>
   </main>
   <footer class="foot">
     <div class="wrap foot-in">
