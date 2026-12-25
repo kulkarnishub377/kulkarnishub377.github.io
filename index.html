@@ -790,6 +790,65 @@
         </div>
       </div>
     </section>
+    <section class="wri sec" id="writing" aria-labelledby="wri-t">
+      <div class="wrap">
+        <div class="wri-top"><h2 id="wri-t">I write down what I learn</h2><a class="btn" href="blog/">All articles</a></div>
+        <ul class="wri-list">
+          <li><a href="blog/vids-12-cameras-one-gpu.html"><b>Twelve cameras, one GPU: the lock that ate 90% of our frame time</b><span>Performance</span></a></li>
+          <li><a href="blog/dog-that-never-alerted.html"><b>The dog that never raised an alert: debugging a silent miss in the field</b><span>Debugging</span></a></li>
+          <li><a href="blog/vehicle-detection-system.html"><b>How a highway ANPR and vehicle detection system works</b><span>Computer vision</span></a></li>
+          <li><a href="blog/anpr-indian-number-plates.html"><b>How to read Indian number plates from a roadside camera</b><span>Computer vision</span></a></li>
+          <li><a href="blog/vehicle-re-identification.html"><b>Vehicle re-identification for toll plazas: matching an exit to its entry</b><span>Computer vision</span></a></li>
+          <li><a href="blog/rag-pipeline.html"><b>Hybrid Search RAG: FAISS, BM25, RRF and Reranking</b><span>GenAI</span></a></li>
+          <li><a href="blog/ai-agent-langgraph.html"><b>LangGraph Tutorial: Build a Stateful, Self-Correcting Agent</b><span>Agents</span></a></li>
+          <li><a href="blog/yolo-tensorrt-jetson-orin.html"><b>How to run YOLO with TensorRT on a Jetson Orin and live cameras</b><span>Edge devices</span></a></li>
+          <li><a href="blog/mhada-explorer-141k-clicks.html"><b>141K Google clicks in three months: building MHADA Pune Explorer</b><span>Side project</span></a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="faq sec" id="faq" aria-labelledby="faq-t">
+      <div class="wrap faq-in">
+        <h2 id="faq-t">Quick answers</h2>
+        <div>
+          <details><summary>Who is Shubham Kulkarni?</summary><p>Shubham Kulkarni is a Software Engineer (AI/ML) in Pune, India, at Arya Omnitalk Wireless Solutions (Arvind Group). He builds the computer vision behind VIDES (traffic enforcement), VIDS (highway incident detection) and TMCS (incident detection on PTZ cameras). He led the team that won All India Rank 1 at Smart India Hackathon 2023.</p></details>
+          <details><summary>Which Shubham Kulkarni is this?</summary><p>Several people share this name. This site belongs to Shubham Mahendra Kulkarni, the AI/ML and computer vision engineer in Pune, India, who works at Arya Omnitalk (Arvind Group) and graduated in Electronics &amp; Telecommunication from Savitribai Phule Pune University in 2025. The official profiles are github.com/kulkarnishub377 and linkedin.com/in/shubhkulk21.</p></details>
+          <details><summary>What is VIDES?</summary><p>VIDES (Video Incident Detection and Enforcement System) is a traffic enforcement system that runs on highway gantries. Each gantry has one number plate (ANPR) camera per lane and an overview camera. VIDES records the plate, class, lane and speed of every vehicle, and detects violations such as no helmet, no seatbelt, triple riding, overspeeding and wrong-way driving. An operator reviews the evidence before a challan is issued. It logs 50,000+ unique vehicles a day on a ~100 km corridor at 90%+ ANPR accuracy, and one RTX 5060 Ti runs 12 cameras.</p></details>
+          <details><summary>What is VIDS, and how is it different from VIDES?</summary><p>VIDS (Video Incident Detection System) watches the road through overview cameras and alerts the control room to 11 types of incident: stopped vehicles, illegal parking, accidents, queues, pedestrians, animals, debris, potholes, low visibility, fire and smoke. It does not read number plates or check for helmets and seatbelts. Those are enforcement tasks, and VIDES does them.</p></details>
+          <details><summary>What is TMCS?</summary><p>TMCS (Traffic Monitoring Camera System) detects incidents on the PTZ cameras a highway already has, in line with NHAI's ATMS standards (2023). It runs 26 camera streams at once on one GPU server, with 7 incident rules, 11 object classes and write-once evidence files that carry a SHA-256 hash.</p></details>
+          <details><summary>What generative AI projects has Shubham Kulkarni built?</summary><p>The main one is DocuAI Studio, an open-source RAG app that runs locally and answers questions from your own documents, with the page each answer came from. KeyFlow, a free typing trainer for Windows, can use an optional local language model for its coaching. The blog also covers hybrid search RAG, LangGraph agents and transformer attention.</p></details>
+          <details><summary>What has Shubham Kulkarni won?</summary><p>All India Rank 1 at Smart India Hackathon 2023, as team lead of an AI e-waste management system. University Rank 2 at SPPU Startup Olympiad 2025. Runner-up at the TIAA Global AI Hackathon.</p></details>
+          <details><summary>How can I contact or hire Shubham Kulkarni?</summary><p>Email kulkarnishub377@gmail.com, connect on LinkedIn at linkedin.com/in/shubhkulk21, or use the form on this page. Code is at github.com/kulkarnishub377.</p></details>
+        </div>
+      </div>
+    </section>
+    <section class="con" id="contact" aria-labelledby="con-t">
+      <div class="wrap con-in">
+        <div class="con-text">
+          <h2 id="con-t">Have a role, or a hard vision problem?</h2>
+          <p class="lead">Email is the best way to reach me.</p>
+          <ul>
+            <li><span>Email</span><a href="mailto:kulkarnishub377@gmail.com">kulkarnishub377@gmail.com</a></li>
+            <li><span>Other email</span><a href="mailto:21shubhamkulkarni@gmail.com">21shubhamkulkarni@gmail.com</a></li>
+            <li><span>Phone</span><a href="tel:+918308003684">+91 83080 03684</a></li>
+            <li><span>WhatsApp</span><a href="https://wa.me/918308003684" target="_blank" rel="noopener noreferrer">Message me</a></li>
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">in/shubhkulk21</a></li>
+            <li><span>GitHub</span><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">kulkarnishub377</a></li>
+          </ul>
+        </div>
+            <form id="contactForm" action="https://formsubmit.co/kulkarnishub377@gmail.com" method="POST" novalidate>
+              <input type="hidden" name="_subject" value="New message from shubhamkulkarni.me">
+              <input type="hidden" name="_template" value="box">
+              <input type="hidden" name="_next" value="https://shubhamkulkarni.me/?sent=1#contact">
+              <input type="hidden" name="_cc" value="21shubhamkulkarni@gmail.com">
+              <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <label class="field"><span>Name</span><input id="fname" name="name" type="text" autocomplete="name" required></label>
+              <label class="field"><span>Email</span><input id="femail" name="email" type="email" autocomplete="email" required></label>
+              <label class="field wide"><span>Subject</span><input id="fsub" name="topic" type="text" required></label>
+              <label class="field wide"><span>Message</span><textarea id="fmsg" name="message" rows="5" required></textarea></label>
+              <div class="wide form-end"><button type="submit" class="btn hot" id="formBtn">Send message</button><p id="formNote" role="status">I usually reply within 24 hours.</p></div>
+            </form>
+      </div>
+    </section>
   </main>
   <footer class="foot">
     <div class="wrap foot-in">

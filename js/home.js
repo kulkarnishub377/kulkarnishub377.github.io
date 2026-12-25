@@ -1142,3 +1142,39 @@
     list.querySelectorAll('span').forEach(s => s.classList.toggle('hit', !!use && s.dataset.in.split(' ').includes(use)));
   }));
 })();
+
+/* Contact form */
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id), form = $('contactForm'), note = $('formNote');
+  form.addEventListener('submit', e => {
+    const fields = ['fname', 'femail', 'fsub', 'fmsg'].map($);
+    let bad = null;
+    fields.forEach(f => {
+      const wrong = !f.value.trim() || (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()));
+      f.closest('.field').classList.toggle('invalid', wrong);
+      f.setAttribute('aria-invalid', String(wrong));
+      if (wrong && !bad) bad = f;
+    });
+    if (bad) {
+      e.preventDefault();
+      note.textContent = bad.type === 'email' && bad.value.trim() ? 'That email address looks incomplete. Check it and send again.' : 'Fill in the highlighted fields and send again.';
+      note.classList.add('err');
+      bad.focus();
+      return;
+    }
+    form.elements._subject.value = 'Portfolio: ' + fields[2].value.trim();
+    note.classList.remove('err');
+    note.textContent = 'Sending your message';
+    $('formBtn').disabled = true;
+  });
+  form.addEventListener('input', e => {
+    const f = e.target.closest('.field');
+    if (f) { f.classList.remove('invalid'); e.target.removeAttribute('aria-invalid'); }
+  });
+  window.addEventListener('pageshow', () => { $('formBtn').disabled = false; });
+  if (new URLSearchParams(location.search).get('sent') === '1') {
+    note.textContent = 'Message sent. I usually reply within 24 hours.';
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
+})();

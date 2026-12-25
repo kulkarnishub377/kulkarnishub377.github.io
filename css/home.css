@@ -548,6 +548,40 @@ form.proj-loan input{width:100%;height:26px;accent-color:#24587A;display:block}
 .rec-certs h3{grid-column:1/4}.rec-certs>div{grid-column:4/-1}
 .rec-certs ul{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin-bottom:24px}.rec-certs li a{font-weight:600}.rec-certs li span{display:block;color:var(--soft)}
 @media (max-width:900px){.rec-won{grid-template-columns:minmax(0,1fr)}.rec-won p:last-child{min-height:0}.rec-certs h3,.rec-certs>div{grid-column:1/-1}.rec-certs ul{grid-template-columns:1fr}.rec-certs h3{margin-bottom:16px}}
+/* Writing and quick answers */
+.wri{background:var(--surface)}
+.wri-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(22px,2.6vw,38px)}
+.wri-list a{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.wri-list b{grid-column:1/10;font-size:clamp(21px,2.1vw,31px);line-height:1.22;font-weight:620;letter-spacing:-.018em}.wri-list span{grid-column:10/-1;color:var(--soft)}
+.wri-list a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+.faq-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px;row-gap:28px}.faq h2{grid-column:1/5}.faq-in>div{grid-column:5/-1}
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{padding:15px 40px 15px 0;font-size:var(--h3);font-weight:620;letter-spacing:-.015em;line-height:1.25;cursor:pointer;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before,.faq summary::after{content:"";position:absolute;right:4px;top:50%;width:18px;height:2px;background:currentColor;transition:rotate .3s var(--ease)}.faq summary::after{rotate:90deg}.faq details[open] summary::after{rotate:0deg}
+.faq details p{padding:0 0 24px;max-width:44em;color:var(--soft)}
+@media (max-width:900px){.wri-list b,.wri-list span,.faq h2,.faq-in>div{grid-column:1/-1}}
+/* Contact and footer */
+.con{background:var(--band);padding-block:var(--gap) clamp(36px,3.6vw,56px)}
+.con-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,110px)}
+.con h2{font-size:clamp(38px,4.6vw,76px);line-height:1;letter-spacing:-.035em;margin-bottom:16px}
+.con-text{display:flex;flex-direction:column}.con-text ul{margin-top:auto;padding-top:26px}
+.con-text li{display:grid;grid-template-columns:7.4em minmax(0,1fr);padding:9px 0;border-top:1px solid var(--con-line)}.con-text li span{color:var(--soft)}
+.con,.foot{--con-line:color-mix(in srgb,var(--ink) 17%,transparent)}
+.con a,.foot a{color:var(--ink)}.con-text li a{overflow-wrap:anywhere;font-weight:600}
+.con form{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(190px,1fr) auto;gap:18px 20px}
+.con .wide{grid-column:1/-1}.hp{position:absolute;left:-9999px}
+.field{display:flex;flex-direction:column}.field span{font-weight:600;margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:12px 14px;background:var(--bg);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--ink) 46%,transparent);border-radius:3px;resize:vertical}
+.field textarea{flex:1}
+[data-theme="light"] .field input,[data-theme="light"] .field textarea{background:#fff}
+.field input:focus,.field textarea:focus{outline:3px solid var(--link);outline-offset:1px}
+.field.invalid input,.field.invalid textarea{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.form-end{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}#formNote{flex:1 1 14em;color:var(--soft)}#formNote.err{color:var(--bad);font-weight:600}
+.con .btn.hot:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}.con .btn:disabled{opacity:.6}
+.foot{background:var(--band);color:var(--soft)}.foot-in{padding-block:20px 24px}.foot-in::before{content:"";flex:0 0 100%;border-top:1px solid var(--con-line);margin-bottom:8px}
+.foot-in{display:flex;justify-content:space-between;gap:6px 30px;flex-wrap:wrap}.foot a{margin-left:18px}.foot p:last-child a:first-child{margin-left:0}
+@media (max-width:900px){.con-in,.con form{grid-template-columns:minmax(0,1fr)}.con form{grid-template-rows:none}.con-text li{grid-template-columns:6.4em minmax(0,1fr)}.foot p:last-child{display:flex;flex-wrap:wrap;gap:4px 18px}.foot a{margin:0}}
 /* Phones: one column needs no column gaps */
 @media (max-width:900px){.skl-top,.skl-list>div,.rec-certs,.wri-list a,.faq-in{column-gap:0}}
 @media (max-width:350px){.hero .btn{padding-inline:12px;font-size:16px}}
