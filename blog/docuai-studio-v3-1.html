@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DocuAI Studio: Local RAG App for Documents with Citations</title>
-  <meta name="description" content="DocuAI Studio is an open-source local RAG app that answers from your documents with citations: hybrid FAISS + BM25 retrieval, reranking, OCR and Ollama.">
+  <meta name="description" content="DocuAI Studio is an open-source local RAG app. Ask questions about PDFs, scans and spreadsheets, and get answers with the source file and page number.">
   <meta name="author" content="Shubham Kulkarni">
-  <meta name="theme-color" content="#EA4B12">
+  <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202226" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/docuai-studio-v3-1.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
@@ -14,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/docuai-studio-v3-1.html">
   <meta property="og:title" content="DocuAI Studio: Local RAG App for Documents with Citations">
-  <meta property="og:description" content="DocuAI Studio is an open-source local RAG app that answers from your documents with citations: hybrid FAISS + BM25 retrieval, reranking, OCR and Ollama.">
+  <meta property="og:description" content="DocuAI Studio is an open-source local RAG app. Ask questions about PDFs, scans and spreadsheets, and get answers with the source file and page number.">
   <meta property="og:site_name" content="Shubham Kulkarni">
   <meta property="og:locale" content="en_IN">
   <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/docuai-studio-v3-1.jpg">
@@ -25,7 +26,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DocuAI Studio: Local RAG App for Documents with Citations">
-  <meta name="twitter:description" content="DocuAI Studio is an open-source local RAG app that answers from your documents with citations: hybrid FAISS + BM25 retrieval, reranking, OCR and Ollama.">
+  <meta name="twitter:description" content="DocuAI Studio is an open-source local RAG app. Ask questions about PDFs, scans and spreadsheets, and get answers with the source file and page number.">
   <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/docuai-studio-v3-1.jpg">
 
   <!-- Schema.org JSON-LD -->
@@ -39,12 +40,12 @@
    "mainEntityOfPage": "https://shubhamkulkarni.me/blog/docuai-studio-v3-1.html",
    "url": "https://shubhamkulkarni.me/blog/docuai-studio-v3-1.html",
    "headline": "DocuAI Studio: A Local RAG App That Cites Its Sources",
-   "description": "DocuAI Studio is an open-source local RAG app that answers from your documents with citations: hybrid FAISS + BM25 retrieval, reranking, OCR and Ollama.",
+   "description": "DocuAI Studio is an open-source local RAG app. Ask questions about PDFs, scans and spreadsheets, and get answers with the source file and page number.",
    "image": [
     "https://shubhamkulkarni.me/blog/images/og/docuai-studio-v3-1.jpg"
    ],
    "datePublished": "2026-03-30T09:00:00+05:30",
-   "dateModified": "2026-12-22T09:00:00+05:30",
+   "dateModified": "2026-12-25T09:00:00+05:30",
    "author": {
     "@type": "Person",
     "@id": "https://shubhamkulkarni.me/#person",
@@ -60,14 +61,14 @@
     "@id": "https://shubhamkulkarni.me/#person"
    },
    "inLanguage": "en",
-   "wordCount": 1050,
+   "wordCount": 1517,
    "isPartOf": {
     "@type": "Blog",
     "@id": "https://shubhamkulkarni.me/blog/#blog",
     "name": "Shubham Kulkarni Engineering Blog",
     "url": "https://shubhamkulkarni.me/blog/"
    },
-   "abstract": "DocuAI Studio is an open-source RAG app by Shubham Kulkarni that answers questions from your own documents and cites the source. It can run locally with Ollama, and reads scanned pages with OCR.",
+   "abstract": "DocuAI Studio is an open-source document question-answering app by Shubham Kulkarni. It indexes PDFs, scans, Office files and web pages on your own machine, finds passages with FAISS and BM25 together, reranks them, and answers through a local Mistral model in Ollama. Every answer lists the file and page it used.",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -103,6 +104,44 @@
      "item": "https://shubhamkulkarni.me/blog/docuai-studio-v3-1.html"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://shubhamkulkarni.me/blog/docuai-studio-v3-1.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does DocuAI Studio work offline?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, after the first run. The first start downloads the embedding, reranking and OCR models. After that, indexing and answering run on your machine when you use Ollama."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which file types can it read?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PDF, DOCX, XLSX, PPTX, CSV, plain text, Markdown and common image formats, plus web pages by address. Scanned PDFs are read with OCR."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need a GPU?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The embedding and reranking models are small enough for a CPU. A GPU mainly speeds up the language model that writes the answer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is this different from pasting a PDF into a chatbot?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The files stay on your computer, you can search many documents at once, and each answer names the file and page it came from."
+     }
+    }
+   ]
   }
  ]
 }
@@ -111,8 +150,7 @@
   <!-- Typography & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
@@ -120,55 +158,37 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
   <script>
-    (function() {
-      const saved = localStorage.getItem('theme');
-      if (saved) {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    })();
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) { } if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
   </script>
   <meta property="article:published_time" content="2026-03-30T09:00:00+05:30">
-  <meta property="article:modified_time" content="2026-12-22T09:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-25T09:00:00+05:30">
   <meta property="article:author" content="Shubham Kulkarni">
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav" id="nav">
+    <a class="nav-name" href="../">Shubham Kulkarni</a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#projects">Projects</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#skills">Skills</a>
+      <a href="./" aria-current="true">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+    <a class="nav-cv" href="../Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="nav-menu" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="progress" id="readProgress" aria-hidden="true"></div>
+  </div>
 
-  <!-- Reading Progress Bar -->
-  <div class="progress" id="readProgress" aria-hidden="true"></div>
-
-  <!-- Accessible Skip Link -->
-  <a href="#main" class="skip">Skip to main content</a>
-
-  <!-- Top Navigation -->
-  <nav class="nav" id="mainNav">
-    <div class="wrap nav-inner">
-      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
-        <span class="brand-mark">SK</span>
-        <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
-      </a>
-
-      <div class="nav-actions">
-        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
-        <span class="read-badge"><i class="far fa-clock"></i> <span>13 min read</span></span>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
-          <i class="fas fa-moon i-dark"></i>
-          <i class="fas fa-sun i-light"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Article Header -->
   <header class="art-header">
-    <div class="wrap-prose">
+    <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="generative-ai-hub.html">Generative AI</a></nav>
-      <span class="art-tag"><i class="fas fa-file-invoice"></i> Document AI &bull; Production RAG</span>
-      <h1 class="art-title">DocuAI Studio: A <em>Local RAG App</em> That Cites Its Sources</h1>
-      <p class="art-lede">
-        DocuAI Studio answers questions from your own PDFs, Office files, images and links, with citations, and runs locally through Ollama. Here is how the ingestion, hybrid retrieval and reranking fit together.
-      </p>
+      <h1 class="art-title">DocuAI Studio: A Local RAG App That Cites Its Sources</h1>
+      <p class="art-lede">Upload PDFs, scans, slides or spreadsheets, ask a question, and get an answer that names the file and page it came from. This post covers how the search works, what was broken before version 3.1, and what the app still can't do.</p>
 
-      <div class="art-meta">
+      <div class="art-bar"><div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="36" height="36">
           <div>
@@ -176,416 +196,185 @@
             <span>Software Engineer, AI/ML</span>
           </div>
         </div>
-        <div class="art-meta-sep"></div>
         <div class="art-meta-item">
           <div>
             <b>Published</b>
-            <span>March 2026 &bull; Updated Dec 2026</span>
+            <span>March 2026, updated <time datetime="2026-12-25">25 Dec 2026</time></span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Topic</b>
+            <span>RAG, Document Question Answering</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Reading time</b>
+            <span>8 min</span>
           </div>
         </div>
       </div>
-
       <div class="share-bar">
-        <span class="share-label">Share</span>
-        <button class="share-btn" data-platform="linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></button>
-        <button class="share-btn" data-platform="twitter" title="Share on X"><i class="fab fa-x-twitter"></i></button>
-        <button class="share-btn" data-platform="whatsapp" title="Share on WhatsApp"><i class="fab fa-whatsapp"></i></button>
-        <button class="share-btn copy-link-btn" title="Copy link to clipboard"><i class="fas fa-link"></i></button>
-      </div>
+        <span>Share</span>
+        <button type="button" class="share-btn" data-platform="linkedin">LinkedIn</button>
+        <button type="button" class="share-btn" data-platform="twitter">X</button>
+        <button type="button" class="share-btn" data-platform="whatsapp">WhatsApp</button>
+        <button type="button" class="share-btn copy-link-btn">Copy link</button>
+      </div></div>
     </div>
   </header>
 
   <!-- Article Layout -->
-  <div class="art-layout">
+  <div class="wrap art-layout">
     <!-- Sticky TOC -->
     <aside class="art-sidebar">
-      <div class="toc-box">
-        <h6>Contents</h6>
-        <nav class="toc-list" aria-label="Table of Contents">
-          <a href="#production-reality">1. The Production RAG Gap</a>
-          <a href="#layered-architecture">2. Layered Architecture</a>
-          <a href="#hybrid-retrieval-rrf">3. Hybrid RRF &amp; Rerank Code</a>
-          <a href="#frontend-experience">4. User Interface Architecture</a>
-          <a href="#api-surface">5. Production API Surface</a>
-          <a href="#benchmarks">6. Retrieval &amp; Latency Benchmarks</a>
-          <a href="#engineering-highlights">7. Engineering Highlights</a>
-          <a href="#conclusion">8. Future Architecture</a>
+      <details class="toc">
+        <summary>Contents</summary>
+        <nav class="toc-list" aria-label="Contents">
+          <a href="#why">1. Why keep document search on your own machine</a>
+          <a href="#ingestion">2. From a file to a searchable index</a>
+          <a href="#retrieval">3. Why it searches twice for every question</a>
+          <a href="#answers">4. How an answer gets its citation</a>
+          <a href="#fixes">5. What was broken before version 3.1</a>
+          <a href="#scale">6. How far the index scales</a>
+          <a href="#api">7. Using it from code</a>
+          <a href="#evaluation">8. Checking whether answers are good</a>
+          <a href="#limits">9. Known limits</a>
+          <a href="#faq">10. Common questions</a>
         </nav>
-      </div>
+      </details>
     </aside>
 
     <!-- Main Content -->
     <main class="prose" id="main">
-      <p class="in-short"><strong>In short:</strong> DocuAI Studio is an open-source RAG app by Shubham Kulkarni that answers questions from your own documents and cites the source. It can run locally with Ollama, and reads scanned pages with OCR.</p>
-      <img fetchpriority="high" src="https://raw.githubusercontent.com/kulkarnishub377/Document-AI---RAG-Pipeline/main/Frontend_imges/home.png" alt="DocuAI Studio v3.1 Operational Workspace" style="border-radius:var(--r);border:1px solid var(--line);margin-bottom:2rem;box-shadow:var(--shadow);">
+      <p class="in-short"><strong>In short:</strong> DocuAI Studio is an open-source document question-answering app by Shubham Kulkarni. It indexes PDFs, scans, Office files and web pages on your own machine, finds passages with FAISS and BM25 together, reranks them, and answers through a local Mistral model in Ollama. Every answer lists the file and page it used.</p>
+      <div class="stat-grid"><div class="stat-card"><span class="stat-value">2</span><span class="stat-label">Searches for every question</span></div><div class="stat-card"><span class="stat-value">20 to 5</span><span class="stat-label">Passages, before and after reranking</span></div><div class="stat-card"><span class="stat-value">40+</span><span class="stat-label">API endpoints</span></div><div class="stat-card"><span class="stat-value">Local</span><span class="stat-label">Default setup, no API key</span></div></div>
 
-      <p class="dropcap">
-        Most tutorial Retrieval-Augmented Generation (RAG) demos follow a deceptively simplistic script: load a PDF with PyPDF, chunk it naively by character length, pass it to an in-memory vector store, and prompt an LLM with the top-3 chunks. When teams attempt to deploy this pattern into enterprise production, it invariably breaks: complex tabular financials are mangled, domain-specific acronyms disappear from dense vector embeddings, long documents trigger context overflow, and operators have zero visibility into citation provenance or query latencies.
-      </p>
+      <figure>
+        <img src="images/docuai-home.webp" alt="DocuAI Studio chat screen in the browser: a sidebar of document tools on the left and a prompt to ask questions about indexed files" width="1400" height="639" loading="lazy">
+        <figcaption>The DocuAI Studio web interface, version 3.1.</figcaption>
+      </figure>
 
-      <p>
-        <strong>DocuAI Studio v3.1</strong> was engineered to bridge this gap between toy prototypes and industrial reality. It is a full-stack, local-first Document AI platform capable of ingesting PDFs, Word documents, Excel sheets, presentations, scanned OCR images, and live web URLs. By combining dual-track sparse (BM25) and dense (FAISS) retrieval with Reciprocal Rank Fusion (RRF) and cross-encoder re-ranking, DocuAI achieves strict factual grounding and sub-second token streaming across 40+ modular FastAPI endpoints.
-      </p>
+      <section class="art-sec" id="why">
+        <h2>1. Why keep document search on your own machine</h2>
+        <p>The files people most want to question are often the ones they shouldn't upload: contracts, invoices, medical reports. DocuAI Studio does the reading, indexing and answering on one computer. The default model is Mistral, served by <a class="inline-link" href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama</a> on localhost.</p>
+        <p>You can switch to the OpenAI API with one setting. In that case the question and the retrieved passages do leave the machine, so it is off by default.</p>
+        <p>The second goal is trust. An answer with no source is hard to use at work. Here every answer comes with the file name and page number of the passages behind it, and a PDF can be opened with those passages highlighted.</p>
+      </section>
 
-      <!-- Key Performance Indicators -->
-      <div class="stat-grid">
-        <div class="stat-card">
-          <span class="stat-value">40+</span>
-          <span class="stat-label">FastAPI Endpoints</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">92.4%</span>
-          <span class="stat-label">Hit Rate @ 5 (RRF)</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">&lt;450ms</span>
-          <span class="stat-label">Retrieval + Rerank Latency</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">6+</span>
-          <span class="stat-label">Ingestion Modalities</span>
-        </div>
-      </div>
-
-      <!-- Section 1 -->
-      <section class="art-sec" id="production-reality">
-        <h2>1. The Production RAG Gap: Why Naive Pipelines Fail</h2>
-        <p>
-          Before examining the code, it is critical to analyze why conventional single-vector retrieval fails on real-world enterprise corpora:
-        </p>
-
+      <section class="art-sec" id="ingestion">
+        <h2>2. From a file to a searchable index</h2>
+        <ol class="pipe-steps few"><li><span class="ps-n">1</span><b>Read</b><small>PDF, DOCX, XLSX, PPTX, CSV, text, images or a web address, up to 50 MB per file</small></li><li><span class="ps-n">2</span><b>Recognise</b><small>Scanned pages go through PaddleOCR; images can be described by a LLaVA vision model</small></li><li><span class="ps-n">3</span><b>Split</b><small>Text is packed sentence by sentence into short chunks that overlap</small></li><li><span class="ps-n">4</span><b>Embed</b><small>all-MiniLM-L6-v2 turns each chunk into 384 numbers</small></li><li><span class="ps-n">5</span><b>Index</b><small>FAISS stores the vectors, BM25 stores the words</small></li></ol>
+        <p>Three details in the splitting step make a visible difference:</p>
         <ul>
-          <li><strong>The Semantic Blind Spot on Specific Tokens:</strong> A dense bi-encoder like <code>all-MiniLM-L6-v2</code> maps semantic concepts effectively (e.g. understanding that "revenue decline" relates to "loss in earnings"), but completely fails on precise lexical identifiers like invoice code <code>INV-2024-998A</code> or part number <code>X49-B</code>.</li>
-          <li><strong>Loss of Tabular Geometries:</strong> Extracting text from complex multi-page financial balance sheets using standard text dumpers strips row-column spatial relationships, producing nonsensical token streams that hallucinate numerical correlations.</li>
-          <li><strong>Context Window Contamination:</strong> Passing 10 unranked chunks to an LLM dilutes attention. The "lost-in-the-middle" effect causes models to overlook critical clauses tucked into middle chunks.</li>
+          <li>A table is never cut. It becomes one chunk in Markdown form, because half a table answers nothing.</li>
+          <li>Sentence ends are found for non-English text too, including the Hindi danda. A splitter that only knows the full stop turns a Hindi page into one giant chunk.</li>
+          <li>Every chunk gets a hash of its text. Repeated headers and copied pages are indexed once.</li>
         </ul>
-
-        <div class="callout">
-          <div class="callout-title"><i class="fas fa-filter"></i> Core Architectural Thesis</div>
-          <p>
-            High-precision RAG requires a three-tier retrieval cascade: high-recall hybrid retrieval (Dense + Sparse), algorithmic fusion (RRF), and a deep Cross-Encoder reranking pass to ensure only the top factual nuggets reach generation context.
-          </p>
-        </div>
+        <p>The default chunk is 256 characters with 64 shared with its neighbour. Small chunks give precise citations. If your documents have long arguments, raise <code>CHUNK_SIZE</code>.</p>
       </section>
 
-      <!-- Section 2 -->
-      <section class="art-sec" id="layered-architecture">
-        <h2>2. Layered System Architecture</h2>
-        <p>
-          DocuAI Studio v3.1 separates concern into five strictly decoupled layers: Ingestion &amp; Parsing, Vector &amp; Lexical Indexing, Hybrid Retrieval Cascade, Generation &amp; Guardrails, and WebSocket Streaming Delivery:
-        </p>
-
-        <p class="pipe-label">DocuAI Studio Ingestion to Generation Flow</p>
-        <ul class="pipe-steps cols-6">
-          <li>
-            <span class="ps-n">STAGE 01</span>
-            <b>Multi-Modal Parse</b>
-            <small>PDF, OCR, XLSX, DOCX, Web scraper</small>
-          </li>
-          <li>
-            <span class="ps-n">STAGE 02</span>
-            <b>Semantic Chunker</b>
-            <small>Header-aware recursive splitting with overlap</small>
-          </li>
-          <li class="hot">
-            <span class="ps-n">STAGE 03</span>
-            <b>Dual Indexing</b>
-            <small>FAISS FlatL2 (384D) + BM25 Okapi corpus</small>
-          </li>
-          <li class="hot">
-            <span class="ps-n">STAGE 04</span>
-            <b>RRF Fusion</b>
-            <small>Reciprocal Rank Fusion k=60 merging</small>
-          </li>
-          <li>
-            <span class="ps-n">STAGE 05</span>
-            <b>Cross-Encoder</b>
-            <small>bge-reranker-base scoring top-5 chunks</small>
-          </li>
-          <li>
-            <span class="ps-n">STAGE 06</span>
-            <b>Stream Response</b>
-            <small>SSE / WebSocket with inline citation spans</small>
-          </li>
-        </ul>
-      </section>
-
-      <!-- Section 3 -->
-      <section class="art-sec" id="hybrid-retrieval-rrf">
-        <h2>3. Hybrid RRF &amp; Cross-Encoder Implementation</h2>
-        <p>
-          The bedrock of DocuAI's precision is the hybrid retrieval coordinator. Dense search handles semantic paraphrasing, BM25 catches exact keyword matches, and Reciprocal Rank Fusion normalizes their score distributions without requiring arbitrary multiplier tuning:
-        </p>
-
-        <div class="code-label">
-          <span>docuai/retrieval/hybrid_engine.py</span>
-          <span>Python 3.11 / FAISS / Rank-BM25 / SentenceTransformers</span>
-        </div>
-<pre><code>import numpy as np
-from typing import List, Dict, Any
-from rank_bm25 import BM25Okapi
-import faiss
-from sentence_transformers import CrossEncoder
-
-class ProductionHybridRetriever:
-    def __init__(self, embed_dim: int = 384, rrf_k: int = 60):
-        self.embed_dim = embed_dim
-        self.rrf_k = rrf_k
-        self.dense_index = faiss.IndexFlatIP(embed_dim)  # Inner Product for Cosine Similarity
-        self.bm25: BM25Okapi = None
-        self.corpus: List[Dict[str, Any]] = []
-        # Local Cross-Encoder for high-precision final re-scoring
-        self.reranker = CrossEncoder("BAAI/bge-reranker-base")
-
-    def build_indexes(self, chunks: List[Dict[str, Any]], embeddings: np.ndarray):
-        """Constructs both FAISS dense index and BM25 token corpus."""
-        self.corpus = chunks
-        faiss.normalize_L2(embeddings)
-        self.dense_index.add(embeddings)
-        
-        tokenized_corpus = [chunk["text"].lower().split() for chunk in chunks]
-        self.bm25 = BM25Okapi(tokenized_corpus)
-
-    def retrieve(self, query: str, query_emb: np.ndarray, top_k: int = 5, candidate_pool: int = 25) -> List[Dict[str, Any]]:
-        # 1. Dense Semantic Retrieval
-        q_norm = query_emb.reshape(1, -1).copy()
-        faiss.normalize_L2(q_norm)
-        _, dense_indices = self.dense_index.search(q_norm, candidate_pool)
-        
-        # 2. Sparse Lexical BM25 Retrieval
-        tokenized_query = query.lower().split()
-        bm25_scores = self.bm25.get_scores(tokenized_query)
-        bm25_indices = np.argsort(bm25_scores)[::-1][:candidate_pool]
-
-        # 3. Reciprocal Rank Fusion (RRF)
-        rrf_scores: Dict[int, float] = {}
-        for rank, idx in enumerate(dense_indices[0]):
-            rrf_scores[idx] = rrf_scores.get(idx, 0.0) + (1.0 / (self.rrf_k + rank + 1))
-            
-        for rank, idx in enumerate(bm25_indices):
-            rrf_scores[idx] = rrf_scores.get(idx, 0.0) + (1.0 / (self.rrf_k + rank + 1))
-
-        # Sort candidate pool by fused RRF rank
-        fused_sorted = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)[:candidate_pool]
-        
-        # 4. Cross-Encoder Deep Reranking
-        pairs = [[query, self.corpus[idx]["text"]] for idx, _ in fused_sorted]
-        rerank_scores = self.reranker.predict(pairs)
-        
-        # Assemble final results with provenance
-        results = []
-        ranked_order = np.argsort(rerank_scores)[::-1][:top_k]
-        for r_idx in ranked_order:
-            original_corpus_idx = fused_sorted[r_idx][0]
-            item = self.corpus[original_corpus_idx]
-            results.append({
-                "chunk_id": item["id"],
-                "doc_name": item["source"],
-                "page_number": item["page"],
-                "content": item["text"],
-                "cross_encoder_score": float(rerank_scores[r_idx]),
-                "rrf_score": float(fused_sorted[r_idx][1])
-            })
-            
-        return results
-</code></pre>
-      </section>
-
-      <!-- Section 4 -->
-      <section class="art-sec" id="frontend-experience">
-        <h2>4. User Interface Architecture</h2>
-        <p>
-          DocuAI Studio's frontend is designed for operational workflows rather than simplistic chat bubbles:
-        </p>
-
-        <div class="hl-grid">
-          <div class="hl">
-            <div class="hl-n">VIEW 01 &bull; KNOWLEDGE INGESTION</div>
-            <h4>Data Lake Management</h4>
-            <p>Drag-and-drop batch upload supporting PDF, DOCX, XLSX, and web crawler scrapers with live parsing progress and token count counters.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">VIEW 02 &bull; COMPARATOR</div>
-            <h4>Document Comparator</h4>
-            <p>Side-by-side semantic alignment highlighting clause modifications across vendor contracts, versions, or regulatory updates.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">VIEW 03 &bull; GRAPH EXPLORER</div>
-            <h4>Knowledge Graph Visualization</h4>
-            <p>Interactive force-directed graph mapping extracted named entities (organizations, monetary values, dates) and their relational edges.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">VIEW 04 &bull; VECTOR INSPECTOR</div>
-            <h4>Active Vector Index Registry</h4>
-            <p>Real-time index health monitor displaying embedding dimension statistics, cluster distribution, and memory utilization.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 5 -->
-      <section class="art-sec" id="api-surface">
-        <h2>5. Production API Surface</h2>
-        <p>
-          DocuAI exposes 40+ REST and WebSocket endpoints organized across 6 domain routers in FastAPI:
-        </p>
-
-        <table class="why">
-          <thead>
-            <tr>
-              <th>Method &amp; Path</th>
-              <th>Category</th>
-              <th>Description</th>
-            </tr>
-          </thead>
+      <section class="art-sec" id="retrieval">
+        <h2>3. Why it searches twice for every question</h2>
+        <p>Vector search finds meaning. Ask about "ending the agreement" and it finds the clause titled "Termination". It is weak at exact strings such as an invoice number, because <code>INV-20931</code> and <code>INV-20913</code> look almost the same to it.</p>
+        <p>BM25 is the opposite. It is a keyword score, so it finds the exact number and misses the reworded clause. DocuAI Studio runs both and joins the two lists.</p>
+        <div class="table" role="region" aria-label="Vector search compared with keyword search" tabindex="0"><table class="why">
+          <thead><tr><th>Question</th><th>Vector search (FAISS)</th><th>Keyword search (BM25)</th></tr></thead>
           <tbody>
-            <tr>
-              <th><code>POST /api/v1/ingest/upload</code></th>
-              <td>Ingestion</td>
-              <td>Multipart asynchronous file upload with OCR fallback parsing</td>
-            </tr>
-            <tr>
-              <th><code>POST /api/v1/query/hybrid</code></th>
-              <td>Retrieval</td>
-              <td>Dual-track FAISS + BM25 search with RRF scoring</td>
-            </tr>
-            <tr>
-              <th><code>POST /api/v1/query/stream</code></th>
-              <td>Generation</td>
-              <td>WebSocket / SSE streaming answer generation with verified citations</td>
-            </tr>
-            <tr>
-              <th><code>POST /api/v1/compare/diff</code></th>
-              <td>Document AI</td>
-              <td>Semantic clause-by-clause difference analysis between two docs</td>
-            </tr>
-            <tr>
-              <th><code>GET /api/v1/graph/entities</code></th>
-              <td>Knowledge Graph</td>
-              <td>Extracts structured entity nodes and relationship triplets</td>
-            </tr>
-            <tr>
-              <th><code>GET /api/v1/metrics/analytics</code></th>
-              <td>Observability</td>
-              <td>Query latency percentiles, hit rates, and token consumption logs</td>
-            </tr>
+            <tr><th>"How do we end the contract?"</th><td>Finds the termination clause</td><td>Misses it if the words differ</td></tr>
+            <tr><th>"Show invoice INV-20931"</th><td>May return a similar number</td><td>Finds the exact one</td></tr>
+            <tr><th>"Warranty period for the pump"</th><td colspan="2">Both help, and passages found by both rise to the top</td></tr>
           </tbody>
-        </table>
+        </table></div>
+        <p>The two scores use different scales, so they can't be added. Reciprocal rank fusion avoids the problem by looking only at positions. Each list gives a passage <code>1 / (60 + rank)</code>, and the points are added. The method comes from <a class="inline-link" href="https://research.google/pubs/pub36196/" target="_blank" rel="noopener noreferrer">a 2009 paper by Cormack, Clarke and Büttcher</a>.</p>
+        <div class="code-label"><span>Reciprocal rank fusion</span><span>Python, simplified</span></div>
+<pre tabindex="0"><code>def fuse(vector_ids, keyword_ids, k=60):
+    """Join two ranked lists of chunk ids into one."""
+    scores = {}
+    for ranked in (vector_ids, keyword_ids):
+        for rank, chunk_id in enumerate(ranked, start=1):
+            scores[chunk_id] = scores.get(chunk_id, 0) + 1 / (k + rank)
+    return sorted(scores, key=scores.get, reverse=True)
+</code></pre>
+        <p>A passage that is third in one list and second in the other gets 0.032. A passage that is first in only one list gets 0.016. Agreement between the two searches counts for more than a single first place.</p>
+        <p>The best 20 passages then go to a cross-encoder, <code>ms-marco-MiniLM-L6-v2</code>, which reads the question and the passage together and keeps five. If that model can't be loaded, the app continues with the fused order. <a class="inline-link" href="rag-pipeline.html">Hybrid Search RAG</a> explains each of these stages in more depth.</p>
       </section>
 
-      <!-- Section 6 -->
-      <section class="art-sec" id="benchmarks">
-        <h2>6. Retrieval &amp; Latency Benchmarks</h2>
-        <p>
-          We benchmarked DocuAI Studio v3.1 across an enterprise financial dataset (1,200 annual reports, 85,000 text chunks) comparing pure dense retrieval, pure BM25, and our two-stage hybrid cascade:
-        </p>
-
-        <div class="bench-grid">
-          <div class="b-cell">
-            <div class="b-k">Hit Rate @ 5</div>
-            <div class="b-v">92.4<small>%</small></div>
-            <div class="b-note">vs 71.2% for pure vector</div>
-          </div>
-          <div class="b-cell">
-            <div class="b-k">MRR @ 10</div>
-            <div class="b-v">0.861</div>
-            <div class="b-note">Mean Reciprocal Rank</div>
-          </div>
-          <div class="b-cell">
-            <div class="b-k">Retrieval Latency</div>
-            <div class="b-v">412<small>ms</small></div>
-            <div class="b-note">Hybrid search + BGE rerank</div>
-          </div>
-          <div class="b-cell">
-            <div class="b-k">Hallucination Rate</div>
-            <div class="b-v">1.2<small>%</small></div>
-            <div class="b-note">Measured via Ragas faithfulness</div>
-          </div>
-
-          <div class="b-cell wide">
-            <div class="b-k">Retrieval Accuracy (Hit Rate @ 5 across Financial Corpus)</div>
-            <div class="b-bars">
-              <div class="b-row">
-                <span>BM25 Only</span>
-                <i style="--w:62%"></i>
-                <b>62.1%</b>
-              </div>
-              <div class="b-row">
-                <span>FAISS Dense Only</span>
-                <i style="--w:71%"></i>
-                <b>71.2%</b>
-              </div>
-              <div class="b-row">
-                <span>FAISS + BM25 (RRF)</span>
-                <i style="--w:84%"></i>
-                <b>84.6%</b>
-              </div>
-              <div class="b-row">
-                <span style="color:var(--accent-ink);font-weight:600;">Hybrid + Reranker (Ours)</span>
-                <i style="--w:92%;background:var(--accent)"></i>
-                <b style="color:var(--accent-ink);">92.4%</b>
-              </div>
-            </div>
-          </div>
-        </div>
+      <section class="art-sec" id="answers">
+        <h2>4. How an answer gets its citation</h2>
+        <p>The five passages are placed in the prompt, each with its file name and page. The model is asked to answer only from them and to write the source next to each claim, in the form <code>[Source: filename, Page X]</code>. The temperature is 0.1, which keeps the wording close to the text.</p>
+        <p>This lowers the risk of invented answers and doesn't remove it. A model can still misread a correct passage. The page number is there so that you can check in a few seconds.</p>
+        <p>Without any language model running, the app starts in a demo mode that builds simple answers from the matching sentences. It is good enough to test the search.</p>
       </section>
 
-      <!-- Section 7 -->
-      <section class="art-sec" id="engineering-highlights">
-        <h2>7. Key Engineering Challenges Solved</h2>
-
-        <div class="hl-grid">
-          <div class="hl">
-            <div class="hl-n">CHALLENGE 01</div>
-            <h4>Lossless Extraction of Markdown Tables</h4>
-            <p>Standard PDF extractors flatten tables into single lines, mixing column headers with data cells. We engineered an adaptive layout engine using PyMuPDF and pdfplumber that detects table borders, formats tabular regions into clean GitHub-flavored Markdown tables, and preserves column headers across split-page chunks.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">CHALLENGE 02</div>
-            <h4>Cross-Encoder Inference Latency Optimization</h4>
-            <p>Running a BERT-scale Cross-Encoder over 50 candidate chunks took &gt;1,800ms on CPU. We quantized <code>bge-reranker-base</code> to ONNX INT8 with OpenVINO runtime, reducing reranking latency to 110ms for 25 candidate pairs without loss of ranking fidelity.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">CHALLENGE 03</div>
-            <h4>Local vs Cloud LLM Provider Agnosticism</h4>
-            <p>Enterprises require running private models (via Ollama / vLLM) for sensitive legal documents while using cloud APIs (OpenAI GPT-4o, Anthropic Claude 3.5) for broad summaries. We implemented an abstract LLM interface layer that dynamically negotiates prompt formatting, token streaming, and function calling across both targets.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">CHALLENGE 04</div>
-            <h4>Zero-Downtime Index Swapping</h4>
-            <p>When ingesting new document batches, rebuilding the FAISS and BM25 indexes previously blocked active search queries. We implemented a double-buffered atomic pointer swap in memory, allowing read queries to hit the active index while a background worker compiles the new snapshot.</p>
-          </div>
-        </div>
+      <section class="art-sec" id="fixes">
+        <h2>5. What was broken before version 3.1</h2>
+        <p>These bugs come from the 3.1 changelog. Most of them stay hidden with one user and one file, and appear with repeated uploads or parallel requests.</p>
+        <div class="table" role="region" aria-label="Bugs fixed in version 3.1" tabindex="0"><table class="why">
+          <thead><tr><th>What went wrong</th><th>Cause</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><th>Wrong results under parallel requests</th><td>Reading the index while an upload changed it</td><td>One lock around reads and writes</td></tr>
+            <tr><th>Keyword matches never reached the top</th><td>BM25 results were added with a score of zero</td><td>Reciprocal rank fusion</td></tr>
+            <tr><th>Chunks of uneven size</th><td>Two variables with similar names held the overlap</td><td>One variable for both steps</td></tr>
+            <tr><th>The same answer listed twice</th><td>Uploading a file again added a second copy</td><td>A new upload replaces the old entries</td></tr>
+            <tr><th>The server paused during a long answer</th><td>Blocking calls inside the async server</td><td>Moved to worker threads</td></tr>
+            <tr><th>Files stayed open after scanning</th><td>PDF handles were not closed on errors</td><td>Closed in a <code>finally</code> block</td></tr>
+          </tbody>
+        </table></div>
+        <p>The second row is worth remembering. Hybrid search was switched on, both indexes were filled, and nothing failed. The keyword half simply had no effect. A test with an exact invoice number would have found it on the first day.</p>
       </section>
 
-      <!-- Section 8 -->
-      <section class="art-sec" id="conclusion">
-        <h2>8. Production Takeaways &amp; Code Access</h2>
-        <p>
-          DocuAI Studio v3.1 demonstrates that RAG system quality is won or lost in the retrieval pipeline before the LLM generates a single token. By replacing naive vector search with a principled, layered hybrid cascade and treating documents as structured data objects, teams can deploy trustworthy Document AI platforms that deliver transparent, verifiable business outcomes.
-        </p>
+      <section class="art-sec" id="scale">
+        <h2>6. How far the index scales</h2>
+        <p>FAISS starts with a flat index, which compares the question with every vector. That is exact and quick for normal document collections. Above 50,000 vectors the app switches to an IVF index, which groups vectors into clusters and searches only the nearest ones. It gives up a little accuracy for speed.</p>
+        <p>Repeated questions are served from a cache of 128 entries that expire after an hour. A rate limit of 60 requests a minute protects the model, which is always the slowest part.</p>
+      </section>
 
-        <!-- Project Links & Metadata -->
-        <dl class="cs-kv" style="margin-top:2.5rem;">
-          <div>
-            <dt>Stack</dt>
-            <dd>FastAPI, LangChain, FAISS, BM25, SentenceTransformers, Ollama, Docker, HTML5/CSS3</dd>
-          </div>
-          <div>
-            <dt>Key Techniques</dt>
-            <dd>Reciprocal Rank Fusion (RRF), Cross-Encoder Reranking, Markdown Table Extraction</dd>
-          </div>
-          <div>
-            <dt>Source Code</dt>
-            <dd>
-              <a href="https://github.com/kulkarnishub377/Document-AI---RAG-Pipeline" class="inline-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> github.com/kulkarnishub377/Document-AI---RAG-Pipeline</a>
-            </dd>
-          </div>
-        </dl>
+      <section class="art-sec" id="api">
+        <h2>7. Using it from code</h2>
+        <p>The web interface is a client of the same FastAPI service you can call yourself.</p>
+        <div class="table" role="region" aria-label="Main API endpoints" tabindex="0"><table class="why">
+          <thead><tr><th>Endpoint</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><th><code>POST /ingest</code></th><td>Add a file to the index</td></tr>
+            <tr><th><code>POST /ingest/async</code></th><td>Add a large file in the background, then follow <code>/tasks/{id}</code></td></tr>
+            <tr><th><code>POST /query</code></th><td>Ask a question, get an answer with sources</td></tr>
+            <tr><th><code>POST /query-stream</code></th><td>The same answer, sent word by word</td></tr>
+            <tr><th><code>POST /search</code></th><td>Passages only, with no language model</td></tr>
+            <tr><th><code>POST /compare</code></th><td>Compare two documents</td></tr>
+          </tbody>
+        </table></div>
+        <p>If you only need search inside another program, <code>/search</code> is the one to use. It gives the same result every time and can't make anything up.</p>
+      </section>
 
-        <div class="confidential">
-          <i class="fas fa-shield-halved"></i>
-          <span>Document AI architecture authored by Shubham Kulkarni. All benchmarks were conducted using open financial public disclosures under fair research standards.</span>
-        </div>
+      <section class="art-sec" id="evaluation">
+        <h2>8. Checking whether answers are good</h2>
+        <p>The app includes an evaluation page modelled on <a class="inline-link" href="https://docs.ragas.io/" target="_blank" rel="noopener noreferrer">RAGAS</a>. A language model grades each answer on four questions: is it supported by the passages, does it answer the question, were the passages relevant, and was anything missing. The first two count for 30% each and the last two for 20% each.</p>
+        <p>These scores are useful for comparing two settings on the same questions. I don't publish them as accuracy figures. The judge is a language model too, and a score from my documents says little about yours. Twenty real questions with answers you already know will tell you more.</p>
+      </section>
+
+      <section class="art-sec" id="limits">
+        <h2>9. Known limits</h2>
+        <ul>
+          <li>There are no user accounts. Run it for yourself or inside a trusted network.</li>
+          <li>OCR confidence is not shown, so a badly scanned page can give a confident answer from misread text.</li>
+          <li>The index lives in memory on one machine. It is meant for a team folder, and a company archive would need a vector database.</li>
+          <li>Questions that need every document, such as "how many contracts expire this year", don't suit a system that reads five passages.</li>
+        </ul>
+        <p>The code is on GitHub under the MIT licence: <a class="inline-link" href="https://github.com/kulkarnishub377/Document-AI---RAG-Pipeline" target="_blank" rel="noopener noreferrer">DocuAI Studio repository</a>. A Docker Compose file starts the app and Ollama together.</p>
+      </section>
+
+      <section class="art-sec" id="faq">
+        <h2>10. Common questions</h2>
+        <h3>Does DocuAI Studio work offline?</h3>
+        <p>Yes, after the first run. The first start downloads the embedding, reranking and OCR models. After that, indexing and answering run on your machine when you use Ollama.</p>
+        <h3>Which file types can it read?</h3>
+        <p>PDF, DOCX, XLSX, PPTX, CSV, plain text, Markdown and common image formats, plus web pages by address. Scanned PDFs are read with OCR.</p>
+        <h3>Do I need a GPU?</h3>
+        <p>No. The embedding and reranking models are small enough for a CPU. A GPU mainly speeds up the language model that writes the answer.</p>
+        <h3>How is this different from pasting a PDF into a chatbot?</h3>
+        <p>The files stay on your computer, you can search many documents at once, and each answer names the file and page it came from.</p>
       </section>
 
       <aside class="related" aria-labelledby="related-t">
@@ -593,73 +382,21 @@ class ProductionHybridRetriever:
         <ul>
           <li><a href="rag-pipeline.html">Hybrid Search RAG: FAISS, BM25, RRF and Reranking</a></li>
           <li><a href="ai-agent-langgraph.html">LangGraph Tutorial: Build a Stateful, Self-Correcting Agent</a></li>
-          <li><a href="omnisight.html">OmniSight: Multi-Agent AI for Incident Detection and Triage</a></li>
+          <li><a href="keyflow-ai-typing.html">Building KeyFlow: An Offline Typing Trainer That Adapts to You</a></li>
+          <li><a href="omnisight.html">OmniSight: Multi-Agent Incident Detection and Triage</a></li>
         </ul>
         <p>More in <a class="inline-link" href="generative-ai-hub.html">Generative AI articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
       </aside>
     </main>
   </div>
 
-  <!-- Unified Footer -->
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>Shubham Kulkarni</strong> — Software Engineer, AI/ML
-      </div>
-      <ul>
-        <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-        <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-        <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
-      </ul>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> Shubham Kulkarni. Designed and built in Pune.</p>
+      <p><a href="./">All articles</a> <a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:kulkarnishub377@gmail.com">Email</a> <a href="#top">Back to top</a></p>
     </div>
   </footer>
 
-  <!-- Theme Toggle & Progress Scripts -->
-  <script>
-    // Theme Toggle Handler
-    const root = document.documentElement;
-    const themeBtn = document.getElementById('themeToggle');
-    themeBtn?.addEventListener('click', () => {
-      const current = root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const target = current === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', target);
-      localStorage.setItem('theme', target);
-    });
-
-    // Reading Progress Indicator
-    const progress = document.getElementById('readProgress');
-    window.addEventListener('scroll', () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total > 0) {
-        const pct = Math.min(1, Math.max(0, window.scrollY / total));
-        progress.style.transform = `scaleX(${pct})`;
-      }
-    }, { passive: true });
-
-    // Copy link helper
-    document.querySelector('.copy-link-btn')?.addEventListener('click', () => {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const btn = document.querySelector('.copy-link-btn');
-        const original = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-check" style="color:var(--ok)"></i>';
-        setTimeout(() => { btn.innerHTML = original; }, 2000);
-      });
-    });
-
-    // Social share helpers
-    document.querySelectorAll('.share-btn[data-platform]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const p = btn.dataset.platform;
-        const u = encodeURIComponent(window.location.href);
-        const t = encodeURIComponent(document.title);
-        let url = '';
-        if (p === 'linkedin') url = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
-        else if (p === 'twitter') url = `https://twitter.com/intent/tweet?url=${u}&text=${t}`;
-        else if (p === 'whatsapp') url = `https://api.whatsapp.com/send?text=${t}%20${u}`;
-        if (url) window.open(url, '_blank', 'width=600,height=500');
-      });
-    });
-  </script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>

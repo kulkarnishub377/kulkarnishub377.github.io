@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Self-Hosted, Open-Source Data Annotation Tool for YOLO</title>
-  <meta name="description" content="A free, self-hosted data annotation tool that runs on-premise: YOLO auto-labelling, boxes and polygons, dataset checks, YOLO/COCO export and training.">
+  <meta name="description" content="A free, self-hosted annotation tool for YOLO datasets: auto-labelling with your own model, boxes and polygons, review states, health checks and training.">
   <meta name="author" content="Shubham Kulkarni">
-  <meta name="theme-color" content="#EA4B12">
+  <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202226" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/data-annotation-tool.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
@@ -14,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/data-annotation-tool.html">
   <meta property="og:title" content="Self-Hosted, Open-Source Data Annotation Tool for YOLO">
-  <meta property="og:description" content="A free, self-hosted data annotation tool that runs on-premise: YOLO auto-labelling, boxes and polygons, dataset checks, YOLO/COCO export and training.">
+  <meta property="og:description" content="A free, self-hosted annotation tool for YOLO datasets: auto-labelling with your own model, boxes and polygons, review states, health checks and training.">
   <meta property="og:site_name" content="Shubham Kulkarni">
   <meta property="og:locale" content="en_IN">
   <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/data-annotation-tool.jpg">
@@ -25,7 +26,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Self-Hosted, Open-Source Data Annotation Tool for YOLO">
-  <meta name="twitter:description" content="A free, self-hosted data annotation tool that runs on-premise: YOLO auto-labelling, boxes and polygons, dataset checks, YOLO/COCO export and training.">
+  <meta name="twitter:description" content="A free, self-hosted annotation tool for YOLO datasets: auto-labelling with your own model, boxes and polygons, review states, health checks and training.">
   <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/data-annotation-tool.jpg">
 
   <!-- Schema.org JSON-LD -->
@@ -39,12 +40,12 @@
    "mainEntityOfPage": "https://shubhamkulkarni.me/blog/data-annotation-tool.html",
    "url": "https://shubhamkulkarni.me/blog/data-annotation-tool.html",
    "headline": "A Self-Hosted, Open-Source Data Annotation Tool for YOLO",
-   "description": "A free, self-hosted data annotation tool that runs on-premise: YOLO auto-labelling, boxes and polygons, dataset checks, YOLO/COCO export and training.",
+   "description": "A free, self-hosted annotation tool for YOLO datasets: auto-labelling with your own model, boxes and polygons, review states, health checks and training.",
    "image": [
     "https://shubhamkulkarni.me/blog/images/og/data-annotation-tool.jpg"
    ],
    "datePublished": "2026-08-21T09:00:00+05:30",
-   "dateModified": "2026-12-22T09:00:00+05:30",
+   "dateModified": "2026-12-25T09:00:00+05:30",
    "author": {
     "@type": "Person",
     "@id": "https://shubhamkulkarni.me/#person",
@@ -60,14 +61,14 @@
     "@id": "https://shubhamkulkarni.me/#person"
    },
    "inLanguage": "en",
-   "wordCount": 929,
+   "wordCount": 1424,
    "isPartOf": {
     "@type": "Blog",
     "@id": "https://shubhamkulkarni.me/blog/#blog",
     "name": "Shubham Kulkarni Engineering Blog",
     "url": "https://shubhamkulkarni.me/blog/"
    },
-   "abstract": "Data Annotation Studio is a free, open-source, self-hosted annotation tool by Shubham Kulkarni. It runs offline, auto-labels with YOLO, supports boxes and polygons, checks dataset health and exports to YOLO or COCO.",
+   "abstract": "Data Annotation Studio is a free, open-source annotation tool by Shubham Kulkarni that runs on your own computer. It pre-labels images with a YOLO model, supports boxes and polygons, tracks which images a person has reviewed, checks the dataset for errors, and exports to YOLO or COCO. One command starts it, and no images are uploaded.",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -99,8 +100,46 @@
     {
      "@type": "ListItem",
      "position": 4,
-     "name": "A Free, Open-Source Data Annotation Tool for YOLO",
+     "name": "A Self-Hosted, Open-Source Data Annotation Tool for YOLO",
      "item": "https://shubhamkulkarni.me/blog/data-annotation-tool.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://shubhamkulkarni.me/blog/data-annotation-tool.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is this annotation tool free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It is open source under the MIT licence, with no paid version and no limit on images."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are my images uploaded anywhere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Images, labels and models stay on your disk. After the installation and the first model download, it works without internet."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I auto-label with my own YOLO model?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Load your own weights in .pt, .onnx, .engine, .tflite or .torchscript format, choose which classes to use, and the tool pre-labels the folder."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which export formats are supported?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "YOLO detection, YOLO segmentation with polygons, and COCO."
+     }
     }
    ]
   }
@@ -111,8 +150,7 @@
   <!-- Typography & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
@@ -120,55 +158,37 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
   <script>
-    (function() {
-      const saved = localStorage.getItem('theme');
-      if (saved) {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    })();
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) { } if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
   </script>
   <meta property="article:published_time" content="2026-08-21T09:00:00+05:30">
-  <meta property="article:modified_time" content="2026-12-22T09:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-25T09:00:00+05:30">
   <meta property="article:author" content="Shubham Kulkarni">
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav" id="nav">
+    <a class="nav-name" href="../">Shubham Kulkarni</a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#projects">Projects</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#skills">Skills</a>
+      <a href="./" aria-current="true">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+    <a class="nav-cv" href="../Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="nav-menu" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="progress" id="readProgress" aria-hidden="true"></div>
+  </div>
 
-  <!-- Reading Progress Bar -->
-  <div class="progress" id="readProgress" aria-hidden="true"></div>
-
-  <!-- Accessible Skip Link -->
-  <a href="#main" class="skip">Skip to main content</a>
-
-  <!-- Navigation -->
-  <nav class="nav" id="mainNav">
-    <div class="wrap nav-inner">
-      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
-        <span class="brand-mark">SK</span>
-        <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
-      </a>
-
-      <div class="nav-actions">
-        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
-        <span class="read-badge"><i class="far fa-clock"></i> <span>14 min read</span></span>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
-          <i class="fas fa-moon i-dark"></i>
-          <i class="fas fa-sun i-light"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Article Header -->
   <header class="art-header">
-    <div class="wrap-prose">
+    <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer Vision</a></nav>
-      <span class="art-tag"><i class="fas fa-draw-polygon"></i> Computer Vision &bull; MLOps</span>
-      <h1 class="art-title">A Self-Hosted, Open-Source <em>Data Annotation Tool</em> for YOLO</h1>
-      <p class="art-lede">
-        Labelling is the slowest part of most computer vision projects. I built a free, self-hosted tool that runs fully on-premise. It auto-labels with YOLO, checks the dataset for errors, exports to YOLO or COCO, and trains from the browser.
-      </p>
+      <h1 class="art-title">A Self-Hosted, Open-Source Data Annotation Tool for YOLO</h1>
+      <p class="art-lede">A detector is limited by its labels. I wanted a tool that labels with my own model first, lets me correct the result quickly, and shows which images nobody has checked. This post covers how it works, the shortcuts, and a bug that quietly made every box a little too big.</p>
 
-      <div class="art-meta">
+      <div class="art-bar"><div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="36" height="36">
           <div>
@@ -176,529 +196,231 @@
             <span>Software Engineer, AI/ML</span>
           </div>
         </div>
-        <div class="art-meta-sep"></div>
         <div class="art-meta-item">
           <div>
             <b>Published</b>
-            <span>August 2026 &bull; Updated Dec 2026</span>
+            <span>August 2026, updated <time datetime="2026-12-25">25 Dec 2026</time></span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Topic</b>
+            <span>Dataset Labelling, YOLO</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Reading time</b>
+            <span>8 min</span>
           </div>
         </div>
       </div>
-
       <div class="share-bar">
-        <span class="share-label">Share</span>
-        <button class="share-btn" data-platform="linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></button>
-        <button class="share-btn" data-platform="twitter" title="Share on X"><i class="fab fa-x-twitter"></i></button>
-        <button class="share-btn" data-platform="whatsapp" title="Share on WhatsApp"><i class="fab fa-whatsapp"></i></button>
-        <button class="share-btn copy-link-btn" title="Copy link to clipboard"><i class="fas fa-link"></i></button>
-      </div>
+        <span>Share</span>
+        <button type="button" class="share-btn" data-platform="linkedin">LinkedIn</button>
+        <button type="button" class="share-btn" data-platform="twitter">X</button>
+        <button type="button" class="share-btn" data-platform="whatsapp">WhatsApp</button>
+        <button type="button" class="share-btn copy-link-btn">Copy link</button>
+      </div></div>
     </div>
   </header>
 
   <!-- Article Layout -->
-  <div class="art-layout">
+  <div class="wrap art-layout">
     <!-- Sticky TOC -->
     <aside class="art-sidebar">
-      <div class="toc-box">
-        <h6>Contents</h6>
-        <nav class="toc-list" aria-label="Table of Contents">
-          <a href="#bottleneck">1. The CV Annotation Dilemma</a>
-          <a href="#architecture">2. System &amp; State Architecture</a>
-          <a href="#auto-annotation">3. 100K Images in 30 Mins</a>
-          <a href="#precision-canvas">4. Precision Canvas &amp; Hotkeys</a>
-          <a href="#dataset-qa">5. Proactive Dataset Health QA</a>
-          <a href="#in-browser-training">6. In-Browser YOLO Fine-Tuning</a>
-          <a href="#directory-setup">7. Directory Layout &amp; Setup</a>
-          <a href="#benchmarks">8. Benchmark Comparisons</a>
-          <a href="#takeaways">9. Engineering Takeaways</a>
+      <details class="toc">
+        <summary>Contents</summary>
+        <nav class="toc-list" aria-label="Contents">
+          <a href="#why">1. Where this tool fits</a>
+          <a href="#architecture">2. How it is built</a>
+          <a href="#review-states">3. Auto-labelled does not mean checked</a>
+          <a href="#shortcuts">4. Keyboard shortcuts</a>
+          <a href="#verify">5. Asking the model more than once</a>
+          <a href="#tta-bug">6. The bug that made every box too big</a>
+          <a href="#health">7. Seven checks before training</a>
+          <a href="#classes">8. Changing classes halfway through</a>
+          <a href="#training">9. Export and training</a>
+          <a href="#limits">10. What it doesn't do</a>
+          <a href="#faq">11. Common questions</a>
         </nav>
-      </div>
+      </details>
     </aside>
 
     <!-- Main Content -->
     <main class="prose" id="main">
-      <p class="in-short"><strong>In short:</strong> Data Annotation Studio is a free, open-source, self-hosted annotation tool by Shubham Kulkarni. It runs offline, auto-labels with YOLO, supports boxes and polygons, checks dataset health and exports to YOLO or COCO.</p>
-      <img fetchpriority="high" width="1376" height="768" src="images/cv_annotation_tool_1787318820950.jpg" alt="Computer Vision Data Annotation Studio Interface" style="border-radius:var(--r);border:1px solid var(--line);margin-bottom:2rem;box-shadow:var(--shadow);">
+      <p class="in-short"><strong>In short:</strong> Data Annotation Studio is a free, open-source annotation tool by Shubham Kulkarni that runs on your own computer. It pre-labels images with a YOLO model, supports boxes and polygons, tracks which images a person has reviewed, checks the dataset for errors, and exports to YOLO or COCO. One command starts it, and no images are uploaded.</p>
+      <div class="stat-grid"><div class="stat-card"><span class="stat-value">3</span><span class="stat-label">Review states for every image</span></div><div class="stat-card"><span class="stat-value">7</span><span class="stat-label">Dataset health checks</span></div><div class="stat-card"><span class="stat-value">5</span><span class="stat-label">Model formats, from .pt to .engine</span></div><div class="stat-card"><span class="stat-value">93</span><span class="stat-label">Automated tests</span></div></div>
 
-      <p class="dropcap">
-        In modern computer vision engineering, real-world model accuracy is fundamentally bounded by dataset curation quality, label precision, and iteration velocity. While state-of-the-art detection architectures like YOLOv8, YOLO11, and RT-DETR continue to push inference speeds, the tooling required to curate, label, clean, and fine-tune proprietary datasets remains fragmented, expensive, and cloud-locked.
-      </p>
-
-      <p>
-        Most computer vision teams encounter three painful roadblocks with commercial SaaS annotation tools: strict cloud-upload policies that violate defense or medical data sovereignty, heavyweight multi-container overheads (like self-hosted CVAT requiring PostgreSQL, Redis, and Nuclio just to label 500 images locally), and disconnected fine-tuning loops. I engineered the <strong>Open Source Data Annotation Tool</strong> to eliminate this friction: an ultra-lightweight, 100% offline, local-first platform that unifies model-assisted auto-annotation, visual dataset QA, automatic train/val/test splitting, and in-browser model training.
-      </p>
-
-      <!-- Key Performance Indicators -->
-      <div class="stat-grid">
-        <div class="stat-card">
-          <span class="stat-value">100k/30m</span>
-          <span class="stat-label">Orin NX Pre-Annotation</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">100%</span>
-          <span class="stat-label">Local &amp; Offline Privacy</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">5+</span>
-          <span class="stat-label">Model Backends (.pt/.engine)</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">0$</span>
-          <span class="stat-label">Free &amp; Open Source</span>
-        </div>
-      </div>
-
-      <!-- Section 1 -->
-      <section class="art-sec" id="bottleneck">
-        <h2>1. The CV Annotation Dilemma: Cloud SaaS vs Heavy Self-Hosting</h2>
-        <p>
-          Why build a local-first labeling platform when tools like Roboflow, CVAT, and Labelme exist?
-        </p>
-
-        <ul>
-          <li><strong>Cloud Lock-In &amp; Data Sovereignty:</strong> Commercial SaaS platforms require uploading confidential client video feeds (highway surveillance, factory floor robotics, medical diagnostics) to remote servers, violating strict enterprise compliance and NDAs.</li>
-          <li><strong>Heavy Infrastructure Overhead:</strong> Traditional open-source suites like CVAT demand 8+ Docker containers, custom reverse proxies, and complicated server configuration that overwhelms a single engineer trying to label data on an edge laptop.</li>
-          <li><strong>Fragmented Feedback Loops:</strong> Engineers label in tool A, write one-off Python scripts to clean corrupt bounding boxes in tool B, split directories in tool C, and switch to a separate terminal for training. This tool brings it into a single closed feedback loop.</li>
-        </ul>
-
-        <div class="callout">
-          <div class="callout-title"><i class="fas fa-bullseye"></i> Core Design Principle</div>
-          <p>
-            Zero cloud uploads. Zero complex multi-container setup. A single command <code>python app.py</code> boots a production-grade annotation studio with OS-level file hardlinking, model-assisted labeling, and live in-browser GPU training.
-          </p>
-        </div>
+      <section class="art-sec" id="why">
+        <h2>1. Where this tool fits</h2>
+        <p>There are good annotation platforms already. I wrote this one for a narrow case: one person or a small team, a folder of images that must stay on the machine, and a YOLO model that already gets most boxes right.</p>
+        <div class="table" role="region" aria-label="Annotation options compared" tabindex="0"><table class="why">
+          <thead><tr><th>Need</th><th>Hosted platform</th><th>CVAT on your server</th><th>This tool</th></tr></thead>
+          <tbody>
+            <tr><th>Where images live</th><td>Provider's cloud</td><td>Your server</td><td>Your own disk</td></tr>
+            <tr><th>Setup</th><td>Create an account</td><td>Docker Compose, plus <a class="inline-link" href="https://docs.cvat.ai/docs/administration/community/advanced/installation_automatic_annotation/" target="_blank" rel="noopener noreferrer">Nuclio for auto-labelling</a></td><td>Python and one command</td></tr>
+            <tr><th>Many annotators, roles, assignments</th><td>Yes</td><td>Yes</td><td>No</td></tr>
+            <tr><th>Label with your own YOLO file</th><td>Depends on the plan</td><td>Yes, as a deployed function</td><td>Yes, pick the file</td></tr>
+          </tbody>
+        </table></div>
+        <p>If ten people label together, use CVAT. If you are one engineer with a <code>.pt</code> file and a folder, this gets you to a corrected dataset sooner.</p>
       </section>
 
-      <!-- Section 2 -->
       <section class="art-sec" id="architecture">
-        <h2>2. System &amp; State Architecture</h2>
-        <p>
-          The platform decouples high-speed frontend HTML5 Canvas rendering from thread-safe background inference workers and local file storage:
-        </p>
-
-        <p class="pipe-label">Data Annotation Tool Architecture Pipeline</p>
-        <ul class="pipe-steps cols-4">
-          <li>
-            <span class="ps-n">TIER 01</span>
-            <b>Canvas Client</b>
-            <small>Cursor-anchored zoom, sub-pixel polygon &amp; bbox math</small>
-          </li>
-          <li>
-            <span class="ps-n">TIER 02</span>
-            <b>Flask Backend</b>
-            <small>REST endpoints, SQLite session state, OS hardlinking</small>
-          </li>
-          <li class="hot">
-            <span class="ps-n">TIER 03</span>
-            <b>Inference Queue</b>
-            <small>Background threading workers running YOLO / TensorRT</small>
-          </li>
-          <li class="hot">
-            <span class="ps-n">TIER 04</span>
-            <b>Training Engine</b>
-            <small>Subprocess training with real-time SSE log streaming</small>
-          </li>
-        </ul>
-      </section>
-
-      <!-- Section 3 -->
-      <section class="art-sec" id="auto-annotation">
-        <h2>3. Model-Assisted Pre-Annotation: 100K Images in 30 Mins</h2>
-        <p>
-          Manual labeling from scratch is the single largest bottleneck in computer vision. The platform features an automated background pre-annotation worker that leverages pre-trained or custom weights to pre-fill bounding boxes:
-        </p>
-
-        <div class="code-label">
-          <span>annotation_tool/engine/pre_annotator.py</span>
-          <span>Python 3.11 / Ultralytics / Hardware Auto-Profiling</span>
-        </div>
-<pre><code>import os
-import torch
-from ultralytics import YOLO
-
-def detect_optimal_device():
-    """Auto-profiles hardware and selects the fastest compute backend."""
-    if torch.cuda.is_available():
-        return 'cuda:0'
-    elif hasattr(torch.backends, 'mps') and torch.backends.mps.is_available():
-        return 'mps'
-    return 'cpu'
-
-def run_model_assisted_inference(model_path: str, image_path: str, conf_threshold: float = 0.25):
-    """
-    Natively supports .pt, .onnx, .engine (TensorRT), .tflite, and .torchscript.
-    Outputs normalized coordinates in standard YOLO format with 8-decimal precision.
-    """
-    device = detect_optimal_device()
-    model = YOLO(model_path)
-    
-    results = model.predict(
-        source=image_path,
-        conf=conf_threshold,
-        device=device,
-        verbose=False
-    )
-    
-    annotations = []
-    for r in results:
-        boxes = r.boxes
-        masks = r.masks
-        
-        # Bounding Box Extraction
-        if boxes is not None:
-            for box in boxes:
-                cls_id = int(box.cls[0].item())
-                x_center, y_center, width, height = box.xywhn[0].tolist()
-                annotations.append({
-                    "type": "bbox",
-                    "class_id": cls_id,
-                    "coords": [round(c, 8) for c in (x_center, y_center, width, height)],
-                    "confidence": float(box.conf[0].item())
-                })
-                
-        # Instance Segmentation Polygon Extraction
-        if masks is not None:
-            for i, poly in enumerate(masks.xyn):
-                cls_id = int(boxes.cls[i].item())
-                annotations.append({
-                    "type": "polygon",
-                    "class_id": cls_id,
-                    "points": [[round(pt[0], 8), round(pt[1], 8)] for pt in poly.tolist()]
-                })
-                
-    return annotations
+        <h2>2. How it is built</h2>
+        <p>The backend is one Flask app. The frontend is plain JavaScript drawing on a canvas. State lives in a small SQLite file inside each dataset folder, so moving the folder moves the project.</p>
+        <ul class="pipe-steps few"><li><span class="ps-n">1</span><b>Add a folder</b><small>Images are hard-linked where possible, so nothing is copied and no disk space is used twice</small></li><li><span class="ps-n">2</span><b>Pre-label</b><small>A background worker runs the model ahead of you</small></li><li><span class="ps-n">3</span><b>Review</b><small>You correct boxes and press Enter</small></li><li><span class="ps-n">4</span><b>Check</b><small>The health page lists broken files and suspicious boxes</small></li><li><span class="ps-n">5</span><b>Export or train</b><small>YOLO or COCO zip, or a training run in the browser</small></li></ul>
+        <p>It loads <code>.pt</code>, <code>.onnx</code>, <code>.engine</code>, <code>.tflite</code> and <code>.torchscript</code> models, and picks an NVIDIA GPU, Apple GPU or CPU by itself. Starting it takes one command:</p>
+        <div class="code-label"><span>Start the tool</span><span>Opens http://127.0.0.1:8876</span></div>
+<pre tabindex="0"><code>git clone https://github.com/kulkarnishub377/Data_Annotation_Tool
+cd Data_Annotation_Tool
+pip install -r requirements.txt
+python app.py
 </code></pre>
       </section>
 
-      <!-- Section 4 -->
-      <section class="art-sec" id="precision-canvas">
-        <h2>4. Precision Canvas &amp; Complete Keyboard Shortcuts</h2>
-        <p>
-          High-velocity labeling requires zero cursor drift and single-key ergonomics:
-        </p>
-
-        <table class="why">
-          <thead>
-            <tr>
-              <th>Shortcut Key</th>
-              <th>Action Performed</th>
-              <th>Workflow Stage</th>
-            </tr>
-          </thead>
+      <section class="art-sec" id="review-states">
+        <h2>3. Auto-labelled does not mean checked</h2>
+        <p>The biggest risk of auto-labelling is forgetting which labels came from the model. If you train on them unchecked, the model learns its own mistakes. So each image has one of three states.</p>
+        <div class="table" role="region" aria-label="Review states" tabindex="0"><table class="why">
+          <thead><tr><th>State</th><th>Meaning</th><th>Can the model change it?</th></tr></thead>
           <tbody>
-            <tr>
-              <th><code>D</code></th>
-              <td>Toggle Draw Mode (BBox / Polygon)</td>
-              <td>Annotation</td>
-            </tr>
-            <tr>
-              <th><code>F</code></th>
-              <td>Fit image to viewport / reset zoom</td>
-              <td>Navigation</td>
-            </tr>
-            <tr>
-              <th><code>C</code></th>
-              <td>Copy all bounding boxes from previous frame</td>
-              <td>Video / Sequence Tracking</td>
-            </tr>
-            <tr>
-              <th><code>J</code></th>
-              <td>Jump directly to next unannotated image</td>
-              <td>Quality Assurance</td>
-            </tr>
-            <tr>
-              <th><code>Q / E</code></th>
-              <td>Cycle active class of selected box backward / forward</td>
-              <td>Classification</td>
-            </tr>
-            <tr>
-              <th><code>1 &ndash; 9</code></th>
-              <td>Directly assign class index (0 &ndash; 8)</td>
-              <td>Classification</td>
-            </tr>
-            <tr>
-              <th><code>Enter</code></th>
-              <td>Commit annotations &amp; advance to next frame</td>
-              <td>Commit</td>
-            </tr>
-            <tr>
-              <th><code>Ctrl + S</code></th>
-              <td>Save annotations directly to local disk</td>
-              <td>Persistence</td>
-            </tr>
+            <tr><th>Pending</th><td>No label file yet</td><td>Yes</td></tr>
+            <tr><th>Auto-labelled</th><td>The model or an import wrote labels, nobody has looked</td><td>Yes</td></tr>
+            <tr><th>Reviewed</th><td>A person saved or accepted it</td><td>No, unless you confirm</td></tr>
           </tbody>
-        </table>
+        </table></div>
+        <p>When you switch to a better model, you can re-run detection on everything that isn't reviewed. Your corrected images stay as they are.</p>
+        <p>An image with no objects can be marked reviewed too. It is saved with an empty label file and becomes a background image, which teaches a detector what to ignore.</p>
       </section>
 
-      <!-- Section 5 -->
-      <section class="art-sec" id="dataset-qa">
-        <h2>5. Proactive Dataset Health QA Dashboard</h2>
-        <p>
-          Dirty training data is the leading cause of silent model failure. The built-in QA engine audits datasets against 5 critical corruption modes before training:
-        </p>
-
-        <ul class="layers check">
-          <li>
-            <b>Zero-Area Bounding Boxes</b>
-            <span>Prevents NaN loss gradients during backpropagation by flagging zero-width boxes for 1-click batch deletion</span>
-          </li>
-          <li>
-            <b>Out-of-Bounds Coordinates</b>
-            <span>Prevents bounding box distortion by automatically clamping coordinates to the [0.0, 1.0] interval</span>
-          </li>
-          <li>
-            <b>Class Imbalance Alerts</b>
-            <span>Visualizes class frequency distribution charts and warns when minority classes fall below 5% representation</span>
-          </li>
-          <li>
-            <b>Corrupted Image Quarantine</b>
-            <span>Identifies unreadable or truncated image headers and isolates them to prevent PyTorch DataLoader crashes</span>
-          </li>
-        </ul>
-      </section>
-
-      <!-- Section 6 -->
-      <section class="art-sec" id="in-browser-training">
-        <h2>6. In-Browser YOLO Fine-Tuning &amp; Live SSE Logs</h2>
-        <p>
-          Once annotations and QA checks pass, engineers launch model fine-tuning directly from the browser UI with live terminal logs streamed via Server-Sent Events (SSE):
-        </p>
-
-        <div class="code-label">
-          <span>annotation_tool/server/training_stream.py</span>
-          <span>Python 3.11 / Flask SSE / Subprocess Streaming</span>
-        </div>
-<pre><code>import subprocess
-import json
-from flask import Response
-
-def generate_training_stream(dataset_yaml_path: str, epochs: int, batch_size: int, imgsz: int, model_type: str):
-    """
-    Spawns ultralytics training subprocess and streams stdout line-by-line via SSE.
-    """
-    cmd = [
-        "yolo", "detect", "train",
-        f"data={dataset_yaml_path}",
-        f"model={model_type}",
-        f"epochs={epochs}",
-        f"batch={batch_size}",
-        f"imgsz={imgsz}",
-        "exist_ok=True"
-    ]
-
-    process = subprocess.Popen(
-        cmd,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        universal_newlines=True,
-        bufsize=1
-    )
-
-    for line in iter(process.stdout.readline, ''):
-        if line:
-            data = json.dumps({"log": line.strip()})
-            yield f"data: {data}\n\n"
-
-    process.stdout.close()
-    process.wait()
-    yield f"data: {json.dumps({'status': 'complete', 'return_code': process.returncode})}\n\n"
-</code></pre>
-      </section>
-
-      <!-- Section 7 -->
-      <section class="art-sec" id="directory-setup">
-        <h2>7. Directory Layout &amp; Configuration</h2>
-        <p>
-          Configuration is managed cleanly via <code>config.ini</code> without hardcoded directory strings:
-        </p>
-
-        <div class="code-label">
-          <span>config.ini</span>
-          <span>Dataset and Model Weights Configuration</span>
-        </div>
-<pre><code>[Paths]
-BASE_DIR = D:\datasets\raw_traffic_images
-MODELS_DIR = D:\models\custom_yolo_weights
-
-[Settings]
-CONF_THRESH = 0.25
-AUTO_HARDLINK = True
-DEFAULT_DEVICE = cuda:0
-</code></pre>
-      </section>
-
-      <!-- Section 8 -->
-      <section class="art-sec" id="benchmarks">
-        <h2>8. Benchmark Comparisons Across Industry Tools</h2>
-
-        <table class="why">
-          <thead>
-            <tr>
-              <th>Evaluation Metric</th>
-              <th>Data Annotation Tool (Ours)</th>
-              <th>Roboflow (Cloud SaaS)</th>
-              <th>CVAT (Self-Hosted)</th>
-            </tr>
-          </thead>
+      <section class="art-sec" id="shortcuts">
+        <h2>4. Keyboard shortcuts</h2>
+        <p>Most of the time goes into small corrections, so every frequent action has a key.</p>
+        <div class="table" role="region" aria-label="Keyboard shortcuts" tabindex="0"><table class="why">
+          <thead><tr><th>Key</th><th>Action</th></tr></thead>
           <tbody>
-            <tr>
-              <th>Data Privacy</th>
-              <td><strong>100% Local / Zero Cloud</strong></td>
-              <td>Cloud Hosted / 3rd Party</td>
-              <td>Local Server (Docker)</td>
-            </tr>
-            <tr>
-              <th>Pre-Annotation Speed</th>
-              <td><strong>100K images / 30m (Orin NX)</strong></td>
-              <td>API Rate Throttled</td>
-              <td>Nuclio Worker Dependent</td>
-            </tr>
-            <tr>
-              <th>Setup Complexity</th>
-              <td><strong>1 Command (<code>python app.py</code>)</strong></td>
-              <td>Web Login</td>
-              <td>8+ Docker Containers</td>
-            </tr>
-            <tr>
-              <th>In-Browser Training</th>
-              <td><strong>Built-in with Live SSE</strong></td>
-              <td>Paid Cloud Tier Only</td>
-              <td>None (Labeling Only)</td>
-            </tr>
-            <tr>
-              <th>License &amp; Cost</th>
-              <td><strong>100% Free &amp; Open Source (MIT)</strong></td>
-              <td>$249+/month per team</td>
-              <td>Free Community</td>
-            </tr>
+            <tr><th>Enter</th><td>Save and go to the next image</td></tr>
+            <tr><th>J</th><td>Jump to the next image that isn't reviewed</td></tr>
+            <tr><th>R</th><td>Accept the image without changes</td></tr>
+            <tr><th>Shift + R</th><td>Run detection again on this image</td></tr>
+            <tr><th>D, or hold Ctrl</th><td>Draw a box or polygon</td></tr>
+            <tr><th>1 to 9</th><td>Set the class of the selected shape</td></tr>
+            <tr><th>Q / E</th><td>Previous or next class</td></tr>
+            <tr><th>C</th><td>Copy all shapes from the previous image</td></tr>
+            <tr><th>F or 0</th><td>Fit the image to the screen</td></tr>
+            <tr><th>?</th><td>Show all shortcuts</td></tr>
           </tbody>
-        </table>
+        </table></div>
+        <p>For frames from a fixed camera, <code>C</code> saves the most time. A parked vehicle needs one good box, copied through the sequence.</p>
       </section>
 
-      <!-- Section 9 -->
-      <section class="art-sec" id="takeaways">
-        <h2>9. Engineering Takeaways</h2>
+      <section class="art-sec" id="verify">
+        <h2>5. Asking the model more than once</h2>
+        <p>Auto-labelling often flips between similar classes. A pickup is a car in one frame and a truck in the next. The verify setting runs the same image up to five times in different ways: plain, larger, and with flips and scaling.</p>
+        <p>A box is kept only if most of the runs see it. Its class is the one with the highest average score over all the runs. This costs two to five times the detection time, so it is best left running in the background. It works with <code>.pt</code> models only.</p>
+      </section>
 
-        <div class="hl-grid">
-          <div class="hl">
-            <div class="hl-n">TAKEAWAY 01</div>
-            <h4>Local-First is Essential for Industrial CV</h4>
-            <p>Defense, medical, and manufacturing computer vision systems cannot legally upload raw imagery to external SaaS platforms. Retaining data on local storage unlocks enterprise deployment.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">TAKEAWAY 02</div>
-            <h4>Model-Assisted Labeling Compounds Velocity</h4>
-            <p>Pre-annotating 100K images on an edge device in 30 minutes reduces human labeling effort by over 75%, transforming annotators from manual drawers into rapid review validators.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">TAKEAWAY 03</div>
-            <h4>Automated QA Protects Expensive GPU Cycles</h4>
-            <p>Catching out-of-bounds boxes and corrupted headers prior to training prevents hours of wasted GPU backpropagation crashes.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">TAKEAWAY 04</div>
-            <h4>Closing the Ingestion-to-Training Loop</h4>
-            <p>Unifying labeling, QA validation, data splitting, and model fine-tuning within a single browser canvas streamlines the entire computer vision development lifecycle.</p>
-          </div>
-        </div>
+      <section class="art-sec" id="tta-bug">
+        <h2>6. The bug that made every box too big</h2>
+        <p>After verify was added, boxes began to look padded. The strange part was that they stayed padded with verify turned off, and on other datasets too.</p>
+        <p>The cause was a setting that outlived its call. Ultralytics keeps the arguments of earlier calls on the same model object. One verify run switched test-time augmentation on, and every later "plain" call inherited it. Augmented runs merge several views, and their boxes are looser.</p>
+        <div class="code-label"><span>The fix: say it every time</span><span>Python, simplified</span></div>
+<pre tabindex="0"><code># Before: a plain pass sent no "augment" at all,
+# so it silently kept the value from an earlier call.
+model.predict(image, conf=conf)
 
-        <!-- Project Links & Metadata -->
-        <dl class="cs-kv" style="margin-top:2.5rem;">
-          <div>
-            <dt>Stack</dt>
-            <dd>Python 3.11, Flask, Ultralytics YOLO, PyTorch, HTML5 Canvas, Server-Sent Events, SQLite</dd>
-          </div>
-          <div>
-            <dt>Hardware Tested</dt>
-            <dd>NVIDIA Jetson Orin NX 16GB &bull; RTX 4090 Workstations &bull; Apple Silicon M-Series</dd>
-          </div>
-          <div>
-            <dt>Repository</dt>
-            <dd>
-              <a href="https://github.com/kulkarnishub377/Data_Annotation_Tool" class="inline-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> github.com/kulkarnishub377/Data_Annotation_Tool</a>
-            </dd>
-          </div>
-        </dl>
+# After: every pass states it.
+model.predict(image, conf=conf, augment=False)
+</code></pre>
+        <p>I measured the extra margin on 200 reviewed images, comparing the model's boxes with the corrected ones.</p>
+        <div class="table" role="region" aria-label="Extra box margin before and after the fix" tabindex="0"><table class="why">
+          <thead><tr><th>Version</th><th>Left</th><th>Top</th><th>Right</th></tr></thead>
+          <tbody>
+            <tr><th>With the bug</th><td>10 px</td><td>10 px</td><td>8 px</td></tr>
+            <tr><th>Fixed, one pass</th><td>6.5 px</td><td>6.7 px</td><td>6 px</td></tr>
+            <tr><th>Fixed, four passes</th><td>5.7 px</td><td>3.3 px</td><td>5.2 px</td></tr>
+          </tbody>
+        </table></div>
+        <p>These are median values. In the last row, all four passes vote on the class, and the box itself comes from a plain pass. If you call <code>predict</code> with changing arguments on one Ultralytics model, set every argument each time.</p>
+      </section>
 
-        <div class="confidential">
-          <i class="fas fa-shield-halved"></i>
-          <span>Open-source research and engineering conducted by Shubham Kulkarni. Released under the permissive MIT Open Source License.</span>
-        </div>
+      <section class="art-sec" id="health">
+        <h2>7. Seven checks before training</h2>
+        <p>A broken label rarely stops a training run. It only makes the result a little worse, which is harder to notice. The health page scans the whole dataset and gives a score out of 100.</p>
+        <div class="table" role="region" aria-label="Dataset health checks" tabindex="0"><table class="why">
+          <thead><tr><th>Check</th><th>What it finds</th><th>Weight</th></tr></thead>
+          <tbody>
+            <tr><th>Corrupt images</th><td>Files that can't be opened</td><td>2.0</td></tr>
+            <tr><th>Out of bounds</th><td>Boxes outside the image</td><td>1.5</td></tr>
+            <tr><th>Malformed lines</th><td>Label lines that can't be read</td><td>1.5</td></tr>
+            <tr><th>Unknown classes</th><td>Class numbers missing from the class list</td><td>1.5</td></tr>
+            <tr><th>Tiny boxes</th><td>Under 0.05% of the image area, often a stray click</td><td>1.0</td></tr>
+            <tr><th>Empty images</th><td>No labels, which may be intended</td><td>0.5</td></tr>
+            <tr><th>Duplicates</th><td>Same class, more than 90% overlap</td><td>0.5</td></tr>
+          </tbody>
+        </table></div>
+        <p>Clicking a check opens those images. The score is a rough guide. A dataset with many background images loses points for a good reason.</p>
+        <p>Small boxes deserve a second look before you delete them. In <a class="inline-link" href="dog-that-never-alerted.html">the dog that never raised an alert</a>, small distant objects were the whole problem.</p>
+      </section>
+
+      <section class="art-sec" id="classes">
+        <h2>8. Changing classes halfway through</h2>
+        <p>Class lists change. You start with car, bus and truck, and a month later someone needs "vehicle" and "bike". The class manager can rename, merge or delete a class across the whole dataset. It renumbers the rest, because YOLO files store only numbers. A backup of all labels is written first, and the last ten are kept.</p>
+        <p>Model classes can be mapped as well. A standard COCO model says "motorcycle", and you can have it saved as your "bike".</p>
+      </section>
+
+      <section class="art-sec" id="training">
+        <h2>9. Export and training</h2>
+        <p>Images are split into train, validation and test sets, and the export is a zip in YOLO or COCO format. If the machine has a GPU, you can start a YOLOv8, YOLO11 or YOLO26 training run in the browser and watch the log live.</p>
+        <p>This closes a loop. Label a first batch by hand, train a small model, load it as the auto-labeller, and correct its output on the next batch. Each round should need fewer corrections. For choosing the detector itself, see <a class="inline-link" href="object-detection.html">YOLO vs RT-DETR</a>. For what such a detector does in production, see the <a class="inline-link" href="../work/vides.html">VIDES case study</a>.</p>
+      </section>
+
+      <section class="art-sec" id="limits">
+        <h2>10. What it doesn't do</h2>
+        <ul>
+          <li>No user accounts or task assignment. It listens on your own machine only, unless you change that.</li>
+          <li>No video timeline. Extract frames first, or <a class="inline-link" href="capture-training-images-from-live-camera.html">capture one clean picture per vehicle from a live camera</a>.</li>
+          <li>Boxes and polygons only. There are no keypoints, rotated boxes or 3D.</li>
+          <li>Training needs a GPU. Labelling and pre-labelling also run on a CPU, only slower.</li>
+        </ul>
+        <p>The project is under the MIT licence: <a class="inline-link" href="https://github.com/kulkarnishub377/Data_Annotation_Tool" target="_blank" rel="noopener noreferrer">Data Annotation Tool on GitHub</a>.</p>
+      </section>
+
+      <section class="art-sec" id="faq">
+        <h2>11. Common questions</h2>
+        <h3>Is this annotation tool free?</h3>
+        <p>Yes. It is open source under the MIT licence, with no paid version and no limit on images.</p>
+        <h3>Are my images uploaded anywhere?</h3>
+        <p>No. Images, labels and models stay on your disk. After the installation and the first model download, it works without internet.</p>
+        <h3>Can I auto-label with my own YOLO model?</h3>
+        <p>Yes. Load your own weights in .pt, .onnx, .engine, .tflite or .torchscript format, choose which classes to use, and the tool pre-labels the folder.</p>
+        <h3>Which export formats are supported?</h3>
+        <p>YOLO detection, YOLO segmentation with polygons, and COCO.</p>
       </section>
 
       <aside class="related" aria-labelledby="related-t">
         <h2 id="related-t">Read next</h2>
         <ul>
-          <li><a href="object-detection.html">YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge</a></li>
-          <li><a href="agronex-crop-disease-detection.html">Crop Disease Detection from One Leaf Photo with MobileNetV2</a></li>
-          <li><a href="vehicle-detection-system.html">Building a Highway ANPR and Vehicle Detection System</a></li>
-          <li><a href="docuai-studio-v3-1.html">DocuAI Studio: A Local RAG App That Cites Its Sources</a></li>
+          <li><a href="object-detection.html">YOLO vs RT-DETR: choosing an object detector for edge devices</a></li>
+          <li><a href="vehicle-detection-system.html">How a highway ANPR and vehicle detection system works</a></li>
+          <li><a href="agronex-crop-disease-detection.html">Detecting crop disease from one leaf photo, and saying when the model isn't sure</a></li>
+          <li><a href="dog-that-never-alerted.html">The dog that never raised an alert: debugging a silent miss in the field</a></li>
+          <li><a href="capture-training-images-from-live-camera.html">How to capture training images from a live camera without duplicates</a></li>
         </ul>
         <p>More in <a class="inline-link" href="computer-vision.html">Computer Vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
       </aside>
     </main>
   </div>
 
-  <!-- Unified Footer -->
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>Shubham Kulkarni</strong> — Software Engineer, AI/ML
-      </div>
-      <ul>
-        <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-        <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-        <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
-      </ul>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> Shubham Kulkarni. Designed and built in Pune.</p>
+      <p><a href="./">All articles</a> <a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:kulkarnishub377@gmail.com">Email</a> <a href="#top">Back to top</a></p>
     </div>
   </footer>
 
-  <!-- Theme Toggle & Progress Scripts -->
-  <script>
-    // Theme Toggle Handler
-    const root = document.documentElement;
-    const themeBtn = document.getElementById('themeToggle');
-    themeBtn?.addEventListener('click', () => {
-      const current = root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const target = current === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', target);
-      localStorage.setItem('theme', target);
-    });
-
-    // Reading Progress Indicator
-    const progress = document.getElementById('readProgress');
-    window.addEventListener('scroll', () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total > 0) {
-        const pct = Math.min(1, Math.max(0, window.scrollY / total));
-        progress.style.transform = `scaleX(${pct})`;
-      }
-    }, { passive: true });
-
-    // Copy link helper
-    document.querySelector('.copy-link-btn')?.addEventListener('click', () => {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const btn = document.querySelector('.copy-link-btn');
-        const original = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-check" style="color:var(--ok)"></i>';
-        setTimeout(() => { btn.innerHTML = original; }, 2000);
-      });
-    });
-
-    // Social share helpers
-    document.querySelectorAll('.share-btn[data-platform]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const p = btn.dataset.platform;
-        const u = encodeURIComponent(window.location.href);
-        const t = encodeURIComponent(document.title);
-        let url = '';
-        if (p === 'linkedin') url = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
-        else if (p === 'twitter') url = `https://twitter.com/intent/tweet?url=${u}&text=${t}`;
-        else if (p === 'whatsapp') url = `https://api.whatsapp.com/send?text=${t}%20${u}`;
-        if (url) window.open(url, '_blank', 'width=600,height=500');
-      });
-    });
-  </script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>
