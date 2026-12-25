@@ -57,7 +57,7 @@
    },
    "mainEntity": {
     "@type": "ItemList",
-    "numberOfItems": 14,
+    "numberOfItems": 12,
     "itemListElement": [
      {
       "@type": "ListItem",
@@ -122,26 +122,14 @@
      {
       "@type": "ListItem",
       "position": 11,
-      "url": "https://shubhamkulkarni.me/blog/data-annotation-tool.html",
-      "name": "A Self-Hosted, Open-Source Data Annotation Tool for YOLO"
-     },
-     {
-      "@type": "ListItem",
-      "position": 12,
       "url": "https://shubhamkulkarni.me/blog/agronex-crop-disease-detection.html",
       "name": "Detecting crop disease from one leaf photo, and saying when the model isn't sure"
      },
      {
       "@type": "ListItem",
-      "position": 13,
-      "url": "https://shubhamkulkarni.me/blog/omnisight.html",
-      "name": "OmniSight: Multi-Agent Incident Detection and Triage"
-     },
-     {
-      "@type": "ListItem",
-      "position": 14,
-      "url": "https://shubhamkulkarni.me/blog/smart-irrigation.html",
-      "name": "JalTantra: Designing an IoT Smart Irrigation System"
+      "position": 12,
+      "url": "https://shubhamkulkarni.me/blog/data-annotation-tool.html",
+      "name": "A self-hosted, open-source data annotation tool for YOLO"
      }
     ]
    },
@@ -232,20 +220,6 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a></nav>
     <h1>Computer vision and edge AI articles</h1>
     <p>How cameras on real roads read plates, notice incidents and recognise vehicles, and how the models behind them run on small GPUs.</p>
-    <div class="stat-grid">
-        <div class="stat-card">
-          <span class="stat-value">50K+</span>
-          <span class="stat-label">Vehicles a day in production</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">12</span>
-          <span class="stat-label">Cameras on one GPU</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">10</span>
-          <span class="stat-label">Articles</span>
-        </div>
-    </div>
   </header>
 
   <main id="main" class="wrap">
@@ -255,32 +229,32 @@
         Computer vision turns camera pictures into facts, such as "white car, lane 2, stopped for 40 seconds". Edge AI means the model runs next to the camera, on a small computer such as an NVIDIA Jetson or on a server at the site. The raw video can stay on site, and an alert does not wait for the cloud.
       </p>
       <p style="margin-top:.7em">
-        These 14 articles come mostly from highway systems I build at Arya Omnitalk in Pune: what the models do, how fast they are, and what broke. Written by <a class="inline-link" href="../" rel="author">Shubham Kulkarni</a>, updated <time datetime="2026-12-25">25 December 2026</time>.
+        These 12 articles come mostly from highway systems I build at Arya Omnitalk in Pune: what the models do, how fast they are, and what broke. Written by <a class="inline-link" href="../" rel="author">Shubham Kulkarni</a>, updated <time datetime="2026-12-25">25 December 2026</time>.
       </p>
     </div>
     <div class="posts">
-        <article class="post" data-plain>
+        <article class="post">
           <div>
             <h2><a href="anpr-indian-number-plates.html">How to read Indian number plates from a roadside camera</a></h2>
             <p class="post-meta"><span>Number plates</span><time datetime="2026-12-25">Dec 2026</time><span>7 min</span></p>
           </div>
           <p class="post-text">Standard, BH series and two-line plates, OCR over several frames, and the format checks that catch a wrong letter. Also what mud, glare and odd fonts do to a reading.</p>
         </article>
-        <article class="post" data-plain>
+        <article class="post">
           <div>
             <h2><a href="vehicle-counting-free-flow-tolling.html">How to count vehicles at a toll point with no booth</a></h2>
             <p class="post-meta"><span>Tolling</span><time datetime="2026-12-25">Dec 2026</time><span>8 min</span></p>
           </div>
           <p class="post-text">On a free-flow toll road nobody stops, and vehicles change lanes under the camera. How a tracker that never reuses an ID and a vote per lane count each vehicle once.</p>
         </article>
-        <article class="post" data-plain>
+        <article class="post">
           <div>
             <h2><a href="yolo-tensorrt-jetson-orin.html">How to run YOLO with TensorRT on a Jetson Orin and live cameras</a></h2>
             <p class="post-meta"><span>Edge devices</span><time datetime="2026-12-25">Dec 2026</time><span>7 min</span></p>
           </div>
           <p class="post-text">Export to TensorRT FP16 on the Jetson itself, decode RTSP cameras in hardware and keep only the newest frame, with the commands and what to measure.</p>
         </article>
-        <article class="post" data-plain>
+        <article class="post">
           <div>
             <h2><a href="capture-training-images-from-live-camera.html">How to capture training images from a live camera without duplicates</a></h2>
             <p class="post-meta"><span>Training data</span><time datetime="2026-12-25">Dec 2026</time><span>7 min</span></p>
@@ -293,42 +267,55 @@
             <p class="post-meta"><span>Number plates</span><time datetime="2026-02-10">Feb 2026</time><span>6 min</span></p>
           </div>
           <p class="post-text">How a gantry reads the plate and the speed of each vehicle, with the checks that keep a wrong reading out of the evidence.</p>
-          <img src="../Asset/vides/crop/ev-seatbelt-anpr.webp" alt="" width="640" height="400" loading="lazy">
         </article>
-        <article class="post" data-plain>
+        <article class="post">
           <div>
             <h2><a href="tmcs.html">Highway incident detection on live PTZ cameras</a></h2>
             <p class="post-meta"><span>Incident detection</span><time datetime="2026-03-12">Mar 2026</time><span>10 min</span></p>
           </div>
           <p class="post-text">Two detectors, a tracker that counts in seconds, seven rules, and what happens when an operator moves the camera.</p>
         </article>
-        <article class="post" data-plain>
+        <article class="post">
           <div>
             <h2><a href="vehicle-re-identification.html">Vehicle re-identification for toll plazas: matching an exit to its entry</a></h2>
             <p class="post-meta"><span>Toll plazas</span><time datetime="2026-04-10">Apr 2026</time><span>7 min</span></p>
           </div>
           <p class="post-text">Matching a vehicle at the exit with its entry record by appearance, when the plate is dirty or unread.</p>
         </article>
-        <article class="post" data-plain>
+        <article class="post">
           <div>
             <h2><a href="vids-12-cameras-one-gpu.html">Twelve cameras, one GPU: the lock that ate 90% of our frame time</a></h2>
             <p class="post-meta"><span>Performance</span><time datetime="2026-11-25">Nov 2026</time><span>7 min</span></p>
           </div>
           <p class="post-text">One lock made twelve cameras wait for each other. How I measured it, and the pool of engines that fixed it.</p>
         </article>
-        <article class="post" data-plain>
+        <article class="post">
           <div>
             <h2><a href="dog-that-never-alerted.html">The dog that never raised an alert: debugging a silent miss in the field</a></h2>
             <p class="post-meta"><span>Debugging</span><time datetime="2026-11-25">Nov 2026</time><span>6 min</span></p>
           </div>
           <p class="post-text">The detector saw the dog and the alert never came. One tracker setting and an image that was too small.</p>
         </article>
-        <article class="post" data-plain>
+        <article class="post">
           <div>
             <h2><a href="object-detection.html">YOLO vs RT-DETR: choosing an object detector for edge devices</a></h2>
             <p class="post-meta"><span>Models</span><time datetime="2026-02-15">Feb 2026</time><span>9 min</span></p>
           </div>
           <p class="post-text">YOLOv8, YOLO11, YOLO26 and RT-DETR compared with sourced numbers, plus TensorRT export and timing code.</p>
+        </article>
+        <article class="post">
+          <div>
+            <h2><a href="agronex-crop-disease-detection.html">Detecting crop disease from one leaf photo, and saying when the model isn't sure</a></h2>
+            <p class="post-meta"><span>Agriculture</span><time datetime="2026-12-04">Dec 2026</time><span>10 min</span></p>
+          </div>
+          <p class="post-text">One leaf photo, 38 classes, and a model that says when it is not sure. MobileNetV2 was right on 94.8% of 988 test images. Below a probability of 0.50 the app gives no treatment advice.</p>
+        </article>
+        <article class="post">
+          <div>
+            <h2><a href="data-annotation-tool.html">A self-hosted, open-source data annotation tool for YOLO</a></h2>
+            <p class="post-meta"><span>Training data</span><time datetime="2026-08-21">Aug 2026</time><span>8 min</span></p>
+          </div>
+          <p class="post-text">A free tool that runs on your own computer. YOLO draws the first boxes, you correct them, and it checks the dataset and exports to YOLO or COCO.</p>
         </article>
     </div>
     <div class="prose">
@@ -378,10 +365,8 @@
     <aside class="related" aria-labelledby="related-t">
         <h2 id="related-t">More on this topic</h2>
         <ul>
-          <li><a href="omnisight.html">OmniSight: Multi-Agent Incident Detection and Triage</a></li>
-          <li><a href="data-annotation-tool.html">A Self-Hosted, Open-Source Data Annotation Tool for YOLO</a></li>
-          <li><a href="agronex-crop-disease-detection.html">Detecting crop disease from one leaf photo, and saying when the model isn't sure</a></li>
-          <li><a href="smart-irrigation.html">JalTantra: Designing an IoT Smart Irrigation System</a></li>
+          <li><a href="omnisight.html">OmniSight: multi-agent incident detection and triage</a></li>
+          <li><a href="smart-irrigation.html">JalTantra: designing an IoT smart irrigation system</a></li>
         </ul>
     </aside>
   </main>

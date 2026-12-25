@@ -104,7 +104,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Computer Vision",
+     "name": "Computer vision",
      "item": "https://shubhamkulkarni.me/blog/computer-vision.html"
     },
     {
@@ -185,7 +185,7 @@
 
   <header class="art-header">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer Vision</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer vision</a></nav>
       <h1 class="art-title">Twelve cameras, one GPU: the lock that ate 90% of our frame time</h1>
       <p class="art-lede">Moving our highway enforcement system from a small Jetson to a GPU server looked like the easy part. Then the first 12-camera run showed every camera spending most of its time waiting in line for the GPU. Here is what was wrong and how I fixed it.</p>
 
@@ -261,14 +261,8 @@
         <p>
           On a Jetson, GPU memory is shared with the CPU and there's only 8 GB of it. Two TensorRT contexts running at
           the same moment can run the device out of memory. So from day one, every GPU call went through one global
-          lock: only one model runs at a time. On a single small device, that was the right call.
+          lock: only one model runs at a time. On a single small device, that was the right call. On an Orin Nano, detection and tracking take a median of 126 ms per frame, and 8 frames a second leaves 125 ms for each.
         </p>
-        <div class="stat-grid">
-          <div class="stat-card"><span class="stat-num">7</span><span class="stat-lbl">Models on one node</span></div>
-          <div class="stat-card"><span class="stat-num">126 ms</span><span class="stat-lbl">Median detect + track, Orin Nano</span></div>
-          <div class="stat-card"><span class="stat-num">125 ms</span><span class="stat-lbl">Frame budget at 8 fps processing</span></div>
-          <div class="stat-card"><span class="stat-num">12</span><span class="stat-lbl">Cameras on one RTX 5060 Ti</span></div>
-        </div>
       </section>
 
       <section id="move">

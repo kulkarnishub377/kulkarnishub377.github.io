@@ -117,7 +117,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Computer Vision",
+     "name": "Computer vision",
      "item": "https://shubhamkulkarni.me/blog/computer-vision.html"
     },
     {
@@ -210,7 +210,7 @@
 
   <header class="art-header">
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer Vision</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer vision</a></nav>
       <h1 class="art-title">Highway incident detection on live PTZ cameras</h1>
       <p class="art-lede">A control room cannot watch every camera at once. TMCS turns existing PTZ streams into incident alerts with evidence attached. This post covers the two detectors, the tracker, what happens when the camera moves, the rules and the bugs we met on live roads.</p>
 
@@ -277,13 +277,6 @@
     <!-- Prose Article Body -->
     <main class="prose" id="main">
       <p class="in-short"><strong>In short:</strong> TMCS (Traffic Monitoring Camera System) turns the PTZ cameras that already stand along a highway into automatic incident detectors. YOLO finds vehicles, RT-DETR finds people, animals and debris, a time-aware tracker follows them, and seven rules decide when to alert the operator. When an operator moves the camera, detection pauses until the view is steady and the right zones are loaded.</p>
-
-      <div class="stat-grid">
-        <div class="stat-card"><span class="stat-num">26</span><span class="stat-lbl">Camera streams on one GPU server</span></div>
-        <div class="stat-card"><span class="stat-num">7</span><span class="stat-lbl">Incident rules</span></div>
-        <div class="stat-card"><span class="stat-num">11</span><span class="stat-lbl">Object classes</span></div>
-        <div class="stat-card"><span class="stat-num">60 s</span><span class="stat-lbl">Memory for a hidden person or animal</span></div>
-      </div>
 
       <section class="art-sec" id="macro-problem">
         <h2>1. Why detect incidents on PTZ cameras?</h2>
