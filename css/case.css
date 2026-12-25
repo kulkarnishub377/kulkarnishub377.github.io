@@ -120,13 +120,15 @@ h1{margin-top:16px;max-width:19em;font-size:clamp(35px,4.7vw,82px);line-height:1
 
 /* Camera wall (TMCS) */
 .wall{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px}
-.wall i{aspect-ratio:16/11;background:var(--band);border-radius:2px;position:relative;transition:background .4s;overflow:hidden}
-.wall i::before,.wall i::after{content:"";position:absolute;bottom:0;left:var(--x,50%);height:66%;width:2px;background:color-mix(in srgb,var(--ink) 20%,transparent);transform-origin:bottom;transform:rotate(28deg)}
+.wall i{aspect-ratio:16/11;background:var(--t,#24587A);border-radius:2px;position:relative;transition:background .4s;overflow:hidden}
+.wall i::before,.wall i::after{content:"";position:absolute;bottom:0;left:var(--x,50%);height:66%;width:2px;background:rgba(255,255,255,.34);transform-origin:bottom;transform:rotate(28deg)}
 .wall i::after{transform:rotate(-28deg)}
-[data-theme="dark"] .wall i{background:#34383E}
+.wall i:nth-child(5n+1){--t:#17384A}.wall i:nth-child(5n+3){--t:#2E7794}.wall i:nth-child(5n+4){--t:#1F6A7A}.wall i:nth-child(7n){--t:#21918C}
+[data-theme="dark"] .wall i:nth-child(5n+1){--t:#22506A}
 .wall i.on{background:var(--hot)!important}
 .wall-say{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
 .wall-say b{font-weight:650}
+.wall-say button{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;min-height:30px;padding:0 4px}
 
 /* The chain of steps, each row followed by a plain description */
 .flow{display:grid;gap:30px}

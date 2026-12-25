@@ -61,10 +61,14 @@
   if (wall && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     const cams = all('i', wall), out = $('wallSay');
     const rules = ['Stopped vehicle', 'Animal on road', 'Queue', 'Wrong-way driving', 'Debris', 'Pedestrian on highway', 'Parked vehicle'];
-    let n = 0, seen = false;
+    let n = 0, seen = false, held = false;
     new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(wall);
+    const stop = document.createElement('button');
+    stop.type = 'button'; stop.textContent = 'Pause';
+    stop.addEventListener('click', () => { held = !held; stop.textContent = held ? 'Play' : 'Pause'; });
+    out.after(stop);
     setInterval(() => {
-      if (!seen || document.hidden) return;
+      if (!seen || held || document.hidden) return;
       n++;
       const c = (n * 11 + 7) % cams.length;
       cams.forEach((x, i) => x.classList.toggle('on', i === c));
