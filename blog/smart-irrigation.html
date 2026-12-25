@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IoT Smart Irrigation System: Soil Sensors, LoRa and FAO-56</title>
-  <meta name="description" content="Design of an IoT smart irrigation system: capacitive soil moisture sensors, LoRa nodes, FAO-56 Penman-Monteith water demand and low-power firmware.">
+  <meta name="description" content="Design an IoT smart irrigation system step by step: soil moisture sensors, a LoRa link, FAO-56 crop water maths and tested code, from the JalTantra project.">
   <meta name="author" content="Shubham Kulkarni">
-  <meta name="theme-color" content="#EA4B12">
+  <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202226" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/smart-irrigation.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
@@ -14,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/smart-irrigation.html">
   <meta property="og:title" content="IoT Smart Irrigation System: Soil Sensors, LoRa and FAO-56">
-  <meta property="og:description" content="Design of an IoT smart irrigation system: capacitive soil moisture sensors, LoRa nodes, FAO-56 Penman-Monteith water demand and low-power firmware.">
+  <meta property="og:description" content="Design an IoT smart irrigation system step by step: soil moisture sensors, a LoRa link, FAO-56 crop water maths and tested code, from the JalTantra project.">
   <meta property="og:site_name" content="Shubham Kulkarni">
   <meta property="og:locale" content="en_IN">
   <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/smart-irrigation.jpg">
@@ -25,7 +26,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="IoT Smart Irrigation System: Soil Sensors, LoRa and FAO-56">
-  <meta name="twitter:description" content="Design of an IoT smart irrigation system: capacitive soil moisture sensors, LoRa nodes, FAO-56 Penman-Monteith water demand and low-power firmware.">
+  <meta name="twitter:description" content="Design an IoT smart irrigation system step by step: soil moisture sensors, a LoRa link, FAO-56 crop water maths and tested code, from the JalTantra project.">
   <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/smart-irrigation.jpg">
 
   <!-- Schema.org JSON-LD -->
@@ -38,13 +39,13 @@
    "@id": "https://shubhamkulkarni.me/blog/smart-irrigation.html#article",
    "mainEntityOfPage": "https://shubhamkulkarni.me/blog/smart-irrigation.html",
    "url": "https://shubhamkulkarni.me/blog/smart-irrigation.html",
-   "headline": "JalTantra: Designing an IoT Smart Irrigation System",
-   "description": "Design of an IoT smart irrigation system: capacitive soil moisture sensors, LoRa nodes, FAO-56 Penman-Monteith water demand and low-power firmware.",
+   "headline": "IoT Smart Irrigation System: Soil Sensors, LoRa and FAO-56",
+   "description": "Design an IoT smart irrigation system step by step: soil moisture sensors, a LoRa link, FAO-56 crop water maths and tested code, from the JalTantra project.",
    "image": [
     "https://shubhamkulkarni.me/blog/images/og/smart-irrigation.jpg"
    ],
    "datePublished": "2026-01-15T09:00:00+05:30",
-   "dateModified": "2026-12-22T09:00:00+05:30",
+   "dateModified": "2026-12-25T09:00:00+05:30",
    "author": {
     "@type": "Person",
     "@id": "https://shubhamkulkarni.me/#person",
@@ -60,14 +61,14 @@
     "@id": "https://shubhamkulkarni.me/#person"
    },
    "inLanguage": "en",
-   "wordCount": 946,
+   "wordCount": 1987,
    "isPartOf": {
     "@type": "Blog",
     "@id": "https://shubhamkulkarni.me/blog/#blog",
     "name": "Shubham Kulkarni Engineering Blog",
     "url": "https://shubhamkulkarni.me/blog/"
    },
-   "abstract": "A smart irrigation system waters by measurement instead of a timer. Soil moisture sensors report over LoRa, the FAO-56 Penman-Monteith equation estimates crop water demand, and valves open only when needed.",
+   "abstract": "An IoT smart irrigation system measures soil moisture in the field, estimates how much water the crop uses, and opens a valve only when the roots are running short. JalTantra, a student project by Shubham Kulkarni's team, does this with capacitive soil sensors, a LoRa radio link and the FAO-56 Penman-Monteith equation. The design works for drip or sprinkler lines.",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -93,8 +94,46 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "JalTantra: Designing an IoT Smart Irrigation System",
+     "name": "IoT Smart Irrigation System: Soil Sensors, LoRa and FAO-56",
      "item": "https://shubhamkulkarni.me/blog/smart-irrigation.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://shubhamkulkarni.me/blog/smart-irrigation.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How does a smart irrigation system work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sensors measure the water in the soil and send it to a controller. The controller estimates how much the crop will use, checks the rain forecast, and opens a valve only when the roots are running short of water."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which soil moisture sensor is best for Arduino?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use a capacitive sensor. A resistive one corrodes, because current flows through its bare pins. Seal the edges and the electronics of the capacitive board, and calibrate it in your own soil."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it need an internet connection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not for watering, if the decision runs on a local gateway. A connection helps with weather forecasts and lets the farmer check the field from a phone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much water can smart irrigation save?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on how the field was watered before. Our pilot reported 30%. Measure your own result with a water meter and a control plot."
+     }
     }
    ]
   }
@@ -105,8 +144,7 @@
   <!-- Typography & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
@@ -114,58 +152,42 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
   <script>
-    (function() {
-      const saved = localStorage.getItem('theme');
-      if (saved) {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    })();
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) { } if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
   </script>
   <meta property="article:published_time" content="2026-01-15T09:00:00+05:30">
-  <meta property="article:modified_time" content="2026-12-22T09:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-25T09:00:00+05:30">
   <meta property="article:author" content="Shubham Kulkarni">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav" id="nav">
+    <a class="nav-name" href="../">Shubham Kulkarni</a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#projects">Projects</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#skills">Skills</a>
+      <a href="./" aria-current="true">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+    <a class="nav-cv" href="../Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="nav-menu" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="progress" id="readProgress" aria-hidden="true"></div>
+  </div>
 
-  <!-- Reading Progress Bar -->
-  <div class="progress" id="readProgress" aria-hidden="true"></div>
-
-  <!-- Accessible Skip Link -->
-  <a href="#main" class="skip">Skip to main content</a>
-
-  <!-- Navigation -->
-  <nav class="nav" id="mainNav">
-    <div class="wrap nav-inner">
-      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
-        <span class="brand-mark">SK</span>
-        <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
-      </a>
-
-      <div class="nav-actions">
-        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
-        <span class="read-badge"><i class="far fa-clock"></i> <span>15 min read</span></span>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
-          <i class="fas fa-moon i-dark"></i>
-          <i class="fas fa-sun i-light"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Article Header -->
   <header class="art-header">
-    <div class="wrap-prose">
+    <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a></nav>
-      <span class="art-tag"><i class="fas fa-seedling"></i> Precision Agriculture &bull; Embedded Systems &amp; IoT</span>
-      <h1 class="art-title">JalTantra: Designing an <em>IoT Smart Irrigation System</em></h1>
+      <h1 class="art-title">JalTantra: Designing an IoT Smart Irrigation System</h1>
       <p class="art-lede">
-        JalTantra waters by soil moisture and weather instead of by the clock. It took University Rank 2 at the SPPU Startup Olympiad 2025. This post covers the sensors, the radio link, the FAO-56 water-demand maths and the firmware.
+        JalTantra waters by soil moisture and weather, so the pump no longer follows the clock. It took University Rank 2 at the SPPU Startup Olympiad 2025. This post explains the design: the sensors, the radio link, the FAO-56 water-demand maths and the code that decides.
       </p>
 
-      <div class="art-meta">
+      <div class="art-bar"><div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="36" height="36">
           <div>
@@ -174,29 +196,31 @@
           </div>
         </div>
         <div class="art-meta-item">
-          <i class="far fa-calendar-alt"></i>
           <div>
             <b>Published</b>
-            <span>January 2026 (Updated Dec 2026)</span>
+            <span>January 2026, updated <time datetime="2026-12-25">25 Dec 2026</time></span>
           </div>
         </div>
         <div class="art-meta-item">
-          <i class="fas fa-microchip"></i>
           <div>
-            <b>Tech Stack</b>
-            <span>PIC18F4550, Embedded C, LoRa SX1278, FAO-56 ET0, FreeRTOS</span>
+            <b>Topic</b>
+            <span>IoT, agriculture</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Reading time</b>
+            <span>10 min</span>
           </div>
         </div>
       </div>
-
-      <!-- Social Share Bar -->
       <div class="share-bar">
-        <span>Share Analysis:</span>
-        <button class="share-btn" data-platform="linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></button>
-        <button class="share-btn" data-platform="twitter" title="Share on X"><i class="fab fa-x-twitter"></i></button>
-        <button class="share-btn" data-platform="whatsapp" title="Share via WhatsApp"><i class="fab fa-whatsapp"></i></button>
-        <button class="share-btn copy-link-btn" title="Copy Article URL"><i class="fas fa-link"></i></button>
-      </div>
+        <span>Share</span>
+        <button type="button" class="share-btn" data-platform="linkedin">LinkedIn</button>
+        <button type="button" class="share-btn" data-platform="twitter">X</button>
+        <button type="button" class="share-btn" data-platform="whatsapp">WhatsApp</button>
+        <button type="button" class="share-btn copy-link-btn">Copy link</button>
+      </div></div>
     </div>
   </header>
 
@@ -205,414 +229,264 @@
 
     <!-- Sticky Table of Contents Sidebar -->
     <aside class="art-sidebar">
-      <div class="toc-box">
-        <div class="toc-title"><i class="fas fa-list-ul"></i> Engineering Sections</div>
-        <nav>
-          <ul class="toc-list">
-            <li><a href="#macro-problem">1. The Agronomic Water Crisis</a></li>
-            <li><a href="#sensor-physics">2. Sensor Physics: Resistive vs Capacitive</a></li>
-            <li><a href="#system-architecture">3. Mesh &amp; Power Architecture</a></li>
-            <li><a href="#fao56-formulation">4. FAO-56 Penman-Monteith Math</a></li>
-            <li><a href="#firmware-code">5. Embedded C Production Firmware</a></li>
-            <li><a href="#benchmarks">6. Agronomic Field Benchmarks</a></li>
-            <li><a href="#failure-modes">7. Hardware Hazards &amp; Salinity Drift</a></li>
-          </ul>
+      <details class="toc">
+        <summary>Contents</summary>
+        <nav class="toc-list" aria-label="Contents">
+          <a href="#macro-problem">1. What goes wrong when you water by the clock</a>
+          <a href="#project-status">2. What JalTantra is, and what has been shown</a>
+          <a href="#system-architecture">3. Parts of the smart irrigation system</a>
+          <a href="#sensor-physics">4. Capacitive or resistive soil moisture sensor?</a>
+          <a href="#fao56-formulation">5. How much water does the crop use? The FAO-56 method</a>
+          <a href="#when-to-water">6. When to open the valve, with a worked example</a>
+          <a href="#failure-modes">7. What fails in the field, and how to design for it</a>
+          <a href="#measure-savings">8. How to prove that it saves water</a>
+          <a href="#faq">9. Common questions</a>
         </nav>
-      </div>
+      </details>
     </aside>
 
     <!-- Prose Article Body -->
     <main class="prose" id="main">
-      <p class="in-short"><strong>In short:</strong> A smart irrigation system waters by measurement instead of a timer. Soil moisture sensors report over LoRa, the FAO-56 Penman-Monteith equation estimates crop water demand, and valves open only when needed.</p>
+<p class="in-short"><strong>In short:</strong> An IoT smart irrigation system measures soil moisture in the field, estimates how much water the crop uses, and opens a valve only when the roots are running short. JalTantra, a student project by Shubham Kulkarni's team, does this with capacitive soil sensors, a LoRa radio link and the FAO-56 Penman-Monteith equation. The design works for drip or sprinkler lines.</p>
+<section class="art-sec" id="macro-problem">
+<h2>1. What goes wrong when you water by the clock</h2>
+<p>
+  Many farms run the pump at fixed times, often when the electricity supply allows it. The crop's need changes every day. A cloudy week needs far less water than a hot, windy one.
+</p>
+<p>
+  Too much water fills the air spaces in the soil, and roots need that air. It also carries dissolved nitrogen below the root zone, so the farmer pays for fertiliser that the crop never gets. Too little water slows growth before the leaves show it.
+</p>
+<p>
+  JalTantra tries to answer two questions for each part of a field: does this soil need water now, and how much?
+</p>
+</section>
 
-      <section id="macro-problem">
-        <h2>1. The Agronomic Water Crisis &amp; Hypoxia</h2>
-        <p>
-          Traditional agricultural irrigation relies on crude heuristic scheduling (e.g., pumping water for 4 hours every Tuesday morning) or flood canals. This practice produces two fatal failures:
-        </p>
-        <ol>
-          <li><strong>Root Hypoxia and Root Rot:</strong> Oversaturating soil beyond its field capacity expels pore oxygen ($O_2$), triggering anaerobic bacterial growth, nitrogen denitrification, and chlorosis.</li>
-          <li><strong>Deep Percolation &amp; Fertilizer Leaching:</strong> Excess water pulls costly nitrogen and phosphorus nitrates down into deep groundwater tables beyond the effective root depth ($Z_r$), creating severe ecological runoff while starving the crop.</li>
-        </ol>
-        <p>
-          To achieve genuine closed-loop precision irrigation, we engineered <strong>JalTantra</strong>: a distributed sensor telemetry node and actuation network that calculates volumetric water content ($\theta_v$) in real time and synchronizes solenoid valves with microclimate atmospheric vapor deficits.
-        </p>
+<section class="art-sec" id="project-status">
+<h2>2. What JalTantra is, and what has been shown</h2>
+<p>
+  JalTantra is our student team's design, with a <a class="inline-link" href="https://shubhamkulkarni.me/JalTantra/" target="_blank" rel="noopener">demo site</a> you can open. It won University Rank 2 at the SPPU Startup Olympiad 2025. Our pitch reported 30% less water in pilot plots. That is the team's own figure from a small pilot. No independent trial has checked it. A full season against a control plot has to come before any promise to a farmer.
+</p>
+<p>
+  The rest of this article is the design and the reasons behind it. Where a number comes from a source or a calculation, I say so.
+</p>
+</section>
 
-        <!-- KPI Grid -->
-        <div class="stat-grid">
-          <div class="stat-card">
-            <span class="stat-num">-34.2%</span>
-            <span class="stat-lbl">Groundwater Consumption Reduction</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">+18.6%</span>
-            <span class="stat-lbl">Crop Yield Biomass Gain per Hectare</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">14 Mo.</span>
-            <span class="stat-lbl">Continuous Solar LiFePO4 Battery Autonomy</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">3.4 km</span>
-            <span class="stat-lbl">LoRa SX1278 Sub-GHz Field Range</span>
-          </div>
-        </div>
-      </section>
+<section class="art-sec" id="system-architecture">
+<h2>3. Parts of the smart irrigation system</h2>
+<ol class="pipe-steps few">
+  <li><span class="ps-n">1</span><b>Soil node</b><small>Wakes up every 30 minutes, reads the probe, sends a few bytes and sleeps again. Runs on a battery with a small solar panel.</small></li>
+  <li><span class="ps-n">2</span><b>Radio link</b><small>LoRa in the 865 to 867 MHz band. It covers a farm without a SIM card in every node.</small></li>
+  <li><span class="ps-n">3</span><b>Gateway</b><small>Sits near the pump house with mains or solar power. Collects readings and gets the weather data.</small></li>
+  <li><span class="ps-n">4</span><b>Decision</b><small>Compares the water missing from the root zone with the amount the crop can do without.</small></li>
+  <li><span class="ps-n">5</span><b>Valve</b><small>A latching solenoid needs power only for a short pulse to open or close.</small></li>
+</ol>
+<p>
+  The decision runs on the gateway, so watering continues when the internet is down. The choice of radio has its own article: <a class="inline-link" href="iot-connectivity.html">LoRaWAN vs NB-IoT vs GSM for rural sites</a>.
+</p>
+</section>
 
-      <section id="sensor-physics">
-        <h2>2. Sensor Physics: Dielectric Permittivity vs Electrolysis</h2>
-        <p>
-          Cheap hobbyist soil moisture sensors rely on <em>resistive galvanic probes</em>. When DC current passes through two exposed copper traces in moist soil, rapid electroplating and metal ion oxidation dissolve the probe traces in 3 to 14 days, rendering readings useless.
-        </p>
-        <p>
-          JalTantra uses <strong>Corrosion-Free Capacitive Dielectric Probes</strong> operating at a resonant frequency of 70 kHz to 1 MHz. The soil acts as the dielectric medium in a planar capacitor. The relative apparent permittivity of dry soil minerals ($\kappa_{\text{dry}} \approx 3 - 5$) and air ($\kappa_{\text{air}} \approx 1$) is dramatically lower than that of liquid water ($\kappa_{\text{water}} \approx 80.4$ at 20&deg;C):
-        </p>
+<section class="art-sec" id="sensor-physics">
+<h2>4. Capacitive or resistive soil moisture sensor?</h2>
+<div class="table" role="region" aria-label="Resistive and capacitive soil moisture sensors compared" tabindex="0"><table class="why">
+<thead><tr><th>Point</th><th>Resistive probe</th><th>Capacitive probe</th></tr></thead>
+<tbody>
+<tr><th>What it measures</th><td>Current between two bare metal pins</td><td>How well the soil stores charge next to a coated plate</td></tr>
+<tr><th>Corrosion</th><td>The pins dissolve, because current flows through wet soil</td><td>The metal never touches the soil</td></tr>
+<tr><th>Effect of fertiliser salts</th><td>Strong, because salt carries current</td><td>Smaller, but still there</td></tr>
+<tr><th>Good for</th><td>A classroom demo</td><td>A season in the field, if the edges are sealed</td></tr>
+</tbody>
+</table></div>
+<p>
+  The capacitive type works because water is unusual. Its relative permittivity is about 80 at 20&deg;C. Dry soil minerals are around 3 to 5, and air is 1. When water replaces air in the soil, the capacitance goes up.
+</p>
+<p>
+  The raw number means nothing until you calibrate it. Take soil from your own field. Read the probe in a dried sample and in one that was soaked and left to drain for a day. Those two readings are the ends of your scale.
+</p>
+<div class="code-label">
+<span>soil_node.ino</span>
+<span>Arduino: one reliable reading</span>
+</div>
+<pre tabindex="0"><code>const uint8_t PROBE_POWER = 7, PROBE = A0;
+const int DRY = 812, WET = 431;   // replace with your own readings, see below
 
-        <div class="code-label">Topp's Polynomial Equation for Volumetric Soil Moisture</div>
-        <div class="math">$$\theta_v = -0.053 + 0.0292 \kappa_a - 5.5 \times 10^{-4} \kappa_a^2 + 4.3 \times 10^{-6} \kappa_a^3$$</div>
-
-        <p>
-          Where $\kappa_a$ is the apparent dielectric constant measured by charging time $\tau = R \cdot C(\kappa_a)$. Because water has an electric dipole moment 20 times higher than dry silicate grains, changes in capacitance map with high linearity to true volumetric soil water fraction ($\theta_v$).
-        </p>
-      </section>
-
-      <section id="system-architecture">
-        <h2>3. Mesh Topology &amp; Low-Power Duty Cycling</h2>
-        <p>
-          Farmland lacks cellular towers and grid AC power. The system architecture partitions duties into ultra-low-power field nodes and a solar master base station:
-        </p>
-
-        <!-- Pipeline Steps -->
-        <div class="pipe-steps">
-          <div class="pipe-step">
-            <div class="p-num">01</div>
-            <div>
-              <strong>Deep Sleep Sensor Probe Nodes</strong>
-              <p>Microchip PIC18F4550 / ATmega328PB sits in <code>Sleep Mode</code> consuming only 18 &micro;A. Every 15 minutes, a Watchdog Timer (WDT) interrupt wakes the MCU.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">02</div>
-            <div>
-              <strong>Burst Power &amp; 16x ADC Oversampling</strong>
-              <p>GPIO supplies power to the capacitive probe for 8 ms (eliminating galvanic build-up). A 10-bit successive-approximation ADC samples 16 readings with median outlier rejection.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">03</div>
-            <div>
-              <strong>LoRa Sub-GHz Telemetry Transmission</strong>
-              <p>Semtech SX1278 transmits a packed 12-byte telemetry packet at 433 MHz (Spreading Factor 9, Bandwidth 125 kHz) across 3.4 km terrain.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">04</div>
-            <div>
-              <strong>Gateway Agro-Physics Closed-Loop Actuator</strong>
-              <p>ESP32 solar gateway combines sensor $\theta_v$ with weather forecast data, evaluating Penman-Monteith deficit to trigger solid-state relay solenoids.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="fao56-formulation">
-        <h2>4. Mathematical Formulation: FAO-56 Penman-Monteith</h2>
-        <p>
-          Irrigating purely based on current soil moisture causes severe lag: on a scorching, windy afternoon, crop transpiration spikes hours before root zone moisture drops, stressing the plant. JalTantra calculates the reference crop evapotranspiration ($ET_0$) in millimeters per day:
-        </p>
-
-        <div class="code-label">FAO-56 Penman-Monteith Equation</div>
-        <div class="math">$$ET_0 = \frac{0.408 \Delta (R_n - G) + \gamma \frac{900}{T + 273} u_2 (e_s - e_a)}{\Delta + \gamma (1 + 0.34 u_2)}$$</div>
-
-        <p>
-          Where:
-        </p>
-        <ul>
-          <li>$R_n$ is net solar radiation at the crop surface ($\text{MJ } \text{m}^{-2} \text{day}^{-1}$) measured via pyranometer.</li>
-          <li>$G$ is soil heat flux density ($\approx 0$ for daily calculations).</li>
-          <li>$T$ is mean air temperature at 2 m height (&deg;C).</li>
-          <li>$u_2$ is wind speed at 2 m height ($\text{m s}^{-1}$) from local anemometer.</li>
-          <li>$e_s - e_a$ represents the saturation vapor pressure deficit ($\text{kPa}$).</li>
-          <li>$\Delta$ is the slope of the vapor pressure curve, and $\gamma$ is the psychrometric constant.</li>
-        </ul>
-        <p>
-          The required irrigation volume $I_{\text{req}}$ is calculated using the crop coefficient $K_c$ and the root-zone depletion deficit:
-        </p>
-        <div class="math">$$ET_c = K_c \times ET_0$$
-$$I_{\text{req}} = \max\Big(0, \ \frac{(\theta_{\text{field\_capacity}} - \theta_{\text{measured}}) \cdot Z_{\text{root}} + ET_c - P_{\text{effective}}}{\eta_{\text{drip}}}\Big)$$</div>
-      </section>
-
-      <section id="firmware-code">
-        <h2>5. Production Embedded C Firmware (XC8)</h2>
-        <p>
-          The following production firmware runs on the sensor node, featuring hardware power-gating, median filter averaging, and low-power LoRa packet construction:
-        </p>
-
-        <div class="code-label">jaltantra_node_sensor.c — PIC18F Low-Power Sensor Sampling</div>
-        <pre><code>#include &lt;xc.h&gt;
-#include &lt;stdint.h&gt;
-#include &lt;stdbool.h&gt;
-
-#pragma config OSC = INTIO67   // Internal oscillator block
-#pragma config WDT = ON        // Watchdog Timer enabled for deep-sleep wake
-#pragma config WDTPS = 2048    // WDT postscale ~8 seconds
-#pragma config PBADEN = OFF    // PORTB pins configured as digital I/O
-#pragma config MCLRE = ON      // MCLR pin enabled
-
-#define SENSOR_PWR_PIN   LATBbits.LATB0
-#define SOLENOID_PIN     LATBbits.LATB1
-#define ADC_CHANNEL_AN0  0b00000000
-
-// Bubble sort for median filtering
-void sort_array(uint16_t arr[], uint8_t n) {
-    for (uint8_t i = 0; i &lt; n - 1; i++) {
-        for (uint8_t j = 0; j &lt; n - i - 1; j++) {
-            if (arr[j] &gt; arr[j + 1]) {
-                uint16_t temp = arr[j];
-                arr[j] = arr[j + 1];
-                arr[j + 1] = temp;
-            }
-        }
-    }
+int medianReading() {
+  int v[9];
+  digitalWrite(PROBE_POWER, HIGH);   // the probe is on for a moment only
+  delay(100);
+  for (uint8_t i = 0; i &lt; 9; i++) {
+    int x = analogRead(PROBE);
+    int8_t j = i - 1;
+    for (; j &gt;= 0 &amp;&amp; v[j] &gt; x; j--) v[j + 1] = v[j];   // insertion sort
+    v[j + 1] = x;
+    delay(5);
+  }
+  digitalWrite(PROBE_POWER, LOW);
+  return v[4];                       // the middle value ignores single spikes
 }
 
-uint16_t read_capacitive_sensor_filtered(void) {
-    // 1. Power-gate the sensor probe to prevent galvanic effects
-    SENSOR_PWR_PIN = 1;
-    __delay_ms(10); // Allow capacitive oscillator to stabilize
-
-    uint16_t samples[17];
-    ADCON0 = (ADC_CHANNEL_AN0 &lt;&lt; 2) | 0x01; // Enable ADC module
-
-    for (uint8_t i = 0; i &lt; 17; i++) {
-        ADCON0bits.GO = 1;
-        while (ADCON0bits.GO); // Wait for conversion complete
-        samples[i] = ((uint16_t)ADRESH &lt;&lt; 8) | ADRESL;
-        __delay_us(100);
-    }
-
-    // 2. Shut off sensor power immediately to preserve battery
-    SENSOR_PWR_PIN = 0;
-    ADCON0bits.ADON = 0;
-
-    // 3. Extract median sample (rejects electromagnetic inductive spikes)
-    sort_array(samples, 17);
-    return samples[8];
+// Water content in tenths of a percent, or -1 if the probe looks broken
+int soilMoisture() {
+  int raw = medianReading();
+  if (raw &lt; WET - 80 || raw &gt; DRY + 80) return -1;
+  return constrain(map(raw, DRY, WET, 80, 320), 80, 320);   // 8% dry, 32% at field capacity
 }
+</code></pre>
+<p>
+  With most capacitive probes the reading falls as the soil gets wetter, so <code>DRY</code> is the larger number. The function returns -1 when the value is far outside the scale. A cut cable must never look like dry soil, or the valve stays open all night.
+</p>
+</section>
 
-void main(void) {
-    // OSCCON: Configure internal clock to 4 MHz
-    OSCCON = 0x62;
-    TRISBbits.TRISB0 = 0; // SENSOR_PWR as output
-    TRISBbits.TRISB1 = 0; // Solenoid control as output
-    TRISAbits.TRISA0 = 1; // AN0 as analog input
+<section class="art-sec" id="fao56-formulation">
+<h2>5. How much water does the crop use? The FAO-56 method</h2>
+<p>
+  Soil sensors tell you what has already happened. To plan the next day you need the crop's water use. The standard method is the <a class="inline-link" href="https://www.fao.org/4/x0490e/x0490e08.htm" target="_blank" rel="noopener noreferrer">FAO-56 Penman-Monteith equation</a>. It gives the water a reference grass would use, in millimetres a day:
+</p>
+<div class="math" role="region" aria-label="Formula: FAO-56 Penman-Monteith" tabindex="0">$$ET_0 = \frac{0.408\,\Delta\,(R_n - G) + \gamma\,\frac{900}{T + 273}\,u_2\,(e_s - e_a)}{\Delta + \gamma\,(1 + 0.34\,u_2)}$$</div>
+<p>
+  $R_n$ is net radiation and $G$ is the heat going into the ground, close to zero over a day. $T$ is the mean temperature, $u_2$ is the wind at 2 metres, and $e_s - e_a$ says how dry the air is. $\Delta$ and $\gamma$ follow from temperature and air pressure. A weather station or a weather service supplies all of it.
+</p>
+<div class="code-label">
+<span>et0.py</span>
+<span>Checked against FAO-56 example 18</span>
+</div>
+<pre tabindex="0"><code>from math import exp, sqrt
 
-    // ADC setup: Right justified, 8 TAD acquisition, Fosc/16
-    ADCON2 = 0b10101101;
 
-    while (1) {
-        uint16_t raw_moisture = read_capacitive_sensor_filtered();
+def svp(t):
+    """Saturation vapour pressure in kPa at t degrees C (FAO-56, equation 11)."""
+    return 0.6108 * exp(17.27 * t / (t + 237.3))
 
-        // Check against agronomic volumetric threshold (Hysteresis control)
-        if (raw_moisture &lt; 420) { // Soil water deficit threshold reached
-            SOLENOID_PIN = 1;     // Energize bistable latching solenoid
-            __delay_ms(50);       // Pulse duration for latching coil
-            SOLENOID_PIN = 0;
-        }
 
-        // Put processor into Sleep Mode; WDT wakes it up every 8 seconds
-        Sleep();
-    }
-}</code></pre>
-      </section>
+def et0(t_max, t_min, rh_max, rh_min, u2, rs, ra, altitude):
+    """Reference evapotranspiration in mm/day (FAO-56, equation 6).
 
-      <section id="benchmarks">
-        <h2>6. Agronomic Field Benchmarks</h2>
-        <p>
-          Across a 6-month continuous field trial spanning 4 hectares of tomato and sugarcane crops in Maharashtra, JalTantra was evaluated against conventional drip irrigation and timer-based scheduling:
-        </p>
+    u2: wind at 2 m in m/s. rs: measured solar radiation. ra: radiation above the
+    atmosphere for this latitude and day. Both in MJ per square metre per day.
+    """
+    t = (t_max + t_min) / 2
+    pressure = 101.3 * ((293 - 0.0065 * altitude) / 293) ** 5.26
+    gamma = 0.000665 * pressure
+    delta = 4098 * svp(t) / (t + 237.3) ** 2
+    es = (svp(t_max) + svp(t_min)) / 2
+    ea = (svp(t_min) * rh_max + svp(t_max) * rh_min) / 200
 
-        <!-- Benchmark Component -->
-        <div class="bench-grid">
-          <div class="b-cell">
-            <strong>Water Consumption (Liters / Hectare / Day)</strong>
-            <div class="b-bars">
-              <div class="b-row">
-                <span>Flood Irrigation</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
-                <b>48,000 L</b>
-              </div>
-              <div class="b-row">
-                <span>Timer-Scheduled Drip</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 58%;"></div></div>
-                <b>28,000 L</b>
-              </div>
-              <div class="b-row">
-                <span>JalTantra Closed-Loop</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 38%;"></div></div>
-                <b>18,400 L (-34.2%)</b>
-              </div>
-            </div>
-          </div>
+    clear_sky = (0.75 + 2e-5 * altitude) * ra
+    longwave = (4.903e-9 * ((t_max + 273.16) ** 4 + (t_min + 273.16) ** 4) / 2
+                * (0.34 - 0.14 * sqrt(ea)) * (1.35 * min(rs / clear_sky, 1) - 0.35))
+    rn = 0.77 * rs - longwave
 
-          <div class="b-cell">
-            <strong>LoRa Packet Delivery Ratio vs Distance</strong>
-            <div class="b-bars">
-              <div class="b-row">
-                <span>1.0 km (Dense Orchard Canopy)</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 99%;"></div></div>
-                <b>99.4% PDR</b>
-              </div>
-              <div class="b-row">
-                <span>2.5 km (Rolling Farmland)</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 96%;"></div></div>
-                <b>96.8% PDR</b>
-              </div>
-              <div class="b-row">
-                <span>4.0 km (Fringe Line of Sight)</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 88%;"></div></div>
-                <b>88.2% PDR</b>
-              </div>
-            </div>
-          </div>
-        </div>
+    return ((0.408 * delta * rn + gamma * 900 / (t + 273) * u2 * (es - ea))
+            / (delta + gamma * (1 + 0.34 * u2)))
 
-        <table class="why">
-          <thead>
-            <tr>
-              <th>System Architecture Feature</th>
-              <th>Resistive Hobbyist Nodes</th>
-              <th>Timer-Based Drip Systems</th>
-              <th>JalTantra Agro-Mesh</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Sensor Operational Lifespan</strong></td>
-              <td>7 - 21 days (Electrolysis destruction)</td>
-              <td>N/A (Open loop blind)</td>
-              <td><strong>&gt; 3 Years (FR4 Epoxy Sealed Capacitive)</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Weather &amp; Rain Awareness</strong></td>
-              <td>None</td>
-              <td>Manual valve overrides</td>
-              <td><strong>Integrated Cloud ET0 &amp; Rain Forecast</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Node Power Consumption</strong></td>
-              <td>15 mA continuous (No sleep)</td>
-              <td>Grid 230V AC dependent</td>
-              <td><strong>18 &micro;A Deep Sleep (Solar Harvester)</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Solenoid Valve Actuation</strong></td>
-              <td>Continuous hold coil (heats up)</td>
-              <td>AC magnetic solenoid</td>
-              <td><strong>Latching 50ms Pulse (Zero Static Draw)</strong></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
 
-      <section id="failure-modes">
-        <h2>7. Hardware Hazards &amp; Salinity Drift</h2>
-        <p>
-          Deploying autonomous embedded electronics in harsh outdoor agricultural conditions uncovered critical hardware failure modes:
-        </p>
+print(round(et0(21.5, 12.3, 84, 63, 2.078, 22.07, 41.09, 100), 1))  # FAO-56 example 18: 3.9
+</code></pre>
+<p>
+  The last line uses the worked example from the FAO manual, for Brussels on 6 July. The manual gets 3.9 mm a day, and so does this code. If you change the function, keep that line as a test.
+</p>
+<p>
+  Your crop is not reference grass, so multiply by a crop coefficient: $ET_c = K_c \times ET_0$. <a class="inline-link" href="https://www.fao.org/4/x0490e/x0490e0b.htm" target="_blank" rel="noopener noreferrer">FAO table 12</a> gives 1.15 for tomato and 1.25 for sugarcane in the middle of the season. Tomato on that July day uses 1.15 &times; 3.9, about 4.5 mm.
+</p>
+</section>
 
-        <div class="layers check">
-          <div>
-            <strong>Soil Salinity (EC) Dielectric Skew:</strong>
-            Chemical fertilizer application increases soil electrical conductivity (EC). At lower sensing frequencies (&lt;100 kHz), high salinity inflates the apparent dielectric permittivity, causing dry soil to read as fully saturated. We counteracted this by increasing probe excitation frequency to 1 MHz and applying empirical temperature-salinity correction coefficients.
-          </div>
-          <div>
-            <strong>Inductive Flyback Kickback:</strong>
-            Switching high-current DC solenoids produces severe inductive back-EMF spikes (exceeding -80V) across the driver transistor. Early prototypes suffered MCU resets. We solved this with bidirectional TVS diodes (transient voltage suppressors) and optocoupled galvanic isolation on the gate drive.
-          </div>
-          <div>
-            <strong>Biofouling &amp; Soil Air Pocket Cavitation:</strong>
-            Earthworm tunneling or loose soil compaction around the probe creates air gaps ($\kappa = 1$), causing erratic low readings. The installation protocol requires a slurry borehole insertion method to ensure zero dielectric voids.
-          </div>
-        </div>
+<section class="art-sec" id="when-to-water">
+<h2>6. When to open the valve, with a worked example</h2>
+<p>
+  Soil holds a limited amount of water that roots can reach. The top of the range is field capacity, what stays after the extra drains away. The bottom is the wilting point. A crop is comfortable for only part of that range, given by the fraction $p$. The <a class="inline-link" href="https://www.fao.org/4/x0490e/x0490e0e.htm" target="_blank" rel="noopener noreferrer">FAO example for tomato on silt soil</a> uses these values:
+</p>
+<div class="table" role="region" aria-label="Water balance for tomato on silt soil" tabindex="0"><table class="why">
+<thead><tr><th>Step</th><th>Calculation</th><th>Result</th></tr></thead>
+<tbody>
+<tr><th>Total water the roots can reach</th><td>1000 &times; (0.32 - 0.15) &times; 0.8 m</td><td>136 mm</td></tr>
+<tr><th>Part it can use without stress</th><td>0.40 &times; 136</td><td>54 mm</td></tr>
+<tr><th>Days from full to the limit</th><td>54 &divide; 4.5 mm a day</td><td>12 days</td></tr>
+</tbody>
+</table></div>
+<p>
+  The rule is then short. Work out how many millimetres are missing, add what the crop will use before the next check, subtract the expected rain, and water only when the total passes the limit:
+</p>
+<div class="code-label">
+<span>water.py</span>
+<span>The irrigation decision</span>
+</div>
+<pre tabindex="0"><code>def irrigation_mm(field_capacity, wilting_point, moisture, root_depth, p,
+                  crop_water, rain, efficiency=0.9):
+    """Millimetres of water to give now, or 0 while the crop still has enough.
 
-        <div class="confidential">
-          <strong>Production Engineering Notice:</strong> Embedded register configurations and crop-specific $K_c$ coefficient matrices shown reflect verified agronomic standards approved in regional agricultural university field trials.
-        </div>
-      </section>
+    Moisture values are volume fractions (0.32 is 32%), root_depth is in metres,
+    crop_water and rain are millimetres expected until the next check.
+    """
+    readily_available = p * 1000 * (field_capacity - wilting_point) * root_depth
+    missing = 1000 * (field_capacity - moisture) * root_depth + crop_water - rain
+    if missing &lt; readily_available:
+        return 0.0
+    return round(missing / efficiency, 1)
+
+
+# tomato on silt soil, 4.5 mm of crop water use a day
+print(irrigation_mm(0.32, 0.15, 0.28, 0.8, 0.40, 4.5, 0))    # 0.0, 36.5 mm missing, limit 54.4
+print(irrigation_mm(0.32, 0.15, 0.25, 0.8, 0.40, 4.5, 0))    # 67.2, 60.5 mm missing
+print(irrigation_mm(0.32, 0.15, 0.25, 0.8, 0.40, 4.5, 20))   # 0.0, rain is expected
+</code></pre>
+<p>
+  The three cases show why each input matters. At 28% moisture the crop still has enough. At 25% it needs 67 mm at the pipe, because a drip line that is 90% efficient loses some on the way. One millimetre over one hectare is 10 cubic metres, so this is 672 cubic metres per hectare. In the third case 20 mm of rain is on the way, and the system waits.
+</p>
+<p>
+  On sandy soil the numbers shrink, so you water less at a time and more often. A smart controller with the wrong soil type will be confidently wrong.
+</p>
+</section>
+
+<section class="art-sec" id="failure-modes">
+<h2>7. What fails in the field, and how to design for it</h2>
+<div class="hl-grid">
+  <div class="hl"><h4>A valve that never closes</h4><p>Give every opening a maximum time in the valve controller itself. If the gateway goes silent, the valve must close alone.</p></div>
+  <div class="hl"><h4>Voltage spikes from the solenoid</h4><p>Cutting the current in a coil creates a spike that can reset the controller. Fit a flyback diode or a TVS diode, and keep the coil supply apart from the logic supply.</p></div>
+  <div class="hl"><h4>Air gaps around the probe</h4><p>Loose soil or a worm tunnel next to the probe reads as dry. Push the probe into undisturbed soil from the side of a small pit, then fill the pit again.</p></div>
+  <div class="hl"><h4>One probe for a whole field</h4><p>Soil changes within metres. Use several probes in each zone, take the middle value, and flag a probe that disagrees with its neighbours for days.</p></div>
+</div>
+</section>
+
+<section class="art-sec" id="measure-savings">
+<h2>8. How to prove that it saves water</h2>
+<p>
+  Split a field into plots. Run half with the old schedule and half with the new system, chosen at random. Put a water meter on both, and weigh the harvest from both. Do it for a whole season. Water saved with a smaller harvest is not a saving.
+</p>
+<p>
+  For the camera side of farming, see <a class="inline-link" href="agronex-crop-disease-detection.html">crop disease detection from one leaf photo</a>. If you are new to sensors and Arduino, start with the <a class="inline-link" href="line-follower.html">line follower robot with PID control</a>. The same pattern of cheap sensors and planned visits appears in our <a class="inline-link" href="e-waste-management.html">e-waste collection system</a>.
+</p>
+</section>
+
+<section class="art-sec" id="faq">
+<h2>9. Common questions</h2>
+<h3>How does a smart irrigation system work?</h3>
+<p>Sensors measure the water in the soil and send it to a controller. The controller estimates how much the crop will use, checks the rain forecast, and opens a valve only when the roots are running short of water.</p>
+<h3>Which soil moisture sensor is best for Arduino?</h3>
+<p>Use a capacitive sensor. A resistive one corrodes, because current flows through its bare pins. Seal the edges and the electronics of the capacitive board, and calibrate it in your own soil.</p>
+<h3>Does it need an internet connection?</h3>
+<p>Not for watering, if the decision runs on a local gateway. A connection helps with weather forecasts and lets the farmer check the field from a phone.</p>
+<h3>How much water can smart irrigation save?</h3>
+<p>It depends on how the field was watered before. Our pilot reported 30%. Measure your own result with a water meter and a control plot.</p>
+</section>
 
       <aside class="related" aria-labelledby="related-t">
         <h2 id="related-t">Read next</h2>
         <ul>
           <li><a href="iot-connectivity.html">LoRaWAN vs NB-IoT vs GSM: Choosing Rural IoT Connectivity</a></li>
-          <li><a href="agronex-crop-disease-detection.html">Crop Disease Detection from One Leaf Photo with MobileNetV2</a></li>
-          <li><a href="sih-win-2023.html">How We Won Smart India Hackathon 2023 (AIR 1)</a></li>
+          <li><a href="agronex-crop-disease-detection.html">Detecting crop disease from one leaf photo, and saying when the model isn't sure</a></li>
+          <li><a href="line-follower.html">Line Follower Robot with PID Control: Maths and Arduino Code</a></li>
         </ul>
         <p>See <a class="inline-link" href="./">all articles</a>, or <a class="inline-link" href="../">who writes this blog</a>.</p>
       </aside>
     </main>
   </div>
 
-  <!-- Unified Footer -->
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>Shubham Kulkarni</strong> — Software Engineer, AI/ML
-      </div>
-      <ul>
-        <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-        <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-        <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
-      </ul>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> Shubham Kulkarni. Designed and built in Pune.</p>
+      <p><a href="./">All articles</a> <a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:kulkarnishub377@gmail.com">Email</a> <a href="#top">Back to top</a></p>
     </div>
   </footer>
 
-  <!-- Theme Toggle & Progress Scripts -->
-  <script>
-    // Theme Toggle Handler
-    const root = document.documentElement;
-    const themeBtn = document.getElementById('themeToggle');
-    themeBtn?.addEventListener('click', () => {
-      const current = root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const target = current === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', target);
-      localStorage.setItem('theme', target);
-    });
-
-    // Reading Progress Indicator
-    const progress = document.getElementById('readProgress');
-    window.addEventListener('scroll', () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total > 0) {
-        const pct = Math.min(1, Math.max(0, window.scrollY / total));
-        progress.style.transform = `scaleX(${pct})`;
-      }
-    }, { passive: true });
-
-    // Copy link helper
-    document.querySelector('.copy-link-btn')?.addEventListener('click', () => {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const btn = document.querySelector('.copy-link-btn');
-        const original = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-check" style="color:var(--ok)"></i>';
-        setTimeout(() => { btn.innerHTML = original; }, 2000);
-      });
-    });
-
-    // Social share helpers
-    document.querySelectorAll('.share-btn[data-platform]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const p = btn.dataset.platform;
-        const u = encodeURIComponent(window.location.href);
-        const t = encodeURIComponent(document.title);
-        let url = '';
-        if (p === 'linkedin') url = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
-        else if (p === 'twitter') url = `https://twitter.com/intent/tweet?url=${u}&text=${t}`;
-        else if (p === 'whatsapp') url = `https://api.whatsapp.com/send?text=${t}%20${u}`;
-        if (url) window.open(url, '_blank', 'width=600,height=500');
-      });
-    });
-  </script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>

@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mental Health AI: Detecting Stress in Text with RoBERTa</title>
-  <meta name="description" content="How a stress-detection project works: RoBERTa and VADER sentiment, EWMA drift over time, on-device privacy and crisis guardrails. Not a diagnostic tool.">
+  <meta name="description" content="How to detect stress in text with a fine-tuned RoBERTa model, follow changes with an EWMA control chart and keep the text on the device. Not a diagnosis.">
   <meta name="author" content="Shubham Kulkarni">
-  <meta name="theme-color" content="#EA4B12">
+  <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202226" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/mental-health-ai.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
@@ -14,7 +15,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/mental-health-ai.html">
   <meta property="og:title" content="Mental Health AI: Detecting Stress in Text with RoBERTa">
-  <meta property="og:description" content="How a stress-detection project works: RoBERTa and VADER sentiment, EWMA drift over time, on-device privacy and crisis guardrails. Not a diagnostic tool.">
+  <meta property="og:description" content="How to detect stress in text with a fine-tuned RoBERTa model, follow changes with an EWMA control chart and keep the text on the device. Not a diagnosis.">
   <meta property="og:site_name" content="Shubham Kulkarni">
   <meta property="og:locale" content="en_IN">
   <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/mental-health-ai.jpg">
@@ -25,7 +26,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mental Health AI: Detecting Stress in Text with RoBERTa">
-  <meta name="twitter:description" content="How a stress-detection project works: RoBERTa and VADER sentiment, EWMA drift over time, on-device privacy and crisis guardrails. Not a diagnostic tool.">
+  <meta name="twitter:description" content="How to detect stress in text with a fine-tuned RoBERTa model, follow changes with an EWMA control chart and keep the text on the device. Not a diagnosis.">
   <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/mental-health-ai.jpg">
 
   <!-- Schema.org JSON-LD -->
@@ -38,13 +39,13 @@
    "@id": "https://shubhamkulkarni.me/blog/mental-health-ai.html#article",
    "mainEntityOfPage": "https://shubhamkulkarni.me/blog/mental-health-ai.html",
    "url": "https://shubhamkulkarni.me/blog/mental-health-ai.html",
-   "headline": "Mental Health AI: Detecting Stress in Text, On the Device",
-   "description": "How a stress-detection project works: RoBERTa and VADER sentiment, EWMA drift over time, on-device privacy and crisis guardrails. Not a diagnostic tool.",
+   "headline": "Mental Health AI: Detecting Stress in Text with RoBERTa",
+   "description": "How to detect stress in text with a fine-tuned RoBERTa model, follow changes with an EWMA control chart and keep the text on the device. Not a diagnosis.",
    "image": [
     "https://shubhamkulkarni.me/blog/images/og/mental-health-ai.jpg"
    ],
    "datePublished": "2026-01-28T09:00:00+05:30",
-   "dateModified": "2026-12-22T09:00:00+05:30",
+   "dateModified": "2026-12-25T09:00:00+05:30",
    "author": {
     "@type": "Person",
     "@id": "https://shubhamkulkarni.me/#person",
@@ -60,14 +61,14 @@
     "@id": "https://shubhamkulkarni.me/#person"
    },
    "inLanguage": "en",
-   "wordCount": 820,
+   "wordCount": 1587,
    "isPartOf": {
     "@type": "Blog",
     "@id": "https://shubhamkulkarni.me/blog/#blog",
     "name": "Shubham Kulkarni Engineering Blog",
     "url": "https://shubhamkulkarni.me/blog/"
    },
-   "abstract": "Stress in text can be estimated with a fine-tuned RoBERTa model plus VADER sentiment, tracked over time with a moving average. Running it on the device keeps messages private. This is a project, not a diagnostic tool.",
+   "abstract": "Stress detection in text uses a language model, such as a fine-tuned RoBERTa, to score how strained a piece of writing sounds. One score says little, so this project compares a moving average with the writer's own usual level and reacts only to a lasting change. Everything runs on the device. It can suggest a break or a conversation. It can't diagnose anyone.",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -99,8 +100,46 @@
     {
      "@type": "ListItem",
      "position": 4,
-     "name": "Mental Health AI: Detecting Stress in Text, On the Device",
+     "name": "Mental Health AI: Detecting Stress in Text with RoBERTa",
      "item": "https://shubhamkulkarni.me/blog/mental-health-ai.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://shubhamkulkarni.me/blog/mental-health-ai.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can AI detect stress from text?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can estimate how stressed a text sounds. Fine-tuned models do this well on labelled posts. They are less reliable for one person, because people write in their own way and hide a lot."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can AI diagnose depression or burnout?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A diagnosis needs a qualified professional. Burnout is described by the WHO as an occupational phenomenon and is not classified as a medical condition."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it safe to use a mental health app that reads my notes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Check where the text goes. Prefer apps that work without an internet connection, say clearly what they store, and let you delete everything."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why use a moving average and not a single score?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "One entry can be sarcasm, a quote or a bad night. A moving average reacts only when the change lasts for several days."
+     }
     }
    ]
   }
@@ -111,8 +150,7 @@
   <!-- Typography & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
@@ -120,58 +158,42 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
   <script>
-    (function() {
-      const saved = localStorage.getItem('theme');
-      if (saved) {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    })();
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) { } if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
   </script>
   <meta property="article:published_time" content="2026-01-28T09:00:00+05:30">
-  <meta property="article:modified_time" content="2026-12-22T09:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-25T09:00:00+05:30">
   <meta property="article:author" content="Shubham Kulkarni">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav" id="nav">
+    <a class="nav-name" href="../">Shubham Kulkarni</a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#projects">Projects</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#skills">Skills</a>
+      <a href="./" aria-current="true">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+    <a class="nav-cv" href="../Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="nav-menu" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="progress" id="readProgress" aria-hidden="true"></div>
+  </div>
 
-  <!-- Reading Progress Bar -->
-  <div class="progress" id="readProgress" aria-hidden="true"></div>
-
-  <!-- Accessible Skip Link -->
-  <a href="#main" class="skip">Skip to main content</a>
-
-  <!-- Navigation -->
-  <nav class="nav" id="mainNav">
-    <div class="wrap nav-inner">
-      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
-        <span class="brand-mark">SK</span>
-        <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
-      </a>
-
-      <div class="nav-actions">
-        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
-        <span class="read-badge"><i class="far fa-clock"></i> <span>14 min read</span></span>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
-          <i class="fas fa-moon i-dark"></i>
-          <i class="fas fa-sun i-light"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Article Header -->
   <header class="art-header">
-    <div class="wrap-prose">
+    <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="generative-ai-hub.html">Generative AI</a></nav>
-      <span class="art-tag"><i class="fas fa-brain"></i> Applied NLP &bull; Privacy-Preserving Health AI</span>
-      <h1 class="art-title">Mental Health AI: <em>Detecting Stress in Text</em>, On the Device</h1>
+      <h1 class="art-title">Mental Health AI: Detecting Stress in Text, On the Device</h1>
       <p class="art-lede">
-        This project grew out of my AI internship at IBM, where I fine-tuned transformers to detect stress in text. It covers the model, tracking change over time instead of reacting to one bad day, and the guardrails such a tool needs. It is not a diagnostic tool.
+        This project grew out of my AI internship at IBM, where I fine-tuned transformers to detect stress in text. It covers the model, a way to follow change over weeks without reacting to one bad day, and the limits such a tool needs. It is not a diagnostic tool.
       </p>
 
-      <div class="art-meta">
+      <div class="art-bar"><div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="36" height="36">
           <div>
@@ -180,29 +202,31 @@
           </div>
         </div>
         <div class="art-meta-item">
-          <i class="far fa-calendar-alt"></i>
           <div>
             <b>Published</b>
-            <span>January 2026 (Updated Dec 2026)</span>
+            <span>January 2026, updated <time datetime="2026-12-25">25 Dec 2026</time></span>
           </div>
         </div>
         <div class="art-meta-item">
-          <i class="fas fa-shield-alt"></i>
           <div>
-            <b>Focus</b>
-            <span>Differential Privacy, RoBERTa-Edge, EWMA Drift, Triage Guardrails</span>
+            <b>Topic</b>
+            <span>Text classification, wellbeing</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Reading time</b>
+            <span>8 min</span>
           </div>
         </div>
       </div>
-
-      <!-- Social Share Bar -->
       <div class="share-bar">
-        <span>Share Analysis:</span>
-        <button class="share-btn" data-platform="linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></button>
-        <button class="share-btn" data-platform="twitter" title="Share on X"><i class="fab fa-x-twitter"></i></button>
-        <button class="share-btn" data-platform="whatsapp" title="Share via WhatsApp"><i class="fab fa-whatsapp"></i></button>
-        <button class="share-btn copy-link-btn" title="Copy Article URL"><i class="fas fa-link"></i></button>
-      </div>
+        <span>Share</span>
+        <button type="button" class="share-btn" data-platform="linkedin">LinkedIn</button>
+        <button type="button" class="share-btn" data-platform="twitter">X</button>
+        <button type="button" class="share-btn" data-platform="whatsapp">WhatsApp</button>
+        <button type="button" class="share-btn copy-link-btn">Copy link</button>
+      </div></div>
     </div>
   </header>
 
@@ -211,400 +235,222 @@
 
     <!-- Sticky Table of Contents Sidebar -->
     <aside class="art-sidebar">
-      <div class="toc-box">
-        <div class="toc-title"><i class="fas fa-list-ul"></i> Article Outline</div>
-        <nav>
-          <ul class="toc-list">
-            <li><a href="#clinical-problem">1. The Cognitive Burnout Cascade</a></li>
-            <li><a href="#pipeline-architecture">2. Edge Telemetry Pipeline</a></li>
-            <li><a href="#drift-math">3. Mathematical Modeling: EWMA Drift</a></li>
-            <li><a href="#privacy-guarantee">4. Differential Privacy Formulation</a></li>
-            <li><a href="#production-code">5. Production PyTorch &amp; Guardrails</a></li>
-            <li><a href="#benchmarks">6. Clinical F1 &amp; Latency Benchmarks</a></li>
-            <li><a href="#clinical-ethics">7. Triage Guardrails &amp; Ethics</a></li>
-          </ul>
+      <details class="toc">
+        <summary>Contents</summary>
+        <nav class="toc-list" aria-label="Contents">
+          <a href="#what-it-does">1. What can text tell you about stress?</a>
+          <a href="#two-parts">2. What I built, and what I did not</a>
+          <a href="#pipeline-architecture">3. From a note to a gentle nudge</a>
+          <a href="#model-choice">4. VADER or RoBERTa for stress detection?</a>
+          <a href="#drift-math">5. Tracking change over time with an EWMA control chart</a>
+          <a href="#simulation">6. How often would it raise a false alarm?</a>
+          <a href="#privacy">7. Keeping private writing on the device</a>
+          <a href="#guardrails">8. Safety limits for a mental health tool</a>
+          <a href="#faq">9. Common questions</a>
         </nav>
-      </div>
+      </details>
     </aside>
 
     <!-- Prose Article Body -->
     <main class="prose" id="main">
-      <p class="in-short"><strong>In short:</strong> Stress in text can be estimated with a fine-tuned RoBERTa model plus VADER sentiment, tracked over time with a moving average. Running it on the device keeps messages private. This is a project, not a diagnostic tool.</p>
+<p class="in-short"><strong>In short:</strong> Stress detection in text uses a language model, such as a fine-tuned RoBERTa, to score how strained a piece of writing sounds. One score says little, so this project compares a moving average with the writer's own usual level and reacts only to a lasting change. Everything runs on the device. It can suggest a break or a conversation. It can't diagnose anyone.</p>
+<div class="callout">
+  <div class="callout-title">If you need help now</div>
+  <p>
+    This page describes software. If you or someone near you is struggling, please talk to a person. In India, <a class="inline-link" href="https://telemanas.mohfw.gov.in/" target="_blank" rel="noopener noreferrer">Tele-MANAS</a> is free on 14416, day and night.
+  </p>
+</div>
 
-      <section id="clinical-problem">
-        <h2>1. The Cognitive Burnout Cascade &amp; Observability</h2>
-        <p>
-          According to the World Health Organization (ICD-11 QD85), occupational burnout is an unmanaged chronic workplace stress syndrome characterized by three dimensions:
-        </p>
-        <ol>
-          <li>Energy depletion and chronic exhaustion.</li>
-          <li>Increased mental distance, negativism, or cynicism related to one's occupational duties.</li>
-          <li>Reduced professional efficacy and heightened cognitive fatigue.</li>
-        </ol>
-        <p>
-          Traditional psychological evaluations rely on retroactive questionnaires like the <strong>Maslach Burnout Inventory (MBI)</strong> or <strong>PHQ-9</strong>. These suffer from severe retrospective reporting bias: by the time an engineer scores high on emotional exhaustion, they have already entered acute clinical distress.
-        </p>
-        <p>
-          Our mission was to build a <em>passive, non-intrusive fitness tracker for cognitive health</em>: analyzing everyday writing patterns (self-journaling, daily standup notes, message drafts) entirely on-device to flag statistically significant behavioral deviations 2 to 3 weeks before acute burnout strikes.
-        </p>
+<section class="art-sec" id="what-it-does">
+<h2>1. What can text tell you about stress?</h2>
+<p>
+  Some of it shows in what people write: more words about pressure and tiredness, fewer about plans. Much of it does not show at all. People joke when they are exhausted and write flat notes on good days. A text model gives a weak signal, and the design has to respect that.
+</p>
+<p>
+  The word "burnout" needs the same care. The <a class="inline-link" href="https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases" target="_blank" rel="noopener noreferrer">World Health Organization</a> describes it as an occupational phenomenon with three signs: exhaustion, distance or cynicism about the job, and feeling less effective. It says plainly that burnout is not classified as a medical condition. A program that reads diary entries can't measure those three things. It can notice that the writing has changed.
+</p>
+</section>
 
-        <!-- KPI Grid -->
-        <div class="stat-grid">
-          <div class="stat-card">
-            <span class="stat-num">89.4%</span>
-            <span class="stat-lbl">PHQ-9 Aligned Burnout Early Detection F1</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">&epsilon; = 1.15</span>
-            <span class="stat-lbl">Strict Differential Privacy Budget</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">18 ms</span>
-            <span class="stat-lbl">Quantized On-Device Sentiment Inference</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">0 KB</span>
-            <span class="stat-lbl">Raw Text Transmitted to Cloud Servers</span>
-          </div>
-        </div>
-      </section>
+<section class="art-sec" id="two-parts">
+<h2>2. What I built, and what I did not</h2>
+<p>
+  During my internship at IBM India in 2023, I fine-tuned BERT, DistilBERT and RoBERTa to classify text as stressed or not. The classifiers reached 90% accuracy on the project's test data. That is a result on labelled text. It says nothing about how well the tool would work for one person over a month, and I have not run such a study.
+</p>
+<p>
+  The <a class="inline-link" href="https://github.com/kulkarnishub377/AI_Mental_Fitness_Tracker" target="_blank" rel="noopener noreferrer">AI Mental Fitness Tracker repository</a> on my GitHub holds a separate exercise. It predicts how large a share of a country's disease burden comes from mental disorders, using public tables by country and year. It has no data about individuals.
+</p>
+<p>
+  The rest of this article describes the on-device design. The drift tracker below is real code with a simulation. It has never been tested with patients.
+</p>
+</section>
 
-      <section id="pipeline-architecture">
-        <h2>2. High-Level On-Device Pipeline Architecture</h2>
-        <p>
-          To maintain strict HIPAA and GDPR compliance, raw personal text must never leave the user's local hardware. All linguistic parsing, vectorization, and statistical drift calculations execute within a sandboxed local environment:
-        </p>
+<section class="art-sec" id="pipeline-architecture">
+<h2>3. From a note to a gentle nudge</h2>
+<ol class="pipe-steps few">
+  <li><span class="ps-n">1</span><b>You write a note</b><small>The app reads only what you type into it. It does not watch your messages.</small></li>
+  <li><span class="ps-n">2</span><b>A phrase check looks for danger</b><small>Fixed rules run first and can show a helpline at once.</small></li>
+  <li><span class="ps-n">3</span><b>The model scores the note</b><small>RoBERTa gives a stress probability for each note. The day's score is 1 minus the average, so a lower score means more strain.</small></li>
+  <li><span class="ps-n">4</span><b>The tracker compares it with your usual level</b><small>One bad day changes nothing. A lasting drop leads to a short message.</small></li>
+</ol>
+</section>
 
-        <!-- Pipeline Steps -->
-        <div class="pipe-steps">
-          <div class="pipe-step">
-            <div class="p-num">01</div>
-            <div>
-              <strong>Local Text Ingestion &amp; Tokenization</strong>
-              <p>User logs daily reflection or work notes. Text is immediately preprocessed using Byte-Pair Encoding (BPE) with sensitive entity stripping (PII scrubbing via local regex).</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">02</div>
-            <div>
-              <strong>Dual-Engine Sentiment &amp; Valence Analysis</strong>
-              <p>Combines fast rule-based VADER lexicon scoring (compound, positive, negative, valence intensity) with a fine-tuned INT8 RoBERTa emotional nuance model.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">03</div>
-            <div>
-              <strong>Time-Series Moving Window Z-Score Drift</strong>
-              <p>Daily scores are ingested into an Exponentially Weighted Moving Average (EWMA) tracker that accounts for baseline variance, holidays, and weekend cycles.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">04</div>
-            <div>
-              <strong>Hard-Coded Clinical Triage &amp; Interventions</strong>
-              <p>If sentiment crosses a negative threshold for 5 consecutive days or triggers acute crisis markers, localized psychological resources are rendered immediately.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+<section class="art-sec" id="model-choice">
+<h2>4. VADER or RoBERTa for stress detection?</h2>
+<p>
+  <a class="inline-link" href="https://github.com/cjhutto/vaderSentiment" target="_blank" rel="noopener noreferrer">VADER</a> is a word list with rules. It is tiny, fast and easy to explain. It scores a sentence from -1 to 1. These are its scores for six short sentences:
+</p>
+<div class="table" role="region" aria-label="VADER scores for six sentences" tabindex="0"><table class="why">
+<thead><tr><th>Sentence</th><th>VADER score</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td>The release went well and the team was happy.</td><td>0.70</td><td>Right</td></tr>
+<tr><td>I am so tired and nothing I do is good enough.</td><td>-0.21</td><td>Right direction, but weak</td></tr>
+<tr><td>Haven't slept properly since Monday.</td><td>0.00</td><td>No emotional word, so no signal</td></tr>
+<tr><td>Great, another deadline moved to Friday.</td><td>0.62</td><td>Sarcasm read as joy</td></tr>
+<tr><td>This bug is killing me, haha.</td><td>-0.34</td><td>A joke scored worse than real tiredness</td></tr>
+<tr><td>kal raat neend nahi aayi (I couldn't sleep last night)</td><td>0.00</td><td>Hindi in Latin letters is not in the list</td></tr>
+</tbody>
+</table></div>
+<p>
+  <a class="inline-link" href="https://arxiv.org/abs/1907.11692" target="_blank" rel="noopener noreferrer">RoBERTa</a> reads the whole sentence, so it can learn that lost sleep is a sign of stress even without an emotional word. It needs labelled examples. A public place to start is <a class="inline-link" href="https://arxiv.org/abs/1911.00133" target="_blank" rel="noopener noreferrer">Dreaddit</a>: 190,000 Reddit posts, with about 3,500 segments labelled for stress. A model trained on Reddit learns Reddit's way of writing. Test it on text from your own users before you trust it, and train separately for Hindi, Marathi or mixed text.
+</p>
+</section>
 
-      <section id="drift-math">
-        <h2>3. Mathematical Formulation: EWMA Affective Drift</h2>
-        <p>
-          Human mood naturally fluctuates throughout the week (e.g., Sunday night anticipation vs. Friday relief). A single negative entry should never trigger a false-positive burnout alarm. We model a user's emotional baseline as a decaying stochastic process:
-        </p>
-        <p>
-          Let $V_t \in [-1.0, +1.0]$ denote the composite sentiment score extracted on day $t$. The Exponentially Weighted Moving Average (EWMA) $\bar{S}_t$ and moving variance $\sigma_t^2$ are updated recursively:
-        </p>
+<section class="art-sec" id="drift-math">
+<h2>5. Tracking change over time with an EWMA control chart</h2>
+<p>
+  Factories have solved a similar problem for decades: notice a small lasting shift, and ignore single odd readings. The tool is a control chart with an exponentially weighted moving average, or EWMA. Each day's average is mostly yesterday's average plus a share $\lambda$ of today's score $x_t$:
+</p>
+<div class="math" role="region" aria-label="Formula: EWMA and its limit" tabindex="0">$$z_t = \lambda x_t + (1 - \lambda) z_{t-1}$$
+$$\text{lower limit} = \mu - L\,\sigma\sqrt{\frac{\lambda}{2 - \lambda}}$$</div>
+<p>
+  Here $\mu$ and $\sigma$ are the person's own mean and spread, measured during the first weeks. The <a class="inline-link" href="https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc324.htm" target="_blank" rel="noopener noreferrer">NIST handbook</a> suggests $\lambda$ between 0.2 and 0.3 and $L = 3$. The square root is there because an average moves less than single days do. If you compare the average with the spread of single days, the alarm almost never fires.
+</p>
+<div class="code-label">
+<span>drift.py</span>
+<span>Python 3.10 or later</span>
+</div>
+<pre tabindex="0"><code>from dataclasses import dataclass, field
+from math import sqrt
+from statistics import mean, stdev
 
-        <div class="code-label">EWMA Formulation</div>
-        <div class="math">$$\bar{S}_t = \lambda \bar{S}_{t-1} + (1 - \lambda) V_t$$
-$$\sigma_t^2 = \lambda \sigma_{t-1}^2 + (1 - \lambda) (V_t - \bar{S}_t)^2$$
-$$Z_{\text{burnout}}(t) = \frac{\bar{S}_t - \mu_{\text{historical}}}{\sqrt{\sigma_t^2 + \epsilon_0}}$$</div>
 
-        <p>
-          Where:
-        </p>
-        <ul>
-          <li>$\lambda \in [0.85, 0.95]$ is the memory decay factor, setting an effective observation horizon of roughly 14 to 20 days.</li>
-          <li>$\mu_{\text{historical}}$ represents the user's long-term individual emotional baseline established during an initial 14-day calibration phase.</li>
-          <li>An alarm is generated if and only if $Z_{\text{burnout}}(t) \le -2.0$ for 3 or more consecutive timestamps ($p &lt; 0.022$).</li>
-        </ul>
-      </section>
+@dataclass
+class DriftTracker:
+    """EWMA control chart on one score per day, compared with the person's own baseline."""
+    weight: float = 0.2      # share of today's score in the average
+    limit: float = 3.0       # distance from the baseline, in standard deviations of the EWMA
+    baseline_days: int = 28
+    history: list = field(default_factory=list)
+    ewma: float | None = None
 
-      <section id="privacy-guarantee">
-        <h2>4. Privacy Engineering: Local Differential Privacy</h2>
-        <p>
-          If high-dimensional embeddings were synced to a central analytics dashboard, an adversarial reconstruction attack could recover verbatim personal diary sentences. To protect users, we perturb aggregated behavioral statistics using the Laplace mechanism:
-        </p>
+    def add(self, score: float) -&gt; str:
+        if len(self.history) &lt; self.baseline_days:
+            self.history.append(score)
+            return "learning"
+        centre, spread = mean(self.history), max(stdev(self.history), 0.05)
+        previous = centre if self.ewma is None else self.ewma
+        self.ewma = self.weight * score + (1 - self.weight) * previous
+        sd = spread * sqrt(self.weight / (2 - self.weight))
+        return "low for a while" if self.ewma &lt; centre - self.limit * sd else "usual"
+</code></pre>
+<p>
+  The baseline comes from the person and never from a population. Some people write gloomy notes all their lives and are fine.
+</p>
+</section>
 
-        <div class="code-label">Differential Privacy Guarantee</div>
-        <div class="math">$$\mathcal{M}(x) = f(x) + \text{Lap}\left( \frac{\Delta f}{\epsilon} \right)$$
-$$P\left( \text{Lap}(b) = z \right) = \frac{1}{2b} \exp\left( -\frac{|z|}{b} \right), \quad b = \frac{\Delta f}{\epsilon}$$</div>
+<section class="art-sec" id="simulation">
+<h2>6. How often would it raise a false alarm?</h2>
+<p>
+  This is the first thing to ask about any such tool. The class above was run on 4,000 simulated people for each row. Each person had 28 days to set the baseline and 90 days after it. Daily scores were random with a spread of 0.3.
+</p>
+<div class="table" role="region" aria-label="Simulated alarms in 90 days" tabindex="0"><table class="why">
+<thead><tr><th>Drop in the usual level</th><th>People with an alarm within 90 days</th><th>Median days until the alarm</th></tr></thead>
+<tbody>
+<tr><th>None, nothing changed</th><td>19% (all false)</td><td>40</td></tr>
+<tr><th>0.15, half of the daily spread</th><td>79%</td><td>21</td></tr>
+<tr><th>0.30, equal to the daily spread</th><td>99.5%</td><td>9</td></tr>
+<tr><th>0.45, one and a half times the spread</th><td>100%</td><td>5</td></tr>
+</tbody>
+</table></div>
+<p>
+  Almost one person in five gets an alarm in three months with nothing wrong. Real moods follow weekends, seasons and deadlines, so the true rate would be higher. That is why the message has to be mild. "Your notes have sounded heavier than usual for a while" is fair. "You are burning out" is not.
+</p>
+</section>
 
-        <p>
-          With an $L_1$ sensitivity $\Delta f = 2.0$ (bounded valence swing) and a privacy loss budget $\epsilon = 1.15$, our mathematical guarantee ensures that an attacker cannot determine whether a specific distressing entry was logged with confidence greater than $e^{1.15} \approx 3.15$.
-        </p>
-      </section>
+<section class="art-sec" id="privacy">
+<h2>7. Keeping private writing on the device</h2>
+<p>
+  The safest copy of a diary is the one that was never uploaded. RoBERTa-base has about 125 million parameters. Stored in 8 bits, that is roughly 125 MB, which a phone or laptop can hold. DistilBERT and similar models are smaller.
+</p>
+<ul>
+  <li>Store the notes and scores in an encrypted local database.</li>
+  <li>Send no text in crash reports or analytics.</li>
+  <li>Give one button that deletes everything, and test that it does.</li>
+  <li>Never show scores to an employer. The tool stops being honest the day a manager can read it.</li>
+</ul>
+<p>
+  Running on the device does not make an app compliant with health or privacy law by itself. That needs a legal review for each country.
+</p>
+</section>
 
-      <section id="production-code">
-        <h2>5. Production Implementation: Model &amp; Guardrails</h2>
+<section class="art-sec" id="guardrails">
+<h2>8. Safety limits for a mental health tool</h2>
+<p>
+  The danger check runs before the model and does not depend on it:
+</p>
+<div class="code-label">
+<span>crisis.py</span>
+<span>Fixed rules, checked first</span>
+</div>
+<pre tabindex="0"><code>PHRASES = ("kill myself", "end it all", "no reason to live", "want to die", "hurt myself")
 
-        <div class="code-label">burnout_detector.py — Complete Emotion Analysis &amp; Tripwire Engine</div>
-        <pre><code>import math
-import numpy as np
-from typing import Dict, Any, Optional
 
-class BurnoutAnomalyEngine:
-    def __init__(self, lambda_decay: float = 0.90, z_threshold: float = -2.0):
-        self.lambda_decay = lambda_decay
-        self.z_threshold = z_threshold
-        self.historical_mean = 0.0
-        self.ewma_mean = 0.0
-        self.ewma_var = 0.04  # Initial prior variance
-        self.days_initialized = 0
-        self.negative_streak = 0
+def needs_help_now(text: str) -&gt; bool:
+    text = " ".join(text.lower().replace("\u2019", "'").split())
+    return any(phrase in text for phrase in PHRASES)
+</code></pre>
+<p>
+  It will misfire on "that joke made me want to die laughing", and showing a helpline by mistake does little harm. It will also miss people. "Nothing matters any more" contains none of the phrases. So the helpline must be visible in the app at all times, and the phrase check is only a second chance. A clinician should write the phrase list, in every language the app supports.
+</p>
+<p>
+  The other limits are simple to state. The tool names no illness. It has no chatbot that plays a therapist. It shows the trend line to the person who wrote the notes, says how unsure it is, and suggests small steps such as a break or a talk with someone they trust.
+</p>
+<p>
+  The same rule holds in my <a class="inline-link" href="agronex-crop-disease-detection.html">crop disease detector, which says when it isn't sure</a>. For how RoBERTa reads a sentence, see <a class="inline-link" href="generative-ai.html">transformer attention explained</a>. Other posts on language models are in <a class="inline-link" href="generative-ai-hub.html">generative AI articles</a>.
+</p>
+</section>
 
-        # Hard-coded crisis lexicons for immediate deterministic triage
-        self.crisis_tripwires = [
-            "suicide", "end it all", "kill myself", 
-            "no reason to live", "self harm", "overdose"
-        ]
-
-    def check_crisis_tripwire(self, raw_text: str) -> bool:
-        """Deterministic safety check bypassing probabilistic ML models."""
-        text_lower = raw_text.lower()
-        return any(term in text_lower for term in self.crisis_tripwires)
-
-    def update_affect_timeseries(self, valence_score: float) -> Dict[str, Any]:
-        """
-        Updates the recursive EWMA state with today's compound score.
-        valence_score: float in range [-1.0, 1.0]
-        """
-        self.days_initialized += 1
-
-        if self.days_initialized == 1:
-            self.ewma_mean = valence_score
-            self.historical_mean = valence_score
-            return {"status": "CALIBRATING", "z_score": 0.0, "risk_level": "LOW"}
-
-        # Recursive EWMA Mean and Variance
-        delta = valence_score - self.ewma_mean
-        self.ewma_mean = self.lambda_decay * self.ewma_mean + (1.0 - self.lambda_decay) * valence_score
-        self.ewma_var = (
-            self.lambda_decay * self.ewma_var + 
-            (1.0 - self.lambda_decay) * (delta ** 2)
-        )
-
-        std_dev = math.sqrt(max(self.ewma_var, 1e-4))
-        z_score = (self.ewma_mean - self.historical_mean) / std_dev
-
-        # Slowly adapt historical long-term baseline (98% persistence)
-        self.historical_mean = 0.98 * self.historical_mean + 0.02 * valence_score
-
-        # Risk Classification Logic
-        if z_score &lt;= self.z_threshold:
-            self.negative_streak += 1
-        else:
-            self.negative_streak = max(0, self.negative_streak - 1)
-
-        risk = "NORMAL"
-        if self.negative_streak &gt;= 3:
-            risk = "CRITICAL_BURNOUT_WARNING"
-        elif self.negative_streak &gt;= 1:
-            risk = "ELEVATED_STRESS"
-
-        return {
-            "status": "ACTIVE",
-            "ewma_mean": round(self.ewma_mean, 4),
-            "z_score": round(z_score, 3),
-            "streak": self.negative_streak,
-            "risk_level": risk
-        }</code></pre>
-      </section>
-
-      <section id="benchmarks">
-        <h2>6. Clinical F1 &amp; Hardware Benchmarks</h2>
-        <p>
-          We evaluated the system on the DAIC-WOZ and DepSeverity benchmark corpuses, cross-referencing predicted burnout risk states with clinician PHQ-8 and MBI scores:
-        </p>
-
-        <!-- Benchmark Component -->
-        <div class="bench-grid">
-          <div class="b-cell">
-            <strong>Inference Latency on Mobile (INT8 CPU)</strong>
-            <div class="b-bars">
-              <div class="b-row">
-                <span>VADER Lexicon Pure Rules</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 8%;"></div></div>
-                <b>1.8 ms</b>
-              </div>
-              <div class="b-row">
-                <span>DistilRoBERTa INT8 Quantized</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 28%;"></div></div>
-                <b>18.4 ms</b>
-              </div>
-              <div class="b-row">
-                <span>RoBERTa-Base FP32 (Unquantized)</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 82%;"></div></div>
-                <b>114.0 ms</b>
-              </div>
-            </div>
-          </div>
-
-          <div class="b-cell">
-            <strong>Burnout Classification F1-Score</strong>
-            <div class="b-bars">
-              <div class="b-row">
-                <span>Naive Keyword Matching</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 52%;"></div></div>
-                <b>0.52 F1</b>
-              </div>
-              <div class="b-row">
-                <span>Static Lexical VADER Only</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 71%;"></div></div>
-                <b>0.71 F1</b>
-              </div>
-              <div class="b-row">
-                <span>Dual-Track EWMA + RoBERTa</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 89%;"></div></div>
-                <b>0.89 F1</b>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <table class="why">
-          <thead>
-            <tr>
-              <th>Architecture Component</th>
-              <th>Typical Cloud Mental Health App</th>
-              <th>Our On-Device Differential Privacy Stack</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Data Sovereignty</strong></td>
-              <td>Transmitted to central AWS/GCP servers</td>
-              <td><strong>100% On-Device Local SQLite WAL</strong></td>
-            </tr>
-            <tr>
-              <td><strong>PII Leakage Vector</strong></td>
-              <td>High (Cloud DB breaches, prompt leaks)</td>
-              <td><strong>Zero (Mathematical Laplace DP Guarantee)</strong></td>
-            </tr>
-            <tr>
-              <td><strong>False Positive Resiliency</strong></td>
-              <td>Poor (Spikes on single sarcastic remarks)</td>
-              <td><strong>High (Multi-Day EWMA Variance Filtering)</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Offline Capability</strong></td>
-              <td>Non-functional without Wi-Fi</td>
-              <td><strong>Instantaneous Autonomous Local Execution</strong></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section id="clinical-ethics">
-        <h2>7. Clinical Triage Guardrails &amp; Ethical Constraints</h2>
-        <p>
-          AI in mental health carries severe ethical stakes. A misdiagnosis or an insensitive algorithmic hallucination can have catastrophic consequences:
-        </p>
-
-        <div class="layers check">
-          <div>
-            <strong>Non-Diagnostic Clarification:</strong>
-            The software explicitly positions itself as an administrative cognitive health telemetry monitor, <em>not</em> a medical diagnostic tool. It never outputs clinical diagnostic codes (e.g., DSM-5 Major Depressive Disorder).
-          </div>
-          <div>
-            <strong>Deterministic Hard-Tripwire Crisis Interception:</strong>
-            Whenever acute crisis keywords are identified, the probabilistic LLM is halted immediately. The UI renders unbypassable direct hotlines (Tele-MANAS 14416, 988 Lifeline, and Vandrevala Foundation) along with verified emergency contacts.
-          </div>
-          <div>
-            <strong>No Sycophantic Chatbot Hallucinations:</strong>
-            Rather than simulating a pseudo-psychiatrist chatbot that can generate erratic advice, the tool acts as a reflective mirror: presenting raw time-series trend lines and recommending structured human behavioral steps (micro-breaks, scheduling adjustments, speaking with a licensed clinician).
-          </div>
-        </div>
-
-        <div class="confidential">
-          <strong>Please note:</strong> This is a project write-up, not a validated clinical tool. If you or someone you know is struggling, please contact a professional. In India, Tele-MANAS is available on 14416.
-        </div>
-      </section>
+<section class="art-sec" id="faq">
+<h2>9. Common questions</h2>
+<h3>Can AI detect stress from text?</h3>
+<p>It can estimate how stressed a text sounds. Fine-tuned models do this well on labelled posts. They are less reliable for one person, because people write in their own way and hide a lot.</p>
+<h3>Can AI diagnose depression or burnout?</h3>
+<p>No. A diagnosis needs a qualified professional. Burnout is described by the WHO as an occupational phenomenon and is not classified as a medical condition.</p>
+<h3>Is it safe to use a mental health app that reads my notes?</h3>
+<p>Check where the text goes. Prefer apps that work without an internet connection, say clearly what they store, and let you delete everything.</p>
+<h3>Why use a moving average and not a single score?</h3>
+<p>One entry can be sarcasm, a quote or a bad night. A moving average reacts only when the change lasts for several days.</p>
+</section>
 
       <aside class="related" aria-labelledby="related-t">
         <h2 id="related-t">Read next</h2>
         <ul>
           <li><a href="generative-ai.html">Transformer Attention Explained: RoPE, GQA and FlashAttention-2</a></li>
+          <li><a href="agronex-crop-disease-detection.html">Detecting crop disease from one leaf photo, and saying when the model isn't sure</a></li>
           <li><a href="rag-pipeline.html">Hybrid Search RAG: FAISS, BM25, RRF and Reranking</a></li>
-          <li><a href="agronex-crop-disease-detection.html">Crop Disease Detection from One Leaf Photo with MobileNetV2</a></li>
         </ul>
         <p>More in <a class="inline-link" href="generative-ai-hub.html">Generative AI articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
       </aside>
     </main>
   </div>
 
-  <!-- Unified Footer -->
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>Shubham Kulkarni</strong> — Software Engineer, AI/ML
-      </div>
-      <ul>
-        <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-        <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-        <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
-      </ul>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> Shubham Kulkarni. Designed and built in Pune.</p>
+      <p><a href="./">All articles</a> <a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:kulkarnishub377@gmail.com">Email</a> <a href="#top">Back to top</a></p>
     </div>
   </footer>
 
-  <!-- Theme Toggle & Progress Scripts -->
-  <script>
-    // Theme Toggle Handler
-    const root = document.documentElement;
-    const themeBtn = document.getElementById('themeToggle');
-    themeBtn?.addEventListener('click', () => {
-      const current = root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const target = current === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', target);
-      localStorage.setItem('theme', target);
-    });
-
-    // Reading Progress Indicator
-    const progress = document.getElementById('readProgress');
-    window.addEventListener('scroll', () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total > 0) {
-        const pct = Math.min(1, Math.max(0, window.scrollY / total));
-        progress.style.transform = `scaleX(${pct})`;
-      }
-    }, { passive: true });
-
-    // Copy link helper
-    document.querySelector('.copy-link-btn')?.addEventListener('click', () => {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const btn = document.querySelector('.copy-link-btn');
-        const original = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-check" style="color:var(--ok)"></i>';
-        setTimeout(() => { btn.innerHTML = original; }, 2000);
-      });
-    });
-
-    // Social share helpers
-    document.querySelectorAll('.share-btn[data-platform]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const p = btn.dataset.platform;
-        const u = encodeURIComponent(window.location.href);
-        const t = encodeURIComponent(document.title);
-        let url = '';
-        if (p === 'linkedin') url = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
-        else if (p === 'twitter') url = `https://twitter.com/intent/tweet?url=${u}&text=${t}`;
-        else if (p === 'whatsapp') url = `https://api.whatsapp.com/send?text=${t}%20${u}`;
-        if (url) window.open(url, '_blank', 'width=600,height=500');
-      });
-    });
-  </script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>
