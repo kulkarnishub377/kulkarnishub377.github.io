@@ -97,6 +97,7 @@
   function back(ms) { clearTimeout(wait); wait = setTimeout(() => { by = 'scroll'; follow(0.16); }, ms); }
 
   addEventListener('scroll', () => {
+    hero.classList.toggle('hero-moved', scrollY > 24);
     if (!ready || scrollY > run.offsetHeight) return;
     lastScroll = performance.now();
     clearTimeout(wait);

@@ -123,9 +123,25 @@ section[id]{scroll-margin-top:64px}
 .hero-note-t{font-size:22px;font-weight:680;letter-spacing:-.015em;margin-bottom:6px}
 .hero-note-p{color:#C9C4D1;font-size:16.5px;line-height:1.48}
 .hero-note a{color:#fff;font-weight:600}
-@media (min-width:901px) and (max-width:1240px){.hero-note{width:236px;min-height:0;padding:16px 18px;background:rgba(17,15,18,.86)}.hero-note-t{font-size:19px}.hero-note-p{font-size:15.5px}.hero-slices button:nth-child(n+5):not(.on) span{opacity:0}}
+@media (min-width:901px) and (max-width:1240px){.hero-note{width:236px;min-height:0;padding:16px 18px;background:rgba(17,15,18,.86)}.hero-note-t{font-size:19px}.hero-note-p{font-size:15.5px}.hero-slices button:is(:first-child,:nth-child(n+5)):not(.on) span{opacity:0}}
 /* On squarer screens the portrait reaches the note, so it gets its own dark ground */
 @media (min-width:1241px) and (max-aspect-ratio:17/10){.hero-note{width:min(21vw,310px);min-height:0;padding:16px 18px;background:rgba(17,15,18,.9)}}
+/* Says that the page goes on. It leaves as soon as someone scrolls. */
+.hero-cue{position:absolute;z-index:5;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border-radius:3px;background:rgba(17,15,18,.9);color:#fff;font-size:16.5px;font-weight:650;line-height:1;text-decoration:none;transition:opacity .3s,visibility .3s}
+.hero-cue:hover{background:#fff;color:#1D2025}
+.hero-cue:focus-visible{outline-color:var(--hot)}
+.hero-cue path{fill:none;stroke:var(--hot);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hero-cue:hover path{stroke:#1D2025}
+.hero-moved .hero-cue{opacity:0;visibility:hidden}
+@media (min-width:901px){.hero-slices span{bottom:72px}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-cue{animation:cue-in .5s 1.9s backwards}
+  .hero-cue path{animation:cue-step 1.8s 2.4s infinite}
+  .hero-cue path+path{animation-delay:2.62s}
+  .hero-cue:hover path,.hero-moved .hero-cue path{animation-play-state:paused}
+}
+@keyframes cue-in{from{opacity:0}}
+@keyframes cue-step{0%,70%,100%{opacity:1;transform:none}25%{opacity:.25;transform:translateY(3px)}}
 .hero-touch{display:none}
 @media (hover:none){.hero-touch{display:inline}.hero-mouse{display:none}}
 
@@ -147,6 +163,7 @@ section[id]{scroll-margin-top:64px}
   .hero-act{width:auto}.hero-act .btn{flex:1;justify-content:center;padding-inline:10px;white-space:nowrap}
   .hero-note{inset:auto var(--pad) 88px;width:auto;min-height:104px;visibility:hidden}
   .hero-note-p{font-size:15.5px;line-height:1.42}
+  .hero-cue{left:var(--pad);bottom:calc(var(--hero-low) + 12px);transform:none;padding:0 12px}
   .hero-reading .hero-note{visibility:visible}.hero-reading .hero-role,.hero-reading .hero-line,.hero-reading .hero-fact{visibility:hidden}
 }
 /* About */
