@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Computer Vision &amp; Edge AI Articles: YOLO, TensorRT, ANPR</title>
-  <meta name="description" content="Computer vision and edge AI articles by Shubham Kulkarni: ANPR, multi-camera tracking, YOLO vs RT-DETR, vehicle re-identification and TensorRT on Jetson.">
+  <meta name="description" content="Computer vision articles from live highway systems: ANPR, incident detection, vehicle re-identification, YOLO vs RT-DETR and multi-camera TensorRT.">
   <meta name="author" content="Shubham Kulkarni">
-  <meta name="theme-color" content="#EA4B12">
+  <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202226" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/computer-vision.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
@@ -14,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/computer-vision.html">
   <meta property="og:title" content="Computer Vision &amp; Edge AI Articles: YOLO, TensorRT, ANPR">
-  <meta property="og:description" content="Computer vision and edge AI articles by Shubham Kulkarni: ANPR, multi-camera tracking, YOLO vs RT-DETR, vehicle re-identification and TensorRT on Jetson.">
+  <meta property="og:description" content="Computer vision articles from live highway systems: ANPR, incident detection, vehicle re-identification, YOLO vs RT-DETR and multi-camera TensorRT.">
   <meta property="og:site_name" content="Shubham Kulkarni">
   <meta property="og:locale" content="en_IN">
   <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/computer-vision.jpg">
@@ -25,7 +26,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Computer Vision &amp; Edge AI Articles: YOLO, TensorRT, ANPR">
-  <meta name="twitter:description" content="Computer vision and edge AI articles by Shubham Kulkarni: ANPR, multi-camera tracking, YOLO vs RT-DETR, vehicle re-identification and TensorRT on Jetson.">
+  <meta name="twitter:description" content="Computer vision articles from live highway systems: ANPR, incident detection, vehicle re-identification, YOLO vs RT-DETR and multi-camera TensorRT.">
   <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/computer-vision.jpg">
 
   <!-- Schema.org CollectionPage -->
@@ -38,7 +39,7 @@
    "@id": "https://shubhamkulkarni.me/blog/computer-vision.html",
    "url": "https://shubhamkulkarni.me/blog/computer-vision.html",
    "name": "Computer Vision & Edge AI Articles: YOLO, TensorRT, ANPR",
-   "description": "Computer vision and edge AI articles by Shubham Kulkarni: ANPR, multi-camera tracking, YOLO vs RT-DETR, vehicle re-identification and TensorRT on Jetson.",
+   "description": "Computer vision articles from live highway systems: ANPR, incident detection, vehicle re-identification, YOLO vs RT-DETR and multi-camera TensorRT.",
    "inLanguage": "en",
    "author": {
     "@type": "Person",
@@ -56,69 +57,118 @@
    },
    "mainEntity": {
     "@type": "ItemList",
+    "numberOfItems": 14,
     "itemListElement": [
      {
       "@type": "ListItem",
       "position": 1,
-      "url": "https://shubhamkulkarni.me/blog/agronex-crop-disease-detection.html",
-      "name": "Detecting crop disease from one leaf photo, and saying when the model isn't sure"
+      "url": "https://shubhamkulkarni.me/blog/anpr-indian-number-plates.html",
+      "name": "How to read Indian number plates from a roadside camera"
      },
      {
       "@type": "ListItem",
       "position": 2,
-      "url": "https://shubhamkulkarni.me/blog/data-annotation-tool.html",
-      "name": "A Free, Open-Source Data Annotation Tool for YOLO"
+      "url": "https://shubhamkulkarni.me/blog/vehicle-counting-free-flow-tolling.html",
+      "name": "How to count vehicles at a toll point with no booth"
      },
      {
       "@type": "ListItem",
       "position": 3,
+      "url": "https://shubhamkulkarni.me/blog/yolo-tensorrt-jetson-orin.html",
+      "name": "How to run YOLO with TensorRT on a Jetson Orin and live cameras"
+     },
+     {
+      "@type": "ListItem",
+      "position": 4,
+      "url": "https://shubhamkulkarni.me/blog/capture-training-images-from-live-camera.html",
+      "name": "How to capture training images from a live camera without duplicates"
+     },
+     {
+      "@type": "ListItem",
+      "position": 5,
+      "url": "https://shubhamkulkarni.me/blog/vehicle-detection-system.html",
+      "name": "How a highway ANPR and vehicle detection system works"
+     },
+     {
+      "@type": "ListItem",
+      "position": 6,
+      "url": "https://shubhamkulkarni.me/blog/tmcs.html",
+      "name": "Highway incident detection on live PTZ cameras"
+     },
+     {
+      "@type": "ListItem",
+      "position": 7,
+      "url": "https://shubhamkulkarni.me/blog/vehicle-re-identification.html",
+      "name": "Vehicle re-identification for toll plazas: matching an exit to its entry"
+     },
+     {
+      "@type": "ListItem",
+      "position": 8,
+      "url": "https://shubhamkulkarni.me/blog/vids-12-cameras-one-gpu.html",
+      "name": "Twelve cameras, one GPU: the lock that ate 90% of our frame time"
+     },
+     {
+      "@type": "ListItem",
+      "position": 9,
       "url": "https://shubhamkulkarni.me/blog/dog-that-never-alerted.html",
       "name": "The dog that never raised an alert: debugging a silent miss in the field"
      },
      {
       "@type": "ListItem",
-      "position": 4,
+      "position": 10,
       "url": "https://shubhamkulkarni.me/blog/object-detection.html",
-      "name": "YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge"
+      "name": "YOLO vs RT-DETR: choosing an object detector for edge devices"
      },
      {
       "@type": "ListItem",
-      "position": 5,
+      "position": 11,
+      "url": "https://shubhamkulkarni.me/blog/data-annotation-tool.html",
+      "name": "A Self-Hosted, Open-Source Data Annotation Tool for YOLO"
+     },
+     {
+      "@type": "ListItem",
+      "position": 12,
+      "url": "https://shubhamkulkarni.me/blog/agronex-crop-disease-detection.html",
+      "name": "Detecting crop disease from one leaf photo, and saying when the model isn't sure"
+     },
+     {
+      "@type": "ListItem",
+      "position": 13,
       "url": "https://shubhamkulkarni.me/blog/omnisight.html",
-      "name": "OmniSight: Multi-Agent AI for Incident Detection and Triage"
+      "name": "OmniSight: Multi-Agent Incident Detection and Triage"
      },
      {
       "@type": "ListItem",
-      "position": 6,
+      "position": 14,
       "url": "https://shubhamkulkarni.me/blog/smart-irrigation.html",
       "name": "JalTantra: Designing an IoT Smart Irrigation System"
-     },
-     {
-      "@type": "ListItem",
-      "position": 7,
-      "url": "https://shubhamkulkarni.me/blog/tmcs.html",
-      "name": "Automated Highway Incident Detection on Live PTZ Cameras"
-     },
-     {
-      "@type": "ListItem",
-      "position": 8,
-      "url": "https://shubhamkulkarni.me/blog/vehicle-detection-system.html",
-      "name": "Building a Highway ANPR & Vehicle Detection System"
-     },
-     {
-      "@type": "ListItem",
-      "position": 9,
-      "url": "https://shubhamkulkarni.me/blog/vehicle-re-identification.html",
-      "name": "Vehicle Re-Identification with OSNet and FAISS, No Database"
-     },
-     {
-      "@type": "ListItem",
-      "position": 10,
-      "url": "https://shubhamkulkarni.me/blog/vids-12-cameras-one-gpu.html",
-      "name": "Twelve cameras, one GPU: the lock that ate 90% of our frame time"
      }
     ]
-   }
+   },
+   "headline": "Computer vision and edge AI articles",
+   "dateModified": "2026-12-25T09:00:00+05:30",
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Computer vision"
+    },
+    {
+     "@type": "Thing",
+     "name": "Edge computing"
+    },
+    {
+     "@type": "Thing",
+     "name": "Automatic number-plate recognition"
+    },
+    {
+     "@type": "Thing",
+     "name": "Automatic incident detection"
+    },
+    {
+     "@type": "Thing",
+     "name": "Vehicle re-identification"
+    }
+   ]
   },
   {
    "@type": "BreadcrumbList",
@@ -138,7 +188,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Computer Vision",
+     "name": "Computer vision",
      "item": "https://shubhamkulkarni.me/blog/computer-vision.html"
     }
    ]
@@ -150,8 +200,7 @@
   <!-- Typography & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
@@ -159,51 +208,31 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
   <script>
-    (function() {
-      const saved = localStorage.getItem('theme');
-      if (saved) {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    })();
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) { } if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
   </script>
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav" id="nav">
+    <a class="nav-name" href="../">Shubham Kulkarni</a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#projects">Projects</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#skills">Skills</a>
+      <a href="./" aria-current="true">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+    <a class="nav-cv" href="../Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="nav-menu" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
 
-  <!-- Reading Progress Bar -->
-  <div class="progress" id="readProgress" aria-hidden="true"></div>
-
-  <!-- Accessible Skip Link -->
-  <a href="#main" class="skip">Skip to main content</a>
-
-  <!-- Navigation -->
-  <nav class="nav" id="mainNav">
-    <div class="wrap nav-inner">
-      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
-        <span class="brand-mark">SK</span>
-        <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
-      </a>
-
-      <div class="nav-actions">
-        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
-        <a href="generative-ai-hub.html" class="btn btn-ghost btn-sm">GenAI Hub &rarr;</a>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
-          <i class="fas fa-moon i-dark"></i>
-          <i class="fas fa-sun i-light"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <header class="blog-hero">
-    <div class="wrap">
-      <div class="kicker"><i class="fas fa-eye"></i> Articles by topic</div>
-      <h1 class="hero-title">Computer Vision &amp;<br><em>Edge AI Articles</em></h1>
-      <p class="hero-lede">
-        Articles on building computer vision that runs in the real world: ANPR, multi-object tracking, YOLO and RT-DETR, vehicle re-identification, and TensorRT on NVIDIA Jetson.
-      </p>
-
-      <div class="stat-grid" style="max-width:760px;margin:2rem auto 0;">
+  <header class="wrap idx">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a></nav>
+    <h1>Computer vision and edge AI articles</h1>
+    <p>How cameras on real roads read plates, notice incidents and recognise vehicles, and how the models behind them run on small GPUs.</p>
+    <div class="stat-grid">
         <div class="stat-card">
           <span class="stat-value">50K+</span>
           <span class="stat-label">Vehicles a day in production</span>
@@ -216,210 +245,154 @@
           <span class="stat-value">10</span>
           <span class="stat-label">Articles</span>
         </div>
-      </div>
     </div>
   </header>
 
-  <!-- Main Content Grid -->
-  <main class="wrap" id="main" style="padding-bottom:5rem;">
-    <!-- Architecture Blueprint Banner -->
-    <div class="callout" style="margin-bottom:3rem;">
-      <div class="callout-title"><i class="fas fa-microchip"></i> What these articles cover</div>
+  <main id="main" class="wrap">
+    <div class="callout wide">
+      <div class="callout-title">What is edge computer vision?</div>
       <p>
-        A model that scores well in a notebook still has to cope with glare, rain, camera shake and a small GPU. These articles come from building that kind of system. New here? Start with <a class="inline-link" href="vehicle-detection-system.html">how a highway ANPR system works</a>, then the <a class="inline-link" href="../work/vides.html">VIDS case study</a>.
+        Computer vision turns camera pictures into facts, such as "white car, lane 2, stopped for 40 seconds". Edge AI means the model runs next to the camera, on a small computer such as an NVIDIA Jetson or on a server at the site. The raw video can stay on site, and an alert does not wait for the cloud.
+      </p>
+      <p style="margin-top:.7em">
+        These 14 articles come mostly from highway systems I build at Arya Omnitalk in Pune: what the models do, how fast they are, and what broke. Written by <a class="inline-link" href="../" rel="author">Shubham Kulkarni</a>, updated <time datetime="2026-12-25">25 December 2026</time>.
       </p>
     </div>
-
-    <div class="card-grid">
-
-      <!-- Card 0: TMCS Highway Incident Detection -->
-      <article class="card">
-        <a href="tmcs.html" class="card-thumb" aria-label="Read TMCS Case Study">
-          <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=70" alt="Highway PTZ Incident Detection" loading="lazy">
-          <span class="card-read"><i class="far fa-clock"></i> 18 min</span>
-        </a>
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="post-tag">Flagship ATMS</span>
-            <time datetime="2026-03-12">Mar 2026</time>
+    <div class="posts">
+        <article class="post" data-plain>
+          <div>
+            <h2><a href="anpr-indian-number-plates.html">How to read Indian number plates from a roadside camera</a></h2>
+            <p class="post-meta"><span>Number plates</span><time datetime="2026-12-25">Dec 2026</time><span>7 min</span></p>
           </div>
-          <h2 class="card-title">
-            <a href="tmcs.html">Highway Incident Detection on Live PTZ Cameras (TMCS)</a>
-          </h2>
-          <p class="card-excerpt">How TMCS turns existing PTZ cameras into incident detectors: YOLO + RT-DETR, time-aware ByteTrack, 7 incident rules and SHA-256 evidence.</p>
-          <div class="card-footer">
-            <div class="author-chip">
-              <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="24" height="24">
-              <span>Shubham Kulkarni</span>
-            </div>
-            <a href="tmcs.html" class="read-more">Read Case Study &rarr;</a>
+          <p class="post-text">Standard, BH series and two-line plates, OCR over several frames, and the format checks that catch a wrong letter. Also what mud, glare and odd fonts do to a reading.</p>
+        </article>
+        <article class="post" data-plain>
+          <div>
+            <h2><a href="vehicle-counting-free-flow-tolling.html">How to count vehicles at a toll point with no booth</a></h2>
+            <p class="post-meta"><span>Tolling</span><time datetime="2026-12-25">Dec 2026</time><span>8 min</span></p>
           </div>
-        </div>
-      </article>
-
-      <!-- Card 1: OmniSight -->
-      <article class="card">
-        <a href="omnisight.html" class="card-thumb" aria-label="Read OmniSight Case Study">
-          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=70" alt="OmniSight Dashboard" loading="lazy">
-          <span class="card-read"><i class="far fa-clock"></i> 14 min</span>
-        </a>
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="post-tag">Autonomous Systems</span>
-            <time datetime="2026-06-01">Jun 2026</time>
+          <p class="post-text">On a free-flow toll road nobody stops, and vehicles change lanes under the camera. How a tracker that never reuses an ID and a vote per lane count each vehicle once.</p>
+        </article>
+        <article class="post" data-plain>
+          <div>
+            <h2><a href="yolo-tensorrt-jetson-orin.html">How to run YOLO with TensorRT on a Jetson Orin and live cameras</a></h2>
+            <p class="post-meta"><span>Edge devices</span><time datetime="2026-12-25">Dec 2026</time><span>7 min</span></p>
           </div>
-          <h2 class="card-title">
-            <a href="omnisight.html">OmniSight: Multi-Agent AI for Incident Detection and Triage</a>
-          </h2>
-          <p class="card-excerpt">Grouping camera, audio and IoT signals into one incident, then investigating it with an agent workflow and Qdrant-backed retrieval.</p>
-          <div class="card-footer">
-            <div class="author-chip">
-              <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="24" height="24">
-              <span>Shubham Kulkarni</span>
-            </div>
-            <a href="omnisight.html" class="read-more">Read &rarr;</a>
+          <p class="post-text">Export to TensorRT FP16 on the Jetson itself, decode RTSP cameras in hardware and keep only the newest frame, with the commands and what to measure.</p>
+        </article>
+        <article class="post" data-plain>
+          <div>
+            <h2><a href="capture-training-images-from-live-camera.html">How to capture training images from a live camera without duplicates</a></h2>
+            <p class="post-meta"><span>Training data</span><time datetime="2026-12-25">Dec 2026</time><span>7 min</span></p>
           </div>
-        </div>
-      </article>
-
-      <!-- Card 2: Vehicle Re-Identification -->
-      <article class="card">
-        <a href="vehicle-re-identification.html" class="card-thumb" aria-label="Read Vehicle Re-Identification Article">
-          <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=70" alt="Vehicles at Night" loading="lazy">
-          <span class="card-read"><i class="far fa-clock"></i> 11 min</span>
-        </a>
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="post-tag">Metric Learning</span>
-            <time datetime="2026-04-10">Apr 2026</time>
+          <p class="post-text">Saving every frame of a traffic camera gives you thousands of pictures of the same few vehicles. My capture tool keeps the best view of each one and saves it once.</p>
+        </article>
+        <article class="post">
+          <div>
+            <h2><a href="vehicle-detection-system.html">How a highway ANPR and vehicle detection system works</a></h2>
+            <p class="post-meta"><span>Number plates</span><time datetime="2026-02-10">Feb 2026</time><span>6 min</span></p>
           </div>
-          <h2 class="card-title">
-            <a href="vehicle-re-identification.html">Vehicle Re-Identification with OSNet and FAISS, No Database</a>
-          </h2>
-          <p class="card-excerpt">Finding the same vehicle across cameras without a readable plate: YOLO crops, OSNet embeddings and an in-memory FAISS index, with code.</p>
-          <div class="card-footer">
-            <div class="author-chip">
-              <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="24" height="24">
-              <span>Shubham Kulkarni</span>
-            </div>
-            <a href="vehicle-re-identification.html" class="read-more">Read &rarr;</a>
+          <p class="post-text">How a gantry reads the plate and the speed of each vehicle, with the checks that keep a wrong reading out of the evidence.</p>
+          <img src="../Asset/vides/crop/ev-seatbelt-anpr.webp" alt="" width="640" height="400" loading="lazy">
+        </article>
+        <article class="post" data-plain>
+          <div>
+            <h2><a href="tmcs.html">Highway incident detection on live PTZ cameras</a></h2>
+            <p class="post-meta"><span>Incident detection</span><time datetime="2026-03-12">Mar 2026</time><span>10 min</span></p>
           </div>
-        </div>
-      </article>
-
-      <!-- Card 3: VIDES Traffic Incident System -->
-      <article class="card">
-        <a href="vehicle-detection-system.html" class="card-thumb" aria-label="Read VIDES HTMS System Article">
-          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=70" alt="Highway Traffic Management" loading="lazy">
-          <span class="card-read"><i class="far fa-clock"></i> 7 min</span>
-        </a>
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="post-tag">Live Infrastructure</span>
-            <time datetime="2026-02-10">Feb 2026</time>
+          <p class="post-text">Two detectors, a tracker that counts in seconds, seven rules, and what happens when an operator moves the camera.</p>
+        </article>
+        <article class="post" data-plain>
+          <div>
+            <h2><a href="vehicle-re-identification.html">Vehicle re-identification for toll plazas: matching an exit to its entry</a></h2>
+            <p class="post-meta"><span>Toll plazas</span><time datetime="2026-04-10">Apr 2026</time><span>7 min</span></p>
           </div>
-          <h2 class="card-title">
-            <a href="vehicle-detection-system.html">Building a Highway ANPR and Vehicle Detection System</a>
-          </h2>
-          <p class="card-excerpt">Inside VIDS: YOLO on TensorRT, ByteTrack, PP-OCRv4 plate reading, speed from a single camera, and the checks that keep a wrong reading out of the evidence.</p>
-          <div class="card-footer">
-            <div class="author-chip">
-              <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="24" height="24">
-              <span>Shubham Kulkarni</span>
-            </div>
-            <a href="vehicle-detection-system.html" class="read-more">Read &rarr;</a>
+          <p class="post-text">Matching a vehicle at the exit with its entry record by appearance, when the plate is dirty or unread.</p>
+        </article>
+        <article class="post" data-plain>
+          <div>
+            <h2><a href="vids-12-cameras-one-gpu.html">Twelve cameras, one GPU: the lock that ate 90% of our frame time</a></h2>
+            <p class="post-meta"><span>Performance</span><time datetime="2026-11-25">Nov 2026</time><span>7 min</span></p>
           </div>
-        </div>
-      </article>
-
-      <!-- Card 4: Real-Time Object Detection -->
-      <article class="card">
-        <a href="object-detection.html" class="card-thumb" aria-label="Read Object Detection Article">
-          <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=70" alt="Object Detection" loading="lazy">
-          <span class="card-read"><i class="far fa-clock"></i> 8 min</span>
-        </a>
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="post-tag">Core CV</span>
-            <time datetime="2026-02-09">Feb 2026</time>
+          <p class="post-text">One lock made twelve cameras wait for each other. How I measured it, and the pool of engines that fixed it.</p>
+        </article>
+        <article class="post" data-plain>
+          <div>
+            <h2><a href="dog-that-never-alerted.html">The dog that never raised an alert: debugging a silent miss in the field</a></h2>
+            <p class="post-meta"><span>Debugging</span><time datetime="2026-11-25">Nov 2026</time><span>6 min</span></p>
           </div>
-          <h2 class="card-title">
-            <a href="object-detection.html">YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge</a>
-          </h2>
-          <p class="card-excerpt">Anchor-free YOLOv8 against NMS-free RT-DETR: how each works, the CIoU and DFL losses, and deploying with TensorRT on Jetson.</p>
-          <div class="card-footer">
-            <div class="author-chip">
-              <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="24" height="24">
-              <span>Shubham Kulkarni</span>
-            </div>
-            <a href="object-detection.html" class="read-more">Read &rarr;</a>
+          <p class="post-text">The detector saw the dog and the alert never came. One tracker setting and an image that was too small.</p>
+        </article>
+        <article class="post" data-plain>
+          <div>
+            <h2><a href="object-detection.html">YOLO vs RT-DETR: choosing an object detector for edge devices</a></h2>
+            <p class="post-meta"><span>Models</span><time datetime="2026-02-15">Feb 2026</time><span>9 min</span></p>
           </div>
-        </div>
-      </article>
-
-      <!-- Card 5: Smart Irrigation IoT Vision -->
-      <article class="card">
-        <a href="smart-irrigation.html" class="card-thumb" aria-label="Read Smart Irrigation Article">
-          <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&amp;fit=crop&amp;w=640&amp;h=360&amp;q=70" alt="Agriculture field with sensors" loading="lazy">
-          <span class="card-read"><i class="far fa-clock"></i> 7 min</span>
-        </a>
-        <div class="card-body">
-          <div class="card-meta">
-            <span class="post-tag">Edge IoT</span>
-            <time datetime="2026-01-20">Jan 2026</time>
-          </div>
-          <h2 class="card-title">
-            <a href="smart-irrigation.html">JalTantra: Designing an IoT Smart Irrigation System</a>
-          </h2>
-          <p class="card-excerpt">Capacitive soil sensors, LoRa nodes, the FAO-56 water-demand equation and low-power firmware for irrigation that follows the soil, not the clock.</p>
-          <div class="card-footer">
-            <div class="author-chip">
-              <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="24" height="24">
-              <span>Shubham Kulkarni</span>
-            </div>
-            <a href="smart-irrigation.html" class="read-more">Read &rarr;</a>
-          </div>
-        </div>
-      </article>
-
+          <p class="post-text">YOLOv8, YOLO11, YOLO26 and RT-DETR compared with sourced numbers, plus TensorRT export and timing code.</p>
+        </article>
     </div>
-
+    <div class="prose">
+      <section class="art-sec" id="questions">
+        <h2>Which article answers your question?</h2>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th>Question</th><th>Article</th></tr></thead>
+          <tbody>
+            <tr><td>How do you read an Indian number plate with a camera?</td><td><a class="inline-link" href="anpr-indian-number-plates.html">Reading Indian number plates</a></td></tr>
+            <tr><td>How do you count vehicles where there is no toll booth?</td><td><a class="inline-link" href="vehicle-counting-free-flow-tolling.html">Vehicle counting for free-flow tolling</a></td></tr>
+            <tr><td>How do I run YOLO on a Jetson with live cameras?</td><td><a class="inline-link" href="yolo-tensorrt-jetson-orin.html">YOLO with TensorRT on a Jetson</a></td></tr>
+            <tr><td>How do I collect training images from a live camera?</td><td><a class="inline-link" href="capture-training-images-from-live-camera.html">Capturing training images without duplicates</a></td></tr>
+            <tr><td>How does ANPR read a plate from a moving vehicle?</td><td><a class="inline-link" href="vehicle-detection-system.html">ANPR and vehicle detection</a></td></tr>
+            <tr><td>Can one camera measure speed?</td><td><a class="inline-link" href="vehicle-detection-system.html#speed">Speed from a single camera</a></td></tr>
+            <tr><td>How do you detect a stopped car or a person on a highway?</td><td><a class="inline-link" href="tmcs.html">Incident detection on PTZ cameras</a></td></tr>
+            <tr><td>How do you find a vehicle again without its number plate?</td><td><a class="inline-link" href="vehicle-re-identification.html">Vehicle re-identification at toll plazas</a></td></tr>
+            <tr><td>How many cameras can one GPU run?</td><td><a class="inline-link" href="vids-12-cameras-one-gpu.html">Twelve cameras on one GPU</a></td></tr>
+            <tr><td>Why does my tracker lose small objects?</td><td><a class="inline-link" href="dog-that-never-alerted.html">Debugging ByteTrack</a></td></tr>
+            <tr><td>Should I use YOLO or RT-DETR?</td><td><a class="inline-link" href="object-detection.html">YOLO vs RT-DETR</a></td></tr>
+            <tr><td>How do I label my own training images?</td><td><a class="inline-link" href="data-annotation-tool.html">A self-hosted annotation tool for YOLO</a></td></tr>
+            <tr><td>What should a model do when it is unsure?</td><td><a class="inline-link" href="agronex-crop-disease-detection.html">Crop disease detection from a leaf photo</a></td></tr>
+            <tr><td>How do many alerts become one incident?</td><td><a class="inline-link" href="omnisight.html">OmniSight, an open-source incident platform</a></td></tr>
+            <tr><td>How do sensors work far from power and internet?</td><td><a class="inline-link" href="smart-irrigation.html">Smart irrigation with LoRa sensors</a></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section class="art-sec" id="systems">
+        <h2>What is the difference between VIDES, VIDS and TMCS?</h2>
+        <p>The articles mention three highway systems. They share ideas and watch the road in different ways:</p>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th></th><th>VIDES</th><th>VIDS</th><th>TMCS</th></tr></thead>
+          <tbody>
+            <tr><th>Purpose</th><td>Number plates, speed and traffic violations</td><td>Incidents on the road</td><td>Incidents on the road</td></tr>
+            <tr><th>Cameras</th><td>Lane cameras plus an overview camera</td><td>Fixed overview cameras</td><td>PTZ cameras that operators can move</td></tr>
+            <tr><th>Detects</th><td>7 violations and 11 incidents</td><td>11 incidents</td><td>7 incidents</td></tr>
+            <tr><th>Reads plates</th><td>Yes</td><td>No</td><td>No</td></tr>
+            <tr><th>Case study</th><td><a class="inline-link" href="../work/vides.html">VIDES enforcement system</a></td><td><a class="inline-link" href="../work/vids.html">VIDS incident detection</a></td><td><a class="inline-link" href="../work/tmcs.html">TMCS for PTZ cameras</a></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section class="art-sec" id="start">
+        <h2>Where should you start?</h2>
+        <p>If you are new to the topic, read <a class="inline-link" href="vehicle-detection-system.html">how a highway ANPR system works</a>. It follows one vehicle from the camera to the finished record and explains detection, tracking and OCR on the way.</p>
+        <p>If you already run a detector and it is too slow, go to <a class="inline-link" href="vids-12-cameras-one-gpu.html">the GPU lock story</a>. If it misses objects, <a class="inline-link" href="dog-that-never-alerted.html">the dog on the highway</a> shows a way to find out why.</p>
+      </section>
+    </div>
     <aside class="related" aria-labelledby="related-t">
         <h2 id="related-t">More on this topic</h2>
         <ul>
-          <li><a href="data-annotation-tool.html">A Free, Open-Source Data Annotation Tool for YOLO</a></li>
-          <li><a href="agronex-crop-disease-detection.html">Crop Disease Detection from One Leaf Photo with MobileNetV2</a></li>
-          <li><a href="vids-12-cameras-one-gpu.html">Twelve cameras, one GPU: the lock that ate 90% of our frame time</a></li>
-          <li><a href="dog-that-never-alerted.html">The dog that never raised an alert: debugging a silent miss in the field</a></li>
+          <li><a href="omnisight.html">OmniSight: Multi-Agent Incident Detection and Triage</a></li>
+          <li><a href="data-annotation-tool.html">A Self-Hosted, Open-Source Data Annotation Tool for YOLO</a></li>
+          <li><a href="agronex-crop-disease-detection.html">Detecting crop disease from one leaf photo, and saying when the model isn't sure</a></li>
+          <li><a href="smart-irrigation.html">JalTantra: Designing an IoT Smart Irrigation System</a></li>
         </ul>
     </aside>
   </main>
 
-  <!-- Unified Footer -->
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>Shubham Kulkarni</strong> — Software Engineer, AI/ML
-      </div>
-      <ul>
-        <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-        <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-        <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
-      </ul>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> Shubham Kulkarni. Designed and built in Pune.</p>
+      <p><a href="./">All articles</a> <a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:kulkarnishub377@gmail.com">Email</a> <a href="#top">Back to top</a></p>
     </div>
   </footer>
 
-  <!-- Theme Toggle Script -->
-  <script>
-    const root = document.documentElement;
-    const themeBtn = document.getElementById('themeToggle');
-    themeBtn?.addEventListener('click', () => {
-      const current = root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const target = current === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', target);
-      localStorage.setItem('theme', target);
-    });
-  </script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>
