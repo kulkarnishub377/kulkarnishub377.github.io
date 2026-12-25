@@ -1130,3 +1130,15 @@
   if (document.fonts) document.fonts.ready.then(() => { const m = made.get(now); if (m) m.still(); });
   root.projOpen = go;
 })();
+
+/* Skills */
+(function () {
+  'use strict';
+  const list = document.getElementById('sklList'), btns = [...document.querySelectorAll('.skl-pick button')];
+  btns.forEach(b => b.addEventListener('click', () => {
+    const use = b.dataset.use;
+    btns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    list.classList.toggle('on', !!use);
+    list.querySelectorAll('span').forEach(s => s.classList.toggle('hit', !!use && s.dataset.in.split(' ').includes(use)));
+  }));
+})();

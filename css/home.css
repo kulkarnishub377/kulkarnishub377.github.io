@@ -500,6 +500,54 @@ form.proj-loan input{width:100%;height:26px;accent-color:#24587A;display:block}
   .proj-demo.proj-docs .proj-stage{padding-block:12px}
   form.proj-loan{padding-block:8px;gap:4px;font-size:14px}form.proj-loan input{height:20px}form.proj-loan>p:first-child{font-size:15px}.proj-emi-r b{font-size:22px}
 }
+/* Experience: one time axis for every role */
+.exp{--col:minmax(0,5fr) minmax(0,6fr)}
+.exp h2{margin-bottom:clamp(24px,2.8vw,42px)}
+.exp-axis{display:grid;grid-template-columns:repeat(6,1fr);width:calc(6 / 11 * (100% - 28px));margin-left:auto;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
+.exp-axis span{padding:0 0 10px 8px;border-left:1px solid var(--line)}
+.job{border-top:1px solid var(--line)}.exp-list{border-bottom:1px solid var(--line)}
+.job summary{display:grid;grid-template-columns:var(--col);column-gap:28px;grid-template-areas:"t b" "o b" "d b";padding:20px 0;cursor:pointer;list-style:none;position:relative}
+.job summary::-webkit-details-marker{display:none}
+.job-t{grid-area:t;font-size:var(--h3);font-weight:680;letter-spacing:-.015em;line-height:1.2}
+.job-o{grid-area:o;color:var(--soft);margin-top:4px}.job-d{grid-area:d;color:var(--soft);font-variant-numeric:tabular-nums}
+.job-bar{grid-area:b;position:relative;align-self:stretch;margin-block:-20px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100% / 6))}
+.job-bar i{position:absolute;top:50%;height:34px;margin-top:-17px;min-width:14px;border-radius:2px;background:var(--v3);transition:height .35s var(--ease),margin .35s var(--ease)}
+.job.now .job-bar i{background:var(--v4)}.job.edu .job-bar i{background:color-mix(in srgb,var(--v3) 45%,var(--bg))}
+.job summary:hover .job-bar i,.job details[open] .job-bar i{height:58px;margin-top:-29px}
+.job summary:hover .job-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+.job ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:16px 40px;padding:4px 0 26px}
+.job ul li{padding-top:12px;border-top:3px solid var(--v3)}.job.now ul li{border-color:var(--v4)}
+@media (max-width:900px){
+  .exp-axis{width:100%;font-size:15px}.exp-axis span{padding-left:5px}
+  .job summary{grid-template-columns:1fr;grid-template-areas:"b" "t" "o" "d";padding-top:0}
+  .job-bar{height:44px;margin:0 0 12px}.job-bar i,.job summary:hover .job-bar i,.job details[open] .job-bar i{height:20px;margin-top:-10px}
+}
+/* Skills: choose a system, its stack is marked */
+.skl{background:var(--surface)}
+.skl-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px;row-gap:28px;align-items:end;margin-bottom:clamp(24px,2.8vw,42px)}
+.skl-top h2{grid-column:1/6}.skl-pick{grid-column:6/-1}
+.skl-pick p{color:var(--soft);margin-bottom:10px}.skl-pick div{display:flex;flex-wrap:wrap;gap:4px 22px}
+.skl-pick button{padding:8px 0;font-weight:600;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+.skl-pick button:hover{text-decoration-thickness:2px}
+.skl-pick button[aria-pressed="true"]{color:#1D2025;background:var(--hot);text-decoration:none;box-shadow:-7px 0 var(--hot),7px 0 var(--hot)}
+.skl-list>div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px;padding:14px 0;border-top:1px solid var(--line)}
+.skl-list dt{grid-column:1/4;color:var(--soft);padding-top:.35em}
+.skl-list dd{grid-column:4/-1;font-size:clamp(21px,2.1vw,31px);line-height:1.42;font-weight:560;letter-spacing:-.015em;display:flex;flex-wrap:wrap;gap:0 1.05em}
+.skl-list span{transition:opacity .25s,background-size .45s var(--ease);background:linear-gradient(var(--hot),var(--hot)) 0 60%/0 1.16em no-repeat;padding:0 .18em;margin:0 -.18em}
+.skl-list.on span{opacity:.42}.skl-list.on span.hit{opacity:1;color:#1D2025;background-size:100% 1.16em}
+@media (max-width:900px){.skl-top h2,.skl-pick,.skl-list dt,.skl-list dd{grid-column:1/-1}.skl-list dt{padding:0 0 4px}}
+/* Recognition */
+.rec-won{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:end}
+.rec-won article{display:grid;gap:10px;align-content:start}
+.rec-won p:last-child{min-height:6.2em}
+.rec-rank{font-weight:600;font-size:clamp(19px,1.5vw,24px);letter-spacing:-.01em}
+.rec-rank b{display:block;font-weight:760;font-stretch:112%;font-size:clamp(68px,7vw,120px);line-height:.84;letter-spacing:-.05em;margin:0 0 .1em -.03em}
+.rec-won article:first-child .rec-rank b{font-size:clamp(130px,17vw,290px)}
+.rec-won article:first-child h3{font-size:clamp(25px,2.4vw,38px)}.rec-won article:first-child p:last-child{max-width:38em;font-size:var(--lead);line-height:1.45}
+.rec-certs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px;margin-top:clamp(32px,3.6vw,56px);padding-top:26px;border-top:1px solid var(--line)}
+.rec-certs h3{grid-column:1/4}.rec-certs>div{grid-column:4/-1}
+.rec-certs ul{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px;margin-bottom:24px}.rec-certs li a{font-weight:600}.rec-certs li span{display:block;color:var(--soft)}
+@media (max-width:900px){.rec-won{grid-template-columns:minmax(0,1fr)}.rec-won p:last-child{min-height:0}.rec-certs h3,.rec-certs>div{grid-column:1/-1}.rec-certs ul{grid-template-columns:1fr}.rec-certs h3{margin-bottom:16px}}
 /* Phones: one column needs no column gaps */
 @media (max-width:900px){.skl-top,.skl-list>div,.rec-certs,.wri-list a,.faq-in{column-gap:0}}
 @media (max-width:350px){.hero .btn{padding-inline:12px;font-size:16px}}

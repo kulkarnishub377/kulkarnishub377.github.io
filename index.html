@@ -658,6 +658,138 @@
         </article>
       </div></div>
     </section>
+    <section class="exp sec" id="experience" aria-labelledby="exp-t">
+      <div class="wrap">
+        <h2 id="exp-t">Experience and education</h2>
+        <div class="exp-axis" aria-hidden="true"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+        <ol class="exp-list">
+          <li class="job now">
+            <details open>
+              <summary>
+                <span class="job-t">Software Engineer, AI/ML</span>
+                <span class="job-o">Arya Omnitalk Wireless Solutions (Arvind Group), Pune</span>
+                <span class="job-d">Aug 2025 to now</span>
+                <span class="job-bar" aria-hidden="true"><i style="left:76.39%;width:23.61%"></i></span>
+              </summary>
+              <ul><li>Developer of <a href="work/vides.html">VIDES</a>, the enforcement system: 7 models per node, 18 violation and incident types, plus plate and speed on every vehicle.</li><li>Developer of <a href="work/vids.html">VIDS</a>, the incident system: overview cameras, 11 incident types, and an alert with a snapshot and clip for the control room.</li><li>Scaled VIDES from a Jetson Orin Nano with 4 cameras to 12 cameras on one RTX 5060 Ti by replacing per-camera RT-DETR engines with a shared pool.</li><li>Built the plate reading path (plate detector, PP-OCRv4, blur penalty, two matching reads), the parallel helmet and seatbelt pipelines, and the ATMS sync service.</li><li>Core engineer on <a href="work/tmcs.html">TMCS</a>: 26 camera streams, 7 incident rules, PTZ-aware analytics and write-once evidence.</li><li>Built vehicle re-identification for toll plazas. It matches a vehicle at the exit with its entry photo in under 100 ms across 150,000+ vehicles, 30× faster with a FAISS IVF index.</li><li>Wrote and maintain 2,500+ automated tests across VIDES and TMCS, deployed with systemd on Jetson devices and Linux GPU servers.</li></ul>
+            </details>
+          </li>
+          <li class="job ">
+            <details>
+              <summary>
+                <span class="job-t">Data Analytics and GenAI Trainee</span>
+                <span class="job-o">AICTE, VOIS for Tech, Vodafone Idea Foundation (remote)</span>
+                <span class="job-d">Oct to Dec 2024</span>
+                <span class="job-bar" aria-hidden="true"><i style="left:62.5%;width:4.17%"></i></span>
+              </summary>
+              <ul><li>Built Python and Pandas pipelines for soil-moisture, temperature and weather data.</li><li>Used open-source LLMs with LangChain to turn that data into plain-language crop and irrigation advice.</li></ul>
+            </details>
+          </li>
+          <li class="job ">
+            <details>
+              <summary>
+                <span class="job-t">Campus Ambassador</span>
+                <span class="job-o">GeeksforGeeks, Dr. VVP College of Engineering</span>
+                <span class="job-d">Aug 2023, one year</span>
+                <span class="job-bar" aria-hidden="true"><i style="left:43.06%;width:16.66%"></i></span>
+              </summary>
+              <ul><li>Ran the college chapter: 5+ hackathons and coding contests, plus ML and computer vision workshops.</li><li>Mentored 200+ students in data structures, algorithms and interview prep.</li></ul>
+            </details>
+          </li>
+          <li class="job ">
+            <details>
+              <summary>
+                <span class="job-t">AI Intern</span>
+                <span class="job-o">IBM India (remote)</span>
+                <span class="job-d">Jun to Aug 2023</span>
+                <span class="job-bar" aria-hidden="true"><i style="left:40.28%;width:4.16%"></i></span>
+              </summary>
+              <ul><li>Fine-tuned BERT, DistilBERT and RoBERTa classifiers to detect stress in text, reaching 90% accuracy.</li><li>That work became my <a href="blog/mental-health-ai.html">Mental Health AI Tracker</a>, which runs fully on the device.</li></ul>
+            </details>
+          </li>
+          <li class="job ">
+            <details>
+              <summary>
+                <span class="job-t">Computer Vision Intern</span>
+                <span class="job-o">MathWorks</span>
+                <span class="job-d">May to Sep 2023</span>
+                <span class="job-bar" aria-hidden="true"><i style="left:38.89%;width:6.94%"></i></span>
+              </summary>
+              <ul><li>Built CNN image-classification workflows in MATLAB for visual inspection of low-contrast images.</li><li>Improved model generalisation by 14% with data augmentation, and profiled layer cost for embedded targets.</li></ul>
+            </details>
+          </li>
+          <li class="job edu">
+            <details>
+              <summary>
+                <span class="job-t">B.E. in Electronics and Telecommunication, First Class</span>
+                <span class="job-o">Dr. Vithalrao Vikhe Patil College of Engineering, Savitribai Phule Pune University</span>
+                <span class="job-d">2021 to 2025</span>
+                <span class="job-bar" aria-hidden="true"><i style="left:9.72%;width:65.28%"></i></span>
+              </summary>
+              <ul><li>Team lead for the entry that won All India Rank 1 at Smart India Hackathon 2023.</li><li>Built and shipped the <a href="blog/alumni-portal.html">alumni portal</a> the college adopted, now serving 500+ alumni.</li></ul>
+            </details>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="skl sec" id="skills" aria-labelledby="skl-t">
+      <div class="wrap">
+        <div class="skl-top">
+          <h2 id="skl-t">What I work with</h2>
+          <div class="skl-pick" role="group" aria-label="Show the skills used in one system">
+            <p>Pick a system to see what it runs on.</p>
+            <div><button type="button" data-use="" aria-pressed="true">Everything</button><button type="button" data-use="vides" aria-pressed="false">VIDES</button><button type="button" data-use="vids" aria-pressed="false">VIDS</button><button type="button" data-use="tmcs" aria-pressed="false">TMCS</button><button type="button" data-use="count" aria-pressed="false">Traffic counting</button><button type="button" data-use="reid" aria-pressed="false">Re-identification</button><button type="button" data-use="agro" aria-pressed="false">AgroNex</button><button type="button" data-use="label" aria-pressed="false">Annotation studio</button><button type="button" data-use="docu" aria-pressed="false">DocuAI</button><button type="button" data-use="ezero" aria-pressed="false">E-Zero</button><button type="button" data-use="mhada" aria-pressed="false">MHADA Explorer</button></div>
+          </div>
+        </div>
+        <dl class="skl-list" id="sklList">
+          <div><dt>Computer vision</dt><dd><span data-in="vides vids tmcs count label">YOLO v5, v8, 11, 26</span> <span data-in="vides vids tmcs">RT-DETR</span> <span data-in="vides vids tmcs count label">ByteTrack</span> <span data-in="vides vids tmcs count">Kalman filtering</span> <span data-in="vides vids">OpenCV</span> <span data-in="vides">ANPR</span> <span data-in="vides docu">PaddleOCR PP-OCRv4</span> <span data-in="reid">OSNet and ResNet re-ID</span> <span data-in="vides vids label">Dataset labelling and training</span></dd></div>
+          <div><dt>Inference and edge</dt><dd><span data-in="vides vids count">TensorRT FP16</span> <span data-in="">ONNX</span> <span data-in="vides vids">CUDA</span> <span data-in="vides vids count label">NVIDIA Jetson Orin Nano and NX</span> <span data-in="vides vids tmcs">RTX GPU servers</span> <span data-in="vides vids count">GStreamer</span> <span data-in="">Raspberry Pi</span> <span data-in="ezero">ESP32</span></dd></div>
+          <div><dt>GenAI and LLMs</dt><dd><span data-in="docu">RAG</span> <span data-in="docu">Hybrid retrieval with BM25 and RRF</span> <span data-in="docu">Reranking</span> <span data-in="docu">LangChain</span> <span data-in="">LangGraph</span> <span data-in="">Google ADK</span> <span data-in="reid docu">FAISS</span> <span data-in="">Qdrant</span> <span data-in="docu">Ollama</span> <span data-in="">Gemini</span> <span data-in="">OpenAI API</span> <span data-in="">Hugging Face</span></dd></div>
+          <div><dt>Machine learning</dt><dd><span data-in="vides vids tmcs count reid agro label docu ezero">Python</span> <span data-in="reid agro">PyTorch</span> <span data-in="agro">scikit-learn</span> <span data-in="reid">NumPy</span> <span data-in="">Pandas</span> <span data-in="">TensorFlow</span> <span data-in="">MATLAB</span></dd></div>
+          <div><dt>Backend and streaming</dt><dd><span data-in="tmcs reid agro docu">FastAPI</span> <span data-in="vides vids count label">Flask</span> <span data-in="ezero">Django and DRF</span> <span data-in="tmcs">asyncio</span> <span data-in="vides vids tmcs reid agro docu ezero">REST</span> <span data-in="vides vids tmcs">RTSP</span> <span data-in="tmcs">ONVIF</span> <span data-in="vides vids">Server-Sent Events</span> <span data-in="vides vids">Socket.IO</span> <span data-in="vides vids">MediaMTX</span> <span data-in="vides vids">Multithreading</span></dd></div>
+          <div><dt>Data and operations</dt><dd><span data-in="vides vids tmcs count">PostgreSQL</span> <span data-in="">Redis</span> <span data-in="agro label">SQLite</span> <span data-in="reid docu">Docker</span> <span data-in="vides vids tmcs">systemd</span> <span data-in="vides vids tmcs count">Linux</span> <span data-in="vides vids tmcs count reid agro label docu ezero mhada">Git</span> <span data-in="vides vids tmcs count label">pytest</span> <span data-in="">GCP with Vertex AI and BigQuery</span> <span data-in="ezero">AWS IoT</span></dd></div>
+          <div><dt>Frontend</dt><dd><span data-in="vides vids label mhada">JavaScript</span> <span data-in="label">HTML5 Canvas</span> <span data-in="vides vids label mhada">CSS</span> <span data-in="">React</span> <span data-in="ezero">PWA</span></dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="rec sec" id="awards" aria-labelledby="rec-t">
+      <div class="wrap">
+        <h2 id="rec-t" class="vh">Hackathons and certificates</h2>
+        <div class="rec-won">
+          <article>
+            <p class="rec-rank"><b>1st</b> in India</p>
+            <h3>Smart India Hackathon 2023, national champion</h3>
+            <p>I led the team that built an AI system to sort and collect e-waste. The judges picked it as the best solution in the country for its problem statement. <a href="blog/sih-win-2023.html">How we won</a></p>
+          </article>
+          <article>
+            <p class="rec-rank"><b>2nd</b> at university level</p>
+            <h3>SPPU Startup Olympiad 2025</h3>
+            <p>JalTantra: IoT sensors and an ML model that decide when and how much to water. <a href="blog/smart-irrigation.html">Overview</a></p>
+          </article>
+          <article>
+            <p class="rec-rank"><b>2nd</b> worldwide</p>
+            <h3>Runner-up, TIAA Global AI Hackathon</h3>
+            <p>An AI tool that scores investment risk and suggests portfolio changes.</p>
+          </article>
+        </div>
+        <div class="rec-certs">
+          <h3>Certificates</h3>
+          <div>
+          <ul>
+            <li><a href="https://certificate.hack2skill.com/verify/2026H2S07GCGENAIAPACC2-P00181" target="_blank" rel="noopener noreferrer">Google Cloud Gen AI Academy APAC 2026, Cohort 2</a><span>Hack2skill, Google Cloud, Jul 2026</span></li>
+            <li><a href="https://www.credly.com/badges/9e084ba0-2dc4-4f5f-a57e-ecde1305e6a9" target="_blank" rel="noopener noreferrer">Deploy Multi-Agent Architectures</a><span>Google, Apr 2026</span></li>
+            <li><a href="https://www.credly.com/badges/a8410873-28e6-4c06-b9e6-eb439ec0ff0b" target="_blank" rel="noopener noreferrer">Engineer AI Agents with Agent Development Kit (ADK)</a><span>Google, Apr 2026</span></li>
+            <li><a href="https://www.skills.google/public_profiles/4bb39e54-55c3-4437-a645-89bced587c7f/badges/23722350" target="_blank" rel="noopener noreferrer">Build AI Agents with Enterprise Databases</a><span>Google Cloud Skills Boost, Apr 2026</span></li>
+            <li><a href="https://www.skills.google/public_profiles/4bb39e54-55c3-4437-a645-89bced587c7f/badges/23723409" target="_blank" rel="noopener noreferrer">Gen AI Agents: Transform Your Organization</a><span>Google, Apr 2026</span></li>
+            <li><a href="https://www.skills.google/public_profiles/4bb39e54-55c3-4437-a645-89bced587c7f/badges/23722919" target="_blank" rel="noopener noreferrer">Gen AI: Beyond the Chatbot</a><span>Google, Apr 2026</span></li>
+            <li><a href="https://learn.microsoft.com/api/achievements/share/en-us/ShubhamKulkarni-3469/7B7DVUGZ?sharingId=B0D75F5E4C774711" target="_blank" rel="noopener noreferrer">Introduction to Machine Learning Concepts</a><span>Microsoft, Apr 2026</span></li>
+            <li><a href="https://learn.nvidia.com/certificates?id=jl0p8md1RSi6EnGz1grFAg" target="_blank" rel="noopener noreferrer">Getting Started with AI on Jetson Nano</a><span>NVIDIA Deep Learning Institute, Apr 2025</span></li>
+          </ul>
+          <p class="soft">Earlier foundations: Career Essentials in Generative AI (Microsoft and LinkedIn Learning, 2024), Deep Learning Onramp and Statistics Onramp (MathWorks, 2024), Geodata Processing using Python and GNSS Satellite Navigation (ISRO, 2023).</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="foot">
     <div class="wrap foot-in">
