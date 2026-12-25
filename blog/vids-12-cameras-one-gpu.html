@@ -6,7 +6,8 @@
   <title>Running 12 Cameras on One GPU: Fixing a TensorRT Lock</title>
   <meta name="description" content="Scaling multi-camera inference from a Jetson Orin Nano to 12 cameras on one RTX 5060 Ti: how a GPU lock ate 90% of frame time, and the engine pool fix.">
   <meta name="author" content="Shubham Kulkarni">
-  <meta name="theme-color" content="#EA4B12">
+  <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202226" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/vids-12-cameras-one-gpu.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
@@ -19,7 +20,7 @@
   <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/vids-12-cameras-one-gpu.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Twelve cameras, one GPU: the lock that ate 90% of our frame time">
+  <meta property="og:image:alt" content="Running 12 Cameras on One GPU: Fixing a TensorRT Lock">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Running 12 Cameras on One GPU: Fixing a TensorRT Lock">
   <meta name="twitter:description" content="Scaling multi-camera inference from a Jetson Orin Nano to 12 cameras on one RTX 5060 Ti: how a GPU lock ate 90% of frame time, and the engine pool fix.">
@@ -40,7 +41,7 @@
     "https://shubhamkulkarni.me/blog/images/og/vids-12-cameras-one-gpu.jpg"
    ],
    "datePublished": "2026-11-25T09:00:00+05:30",
-   "dateModified": "2026-11-25T09:00:00+05:30",
+   "dateModified": "2026-12-25T09:00:00+05:30",
    "author": {
     "@type": "Person",
     "@id": "https://shubhamkulkarni.me/#person",
@@ -56,20 +57,34 @@
     "@id": "https://shubhamkulkarni.me/#person"
    },
    "inLanguage": "en",
-   "wordCount": 1106,
+   "wordCount": 1429,
    "isPartOf": {
     "@type": "Blog",
     "@id": "https://shubhamkulkarni.me/blog/#blog",
     "name": "Shubham Kulkarni Engineering Blog",
     "url": "https://shubhamkulkarni.me/blog/"
    },
-   "abstract": "When many cameras share one GPU, the bottleneck can be waiting rather than computing. Profiling VIDS showed about 90% of frame time spent on a GPU lock, and a shared engine pool made 12 cameras fit on one RTX 5060 Ti.",
+   "abstract": "When many cameras share one GPU, the cameras can lose most of their time in the queue for it. Profiling the VIDES highway system showed about 90% of each camera's frame time spent on a GPU lock. A shared pool of RT-DETR engines with \"newest frame wins\" requests removed the wait, and 12 cameras now run on one RTX 5060 Ti with every detector switched on.",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
      ".in-short"
     ]
-   }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Multi-camera inference"
+    },
+    {
+     "@type": "Thing",
+     "name": "TensorRT"
+    },
+    {
+     "@type": "Thing",
+     "name": "GPU concurrency"
+    }
+   ]
   },
   {
    "@type": "BreadcrumbList",
@@ -99,6 +114,36 @@
      "item": "https://shubhamkulkarni.me/blog/vids-12-cameras-one-gpu.html"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://shubhamkulkarni.me/blog/vids-12-cameras-one-gpu.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can several TensorRT models share one GPU?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if there is enough memory. On an 8 GB Jetson, where CPU and GPU share memory, we let one model run at a time. On an RTX 5060 Ti several engines run side by side."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does a faster GPU not make the pipeline faster?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A faster GPU shortens the time a model runs. It does nothing for time spent waiting on a lock, a slow decoder or a full queue. Measure each stage of the frame first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should late frames be queued or dropped?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For live incident detection, drop them. A queue keeps every frame and slowly falls behind the road. Our pool keeps the newest request of each camera and drops anything older than one second."
+     }
+    }
+   ]
   }
  ]
 }
@@ -106,8 +151,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
@@ -115,50 +159,37 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
   <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') {
-          document.documentElement.setAttribute('data-theme', t);
-        }
-      } catch (e) {}
-    })();
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) { } if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
   </script>
   <meta property="article:published_time" content="2026-11-25T09:00:00+05:30">
-  <meta property="article:modified_time" content="2026-11-25T09:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-25T09:00:00+05:30">
   <meta property="article:author" content="Shubham Kulkarni">
 </head>
-<body>
-
-  <div class="progress" id="readProgress" aria-hidden="true"></div>
-  <a href="#main" class="skip">Skip to main content</a>
-
-  <nav class="nav" id="mainNav">
-    <div class="wrap nav-inner">
-      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
-        <span class="brand-mark">SK</span>
-        <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
-      </a>
-
-      <div class="nav-actions">
-        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
-        <span class="read-badge"><i class="far fa-clock"></i> <span>9 min read</span></span>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
-          <i class="fas fa-moon i-dark"></i>
-          <i class="fas fa-sun i-light"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav" id="nav">
+    <a class="nav-name" href="../">Shubham Kulkarni</a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#projects">Projects</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#skills">Skills</a>
+      <a href="./" aria-current="true">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+    <a class="nav-cv" href="../Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="nav-menu" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="progress" id="readProgress" aria-hidden="true"></div>
+  </div>
 
   <header class="art-header">
-    <div class="wrap-prose">
+    <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer Vision</a></nav>
-      <span class="art-tag"><i class="fas fa-microchip"></i> Production engineering &bull; Arya Omnitalk</span>
-      <h1 class="art-title">Twelve cameras, one GPU: <em>the lock that ate 90%</em> of our frame time</h1>
-      <p class="art-lede">Moving our highway enforcement system from a small Jetson to a GPU server should have been the easy part. Instead, the first 12-camera run showed every camera spending most of its time waiting in line for the GPU. Here is what was wrong and how I fixed it.</p>
+      <h1 class="art-title">Twelve cameras, one GPU: the lock that ate 90% of our frame time</h1>
+      <p class="art-lede">Moving our highway enforcement system from a small Jetson to a GPU server looked like the easy part. Then the first 12-camera run showed every camera spending most of its time waiting in line for the GPU. Here is what was wrong and how I fixed it.</p>
 
-      <div class="art-meta">
+      <div class="art-bar"><div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="38" height="38">
           <div>
@@ -167,57 +198,60 @@
           </div>
         </div>
         <div class="art-meta-item">
-          <i class="far fa-calendar-alt"></i>
           <div>
             <b>Published</b>
-            <span>November 2026</span>
+            <span>November 2026, updated <time datetime="2026-12-25">25 December 2026</time></span>
           </div>
         </div>
         <div class="art-meta-item">
-          <i class="fas fa-server"></i>
           <div>
             <b>Hardware</b>
             <span>Jetson Orin Nano → RTX 5060 Ti</span>
           </div>
         </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Reading time</b>
+            <span>7 min</span>
+          </div>
+        </div>
       </div>
-
       <div class="share-bar">
-        <span>Share:</span>
-        <button class="share-btn" data-platform="linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></button>
-        <button class="share-btn" data-platform="twitter" title="Share on X"><i class="fab fa-x-twitter"></i></button>
-        <button class="share-btn" data-platform="whatsapp" title="Share via WhatsApp"><i class="fab fa-whatsapp"></i></button>
-        <button class="share-btn copy-link-btn" title="Copy link"><i class="fas fa-link"></i></button>
-      </div>
+        <span>Share</span>
+        <button type="button" class="share-btn" data-platform="linkedin">LinkedIn</button>
+        <button type="button" class="share-btn" data-platform="twitter">X</button>
+        <button type="button" class="share-btn" data-platform="whatsapp">WhatsApp</button>
+        <button type="button" class="share-btn copy-link-btn">Copy link</button>
+      </div></div>
     </div>
   </header>
 
   <div class="wrap art-layout">
     <aside class="art-sidebar">
-      <div class="toc-box">
-        <div class="toc-title"><i class="fas fa-list-ul"></i> Contents</div>
-        <nav>
-          <ul class="toc-list">
-            <li><a href="#setup">1. The starting point</a></li>
-            <li><a href="#move">2. Moving to a GPU server</a></li>
-            <li><a href="#numbers">3. What the numbers said</a></li>
-            <li><a href="#pool">4. The fix: an engine pool</a></li>
-            <li><a href="#time">5. Getting time right</a></li>
-            <li><a href="#targets">6. Targets and modes</a></li>
-            <li><a href="#lessons">7. What I took away</a></li>
-          </ul>
+      <details class="toc">
+        <summary>Contents</summary>
+        <nav class="toc-list" aria-label="Contents">
+          <a href="#setup">1. The starting point</a>
+          <a href="#move">2. How many cameras can one GPU handle?</a>
+          <a href="#numbers">3. Where did the frame time go?</a>
+          <a href="#pool">4. The fix: a shared engine pool</a>
+          <a href="#time">5. How do late results stay correct?</a>
+          <a href="#targets">6. Targets and modes</a>
+          <a href="#lessons">7. What I took away</a>
+          <a href="#faq">8. Common questions</a>
         </nav>
-      </div>
+      </details>
     </aside>
 
     <main class="prose" id="main">
-      <p class="in-short"><strong>In short:</strong> When many cameras share one GPU, the bottleneck can be waiting rather than computing. Profiling VIDS showed about 90% of frame time spent on a GPU lock, and a shared engine pool made 12 cameras fit on one RTX 5060 Ti.</p>
+      <p class="in-short"><strong>In short:</strong> When many cameras share one GPU, the cameras can lose most of their time in the queue for it. Profiling the VIDES highway system showed about 90% of each camera's frame time spent on a GPU lock. A shared pool of RT-DETR engines with "newest frame wins" requests removed the wait, and 12 cameras now run on one RTX 5060 Ti with every detector switched on.</p>
+      <img width="800" height="450" src="images/vids-12-cameras.svg" alt="Twelve cameras drawn around one GPU. In each camera about 90% of the frame time is marked as waiting.">
       <section id="setup">
         <h2>1. The starting point</h2>
         <p>
-          VIDS (VIDES inside the company) is the highway enforcement and incident system I build at Arya Omnitalk. It
+          VIDES (Video Incident Detection and Enforcement System) is the highway enforcement and incident system I build at Arya Omnitalk. It
           reads the gantry cameras, detects and tracks every vehicle, reads its plate, measures its speed and checks it
-          for violations and incidents. You can read the full picture in the <a href="../work/vides.html">VIDS case study</a>.
+          for violations and incidents. You can read the full picture in the <a href="../work/vides.html">VIDES case study</a>. The overview-camera engine in this post is also used in <a href="../work/vids.html">VIDS</a> (Video Incident Detection System), our separate product for incidents on the open road.
         </p>
         <p>
           It started on an NVIDIA Jetson Orin Nano at each gantry: 3 lane cameras for enforcement and 1 overview camera
@@ -238,54 +272,54 @@
       </section>
 
       <section id="move">
-        <h2>2. Moving to a GPU server</h2>
+        <h2>2. How many cameras can one GPU handle?</h2>
         <p>
           Some sites need many cameras in one place, and a Jetson per gantry stops making sense there. So we moved those
           sites to a GPU server with an <strong>RTX 5060 Ti</strong>. How many cameras one box can handle depends
-          entirely on the hardware, so the only honest answer is to test it. The test: <strong>12 cameras at 1080p,
-          25 fps, with every detector switched on</strong>.
+          on the hardware and on the models, so we tested it. The test: 12 cameras at 1080p,
+          25 fps, with every detector switched on.
         </p>
         <p>
-          The code was unchanged. Same pipeline, same global lock, just a much bigger GPU. I expected it to fly.
+          The code was unchanged. Same pipeline, same global lock, on a much bigger GPU. I expected it to fly.
         </p>
       </section>
 
       <section id="numbers">
-        <h2>3. What the numbers said</h2>
+        <h2>3. Where did the frame time go?</h2>
         <p>
           It didn't fly. When I measured where each camera's frame time went, about <strong>90% of it was spent waiting
-          for the GPU lock</strong>. The GPU itself wasn't the problem. The queue in front of it was.
+          for the GPU lock</strong>. The time went into the queue in front of the GPU.
         </p>
         <p>The cause was in how the overview cameras ran RT-DETR:</p>
         <ul>
-          <li>Every overview camera loaded <strong>its own</strong> RT-DETR engine, so 12 cameras meant about 12 engines.</li>
-          <li>Each camera ran its RT-DETR pass <strong>inside its own loop</strong>, holding the global lock while it ran.</li>
+          <li>Every overview camera loaded its own RT-DETR engine, so 12 cameras meant about 12 engines.</li>
+          <li>Each camera ran its RT-DETR pass inside its own loop, holding the global lock while it ran.</li>
           <li>RT-DETR is the heaviest model in the stack. While one camera ran it, every other camera's vehicle
             detection waited.</li>
         </ul>
         <div class="callout">
           <strong>The real problem:</strong> a design that was correct for one small device (serialise everything) turned
-          into a traffic jam on a big one. The lock was protecting us from something that no longer happened, and costing
+          into a traffic jam on a big one. The lock protected us from something that no longer happened, and it cost
           us almost all of our time.
         </div>
       </section>
 
       <section id="pool">
-        <h2>4. The fix: an engine pool</h2>
+        <h2>4. The fix: a shared engine pool</h2>
         <p>
-          Instead of one RT-DETR per camera, there is now a small <strong>shared pool</strong> of RT-DETR engines. By
+          The cameras now share a small pool of RT-DETR engines. By
           default it has one engine per gantry plus a spare, capped at 6. Cameras no longer run RT-DETR themselves. They
           hand a request to the pool and pick up the answer on a later frame.
         </p>
-        <div class="pipe-steps">
-          <div class="pipe-step"><div class="p-num">01</div><div><strong>Offer</strong><p>At most a few times a second (4 by default), a camera offers its latest frame to the pool. If an old request from that camera is still waiting, the new one replaces it: newest wins.</p></div></div>
-          <div class="pipe-step"><div class="p-num">02</div><div><strong>Serve fairly</strong><p>Free engines take the next waiting camera in round-robin order. Each camera has at most one request queued, so no camera can starve the others.</p></div></div>
-          <div class="pipe-step"><div class="p-num">03</div><div><strong>Drop stale work</strong><p>A request older than 1 second is dropped and counted. On a highway, an answer about where a person was 2 seconds ago is worse than no answer.</p></div></div>
-          <div class="pipe-step"><div class="p-num">04</div><div><strong>Take</strong><p>On a later frame, the camera picks up its result and updates its own tracker on its own thread. The vehicle loop never waits.</p></div></div>
+        <div class="pipe-steps few">
+          <div class="pipe-step"><div class="p-num">1</div><div><strong>Offer</strong><p>At most a few times a second (4 by default), a camera offers its latest frame to the pool. If an old request from that camera is still waiting, the new one replaces it: newest wins.</p></div></div>
+          <div class="pipe-step"><div class="p-num">2</div><div><strong>Serve fairly</strong><p>Free engines take the next waiting camera in round-robin order. Each camera has at most one request queued, so no camera can starve the others.</p></div></div>
+          <div class="pipe-step"><div class="p-num">3</div><div><strong>Drop stale work</strong><p>A request older than 1 second is dropped and counted. On a highway, an answer about where a person was 2 seconds ago is worse than no answer.</p></div></div>
+          <div class="pipe-step"><div class="p-num">4</div><div><strong>Take</strong><p>On a later frame, the camera picks up its result and updates its own tracker on its own thread. The vehicle loop never waits.</p></div></div>
         </div>
         <p>A simplified sketch of the camera side (the real code has more health checks):</p>
         <div class="code-label">Camera loop, pool mode (simplified)</div>
-        <pre><code>handle = pool.register(camera_id, gantry_code)
+        <pre tabindex="0"><code>handle = pool.register(camera_id, gantry_code)
 
 while running:
     frame, ts = grabber.read_latest()
@@ -301,29 +335,40 @@ while running:
     elif handle.blind(now(), blind_sec=2.0):
         status = "failed"                       # freeze presence, never "road is empty"
 </code></pre>
+        <h3>One engine per camera and a shared pool, side by side</h3>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th></th><th>Before</th><th>After</th></tr></thead>
+          <tbody>
+            <tr><td>RT-DETR engines for 12 cameras</td><td>About 12, one per overview camera</td><td>One per gantry and a spare, 6 at most</td></tr>
+            <tr><td>Who runs RT-DETR</td><td>Each camera, inside its own loop</td><td>The pool, on its own threads</td></tr>
+            <tr><td>What the other cameras do meanwhile</td><td>They wait for the global lock</td><td>They keep detecting vehicles</td></tr>
+            <tr><td>When a frame is late</td><td>It is still processed</td><td>It is dropped after 1 second and counted</td></tr>
+            <tr><td>When an engine hangs</td><td>The cameras behind it stop</td><td>The engine is replaced after 10 seconds, and the camera reports "failed"</td></tr>
+          </tbody>
+        </table></div>
         <h3>When an engine misbehaves</h3>
         <ul>
-          <li><strong>Fails to load:</strong> retried after 30, 60, 120, then every 300 seconds. While nothing is loaded, cameras get an explicit "failed" result, not silence.</li>
-          <li><strong>Hangs:</strong> if one prediction runs longer than 10 seconds, the worker is marked hung and a replacement starts.</li>
-          <li><strong>Goes blind:</strong> if a camera gets no answer for 2 seconds, it reports <code>failed</code> and freezes its presence tracking. A detector outage must never look like an empty road.</li>
-          <li><strong>Memory:</strong> the RT-DETR path holds at most 3 frame references per camera (request, in flight, result).</li>
+          <li>Fails to load: retried after 30, 60, 120, then every 300 seconds. While nothing is loaded, cameras get an explicit "failed" result.</li>
+          <li>Hangs: if one prediction runs longer than 10 seconds, the worker is marked hung and a replacement starts.</li>
+          <li>Goes blind: if a camera gets no answer for 2 seconds, it reports <code>failed</code> and freezes its presence tracking. A detector outage must never look like an empty road.</li>
+          <li>Memory: the RT-DETR path holds at most 3 frame references per camera (request, in flight, result).</li>
         </ul>
       </section>
 
       <section id="time">
-        <h2>5. Getting time right</h2>
+        <h2>5. How do late results stay correct?</h2>
         <p>
-          Making RT-DETR asynchronous creates a subtle problem: by the time a result arrives, the world has moved on. The
-          incident rules care about time ("a person in the lane for N seconds"), so getting this wrong would quietly
+          By the time a pool result arrives, the traffic has moved on. The
+          incident rules count time ("a person in the lane for N seconds"), so a wrong clock would quietly
           break them. Three rules keep it correct:
         </p>
         <ol>
-          <li><strong>Presence time is detection time.</strong> Dwell time and the presence clock use the capture time of
+          <li>Presence time is detection time. Dwell time and the presence clock use the capture time of
             the frame RT-DETR actually ran on, not the time the result arrived.</li>
-          <li><strong>Geometry uses the same moment.</strong> To tell a rider from a pedestrian, we compare the person
+          <li>Geometry uses the same moment. To tell a rider from a pedestrian, we compare the person
             with vehicle boxes. Those vehicle boxes come from a snapshot taken when the request was made, so a fast
             motorcycle that has moved 120 px since then doesn't turn its rider into a "pedestrian".</li>
-          <li><strong>Evidence comes from the result frame.</strong> The photo attached to a pedestrian or animal event is
+          <li>Evidence comes from the result frame. The photo attached to a pedestrian or animal event is
             the frame the detection came from, so the box is always on the right spot.</li>
         </ol>
         <p>A blind period never adds time to the presence clock when the camera recovers.</p>
@@ -331,7 +376,8 @@ while running:
 
       <section id="targets">
         <h2>6. Targets and modes</h2>
-        <table>
+        <p>These are the limits a build has to meet on the GPU server before it goes to a site:</p>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
           <thead><tr><th>Target (RTX host, 12 cameras)</th><th>Why it matters</th></tr></thead>
           <tbody>
             <tr><td>Vehicle loop at least 7 fps per camera (5th percentile) with an 8 fps cap</td><td>ANPR and speed need steady frames</td></tr>
@@ -339,9 +385,9 @@ while running:
             <tr><td>A dead or hung engine never stops vehicle detection; recovery under 60 s</td><td>Enforcement keeps running</td></tr>
             <tr><td>Zero cross-camera track mix-ups and zero evidence frame mismatches</td><td>The records are legal evidence</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <p>
-          The pool is a mode, not a rewrite. <code>inline</code> stays the default for Jetson (same behaviour as before),
+          The pool is one of three modes. <code>inline</code> stays the default for Jetson (same behaviour as before),
           <code>pool</code> is for GPU servers, and <code>legacy</code> keeps the old path for one release in case we need
           to roll back on site.
         </p>
@@ -350,85 +396,48 @@ while running:
       <section id="lessons">
         <h2>7. What I took away</h2>
         <ul>
-          <li><strong>Measure where the time goes before buying hardware.</strong> A faster GPU did nothing because the GPU wasn't the bottleneck.</li>
-          <li><strong>Re-check old safety decisions when the platform changes.</strong> The global lock was right for an 8 GB Jetson and wrong for a GPU server.</li>
-          <li><strong>Async work needs explicit timestamps.</strong> Once a result can arrive late, every rule has to know <em>when</em> the result is from.</li>
-          <li><strong>Make failure loud.</strong> "Failed" is a real state. A detector outage must never quietly look like a clear road.</li>
+          <li>Measure where the time goes before buying hardware. The bigger GPU changed nothing while the cameras queued for one lock.</li>
+          <li>Re-check old safety decisions when the platform changes. The global lock was right for an 8 GB Jetson and wrong for a GPU server.</li>
+          <li>Async work needs explicit timestamps. Once a result can arrive late, every rule has to know <em>when</em> the result is from.</li>
+          <li>Make failure loud. "Failed" is a real state. A detector outage must never quietly look like a clear road.</li>
         </ul>
         <div class="confidential">
-          <strong>Note:</strong> VIDS is a proprietary Arya Omnitalk system. This post describes the design at a level
+          <strong>Note:</strong> VIDES and VIDS are proprietary Arya Omnitalk systems. This post describes the design at a level
           that's fine to share in public. Sites, customers and code are confidential.
         </div>
+      </section>
+
+      <section class="art-sec" id="faq">
+        <h2>8. Common questions</h2>
+        <h3>Can several TensorRT models share one GPU?</h3>
+        <p>Yes, if there is enough memory. On an 8 GB Jetson, where CPU and GPU share memory, we let one model run at a time. On an RTX 5060 Ti several engines run side by side.</p>
+        <h3>Why does a faster GPU not make the pipeline faster?</h3>
+        <p>A faster GPU shortens the time a model runs. It does nothing for time spent waiting on a lock, a slow decoder or a full queue. Measure each stage of the frame first.</p>
+        <h3>Should late frames be queued or dropped?</h3>
+        <p>For live incident detection, drop them. A queue keeps every frame and slowly falls behind the road. Our pool keeps the newest request of each camera and drops anything older than one second.</p>
       </section>
 
       <aside class="related" aria-labelledby="related-t">
         <h2 id="related-t">Read next</h2>
         <ul>
           <li><a href="dog-that-never-alerted.html">The dog that never raised an alert: debugging a silent miss in the field</a></li>
-          <li><a href="vehicle-detection-system.html">Building a Highway ANPR and Vehicle Detection System</a></li>
-          <li><a href="object-detection.html">YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge</a></li>
-          <li><a href="../work/vides.html">VIDS case study: edge AI traffic enforcement</a></li>
+          <li><a href="vehicle-detection-system.html">How a highway ANPR and vehicle detection system works</a></li>
+          <li><a href="object-detection.html">YOLO vs RT-DETR: choosing an object detector for edge devices</a></li>
+          <li><a href="../work/vids.html">VIDS case study: highway incident detection from overview cameras</a></li>
+          <li><a href="yolo-tensorrt-jetson-orin.html">How to run YOLO with TensorRT on a Jetson Orin and live cameras</a></li>
         </ul>
-        <p>More in <a class="inline-link" href="computer-vision.html">Computer Vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+        <p>More in <a class="inline-link" href="computer-vision.html">computer vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
       </aside>
     </main>
   </div>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>Shubham Kulkarni</strong> — Software Engineer, AI/ML
-      </div>
-      <ul>
-        <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-        <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-        <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
-      </ul>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> Shubham Kulkarni. Designed and built in Pune.</p>
+      <p><a href="./">All articles</a> <a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:kulkarnishub377@gmail.com">Email</a> <a href="#top">Back to top</a></p>
     </div>
   </footer>
 
-  <script>
-    const root = document.documentElement;
-    const themeBtn = document.getElementById('themeToggle');
-    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const currentTheme = () => root.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light');
-    themeBtn?.addEventListener('click', () => {
-      const next = currentTheme() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-    });
-
-    const progress = document.getElementById('readProgress');
-    window.addEventListener('scroll', () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total > 0) {
-        const pct = Math.min(1, Math.max(0, window.scrollY / total));
-        progress.style.transform = `scaleX(${pct})`;
-      }
-    }, { passive: true });
-
-    document.querySelector('.copy-link-btn')?.addEventListener('click', () => {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const btn = document.querySelector('.copy-link-btn');
-        const original = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-check" style="color:var(--ok)"></i>';
-        setTimeout(() => { btn.innerHTML = original; }, 2000);
-      });
-    });
-
-    document.querySelectorAll('.share-btn[data-platform]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const p = btn.dataset.platform;
-        const u = encodeURIComponent(window.location.href);
-        const t = encodeURIComponent(document.title);
-        let url = '';
-        if (p === 'linkedin') url = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
-        else if (p === 'twitter') url = `https://twitter.com/intent/tweet?url=${u}&text=${t}`;
-        else if (p === 'whatsapp') url = `https://api.whatsapp.com/send?text=${t}%20${u}`;
-        if (url) window.open(url, '_blank', 'width=600,height=500');
-      });
-    });
-  </script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>

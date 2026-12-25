@@ -3,29 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vehicle Re-Identification with OSNet and FAISS (No Database)</title>
-  <meta name="description" content="Build a vehicle re-identification system without a database: YOLO crops, OSNet embeddings and an in-memory FAISS index for cross-camera vehicle search.">
+  <title>Vehicle re-identification for toll plazas: how it works</title>
+  <meta name="description" content="How vehicle re-identification matches a vehicle at a toll exit with its entry record when the plate is dirty or unread: ResNet101, OSNet-IBN and FAISS.">
   <meta name="author" content="Shubham Kulkarni">
-  <meta name="theme-color" content="#EA4B12">
+  <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202226" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/vehicle-re-identification.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/vehicle-re-identification.html">
-  <meta property="og:title" content="Vehicle Re-Identification with OSNet and FAISS (No Database)">
-  <meta property="og:description" content="Build a vehicle re-identification system without a database: YOLO crops, OSNet embeddings and an in-memory FAISS index for cross-camera vehicle search.">
+  <meta property="og:title" content="Vehicle re-identification for toll plazas: how it works">
+  <meta property="og:description" content="How vehicle re-identification matches a vehicle at a toll exit with its entry record when the plate is dirty or unread: ResNet101, OSNet-IBN and FAISS.">
   <meta property="og:site_name" content="Shubham Kulkarni">
   <meta property="og:locale" content="en_IN">
   <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/vehicle-re-identification.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Vehicle Re-Identification with OSNet and FAISS, No Database">
+  <meta property="og:image:alt" content="Vehicle re-identification for toll plazas: how it works">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Vehicle Re-Identification with OSNet and FAISS (No Database)">
-  <meta name="twitter:description" content="Build a vehicle re-identification system without a database: YOLO crops, OSNet embeddings and an in-memory FAISS index for cross-camera vehicle search.">
+  <meta name="twitter:title" content="Vehicle re-identification for toll plazas: how it works">
+  <meta name="twitter:description" content="How vehicle re-identification matches a vehicle at a toll exit with its entry record when the plate is dirty or unread: ResNet101, OSNet-IBN and FAISS.">
   <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/vehicle-re-identification.jpg">
 
   <!-- Schema.org JSON-LD -->
@@ -38,13 +39,13 @@
    "@id": "https://shubhamkulkarni.me/blog/vehicle-re-identification.html#article",
    "mainEntityOfPage": "https://shubhamkulkarni.me/blog/vehicle-re-identification.html",
    "url": "https://shubhamkulkarni.me/blog/vehicle-re-identification.html",
-   "headline": "Vehicle Re-Identification with OSNet and FAISS, No Database",
-   "description": "Build a vehicle re-identification system without a database: YOLO crops, OSNet embeddings and an in-memory FAISS index for cross-camera vehicle search.",
+   "headline": "Vehicle re-identification for toll plazas: matching an exit to its entry",
+   "description": "How vehicle re-identification matches a vehicle at a toll exit with its entry record when the plate is dirty or unread: ResNet101, OSNet-IBN and FAISS.",
    "image": [
     "https://shubhamkulkarni.me/blog/images/og/vehicle-re-identification.jpg"
    ],
    "datePublished": "2026-04-10T09:00:00+05:30",
-   "dateModified": "2026-12-22T09:00:00+05:30",
+   "dateModified": "2026-12-25T09:00:00+05:30",
    "author": {
     "@type": "Person",
     "@id": "https://shubhamkulkarni.me/#person",
@@ -60,20 +61,42 @@
     "@id": "https://shubhamkulkarni.me/#person"
    },
    "inLanguage": "en",
-   "wordCount": 1074,
+   "wordCount": 1506,
    "isPartOf": {
     "@type": "Blog",
     "@id": "https://shubhamkulkarni.me/blog/#blog",
     "name": "Shubham Kulkarni Engineering Blog",
     "url": "https://shubhamkulkarni.me/blog/"
    },
-   "abstract": "Vehicle re-identification finds the same vehicle across different cameras, even when the plate cannot be read. Each vehicle crop becomes a 512-number OSNet embedding, and FAISS returns the closest matches.",
+   "abstract": "Vehicle re-identification at a toll plaza finds the entry record of a vehicle that has reached the exit, even when its number plate is dirty or unread. The system turns each vehicle photo into 5,632 numbers that describe how it looks, searches the entries of the last 10 hours with FAISS, and checks the best candidates against plate text and image detail.",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
      ".in-short"
     ]
-   }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Vehicle re-identification"
+    },
+    {
+     "@type": "Thing",
+     "name": "Toll plaza"
+    },
+    {
+     "@type": "Thing",
+     "name": "FAISS"
+    },
+    {
+     "@type": "Thing",
+     "name": "Automatic number-plate recognition"
+    }
+   ],
+   "citation": [
+    "https://arxiv.org/abs/1905.00953",
+    "https://github.com/facebookresearch/faiss/wiki/Faster-search"
+   ]
   },
   {
    "@type": "BreadcrumbList",
@@ -99,8 +122,46 @@
     {
      "@type": "ListItem",
      "position": 4,
-     "name": "Vehicle Re-Identification with OSNet and FAISS, No Database",
+     "name": "Vehicle re-identification for toll plazas: matching an exit to its entry",
      "item": "https://shubhamkulkarni.me/blog/vehicle-re-identification.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://shubhamkulkarni.me/blog/vehicle-re-identification.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is vehicle re-identification?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Vehicle re-identification (vehicle re-ID) finds the same vehicle in photos from different cameras by its appearance. It compares shape, colour and small details, and it works without a readable number plate."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between ANPR and vehicle re-identification?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ANPR reads the characters on the number plate and gives the vehicle an identity. Re-identification compares how two vehicles look and says how likely they are the same one. A toll plaza uses ANPR first and re-identification when the plate is missing, dirty or misread."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can re-identification detect a cloned number plate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can raise the suspicion. When two photos carry the same plate and the vehicles look different, the match is rejected and logged. A person decides whether it is a copied plate or a reading error."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which models are used for vehicle re-identification?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "This system uses ResNet101 for the overall look and OSNet-IBN for fine detail, YOLO to cut out the vehicle, OCR for plate text and FAISS to search the vectors."
+     }
     }
    ]
   }
@@ -111,8 +172,7 @@
   <!-- Typography & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
@@ -120,55 +180,37 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
   <script>
-    (function() {
-      const saved = localStorage.getItem('theme');
-      if (saved) {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    })();
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) { } if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
   </script>
   <meta property="article:published_time" content="2026-04-10T09:00:00+05:30">
-  <meta property="article:modified_time" content="2026-12-22T09:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-25T09:00:00+05:30">
   <meta property="article:author" content="Shubham Kulkarni">
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav" id="nav">
+    <a class="nav-name" href="../">Shubham Kulkarni</a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#projects">Projects</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#skills">Skills</a>
+      <a href="./" aria-current="true">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+    <a class="nav-cv" href="../Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="nav-menu" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="progress" id="readProgress" aria-hidden="true"></div>
+  </div>
 
-  <!-- Reading Progress Bar -->
-  <div class="progress" id="readProgress" aria-hidden="true"></div>
-
-  <!-- Accessible Skip Link -->
-  <a href="#main" class="skip">Skip to main content</a>
-
-  <!-- Navigation -->
-  <nav class="nav" id="mainNav">
-    <div class="wrap nav-inner">
-      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
-        <span class="brand-mark">SK</span>
-        <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
-      </a>
-
-      <div class="nav-actions">
-        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
-        <span class="read-badge"><i class="far fa-clock"></i> <span>11 min read</span></span>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
-          <i class="fas fa-moon i-dark"></i>
-          <i class="fas fa-sun i-light"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Article Header -->
   <header class="art-header">
-    <div class="wrap-prose">
+    <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer Vision</a></nav>
-      <span class="art-tag"><i class="fas fa-camera"></i> Computer Vision &bull; Vector Search</span>
-      <h1 class="art-title">Vehicle Re-Identification with <em>OSNet and FAISS</em>, No Database</h1>
-      <p class="art-lede">
-        When a plate is missing or unreadable, you have to find the vehicle by how it looks. This post walks through a stateless re-ID service: YOLO crops, OSNet embeddings and an in-memory FAISS index, with code.
-      </p>
+      <h1 class="art-title">Vehicle <span class="nb">re-identification</span> for toll plazas: matching an exit to its entry</h1>
+      <p class="art-lede">A vehicle leaves the toll road and its number plate cannot be read. When and where did it enter? This is how a matching service answers that question by comparing what the vehicle looks like.</p>
 
-      <div class="art-meta">
+      <div class="art-bar"><div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="36" height="36">
           <div>
@@ -176,449 +218,237 @@
             <span>Software Engineer, AI/ML</span>
           </div>
         </div>
-        <div class="art-meta-sep"></div>
         <div class="art-meta-item">
           <div>
             <b>Published</b>
-            <span>April 2026 &bull; Updated Dec 2026</span>
+            <span>April 2026, updated <time datetime="2026-12-25">25 December 2026</time></span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Topic</b>
+            <span>Vehicle re-identification</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Reading time</b>
+            <span>7 min</span>
           </div>
         </div>
       </div>
-
       <div class="share-bar">
-        <span class="share-label">Share</span>
-        <button class="share-btn" data-platform="linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></button>
-        <button class="share-btn" data-platform="twitter" title="Share on X"><i class="fab fa-x-twitter"></i></button>
-        <button class="share-btn" data-platform="whatsapp" title="Share on WhatsApp"><i class="fab fa-whatsapp"></i></button>
-        <button class="share-btn copy-link-btn" title="Copy link to clipboard"><i class="fas fa-link"></i></button>
-      </div>
+        <span>Share</span>
+        <button type="button" class="share-btn" data-platform="linkedin">LinkedIn</button>
+        <button type="button" class="share-btn" data-platform="twitter">X</button>
+        <button type="button" class="share-btn" data-platform="whatsapp">WhatsApp</button>
+        <button type="button" class="share-btn copy-link-btn">Copy link</button>
+      </div></div>
     </div>
   </header>
 
   <!-- Article Layout -->
-  <div class="art-layout">
+  <div class="wrap art-layout">
     <!-- Left Sticky Sidebar TOC -->
     <aside class="art-sidebar">
-      <div class="toc-box">
-        <h6>Contents</h6>
-        <nav class="toc-list" aria-label="Table of Contents">
-          <a href="#the-database-trap">1. The Database Bottleneck</a>
-          <a href="#metric-learning">2. Metric Learning with OSNet-AIN</a>
-          <a href="#pipeline-architecture">3. Processing Pipeline</a>
-          <a href="#faiss-memory-engine">4. In-Memory FAISS Engine Code</a>
-          <a href="#benchmarks">5. Latency &amp; Memory Benchmarks</a>
-          <a href="#challenges">6. Key Engineering Challenges</a>
-          <a href="#conclusion">7. Production Takeaways</a>
+      <details class="toc">
+        <summary>Contents</summary>
+        <nav class="toc-list" aria-label="Contents">
+          <a href="#problem">1. Why does a toll plaza need vehicle re-identification?</a>
+          <a href="#pipeline">2. How does the system match an exit with an entry?</a>
+          <a href="#embedding">3. What do the 5,632 numbers describe?</a>
+          <a href="#faiss">4. How does FAISS keep the search under 100 ms?</a>
+          <a href="#verify">5. How is a match confirmed?</a>
+          <a href="#results">6. How fast is it?</a>
+          <a href="#limits">7. Where does it still need help?</a>
+          <a href="#demo">8. Can I try vehicle re-identification myself?</a>
+          <a href="#faq">9. Common questions</a>
         </nav>
-      </div>
+      </details>
     </aside>
 
     <!-- Main Content -->
     <main class="prose" id="main">
-      <p class="in-short"><strong>In short:</strong> Vehicle re-identification finds the same vehicle across different cameras, even when the plate cannot be read. Each vehicle crop becomes a 512-number OSNet embedding, and FAISS returns the closest matches.</p>
-      <img fetchpriority="high" width="1200" height="675" src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&amp;fit=crop&amp;w=1200&amp;h=675&amp;q=75" alt="High-Speed Vehicles on Expressway at Night" style="border-radius:var(--r);border:1px solid var(--line);margin-bottom:2rem;box-shadow:var(--shadow);">
+      <p class="in-short"><strong>In short:</strong> Vehicle re-identification at a toll plaza finds the entry record of a vehicle that has reached the exit, even when its number plate is dirty or unread. The system turns each vehicle photo into 5,632 numbers that describe how it looks, searches the entries of the last 10 hours with FAISS, and checks the best candidates against plate text and image detail.</p>
 
-      <p class="dropcap">
-        In highway traffic surveillance and law enforcement forensics, the most critical vehicle identification queries occur during active incidents: a getaway vehicle speeds past toll plaza cameras without license plates, or an obscured hit-and-run truck escapes down an unmonitored arterial interchange. Traditional Automated Number Plate Recognition (ANPR) systems are entirely useless when plates are removed, mud-splattered, or forged. Law enforcement must fall back on <em>visual vehicle re-identification (Re-ID)</em>—matching fine-grained structural body cues, roof racks, aftermarket stickers, dent patterns, and paint wear across disconnected camera networks.
-      </p>
-
-      <p>
-        The conventional enterprise architecture for Re-ID involves persisting every detected vehicle crop and its 512-dimensional floating-point vector into a centralized PostgreSQL, Milvus, or Elasticsearch cluster. But at 50,000+ detections per hour per gantry, disk I/O, network serializations, and database index lockups introduce multi-second latencies that cripple emergency response squads. This project set out to prove an alternative architectural hypothesis: <strong>an entirely stateless, in-memory zero-I/O vehicle Re-ID engine capable of sub-12ms queries across 150,000 candidate crops without a single persistent database dependency.</strong>
-      </p>
-
-      <!-- Key Performance Indicators -->
       <div class="stat-grid">
-        <div class="stat-card">
-          <span class="stat-value">11.4ms</span>
-          <span class="stat-label">Top-5 Search Latency</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">0</span>
-          <span class="stat-label">Database Dependencies</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">84.2%</span>
-          <span class="stat-label">mAP (VeRi-776 Bench)</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value">1,400+</span>
-          <span class="stat-label">Queries / Second</span>
-        </div>
+        <div class="stat-card"><span class="stat-value">&lt;100 ms</span><span class="stat-label">Per search</span></div>
+        <div class="stat-card"><span class="stat-value">150,000+</span><span class="stat-label">Vehicles a day, design target</span></div>
+        <div class="stat-card"><span class="stat-value">5,632</span><span class="stat-label">Numbers per vehicle photo</span></div>
+        <div class="stat-card"><span class="stat-value">10 hours</span><span class="stat-label">Search window</span></div>
       </div>
 
-      <!-- Section 1 -->
-      <section class="art-sec" id="the-database-trap">
-        <h2>1. The Database Bottleneck in High-Speed Forensics</h2>
-        <p>
-          Why strip away the database? When evaluating the latency profiles of standard vector-search backends under concurrent forensic investigative workloads, database I/O accounts for up to <strong>78% of overall turnaround time</strong>:
-        </p>
+      <section class="art-sec" id="problem">
+        <h2>1. Why does a toll plaza need vehicle <span class="nb">re-identification</span>?</h2>
+        <p>On a toll road with entry and exit lanes, the charge depends on where the vehicle came in. The exit lane therefore has to find the matching entry. Automatic number plate recognition (ANPR) does this well when both plates are read correctly.</p>
+        <p>Plates are often not read correctly. Mud, a broken plate, a bad angle or one wrong character at either end leaves an exit with no entry, and somebody has to search the photos by hand. Re-identification does that search. It compares the photo from the exit lane with the photos from the entry lanes and returns the most likely entries.</p>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th>What the plate reader gives</th><th>What happens with ANPR alone</th><th>What re-identification adds</th></tr></thead>
+          <tbody>
+            <tr><td>The same plate at entry and exit</td><td>Matched</td><td>Checks that both photos show the same vehicle</td></tr>
+            <tr><td>One character read wrongly</td><td>No match</td><td>Finds the entry by appearance, then compares the two plate readings</td></tr>
+            <tr><td>No reading, plate dirty or damaged</td><td>No match</td><td>Finds the entry by appearance only</td></tr>
+            <tr><td>The same plate on a different vehicle</td><td>Wrong match</td><td>Rejects it, because the vehicles look different</td></tr>
+          </tbody>
+        </table></div>
+        <p>I built this system at Arya Omnitalk. The highway system that reads the plates in the first place is described in <a class="inline-link" href="vehicle-detection-system.html">how a highway ANPR system works</a>, and the plate formats in <a class="inline-link" href="anpr-indian-number-plates.html">how Indian number plates are read</a>.</p>
+      </section>
 
-        <ul>
-          <li><strong>Network Hop Latency:</strong> Serializing 512-dim <code>float32</code> vectors over TCP/IP to an external database node adds 8–18ms per batch.</li>
-          <li><strong>Storage Write Amplification:</strong> Indexing millions of transient vehicular gallery images to NVMe SSDs causes write-wear and periodic lock contention during table VACUUMs or segment merges.</li>
-          <li><strong>Stateless Portability:</strong> Mobile patrol vans and rapid-deployment edge drones do not have Kubernetes clusters or persistent database operators. They require a self-contained container that can boot in 3 seconds, ingest an hour of tactical drone footage, and perform forensic similarity searches completely in RAM.</li>
+      <section class="art-sec" id="pipeline">
+        <h2>2. How does the system match an exit with an entry?</h2>
+        <p>Two services share one vector store. The entry service runs all day and stores a description of every vehicle that comes in. The exit service answers one question: which entry is this?</p>
+        <ul class="pipe-steps few">
+          <li><span class="ps-n">1</span><b>Store the entry</b><small>The ingestion service picks up each new entry transaction with its photo, in batches.</small></li>
+          <li><span class="ps-n">2</span><b>Cut out the vehicle</b><small>YOLO finds the vehicle and its plate, so the road and the booth do not count.</small></li>
+          <li><span class="ps-n">3</span><b>Describe it</b><small>ResNet101 and OSNet-IBN turn the crop into 5,632 numbers. OCR reads the plate if there is something to read.</small></li>
+          <li><span class="ps-n">4</span><b>Search the exit photo</b><small>The exit photo gets the same treatment. FAISS returns the closest entries of the last 10 hours.</small></li>
+          <li><span class="ps-n">5</span><b>Check the candidates</b><small>Plate text, matching image points and travel time change the order of the list.</small></li>
+          <li class="hot"><span class="ps-n">6</span><b>Answer</b><small>The API returns the matching entries. A close call is marked for a person to look at.</small></li>
         </ul>
-
-        <div class="callout">
-          <div class="callout-title"><i class="fas fa-memory"></i> The Zero-I/O Design Principle</div>
-          <p>
-            Treat memory as the primary runtime substrate. Images are decoded into shared GPU memory, inference extracts compact L2-normalized metric vectors directly into an in-RAM FAISS IVF-PQ index, and search operates at raw C++ hardware vector instruction speeds.
-          </p>
-        </div>
+        <p>The services keep no state of their own. Several search nodes can read the same store, and a search node that restarts loses nothing.</p>
       </section>
 
-      <!-- Section 2 -->
-      <section class="art-sec" id="metric-learning">
-        <h2>2. Metric Learning with OSNet-AIN</h2>
-        <p>
-          Vehicle re-identification is significantly harder than person re-identification. Two different vehicles of the exact same make, model, and year (e.g. white Toyota Hilux) share 98% of visual pixels, yet represent two distinct identities (high intra-class similarity). Conversely, the <em>same</em> vehicle viewed from the front versus a rear 45-degree angle exhibits drastically different silhouettes (high inter-viewpoint variance).
-        </p>
-
-        <p>
-          To solve this, we deployed <strong>OSNet-AIN (Omni-Scale Network with Advanced Instance Normalization)</strong>. OSNet uses depth-wise separable convolutions arranged in concurrent multi-scale streams, capturing both global vehicle chassis geometry and localized micro-features (dents, decals, grille patterns) simultaneously:
-        </p>
-
-        <p class="pipe-label">Omni-Scale Convolutional Feature Extraction</p>
-        <ul class="pipe-steps cols-4">
-          <li>
-            <span class="ps-n">STREAM 01</span>
-            <b>1x1 Micro Conv</b>
-            <small>Pixel-level paint tone and fine texture anomalies</small>
-          </li>
-          <li>
-            <span class="ps-n">STREAM 02</span>
-            <b>3x3 Mid Conv</b>
-            <small>Headlamp shape, grille badges, wheel rims</small>
-          </li>
-          <li>
-            <span class="ps-n">STREAM 03</span>
-            <b>5x5 Macro Conv</b>
-            <small>Chassis proportions, window pillars, roof rails</small>
-          </li>
-          <li class="hot">
-            <span class="ps-n">FUSION</span>
-            <b>Dynamic Weighting</b>
-            <small>Channel-wise attention fusing all spatial scales</small>
-          </li>
-        </ul>
-
-        <p style="margin-top:1.5rem;">
-          The model was pre-trained using a joint loss function: <strong>Cross-Entropy Loss</strong> for vehicle classification combined with <strong>Batch-Hard Triplet Loss</strong> with a 0.35 margin:
-        </p>
-
-        <div class="code-label">
-          <span>Mathematical Formulation &bull; Batch-Hard Triplet Loss</span>
-          <span>Metric Learning</span>
-        </div>
-<pre><code>L_triplet = (1/N) * sum_i [ max_p D(a_i, p_i) - min_n D(a_i, n_i) + alpha ]_+
-where:
-  a_i  = Anchor vehicle feature embedding
-  p_i  = Hardest positive sample (same vehicle, drastically different camera angle)
-  n_i  = Hardest negative sample (different vehicle, identical color & model)
-  alpha = Distance margin (0.35)
-  D(x, y) = Euclidean L2 distance between normalized unit hypersphere vectors
-</code></pre>
+      <section class="art-sec" id="embedding">
+        <h2>3. What do the 5,632 numbers describe?</h2>
+        <p>One network is not enough here, because a toll plaza sees many vehicles of the same model and colour on one day. The description joins several views of the same photo:</p>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th>Part</th><th>Numbers</th><th>What it captures</th></tr></thead>
+          <tbody>
+            <tr><td>ResNet101, whole vehicle</td><td>2,048</td><td>Type, body shape, overall look</td></tr>
+            <tr><td>ResNet101, centre of the photo</td><td>2,048</td><td>The same at 80% crop, so the edges of the frame matter less</td></tr>
+            <tr><td>OSNet-IBN, whole vehicle</td><td>512</td><td>Fine detail at several scales</td></tr>
+            <tr><td>OSNet-IBN, centre of the photo</td><td>512</td><td>Fine detail around the grille, plate and windscreen</td></tr>
+            <tr><td>Details</td><td>512</td><td>First version: windscreen, bonnet, roof and text on the vehicle. Current version: colour.</td></tr>
+          </tbody>
+        </table></div>
+        <p><a class="inline-link" href="https://arxiv.org/abs/1905.00953" rel="noopener">OSNet</a> was designed to re-identify people. Its blocks look at several scales at once and learn how to mix them, and the whole network has 2.2 million parameters. That suits a vehicle too: the shape of the body is a large feature and a sticker is a small one. The IBN variant adds instance normalisation, which makes the result depend less on light and camera colour. An entry lane in the morning and an exit lane at night need that.</p>
+        <p>The whole vector is scaled to length 1. The similarity of two vehicles is then the inner product of their vectors, a number that reaches 1 for two identical photos.</p>
       </section>
 
-      <!-- Section 3 -->
-      <section class="art-sec" id="pipeline-architecture">
-        <h2>3. End-to-End Processing Pipeline</h2>
-        <p>
-          The pipeline operates across two asynchronous phases: <strong>Gallery Ingestion</strong> and <strong>Interactive Query Search</strong>:
-        </p>
-
-        <div class="hl-grid">
-          <div class="hl">
-            <div class="hl-n">STAGE 01 &bull; DETECTION</div>
-            <h4>YOLOv8x Vehicle Localizer</h4>
-            <p>Runs on incoming camera feeds or video batches. Isolates bounding boxes for cars, buses, and trucks with high IoU thresholds, discarding background clutter and roadside foliage.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">STAGE 02 &bull; NORMALIZATION</div>
-            <h4>Bilinear Crop &amp; Affine Warp</h4>
-            <p>Vehicle crops are resized to <code>256 x 256</code> pixels, normalized with ImageNet mean/standard deviations, and pushed through TensorRT-accelerated OSNet.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">STAGE 03 &bull; VECTOR NORMALIZATION</div>
-            <h4>L2 Unit Hypersphere Mapping</h4>
-            <p>Raw 512-dim embedding outputs are normalized using <code>v_norm = v / ||v||_2</code>, ensuring cosine similarity and Euclidean L2 distances are mathematically equivalent.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">STAGE 04 &bull; IN-MEMORY FAISS</div>
-            <h4>IVF-PQ Quantized Indexing</h4>
-            <p>Vectors are assigned to inverted file clusters (IVF-1024) and compressed via Product Quantization (PQ-64), keeping 150,000 candidates entirely within 18MB of RAM.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 4 -->
-      <section class="art-sec" id="faiss-memory-engine">
-        <h2>4. In-Memory FAISS Engine Implementation</h2>
-        <p>
-          The core matching engine is written in Python with direct C++ FAISS bindings. The engine maintains session-scoped vector indexes with automatic TTL expiration to prevent memory leaks in serverless runtimes:
-        </p>
-
-        <div class="code-label">
-          <span>reid_engine/matcher.py</span>
-          <span>Python 3.11 / FAISS / NumPy</span>
-        </div>
-<pre><code>import time
-from typing import List, Dict, Any, Tuple
-import faiss
+      <section class="art-sec" id="faiss">
+        <h2>4. How does FAISS keep the search under 100 ms?</h2>
+        <p>Comparing one photo with every stored vector gets slower with every vehicle. Two choices keep the search short.</p>
+        <h3>Search only the hours that matter</h3>
+        <p>The store is divided by date. A search opens the partitions that overlap the last 10 hours, and entries outside that window or already matched are left out. Old partitions can be deleted as files.</p>
+        <h3>Search only the clusters that are close</h3>
+        <p>Inside a partition the vectors sit in an <a class="inline-link" href="https://github.com/facebookresearch/faiss/wiki/Faster-search" rel="noopener">inverted file index (IVF)</a>. FAISS groups them into cells during a training step and at search time visits the few cells nearest to the query. The number of cells visited, <code>nprobe</code>, trades speed against the chance of missing the right one. A new day starts with an exact index and moves to IVF when there are enough vectors to train on.</p>
+        <div class="code-label"><span>Time-limited vehicle search</span><span>Python and FAISS, a small example of the idea</span></div>
+<pre tabindex="0"><code>import faiss
 import numpy as np
 
-class InMemoryReIDMatcher:
-    def __init__(self, dimension: int = 512, nlist: int = 256, m_bytes: int = 64):
-        self.dimension = dimension
-        self.nlist = nlist
-        self.m_bytes = m_bytes
-        
-        # Inverted File with Product Quantization (IVF-PQ) for sub-10ms search at scale
-        quantizer = faiss.IndexFlatL2(dimension)
-        self.index = faiss.IndexIVFPQ(quantizer, dimension, nlist, m_bytes, 8)
-        self.is_trained = False
-        
-        # Fast in-memory metadata store aligned by integer index ID
-        self.metadata_registry: List[Dict[str, Any]] = []
 
-    def train_and_populate(self, embeddings: np.ndarray, metadata: List[Dict[str, Any]]):
-        """
-        Trains the IVF clustering centroids and quantizes gallery embeddings into memory.
-        """
-        assert embeddings.shape[1] == self.dimension
-        # Ensure L2 unit normalization for Cosine <-> Euclidean equivalence
-        faiss.normalize_L2(embeddings)
-        
-        if not self.is_trained:
-            # Requires at least nlist * 39 samples to train centroids properly
-            self.index.train(embeddings)
-            self.is_trained = True
-            
-        self.index.add(embeddings)
-        self.metadata_registry.extend(metadata)
-        self.index.nprobe = 16  # Inspect 16 nearest Voronoi cells at query time
+def build_index(vectors, cells=100, visit=10):
+    """Group unit-length vectors into cells, so a search can skip most of them."""
+    dim = vectors.shape[1]
+    centres = faiss.IndexFlatIP(dim)
+    index = faiss.IndexIVFFlat(centres, dim, cells, faiss.METRIC_INNER_PRODUCT)
+    index.train(vectors)
+    index.add(vectors)
+    index.nprobe = visit          # more cells: slower, and less likely to miss
+    return index
 
-    def search_query(self, query_vec: np.ndarray, top_k: int = 5) -> List[Dict[str, Any]]:
-        """
-        Executes sub-15ms nearest-neighbor search across all in-memory candidates.
-        """
-        t0 = time.perf_counter()
-        query_normalized = query_vec.copy().reshape(1, -1)
-        faiss.normalize_L2(query_normalized)
-        
-        distances, indices = self.index.search(query_normalized, top_k)
-        query_latency_ms = (time.perf_counter() - t0) * 1000
-        
-        matches = []
-        for dist, idx in zip(distances[0], indices[0]):
-            if idx == -1:
-                continue
-            meta = self.metadata_registry[idx]
-            # Convert L2 distance on unit sphere to percentage confidence
-            # dist in [0, 4], typical matching threshold < 0.65
-            confidence = max(0.0, min(100.0, (1.0 - (dist / 2.0)) * 100))
-            matches.append({
-                "candidate_id": meta["crop_id"],
-                "camera_location": meta["camera_id"],
-                "timestamp": meta["timestamp"],
-                "confidence_score": round(confidence, 2),
-                "l2_distance": round(float(dist), 4),
-                "latency_ms": round(query_latency_ms, 3)
-            })
-            
-        return matches
-</code></pre>
+
+def find_entry(index, entries, exit_vec, exit_time, hours=10, k=10, floor=0.65):
+    """entries[i] = (entry_id, entry_time) for vector i. Returns the best matches first."""
+    scores, rows = index.search(exit_vec.reshape(1, -1), k * 3)
+    hits = []
+    for score, row in zip(scores[0], rows[0]):
+        if row &lt; 0 or score &lt; floor:
+            continue
+        entry_id, entry_time = entries[row]
+        age = (exit_time - entry_time).total_seconds()
+        if 0 &lt; age &lt;= hours * 3600:      # it entered before it left, and not yesterday
+            hits.append((entry_id, float(score)))
+    return hits[:k]</code></pre>
+        <p>Asking for three times as many results as needed leaves enough after the time filter has removed some.</p>
       </section>
 
-      <!-- Section 5 -->
-      <section class="art-sec" id="benchmarks">
-        <h2>5. Latency &amp; Memory Benchmarks</h2>
-        <p>
-          We benchmarked the system on the industry-standard <strong>VeRi-776</strong> vehicle Re-ID benchmark dataset alongside a 150,000 synthetic high-resolution highway crop gallery on an NVIDIA Jetson AGX Orin (64GB) edge platform:
-        </p>
-
-        <div class="bench-grid">
-          <div class="b-cell">
-            <div class="b-k">Search Latency</div>
-            <div class="b-v">11.4<small>ms</small></div>
-            <div class="b-note">150,000 crops with IVF-PQ</div>
-          </div>
-          <div class="b-cell">
-            <div class="b-k">Rank-1 Accuracy</div>
-            <div class="b-v">84.2<small>%</small></div>
-            <div class="b-note">VeRi-776 test protocol</div>
-          </div>
-          <div class="b-cell">
-            <div class="b-k">RAM Consumption</div>
-            <div class="b-v">18.6<small>MB</small></div>
-            <div class="b-note">Entire 150K vector index</div>
-          </div>
-          <div class="b-cell">
-            <div class="b-k">Query Throughput</div>
-            <div class="b-v">1.4k<small>/sec</small></div>
-            <div class="b-note">Multi-threaded C++ FAISS</div>
-          </div>
-
-          <div class="b-cell wide">
-            <div class="b-k">Vector Search Latency Comparison (Lower is Better)</div>
-            <div class="b-bars">
-              <div class="b-row">
-                <span>Postgres pgvector</span>
-                <i style="--w:100%"></i>
-                <b>84.2ms</b>
-              </div>
-              <div class="b-row">
-                <span>Milvus Standalone</span>
-                <i style="--w:38%"></i>
-                <b>32.0ms</b>
-              </div>
-              <div class="b-row">
-                <span>FAISS FlatL2 (RAM)</span>
-                <i style="--w:22%"></i>
-                <b>18.5ms</b>
-              </div>
-              <div class="b-row">
-                <span style="color:var(--accent-ink);font-weight:600;">FAISS IVF-PQ (Ours)</span>
-                <i style="--w:13%;background:var(--accent)"></i>
-                <b style="color:var(--accent-ink);">11.4ms</b>
-              </div>
-            </div>
-          </div>
-        </div>
+      <section class="art-sec" id="verify">
+        <h2>5. How is a match confirmed?</h2>
+        <p>A high similarity says two vehicles look alike. Two white hatchbacks of the same model also look alike, so the best candidates go through more checks:</p>
+        <ul>
+          <li>Plate text. An exact plate match moves a candidate to the top. Letters and digits that OCR confuses, such as O and 0 or B and 8, count as nearly the same.</li>
+          <li>Appearance against plate. A candidate with the right plate and the wrong look is rejected and logged. It can be an OCR error or a copied plate.</li>
+          <li>Matching image points. ORB finds corners and edges in both photos, and RANSAC keeps the pairs that fit one consistent movement. Stickers, dents and roof loads give many such pairs.</li>
+          <li>Travel time. An entry must come before the exit, and a recent one is more likely than one from nine hours ago.</li>
+        </ul>
+        <p>The system then looks at the distance between the first and the second candidate. A clear lead is accepted. When two candidates are close, the result is marked for a person, who sees both photos.</p>
       </section>
 
-      <!-- Section 6 -->
-      <section class="art-sec" id="challenges">
-        <h2>6. Key Engineering Challenges Solved</h2>
-
-        <div class="hl-grid">
-          <div class="hl">
-            <div class="hl-n">CHALLENGE 01</div>
-            <h4>Cross-Illumination Domain Shift</h4>
-            <p>Vehicles passing from direct noon sunlight into shaded underpasses suffered false negative rejections due to extreme chromatic shift. By integrating Instance Normalization (IN) layers alongside Batch Normalization (BN) in OSNet-AIN, the network strips away global illumination bias while preserving localized structural descriptors.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">CHALLENGE 02</div>
-            <h4>Product Quantization Distortion Recovery</h4>
-            <p>Compressing 512-dim FP32 vectors into 64 8-bit byte centroids (PQ-64) reduced memory by 32x, but initially dropped Rank-1 retrieval by 4.8%. We implemented a re-ranking stage: IVF-PQ fetches the top 40 candidates in 8ms, and an in-memory FP16 exact L2 calculation re-scores the final top 5 in 3.4ms, recovering 99.4% of uncompressed accuracy.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">CHALLENGE 03</div>
-            <h4>Session-Scoped Memory Safety</h4>
-            <p>In stateless serverless containers, unbounded memory accumulation causes OOM crashes. We implemented an LRU session manager with background thread cleanup that automatically purges vector allocations and image buffers for sessions idle for &gt;15 minutes.</p>
-          </div>
-          <div class="hl">
-            <div class="hl-n">CHALLENGE 04</div>
-            <h4>Zero-Copy Drag-and-Drop Forensic UI</h4>
-            <p>Forensic detectives need immediate visual confirmation. We engineered a responsive web interface with pure HTML5 Drag-and-Drop and HTML Canvas to preview bounding box crops, similarity confidence intervals, and spatial transit heatmaps without external JavaScript UI framework bloat.</p>
-          </div>
-        </div>
+      <section class="art-sec" id="results">
+        <h2>6. How fast is it?</h2>
+        <p>The first version compared the query with every vector. These are the internal measurements before and after the move to IVF and asynchronous database calls:</p>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th>Measurement</th><th>Before</th><th>After</th></tr></thead>
+          <tbody>
+            <tr><td>FAISS search in 100,000 vectors</td><td>500&nbsp;ms</td><td>15&nbsp;ms</td></tr>
+            <tr><td>Average time for one request</td><td>550&nbsp;ms</td><td>65&nbsp;ms</td></tr>
+            <tr><td>Database requests per second</td><td>100</td><td>400</td></tr>
+          </tbody>
+        </table></div>
+        <p>Entry ingestion handles more than 100 vehicles a minute, and the design target is 150,000 vehicles a day.</p>
       </section>
 
-      <!-- Section 7 -->
-      <section class="art-sec" id="conclusion">
-        <h2>7. Production Takeaways &amp; Code Access</h2>
-        <p>
-          Eliminating external database dependencies from high-throughput computer vision pipelines unlocks transformative operational agility. By treating vectors as in-memory computational tensors rather than database rows, law enforcement and traffic operations teams gain forensic matching capabilities that can run on edge hardware or mobile command centers without database cluster maintenance.
-        </p>
-
-        <!-- Project Links & Metadata -->
-        <dl class="cs-kv" style="margin-top:2.5rem;">
-          <div>
-            <dt>Stack</dt>
-            <dd>Python 3.11, PyTorch, OSNet-AIN, FAISS, YOLOv8, FastAPI, NumPy, Docker</dd>
-          </div>
-          <div>
-            <dt>Hardware Footprint</dt>
-            <dd>Edge: NVIDIA Jetson Orin &bull; Host: 2 CPU Cores, 2GB RAM minimum</dd>
-          </div>
-          <div>
-            <dt>Source Code</dt>
-            <dd>
-              <a href="https://github.com/kulkarnishub377/Vechile_forensic_match_RAC" class="inline-link" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> github.com/kulkarnishub377/Vechile_forensic_match_RAC</a>
-            </dd>
-          </div>
-        </dl>
-
-        <div class="confidential">
-          <i class="fas fa-shield-halved"></i>
-          <span>Forensic vehicle matching research conducted by Shubham Kulkarni. All benchmark images comply with VeRi-776 open research license guidelines.</span>
-        </div>
+      <section class="art-sec" id="limits">
+        <h2>7. Where does it still need help?</h2>
+        <ul>
+          <li>Fleet vehicles. Taxis and buses of one operator can be the same in every visible way. Plate text and travel time have to separate them, and some cases stay with a person.</li>
+          <li>Different camera angles. Entry and exit cameras should see the same end of the vehicle. A front photo and a rear photo have very little in common.</li>
+          <li>Changes on the way. A lorry that unloads between entry and exit looks different at the top. The cab still matches.</li>
+          <li>Accuracy depends on the plaza. Cameras, light and traffic mix differ, so I give speed and volume here and no accuracy figure.</li>
+        </ul>
       </section>
+
+      <section class="art-sec" id="demo">
+        <h2>8. Can I try vehicle <span class="nb">re-identification</span> myself?</h2>
+        <p>Yes. The toll system is proprietary, and I published a separate, smaller project under the MIT licence: <a class="inline-link" href="https://github.com/kulkarnishub377/Vechile_forensic_match_RAC" rel="noopener">Vehicle Re-Identification System on GitHub</a>. You upload a set of vehicle photos, choose one, and it ranks the others by similarity.</p>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th></th><th>Toll plaza system</th><th>Public project</th></tr></thead>
+          <tbody>
+            <tr><th>Question</th><td>Which entry belongs to this exit?</td><td>Which of these photos show this vehicle?</td></tr>
+            <tr><th>Description</th><td>5,632 numbers, ResNet101 and OSNet-IBN</td><td>512 numbers, OSNet-AIN</td></tr>
+            <tr><th>Storage</th><td>FAISS partitions on disk, one per day</td><td>In memory, for one session</td></tr>
+            <tr><th>Runs as</th><td>An ingestion service and a search API</td><td>A FastAPI app with a web page</td></tr>
+          </tbody>
+        </table></div>
+        <p>There is also a small drawn demo in the <a class="inline-link" href="../#projects">projects on my home page</a>, where your browser compares the vehicles.</p>
+      </section>
+
+      <section class="art-sec" id="faq">
+        <h2>9. Common questions</h2>
+        <h3>What is vehicle re-identification?</h3>
+        <p>Vehicle re-identification (vehicle re-ID) finds the same vehicle in photos from different cameras by its appearance. It compares shape, colour and small details, and it works without a readable number plate.</p>
+        <h3>What is the difference between ANPR and vehicle re-identification?</h3>
+        <p>ANPR reads the characters on the number plate and gives the vehicle an identity. Re-identification compares how two vehicles look and says how likely they are the same one. A toll plaza uses ANPR first and re-identification when the plate is missing, dirty or misread.</p>
+        <h3>Can re-identification detect a cloned number plate?</h3>
+        <p>It can raise the suspicion. When two photos carry the same plate and the vehicles look different, the match is rejected and logged. A person decides whether it is a copied plate or a reading error.</p>
+        <h3>Which models are used for vehicle re-identification?</h3>
+        <p>This system uses ResNet101 for the overall look and OSNet-IBN for fine detail, YOLO to cut out the vehicle, OCR for plate text and FAISS to search the vectors.</p>
+      </section>
+
+      <div class="confidential"><strong>Note:</strong> The toll plaza system is proprietary to Arya Omnitalk. This post describes the design at a level that is fine to share. Sites, customers and code are confidential.</div>
 
       <aside class="related" aria-labelledby="related-t">
         <h2 id="related-t">Read next</h2>
         <ul>
-          <li><a href="vehicle-detection-system.html">Building a Highway ANPR and Vehicle Detection System</a></li>
-          <li><a href="object-detection.html">YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge</a></li>
-          <li><a href="tmcs.html">Highway Incident Detection on Live PTZ Cameras (TMCS)</a></li>
-          <li><a href="../work/vides.html">VIDS case study: edge AI traffic enforcement</a></li>
+          <li><a href="vehicle-detection-system.html">How a highway ANPR and vehicle detection system works</a></li>
+          <li><a href="object-detection.html">YOLO vs RT-DETR: choosing an object detector for edge devices</a></li>
+          <li><a href="rag-pipeline.html">Vector search in a RAG pipeline, the same idea for text</a></li>
+          <li><a href="../work/vides.html">VIDES case study: ANPR traffic enforcement</a></li>
+          <li><a href="vehicle-counting-free-flow-tolling.html">How to count vehicles at a toll point with no booth</a></li>
         </ul>
-        <p>More in <a class="inline-link" href="computer-vision.html">Computer Vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+        <p>More in <a class="inline-link" href="computer-vision.html">computer vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
       </aside>
     </main>
   </div>
 
-  <!-- Unified Footer -->
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>Shubham Kulkarni</strong> — Software Engineer, AI/ML
-      </div>
-      <ul>
-        <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-        <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-        <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
-      </ul>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> Shubham Kulkarni. Designed and built in Pune.</p>
+      <p><a href="./">All articles</a> <a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:kulkarnishub377@gmail.com">Email</a> <a href="#top">Back to top</a></p>
     </div>
   </footer>
 
-  <!-- Theme Toggle & Progress Scripts -->
-  <script>
-    // Theme Toggle Handler
-    const root = document.documentElement;
-    const themeBtn = document.getElementById('themeToggle');
-    themeBtn?.addEventListener('click', () => {
-      const current = root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const target = current === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', target);
-      localStorage.setItem('theme', target);
-    });
-
-    // Reading Progress Indicator
-    const progress = document.getElementById('readProgress');
-    window.addEventListener('scroll', () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total > 0) {
-        const pct = Math.min(1, Math.max(0, window.scrollY / total));
-        progress.style.transform = `scaleX(${pct})`;
-      }
-    }, { passive: true });
-
-    // Copy link helper
-    document.querySelector('.copy-link-btn')?.addEventListener('click', () => {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const btn = document.querySelector('.copy-link-btn');
-        const original = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-check" style="color:var(--ok)"></i>';
-        setTimeout(() => { btn.innerHTML = original; }, 2000);
-      });
-    });
-
-    // Social share helpers
-    document.querySelectorAll('.share-btn[data-platform]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const p = btn.dataset.platform;
-        const u = encodeURIComponent(window.location.href);
-        const t = encodeURIComponent(document.title);
-        let url = '';
-        if (p === 'linkedin') url = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
-        else if (p === 'twitter') url = `https://twitter.com/intent/tweet?url=${u}&text=${t}`;
-        else if (p === 'whatsapp') url = `https://api.whatsapp.com/send?text=${t}%20${u}`;
-        if (url) window.open(url, '_blank', 'width=600,height=500');
-      });
-    });
-  </script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>

@@ -6,7 +6,8 @@
   <title>Debugging ByteTrack: Why Small Objects Were Never Tracked</title>
   <meta name="description" content="A dog stood on a highway and no alert fired. Two causes: ByteTrack fuse_score never started a track, and the object shrank to 14x20 px at the model input.">
   <meta name="author" content="Shubham Kulkarni">
-  <meta name="theme-color" content="#EA4B12">
+  <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202226" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/dog-that-never-alerted.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
@@ -19,7 +20,7 @@
   <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/dog-that-never-alerted.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The dog that never raised an alert: debugging a silent miss in the field">
+  <meta property="og:image:alt" content="Debugging ByteTrack: Why Small Objects Were Never Tracked">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Debugging ByteTrack: Why Small Objects Were Never Tracked">
   <meta name="twitter:description" content="A dog stood on a highway and no alert fired. Two causes: ByteTrack fuse_score never started a track, and the object shrank to 14x20 px at the model input.">
@@ -40,7 +41,7 @@
     "https://shubhamkulkarni.me/blog/images/og/dog-that-never-alerted.jpg"
    ],
    "datePublished": "2026-11-25T09:00:00+05:30",
-   "dateModified": "2026-11-25T09:00:00+05:30",
+   "dateModified": "2026-12-25T09:00:00+05:30",
    "author": {
     "@type": "Person",
     "@id": "https://shubhamkulkarni.me/#person",
@@ -56,20 +57,37 @@
     "@id": "https://shubhamkulkarni.me/#person"
    },
    "inLanguage": "en",
-   "wordCount": 863,
+   "wordCount": 1297,
    "isPartOf": {
     "@type": "Blog",
     "@id": "https://shubhamkulkarni.me/blog/#blog",
     "name": "Shubham Kulkarni Engineering Blog",
     "url": "https://shubhamkulkarni.me/blog/"
    },
-   "abstract": "ByteTrack can ignore a small object completely: with score fusion on, a low-confidence detection may never start a track. Here the object was also only 14x20 pixels at the model input. Fixing both made the alert fire.",
+   "abstract": "ByteTrack can miss a small object that the detector does see. With fuse_score switched on, a weak new detection must overlap almost perfectly on the next frame, or it never gets a track ID. In our VIDS highway system a standing dog failed that test, and it was also only 14×20 pixels at the model input. A tracker change and image tiles fixed both.",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
      ".in-short"
     ]
-   }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "ByteTrack"
+    },
+    {
+     "@type": "Thing",
+     "name": "Multi-object tracking"
+    },
+    {
+     "@type": "Thing",
+     "name": "Small object detection"
+    }
+   ],
+   "citation": [
+    "https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/trackers/bytetrack.yaml"
+   ]
   },
   {
    "@type": "BreadcrumbList",
@@ -99,6 +117,44 @@
      "item": "https://shubhamkulkarni.me/blog/dog-that-never-alerted.html"
     }
    ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://shubhamkulkarni.me/blog/dog-that-never-alerted.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does fuse_score do in ByteTrack?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It multiplies the overlap between two boxes by the detection score before the tracker compares it with its threshold. Strong detections match easily, and weak ones need a much better overlap. Turning it off lets weak objects keep their track."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does ByteTrack track low-confidence detections?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It uses them to continue a track that already exists. A new track still has to start from a detection above the new-track threshold and be confirmed on the next frame."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How small an object can a detector find?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the size at the model input, after scaling. Our requirement is a person or animal of at least 30×40 px in a 1080p frame. Smaller objects need a longer lens, a larger input or tiles."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When does image tiling help?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tiling helps when a wide view is scaled down so far that the object loses its shape. The view is cut into overlapping tiles, each tile goes through the model, and duplicate boxes are merged. It costs one model run per tile."
+     }
+    }
+   ]
   }
  ]
 }
@@ -106,8 +162,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
@@ -115,50 +170,37 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
   <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') {
-          document.documentElement.setAttribute('data-theme', t);
-        }
-      } catch (e) {}
-    })();
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) { } if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
   </script>
   <meta property="article:published_time" content="2026-11-25T09:00:00+05:30">
-  <meta property="article:modified_time" content="2026-11-25T09:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-25T09:00:00+05:30">
   <meta property="article:author" content="Shubham Kulkarni">
 </head>
-<body>
-
-  <div class="progress" id="readProgress" aria-hidden="true"></div>
-  <a href="#main" class="skip">Skip to main content</a>
-
-  <nav class="nav" id="mainNav">
-    <div class="wrap nav-inner">
-      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
-        <span class="brand-mark">SK</span>
-        <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
-      </a>
-
-      <div class="nav-actions">
-        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
-        <span class="read-badge"><i class="far fa-clock"></i> <span>8 min read</span></span>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
-          <i class="fas fa-moon i-dark"></i>
-          <i class="fas fa-sun i-light"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav" id="nav">
+    <a class="nav-name" href="../">Shubham Kulkarni</a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#projects">Projects</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#skills">Skills</a>
+      <a href="./" aria-current="true">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+    <a class="nav-cv" href="../Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="nav-menu" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="progress" id="readProgress" aria-hidden="true"></div>
+  </div>
 
   <header class="art-header">
-    <div class="wrap-prose">
+    <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer Vision</a></nav>
-      <span class="art-tag"><i class="fas fa-bug"></i> Field debugging &bull; Arya Omnitalk</span>
-      <h1 class="art-title">The dog that never raised an alert: <em>debugging a silent miss</em> in the field</h1>
+      <h1 class="art-title">The dog that never raised an alert: debugging a silent miss in the field</h1>
       <p class="art-lede">A false alarm is annoying. A missed alarm is worse, because nobody notices it. This is the story of an animal-on-road alert that never fired, the two separate bugs behind it, and the change that makes the next silent miss visible.</p>
 
-      <div class="art-meta">
+      <div class="art-bar"><div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="38" height="38">
           <div>
@@ -167,62 +209,65 @@
           </div>
         </div>
         <div class="art-meta-item">
-          <i class="far fa-calendar-alt"></i>
           <div>
             <b>Published</b>
-            <span>November 2026</span>
+            <span>November 2026, updated <time datetime="2026-12-25">25 December 2026</time></span>
           </div>
         </div>
         <div class="art-meta-item">
-          <i class="fas fa-crosshairs"></i>
           <div>
             <b>Topic</b>
-            <span>Tracking &amp; small objects</span>
+            <span>Small-object tracking</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Reading time</b>
+            <span>6 min</span>
           </div>
         </div>
       </div>
-
       <div class="share-bar">
-        <span>Share:</span>
-        <button class="share-btn" data-platform="linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></button>
-        <button class="share-btn" data-platform="twitter" title="Share on X"><i class="fab fa-x-twitter"></i></button>
-        <button class="share-btn" data-platform="whatsapp" title="Share via WhatsApp"><i class="fab fa-whatsapp"></i></button>
-        <button class="share-btn copy-link-btn" title="Copy link"><i class="fas fa-link"></i></button>
-      </div>
+        <span>Share</span>
+        <button type="button" class="share-btn" data-platform="linkedin">LinkedIn</button>
+        <button type="button" class="share-btn" data-platform="twitter">X</button>
+        <button type="button" class="share-btn" data-platform="whatsapp">WhatsApp</button>
+        <button type="button" class="share-btn copy-link-btn">Copy link</button>
+      </div></div>
     </div>
   </header>
 
   <div class="wrap art-layout">
     <aside class="art-sidebar">
-      <div class="toc-box">
-        <div class="toc-title"><i class="fas fa-list-ul"></i> Contents</div>
-        <nav>
-          <ul class="toc-list">
-            <li><a href="#what">1. What happened</a></li>
-            <li><a href="#clue">2. The first clue</a></li>
-            <li><a href="#repro">3. Reproducing it</a></li>
-            <li><a href="#cause1">4. Cause 1: the tracker</a></li>
-            <li><a href="#cause2">5. Cause 2: object size</a></li>
-            <li><a href="#fix">6. The fix</a></li>
-            <li><a href="#visible">7. Making misses visible</a></li>
-            <li><a href="#lessons">8. Lessons</a></li>
-          </ul>
+      <details class="toc">
+        <summary>Contents</summary>
+        <nav class="toc-list" aria-label="Contents">
+          <a href="#what">1. What happened</a>
+          <a href="#clue">2. The first clue</a>
+          <a href="#repro">3. Reproducing it</a>
+          <a href="#cause1">4. Cause 1: why did ByteTrack never start a track?</a>
+          <a href="#cause2">5. Cause 2: how small was the dog for the model?</a>
+          <a href="#fix">6. The fix</a>
+          <a href="#visible">7. How do you notice a missed detection?</a>
+          <a href="#lessons">8. Lessons</a>
+          <a href="#faq">9. Common questions</a>
         </nav>
-      </div>
+      </details>
     </aside>
 
     <main class="prose" id="main">
-      <p class="in-short"><strong>In short:</strong> ByteTrack can ignore a small object completely: with score fusion on, a low-confidence detection may never start a track. Here the object was also only 14x20 pixels at the model input. Fixing both made the alert fire.</p>
+      <p class="in-short"><strong>In short:</strong> ByteTrack can miss a small object that the detector does see. With <code>fuse_score</code> switched on, a weak new detection must overlap almost perfectly on the next frame, or it never gets a track ID. In our VIDS highway system a standing dog failed that test, and it was also only 14×20 pixels at the model input. A tracker change and image tiles fixed both.</p>
+      <img width="800" height="450" src="images/dog-small-object.svg" alt="The same dog twice. In the full view the model reads it as a person with 0.43. In the crop it reads it as a dog with 0.85.">
       <section id="what">
         <h2>1. What happened</h2>
         <p>
-          On 20 November we were testing VIDS on a GPU server with three 1080p cameras running at 25 fps. A dog walked
+          On 20 November we were testing <a href="../work/vids.html">VIDS</a> (Video Incident Detection System), our incident product for overview cameras, on a GPU server with three 1080p cameras running at 25 fps. A dog walked
           into a lane and stood still. Later, people walked on the road. These are exactly the "animal on road" and
           "pedestrian on highway" incidents the system exists to catch.
         </p>
         <p>
           VIDS raised nothing. TMCS, our other incident system, was watching the same view with the
-          <strong>same RT-DETR model at the same 640 px input</strong>, and it did raise the alert.
+          same RT-DETR model at the same 640 px input, and it did raise the alert.
         </p>
         <div class="callout">
           <strong>Why this one mattered:</strong> a false alarm gets noticed by an operator within seconds. A missed alarm
@@ -242,14 +287,14 @@
           <li>There was no <code>person</code> line at all.</li>
         </ul>
         <p>
-          So the dog wasn't being filtered out by a rule. It never reached the rules in the first place.
+          So the dog had disappeared before any rule could look at it.
         </p>
       </section>
 
       <section id="repro">
         <h2>3. Reproducing it</h2>
         <p>I took the recorded frames and ran RT-DETR on them offline in a few different ways:</p>
-        <table>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
           <thead><tr><th>Input</th><th>Result</th></tr></thead>
           <tbody>
             <tr><td>Full view at 640 px</td><td>Dog read as <strong>"person", 0.43</strong>. It was 12×15 px in the model input.</td></tr>
@@ -257,7 +302,7 @@
             <tr><td>Crop around the dog at 640 px</td><td>Dog, <strong>0.85</strong></td></tr>
             <tr><td>Second frame, full view at 640 px</td><td>The two people, 0.82 and 0.78</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <p>
           The people were detected well in the offline test, yet produced no log line on site. The dog was detected
           weakly and wrongly at full view, but well when cropped. That pointed to two separate problems.
@@ -265,74 +310,95 @@
       </section>
 
       <section id="cause1">
-        <h2>4. Cause 1: the tracker never started a track</h2>
+        <h2>4. Cause 1: why did ByteTrack never start a track?</h2>
         <p>
           VIDS only analyses <strong>tracked</strong> objects: a detection has to become a track with an ID before any
-          incident rule looks at it. RT-DETR ran through the standard Ultralytics ByteTrack setup with
-          <code>fuse_score: true</code>. With that setting:
+          incident rule looks at it. RT-DETR ran through the standard Ultralytics ByteTrack setup, where <a class="inline-link" href="https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/trackers/bytetrack.yaml" rel="noopener"><code>fuse_score</code> is on by default</a>. With that setting:
         </p>
         <ul>
           <li>A new track needs <em>IoU × score ≥ 0.30</em> on the very next pass to be confirmed, and it is dropped after
             one miss.</li>
-          <li>The low-score matching stage can never match these boxes, because the fused value is always too low.</li>
+          <li>The low-score matching stage does not help, because it only continues tracks that already have an ID.</li>
         </ul>
         <p>
-          A dog scoring 0.36–0.42, with a few pixels of jitter between passes, never got an ID. No ID, no track, no rule,
-          no alert, and no log line. I wrote a unit test that reproduces this exactly, so the cause is proven rather than
-          guessed.
+          A dog scoring 0.36–0.42, with a few pixels of jitter between passes, never got an ID. Without an ID there was no track, so the rules never ran and nothing was logged. I wrote a unit test that reproduces this exactly, so the cause is proven.
+        </p>
+        <h3>The arithmetic</h3>
+        <p>
+          Take the dog as a box of 35×50 px with a score of 0.40. On the next pass the box lands 5 px to the right and 5 px lower. The two boxes now share 1,350 of 2,150 px, an IoU of 0.63. Multiplied by the score, that is 0.25, and the tracker asks for 0.30. A score of 0.82 leaves more room, because an overlap of 0.37 is enough. A walking person can still miss that when the passes are far apart.
+        </p>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th>Detection score</th><th>Overlap (IoU) a new track needs on the next pass</th></tr></thead>
+          <tbody>
+            <tr><td>0.90</td><td>0.33</td></tr>
+            <tr><td>0.60</td><td>0.50</td></tr>
+            <tr><td>0.40</td><td>0.75</td></tr>
+            <tr><td>0.36</td><td>0.83</td></tr>
+            <tr><td>0.30</td><td>1.00, a perfect overlap</td></tr>
+          </tbody>
+        </table></div>
+        <p>
+          The smaller the box, the more a jitter of a few pixels costs. Small objects therefore lose twice: their score is low and their overlap is low.
         </p>
         <p>
-          TMCS has its own tracker, and that's why it alerted: weak new ("tentative") tracks match on a buffered IoU
+          TMCS has its own tracker, which is why it alerted: weak new ("tentative") tracks match on a buffered IoU
           without score fusion, and they survive one missed frame.
         </p>
         <div class="code-label">Same-day hotfix (tracker config)</div>
-        <pre><code># bytetrack config used for RT-DETR presence tracking
+        <pre tabindex="0"><code># bytetrack config used for RT-DETR presence tracking
 fuse_score: false   # was true: weak new tracks never survived to get an ID</code></pre>
       </section>
 
       <section id="cause2">
-        <h2>5. Cause 2: the object was too small for the model</h2>
+        <h2>5. Cause 2: how small was the dog for the model?</h2>
         <p>
           The overview camera's lane area is about 1,600 px wide. To fit RT-DETR's 640 px input it was scaled by 0.4, so
           a dog that was 35×50 px in the real frame became about <strong>14×20 px</strong> in what the model saw. At that
           size, a dog and a person look alike, and the score is weak either way.
         </p>
         <p>
-          This is easy to miss when you think in frame pixels. What matters is the object's size in the
-          <em>model's</em> input.
+          This is easy to miss when you think in frame pixels. The size that counts is the one at the model's input. My offline test used the full 1,920 px frame, which is why the dog was even smaller there.
         </p>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th>What is scaled to 640 px</th><th>Width</th><th>Scale</th><th>A 35×50 px dog becomes</th></tr></thead>
+          <tbody>
+            <tr><td>Full frame</td><td>1,920 px</td><td>0.33</td><td>12×17 px</td></tr>
+            <tr><td>Lane area, as VIDS ran it</td><td>1,600 px</td><td>0.40</td><td>14×20 px</td></tr>
+            <tr><td>One tile</td><td>960 px</td><td>0.67</td><td>23×33 px</td></tr>
+            <tr><td>Crop around the dog</td><td>640 px</td><td>1.00</td><td>35×50 px</td></tr>
+          </tbody>
+        </table></div>
       </section>
 
       <section id="fix">
         <h2>6. The fix</h2>
-        <div class="pipe-steps">
-          <div class="pipe-step"><div class="p-num">01</div><div><strong>Hotfix the same day</strong><p>Turned off score fusion for presence tracking so weak new tracks can live long enough to get an ID.</p></div></div>
-          <div class="pipe-step"><div class="p-num">02</div><div><strong>Port the TMCS tracker</strong><p>A time-aware ByteTrack per camera: buffered IoU matching, tentative tracks survive one miss, 2 hits to confirm, and retention in seconds rather than frames (moving objects 10 s, stationary 30 s, people and animals 60 s).</p></div></div>
-          <div class="pipe-step"><div class="p-num">03</div><div><strong>Tile wide areas automatically</strong><p>The lane area is cut into tiles no wider than 960 px, with overlap. Each tile runs separately and detections are merged with cross-tile NMS, so small objects stay big enough to classify.</p></div></div>
-          <div class="pipe-step"><div class="p-num">04</div><div><strong>Write it down as a requirement</strong><p>A person or animal at least 30×40 px in the 1080p frame, scoring at least 0.30 on most passes, must be detected and tracked.</p></div></div>
+        <div class="pipe-steps few">
+          <div class="pipe-step"><div class="p-num">1</div><div><strong>Hotfix the same day</strong><p>Turned off score fusion for presence tracking so weak new tracks can live long enough to get an ID.</p></div></div>
+          <div class="pipe-step"><div class="p-num">2</div><div><strong>Port the TMCS tracker</strong><p>A time-aware ByteTrack per camera: buffered IoU matching, tentative tracks survive one miss, 2 hits to confirm, and lost tracks are kept for a time in seconds: moving objects 10 s, stationary objects 30 s, people and animals 60 s.</p></div></div>
+          <div class="pipe-step"><div class="p-num">3</div><div><strong>Tile wide areas automatically</strong><p>The lane area is cut into tiles no wider than 960 px, with overlap. Each tile runs separately and detections are merged with cross-tile NMS, so small objects stay big enough to classify.</p></div></div>
+          <div class="pipe-step"><div class="p-num">4</div><div><strong>Write it down as a requirement</strong><p>A person or animal at least 30×40 px in the 1080p frame, scoring at least 0.30 on most passes, must be detected and tracked.</p></div></div>
         </div>
       </section>
 
       <section id="visible">
-        <h2>7. Making misses visible</h2>
+        <h2>7. How do you notice a missed detection?</h2>
         <p>
-          The real lesson was that the system had <em>silent gates</em>: places where a detection could disappear without
+          The system had silent gates: places where a detection could disappear without
           leaving a trace. Now every reason a detection is dropped is counted in the per-minute <code>[Presence]</code>
           line: too large, too small, glare at night, tentative track not yet confirmed, outside the lane, and so on.
         </p>
         <p>
-          If this ever happens again, the log will say <em>"seen 40, dropped 40 as tentative"</em> instead of saying
-          nothing. That turns a mystery into a five-minute fix.
+          If this ever happens again, the log will say <em>"seen 40, dropped 40 as tentative"</em> and point at the step that dropped them.
         </p>
       </section>
 
       <section id="lessons">
         <h2>8. Lessons</h2>
         <ul>
-          <li><strong>Test the tracker, not just the detector.</strong> The detector found the people. The tracker threw them away.</li>
-          <li><strong>Think in model-input pixels.</strong> A 35×50 px dog is fine; a 14×20 px dog is a coin toss.</li>
-          <li><strong>A sister system is a free test.</strong> Running TMCS on the same view is the only reason we caught this.</li>
-          <li><strong>Every filter should leave a footprint.</strong> If a detection can disappear, the logs should count it.</li>
+          <li>Test the tracker as well as the detector. The detector found the people. The tracker threw them away.</li>
+          <li>Think in model-input pixels. A 35×50 px dog is fine; a 14×20 px dog is a coin toss.</li>
+          <li>A sister system is a free test. Running TMCS on the same view is the only reason we caught this.</li>
+          <li>Every filter should leave a footprint. If a detection can disappear, the logs should count it.</li>
         </ul>
         <div class="confidential">
           <strong>Note:</strong> VIDS and TMCS are proprietary Arya Omnitalk systems. This post is shared at a level
@@ -340,74 +406,39 @@ fuse_score: false   # was true: weak new tracks never survived to get an ID</cod
         </div>
       </section>
 
+      <section class="art-sec" id="faq">
+        <h2>9. Common questions</h2>
+        <h3>What does fuse_score do in ByteTrack?</h3>
+        <p>It multiplies the overlap between two boxes by the detection score before the tracker compares it with its threshold. Strong detections match easily, and weak ones need a much better overlap. Turning it off lets weak objects keep their track.</p>
+        <h3>Does ByteTrack track low-confidence detections?</h3>
+        <p>It uses them to continue a track that already exists. A new track still has to start from a detection above the new-track threshold and be confirmed on the next frame.</p>
+        <h3>How small an object can a detector find?</h3>
+        <p>It depends on the size at the model input, after scaling. Our requirement is a person or animal of at least 30×40 px in a 1080p frame. Smaller objects need a longer lens, a larger input or tiles.</p>
+        <h3>When does image tiling help?</h3>
+        <p>Tiling helps when a wide view is scaled down so far that the object loses its shape. The view is cut into overlapping tiles, each tile goes through the model, and duplicate boxes are merged. It costs one model run per tile.</p>
+      </section>
+
       <aside class="related" aria-labelledby="related-t">
         <h2 id="related-t">Read next</h2>
         <ul>
           <li><a href="vids-12-cameras-one-gpu.html">Twelve cameras, one GPU: the lock that ate 90% of our frame time</a></li>
-          <li><a href="tmcs.html">Highway Incident Detection on Live PTZ Cameras (TMCS)</a></li>
-          <li><a href="object-detection.html">YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge</a></li>
-          <li><a href="../work/vides.html">VIDS case study: edge AI traffic enforcement</a></li>
+          <li><a href="tmcs.html">Highway incident detection on live PTZ cameras (TMCS)</a></li>
+          <li><a href="object-detection.html">YOLO vs RT-DETR: choosing an object detector for edge devices</a></li>
+          <li><a href="../work/vids.html">VIDS case study: highway incident detection from overview cameras</a></li>
+          <li><a href="vehicle-counting-free-flow-tolling.html">How to count vehicles at a toll point with no booth</a></li>
         </ul>
-        <p>More in <a class="inline-link" href="computer-vision.html">Computer Vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+        <p>More in <a class="inline-link" href="computer-vision.html">computer vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
       </aside>
     </main>
   </div>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>Shubham Kulkarni</strong> — Software Engineer, AI/ML
-      </div>
-      <ul>
-        <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-        <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-        <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
-      </ul>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> Shubham Kulkarni. Designed and built in Pune.</p>
+      <p><a href="./">All articles</a> <a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:kulkarnishub377@gmail.com">Email</a> <a href="#top">Back to top</a></p>
     </div>
   </footer>
 
-  <script>
-    const root = document.documentElement;
-    const themeBtn = document.getElementById('themeToggle');
-    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const currentTheme = () => root.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light');
-    themeBtn?.addEventListener('click', () => {
-      const next = currentTheme() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-    });
-
-    const progress = document.getElementById('readProgress');
-    window.addEventListener('scroll', () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total > 0) {
-        const pct = Math.min(1, Math.max(0, window.scrollY / total));
-        progress.style.transform = `scaleX(${pct})`;
-      }
-    }, { passive: true });
-
-    document.querySelector('.copy-link-btn')?.addEventListener('click', () => {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const btn = document.querySelector('.copy-link-btn');
-        const original = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-check" style="color:var(--ok)"></i>';
-        setTimeout(() => { btn.innerHTML = original; }, 2000);
-      });
-    });
-
-    document.querySelectorAll('.share-btn[data-platform]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const p = btn.dataset.platform;
-        const u = encodeURIComponent(window.location.href);
-        const t = encodeURIComponent(document.title);
-        let url = '';
-        if (p === 'linkedin') url = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
-        else if (p === 'twitter') url = `https://twitter.com/intent/tweet?url=${u}&text=${t}`;
-        else if (p === 'whatsapp') url = `https://api.whatsapp.com/send?text=${t}%20${u}`;
-        if (url) window.open(url, '_blank', 'width=600,height=500');
-      });
-    });
-  </script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>

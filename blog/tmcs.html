@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Highway Incident Detection on PTZ Cameras: TMCS Deep Dive</title>
-  <meta name="description" content="How TMCS detects stopped vehicles, wrong-way driving, people and animals on live PTZ highway cameras: YOLO + RT-DETR, ByteTrack and a 7-rule engine.">
+  <meta name="description" content="How TMCS detects stopped vehicles, wrong-way driving, people and animals on live PTZ highway cameras: YOLO and RT-DETR, time-aware tracking and 7 rules.">
   <meta name="author" content="Shubham Kulkarni">
-  <meta name="theme-color" content="#EA4B12">
+  <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202226" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/tmcs.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
@@ -14,18 +15,18 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/tmcs.html">
   <meta property="og:title" content="Highway Incident Detection on PTZ Cameras: TMCS Deep Dive">
-  <meta property="og:description" content="How TMCS detects stopped vehicles, wrong-way driving, people and animals on live PTZ highway cameras: YOLO + RT-DETR, ByteTrack and a 7-rule engine.">
+  <meta property="og:description" content="How TMCS detects stopped vehicles, wrong-way driving, people and animals on live PTZ highway cameras: YOLO and RT-DETR, time-aware tracking and 7 rules.">
   <meta property="og:site_name" content="Shubham Kulkarni">
   <meta property="og:locale" content="en_IN">
   <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/tmcs.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Automated Highway Incident Detection on Live PTZ Cameras">
+  <meta property="og:image:alt" content="Highway Incident Detection on PTZ Cameras: TMCS Deep Dive">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Highway Incident Detection on PTZ Cameras: TMCS Deep Dive">
-  <meta name="twitter:description" content="How TMCS detects stopped vehicles, wrong-way driving, people and animals on live PTZ highway cameras: YOLO + RT-DETR, ByteTrack and a 7-rule engine.">
+  <meta name="twitter:description" content="How TMCS detects stopped vehicles, wrong-way driving, people and animals on live PTZ highway cameras: YOLO and RT-DETR, time-aware tracking and 7 rules.">
   <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/tmcs.jpg">
 
   <!-- Schema.org JSON-LD -->
@@ -38,13 +39,13 @@
    "@id": "https://shubhamkulkarni.me/blog/tmcs.html#article",
    "mainEntityOfPage": "https://shubhamkulkarni.me/blog/tmcs.html",
    "url": "https://shubhamkulkarni.me/blog/tmcs.html",
-   "headline": "Automated Highway Incident Detection on Live PTZ Cameras",
-   "description": "How TMCS detects stopped vehicles, wrong-way driving, people and animals on live PTZ highway cameras: YOLO + RT-DETR, ByteTrack and a 7-rule engine.",
+   "headline": "Highway incident detection on live PTZ cameras",
+   "description": "How TMCS detects stopped vehicles, wrong-way driving, people and animals on live PTZ highway cameras: YOLO and RT-DETR, time-aware tracking and 7 rules.",
    "image": [
     "https://shubhamkulkarni.me/blog/images/og/tmcs.jpg"
    ],
    "datePublished": "2026-03-12T09:00:00+05:30",
-   "dateModified": "2026-12-22T09:00:00+05:30",
+   "dateModified": "2026-12-25T09:00:00+05:30",
    "author": {
     "@type": "Person",
     "@id": "https://shubhamkulkarni.me/#person",
@@ -60,20 +61,43 @@
     "@id": "https://shubhamkulkarni.me/#person"
    },
    "inLanguage": "en",
-   "wordCount": 1556,
+   "wordCount": 1896,
    "isPartOf": {
     "@type": "Blog",
     "@id": "https://shubhamkulkarni.me/blog/#blog",
     "name": "Shubham Kulkarni Engineering Blog",
     "url": "https://shubhamkulkarni.me/blog/"
    },
-   "abstract": "TMCS (Traffic Monitoring Camera System) turns existing highway PTZ cameras into automatic incident detectors. YOLO finds vehicles, RT-DETR finds people, animals and debris, and 7 time-based rules decide when to alert an operator.",
+   "abstract": "TMCS (Traffic Monitoring Camera System) turns the PTZ cameras that already stand along a highway into automatic incident detectors. YOLO finds vehicles, RT-DETR finds people, animals and debris, a time-aware tracker follows them, and seven rules decide when to alert the operator. When an operator moves the camera, detection pauses until the view is steady and the right zones are loaded.",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
      ".in-short"
     ]
-   }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Automatic incident detection"
+    },
+    {
+     "@type": "Thing",
+     "name": "Pan–tilt–zoom camera"
+    },
+    {
+     "@type": "Thing",
+     "name": "Traffic monitoring"
+    },
+    {
+     "@type": "Thing",
+     "name": "Object detection"
+    }
+   ],
+   "citation": [
+    "https://pib.gov.in/PressReleasePage.aspx?PRID=1968447",
+    "https://ihmcl.co.in/wp-content/uploads/2024/04/ATMS_Training_PDF.pdf",
+    "https://arxiv.org/abs/2110.06864"
+   ]
   },
   {
    "@type": "BreadcrumbList",
@@ -99,8 +123,46 @@
     {
      "@type": "ListItem",
      "position": 4,
-     "name": "Highway Incident Detection on Live PTZ Cameras (TMCS)",
+     "name": "Highway incident detection on live PTZ cameras",
      "item": "https://shubhamkulkarni.me/blog/tmcs.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://shubhamkulkarni.me/blog/tmcs.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is TMCS on a highway?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "TMCS stands for Traffic Monitoring Camera System. It is the part of a highway's traffic management system (ATMS) that watches the road through PTZ cameras. In NHAI's 2023 standards these cameras also detect accidents and stalled vehicles."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between TMCS, VIDS and VIDES?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "TMCS detects incidents on PTZ cameras that operators can move. VIDS detects incidents on fixed overview cameras. VIDES reads number plates and records traffic violations with lane cameras."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does AI incident detection need new cameras?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "TMCS does not. It uses the RTSP video of existing PTZ cameras and controls them through ONVIF, which most vendors support."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the system replace the operators?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It selects what needs attention and attaches the evidence. The operator checks the incident and decides what happens next."
+     }
     }
    ]
   }
@@ -111,8 +173,7 @@
   <!-- Typography & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
@@ -120,60 +181,40 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
   <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') {
-          document.documentElement.setAttribute('data-theme', t);
-        }
-      } catch (e) {}
-    })();
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) { } if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
   </script>
   <meta property="article:published_time" content="2026-03-12T09:00:00+05:30">
-  <meta property="article:modified_time" content="2026-12-22T09:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-25T09:00:00+05:30">
   <meta property="article:author" content="Shubham Kulkarni">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav" id="nav">
+    <a class="nav-name" href="../">Shubham Kulkarni</a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#projects">Projects</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#skills">Skills</a>
+      <a href="./" aria-current="true">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+    <a class="nav-cv" href="../Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="nav-menu" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="progress" id="readProgress" aria-hidden="true"></div>
+  </div>
 
-  <!-- Reading Progress Bar -->
-  <div class="progress" id="readProgress" aria-hidden="true"></div>
-
-  <!-- Accessible Skip Link -->
-  <a href="#main" class="skip">Skip to main content</a>
-
-  <!-- Navigation -->
-  <nav class="nav" id="mainNav">
-    <div class="wrap nav-inner">
-      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
-        <span class="brand-mark">SK</span>
-        <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
-      </a>
-
-      <div class="nav-actions">
-        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
-        <span class="read-badge"><i class="far fa-clock"></i> <span>18 min read</span></span>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
-          <i class="fas fa-moon i-dark"></i>
-          <i class="fas fa-sun i-light"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Article Header -->
   <header class="art-header">
-    <div class="wrap-prose">
+    <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer Vision</a></nav>
-      <span class="art-tag"><i class="fas fa-video"></i> Production Case Study &bull; Arya Omnitalk</span>
-      <h1 class="art-title">Automated <em>Highway Incident Detection</em> on Live PTZ Cameras</h1>
-      <p class="art-lede">
-        A control room can't watch every camera at once. TMCS turns existing PTZ streams into incident alerts with evidence attached. This is the technical deep dive: dual-model detection, time-aware tracking, PTZ handling and the rules engine.
-      </p>
+      <h1 class="art-title">Highway incident detection on live PTZ cameras</h1>
+      <p class="art-lede">A control room cannot watch every camera at once. TMCS turns existing PTZ streams into incident alerts with evidence attached. This post covers the two detectors, the tracker, what happens when the camera moves, the rules and the bugs we met on live roads.</p>
 
-      <div class="art-meta">
+      <div class="art-bar"><div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="38" height="38">
           <div>
@@ -182,29 +223,31 @@
           </div>
         </div>
         <div class="art-meta-item">
-          <i class="far fa-calendar-alt"></i>
           <div>
             <b>Published</b>
-            <span>March 2026 (Updated Dec 2026)</span>
+            <span>March 2026, updated <time datetime="2026-12-25">25 December 2026</time></span>
           </div>
         </div>
         <div class="art-meta-item">
-          <i class="fas fa-shield-alt"></i>
           <div>
-            <b>Standard Alignment</b>
-            <span>NHAI ATMS Circular 11.53/2023 (1 km Spacing)</span>
+            <b>Topic</b>
+            <span>Automatic incident detection</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Reading time</b>
+            <span>10 min</span>
           </div>
         </div>
       </div>
-
-      <!-- Social Share Bar -->
       <div class="share-bar">
-        <span>Share Analysis:</span>
-        <button class="share-btn" data-platform="linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></button>
-        <button class="share-btn" data-platform="twitter" title="Share on X"><i class="fab fa-x-twitter"></i></button>
-        <button class="share-btn" data-platform="whatsapp" title="Share via WhatsApp"><i class="fab fa-whatsapp"></i></button>
-        <button class="share-btn copy-link-btn" title="Copy Article URL"><i class="fas fa-link"></i></button>
-      </div>
+        <span>Share</span>
+        <button type="button" class="share-btn" data-platform="linkedin">LinkedIn</button>
+        <button type="button" class="share-btn" data-platform="twitter">X</button>
+        <button type="button" class="share-btn" data-platform="whatsapp">WhatsApp</button>
+        <button type="button" class="share-btn copy-link-btn">Copy link</button>
+      </div></div>
     </div>
   </header>
 
@@ -213,523 +256,244 @@
 
     <!-- Sticky Table of Contents Sidebar -->
     <aside class="art-sidebar">
-      <div class="toc-box">
-        <div class="toc-title"><i class="fas fa-list-ul"></i> TMCS Architecture</div>
-        <nav>
-          <ul class="toc-list">
-            <li><a href="#macro-problem">1. The ATMS Scale Bottleneck</a></li>
-            <li><a href="#pipeline-architecture">2. 8-Stage Processing Pipeline</a></li>
-            <li><a href="#dual-model-detection">3. Dual-Model: YOLOv8 + RT-DETR</a></li>
-            <li><a href="#kalman-occlusion">4. dt-Aware Kalman &amp; Occlusion</a></li>
-            <li><a href="#rider-tagging-math">5. Rider-Aware Occupant Tagging</a></li>
-            <li><a href="#ptz-circuit-breaker">6. PTZ Safety &amp; ONVIF Backoff</a></li>
-            <li><a href="#production-code">7. Production Tracker &amp; Rules Engine</a></li>
-            <li><a href="#benchmarks">8. Internal Engineering Benchmarks</a></li>
-            <li><a href="#court-grade-evidence">9. SHA-256 Court-Grade Evidence</a></li>
-            <li><a href="#operational-lessons">10. Live Highway Failure Modes</a></li>
-          </ul>
+      <details class="toc">
+        <summary>Contents</summary>
+        <nav class="toc-list" aria-label="Contents">
+          <a href="#macro-problem">1. Why detect incidents on PTZ cameras?</a>
+          <a href="#pipeline-architecture">2. How does TMCS turn a video stream into an incident?</a>
+          <a href="#dual-model-detection">3. Why use two detectors, YOLO and RT-DETR?</a>
+          <a href="#kalman-occlusion">4. Why does each camera need its own time-aware tracker?</a>
+          <a href="#rider-tagging-math">5. How do you tell a rider from a pedestrian?</a>
+          <a href="#ptz-circuit-breaker">6. What happens when an operator moves the camera?</a>
+          <a href="#rules">7. Which incidents does TMCS detect?</a>
+          <a href="#benchmarks">8. How fast are tracking and rules?</a>
+          <a href="#court-grade-evidence">9. How is the evidence protected against changes?</a>
+          <a href="#operational-lessons">10. What went wrong on live roads?</a>
+          <a href="#faq">11. Common questions</a>
         </nav>
-      </div>
+      </details>
     </aside>
 
     <!-- Prose Article Body -->
     <main class="prose" id="main">
-      <p class="in-short"><strong>In short:</strong> TMCS (Traffic Monitoring Camera System) turns existing highway PTZ cameras into automatic incident detectors. YOLO finds vehicles, RT-DETR finds people, animals and debris, and 7 time-based rules decide when to alert an operator.</p>
+      <p class="in-short"><strong>In short:</strong> TMCS (Traffic Monitoring Camera System) turns the PTZ cameras that already stand along a highway into automatic incident detectors. YOLO finds vehicles, RT-DETR finds people, animals and debris, a time-aware tracker follows them, and seven rules decide when to alert the operator. When an operator moves the camera, detection pauses until the view is steady and the right zones are loaded.</p>
 
-      <section id="macro-problem">
-        <h2>1. The ATMS Scale Bottleneck: 1 Camera Every Kilometre</h2>
-        <p>
-          On October 17, 2023, the National Highways Authority of India (NHAI) issued circular <strong>11.53/2023</strong> revising the Advanced Traffic Management System (ATMS) specifications. The mandate required intelligent Pan-Tilt-Zoom (PTZ) traffic monitoring cameras spaced roughly every <strong>one kilometre</strong> along access-controlled expressways and national corridors.
-        </p>
-        <p>
-          For a 300 km highway corridor, this introduces over 300 continuous RTSP video streams arriving at the Traffic Management Centre (TMC). Human operators suffer cognitive vigilance decrements within 20 minutes of watching multiple surveillance monitors:
-        </p>
-        <ul>
-          <li><strong>The False Sense of Coverage:</strong> A stationary vehicle in the fast lane, a pedestrian walking in the median, or an animal crossing at night is missed if an operator is observing a different quadrant of video tiles.</li>
-          <li><strong>Raw Video vs. Structured Audit Trails:</strong> Handing a control room an unindexed video feed forces retroactive investigation after a fatal collision has already occurred.</li>
-        </ul>
-        <p>
-          <strong>TMCS (Traffic Monitoring Camera System)</strong> was engineered at Arya Omnitalk (Arvind Group) to serve as the autonomous detection foundation beneath the ATMS: watching every video stream continuously, executing 7 deterministic incident verification rules across 11 object classes, and emitting SHA-256-hashed, version-traceable incident events to operators within seconds.
-        </p>
+      <div class="stat-grid">
+        <div class="stat-card"><span class="stat-num">26</span><span class="stat-lbl">Camera streams on one GPU server</span></div>
+        <div class="stat-card"><span class="stat-num">7</span><span class="stat-lbl">Incident rules</span></div>
+        <div class="stat-card"><span class="stat-num">11</span><span class="stat-lbl">Object classes</span></div>
+        <div class="stat-card"><span class="stat-num">60 s</span><span class="stat-lbl">Memory for a hidden person or animal</span></div>
+      </div>
 
-        <!-- KPI Grid -->
-        <div class="stat-grid">
-          <div class="stat-card">
-            <span class="stat-num">1.5 ms</span>
-            <span class="stat-lbl">p50 Tracking &amp; Rules Latency (10 Objects)</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">&le;45 ms</span>
-            <span class="stat-lbl">p95 dual-model inference target</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">26</span>
-            <span class="stat-lbl">Concurrent camera streams on one GPU server</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">60 s</span>
-            <span class="stat-lbl">Category-Aware Occlusion Track Retention</span>
-          </div>
-        </div>
+      <section class="art-sec" id="macro-problem">
+        <h2>1. Why detect incidents on PTZ cameras?</h2>
+        <p>India's highway authority, NHAI, revised its standards for traffic management systems in October 2023. According to the <a class="inline-link" href="https://pib.gov.in/PressReleasePage.aspx?PRID=1968447" rel="noopener">government press release</a>, traffic monitoring cameras are placed every kilometre and should detect accidents and stalled vehicles automatically. An <a class="inline-link" href="https://ihmcl.co.in/wp-content/uploads/2024/04/ATMS_Training_PDF.pdf" rel="noopener">ATMS training document</a> describes them as pan-tilt-zoom (PTZ) cameras, with one operator for every 15.</p>
+        <p>On a 300 km corridor that is about 300 live streams and 20 operators. A car that stops at camera 214 is on somebody's wall, in a small tile, next to fourteen others. TMCS watches all the streams and brings that one to the front.</p>
+        <p>The cameras are already on the poles and belong to different vendors. Nothing at the roadside has to be replaced, because TMCS works on their video and controls them over ONVIF. I am the core engineer of TMCS at Arya Omnitalk.</p>
       </section>
 
-      <section id="pipeline-architecture">
-        <h2>2. High-Level 8-Stage Processing Pipeline</h2>
-        <p>
-          Nothing becomes an alert in TMCS until every stage in the processing graph agrees. The pipeline isolates hardware communication, computer vision inference, geometric tracking, temporal validation, and cryptographic delivery into strict decoupled layers:
-        </p>
-
-        <!-- Pipeline Steps -->
-        <div class="pipe-steps">
-          <div class="pipe-step">
-            <div class="p-num">01</div>
-            <div>
-              <strong>Multi-Vendor ONVIF Device Discovery</strong>
-              <p>Dynamic capability negotiation across Hikvision, Dahua, Axis, and CP PLUS PTZ units with credential vaulting and non-blocking asynchronous state machines.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">02</div>
-            <div>
-              <strong>RTSP Ingest &amp; Frame Synchronization</strong>
-              <p>25–30 FPS hardware-accelerated GStreamer/MediaMTX decode with frame timestamp monotonicity enforcement and a backoff that leaves dead cameras alone instead of waiting on socket timeouts.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">03</div>
-            <div>
-              <strong>Preset Scene Gating &amp; Dynamic ROIs</strong>
-              <p>Checks PTZ positioning. When an operator moves the camera or recalls a preset, analytics pause until mechanical motion ceases, loading the preset's dedicated lane polygons.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">04</div>
-            <div>
-              <strong>Dual-Model TensorRT Inference Engine</strong>
-              <p>YOLOv8 detects rigid vehicles (cars, trucks, buses, bikes); RT-DETR detects deformable objects (pedestrians, cows, fallen tire debris). Class-agnostic NMS merges candidates.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">05</div>
-            <div>
-              <strong>ByteTrack with &Delta;t-Aware Kalman Filtering</strong>
-              <p>Tracks objects across variable-interval video frames using state vector $[x_c, y_c, a, h, \dot{x}_c, \dot{y}_c, \dot{a}, \dot{h}]$. Retains occluded objects for up to 60 seconds.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">06</div>
-            <div>
-              <strong>Deterministic Incident Rule Engine</strong>
-              <p>7 spatial-temporal incident rules evaluate candidate states: stopped vehicles, wrong-way driving, pedestrians on highway, animals, debris, queues, and illegal parking.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">07</div>
-            <div>
-              <strong>Event Lifecycle &amp; Spatial Deduplication</strong>
-              <p>State machine manages candidate &rarr; confirmed &rarr; active &rarr; cleared phases. Prevents alert fatigue by collapsing redundant bounding triggers into a single persistent incident entity.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">08</div>
-            <div>
-              <strong>Court-Grade Evidence &amp; ATMS Dispatch Hand-off</strong>
-              <p>Generates immutable Write-Once-Read-Many (WORM) packages with a clean frame and its SHA-256 digest, then pushes the event to operators over SSE.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="dual-model-detection">
-        <h2>3. Dual-Model Detection: YOLOv8 + RT-DETR</h2>
-        <p>
-          Highway computer vision presents an intrinsic architectural trade-off: CNN detectors excel at rigid rectangular vehicles at high speeds, while Deformable Transformer detectors excel at capturing non-rigid, arbitrary-aspect-ratio objects like cattle, fallen cardboard boxes, or crouching pedestrians.
-        </p>
-        <p>
-          Running two separate forward passes on edge GPU servers would cut framerates below the mandatory 25 FPS NHAI threshold. We resolved this through a <strong>Class-Specialized Dual-Engine Scheduler</strong> executed via TensorRT:
-        </p>
-
-        <div class="callout">
-          <strong>The Class-Agnostic NMS Fusion Strategy:</strong> YOLOv8s runs on the primary frame at FP16 precision predicting 8 vehicle classes. Simultaneously, an RT-DETR-Lite head evaluates features for Pedestrians, Animals, and Road Debris. A fast CUDA kernel executes class-agnostic Non-Maximum Suppression (IoU threshold 0.65) to eliminate cross-model duplicate boxes, ensuring zero false multi-class splits.
-        </div>
-      </section>
-
-      <section id="kalman-occlusion">
-        <h2>4. Mathematical Formulation: &Delta;t-Aware Kalman Tracking &amp; Occlusion</h2>
-        <p>
-          Standard Multi-Object Tracking algorithms (such as SORT or standard ByteTrack) assume an idealized constant sampling time ($\Delta t = \text{constant}$). In real-world RTSP streaming over cellular 4G or fiber switches, packet jitter and network lag cause inter-frame intervals to oscillate between 28 ms and 75 ms.
-        </p>
-        <p>
-          A constant $\Delta t$ assumption causes the Kalman covariance matrix $\mathbf{P}$ to desynchronize, resulting in lost tracks during high-speed vehicle maneuvers. TMCS calculates dynamic delta-time timestamps $\Delta t_k = t_k - t_{k-1}$ per frame:
-        </p>
-
-        <div class="code-label">Continuous-to-Discrete Kalman State Transition Formulation</div>
-        <div class="math">$$\mathbf{x} = \begin{bmatrix} x_c & y_c & a & h & \dot{x}_c & \dot{y}_c & \dot{a} & \dot{h} \end{bmatrix}^T$$
-$$\mathbf{F}(\Delta t_k) = \begin{bmatrix}
-\mathbf{I}_{4 \times 4} & \Delta t_k \cdot \mathbf{I}_{4 \times 4} \\
-\mathbf{0}_{4 \times 4} & \mathbf{I}_{4 \times 4}
-\end{bmatrix}, \quad
-\mathbf{Q}(\Delta t_k) = \mathbf{G} \mathbf{Q}_c \mathbf{G}^T$$
-$$\mathbf{x}_{k|k-1} = \mathbf{F}(\Delta t_k) \mathbf{x}_{k-1|k-1}$$
-$$\mathbf{P}_{k|k-1} = \mathbf{F}(\Delta t_k) \mathbf{P}_{k-1|k-1} \mathbf{F}^T(\Delta t_k) + \mathbf{Q}(\Delta t_k)$$</div>
-
-        <p>
-          Where:
-        </p>
-        <ul>
-          <li>$(x_c, y_c)$ represents bounding box centroid coordinates, $a = w/h$ is the aspect ratio, and $h$ is bounding box height.</li>
-          <li>$\mathbf{Q}(\Delta t_k)$ is the piecewise continuous white noise process covariance scaling with $\Delta t_k^3$ and $\Delta t_k^2$.</li>
-          <li><strong>Category-Aware Retention:</strong> Fast vehicles are dropped if unobserved for 30 frames (1.2 s). However, Pedestrians and Animals (which frequently disappear behind 16-wheel semi-trucks) have their state propagation extended to <strong>60 seconds ($1,500\text{ frames}$)</strong> before track eviction, preventing track ID fragmentation when the person emerges on the other side.</li>
+      <section class="art-sec" id="pipeline-architecture">
+        <h2>2. How does TMCS turn a video stream into an incident?</h2>
+        <p>Every stream goes through the same eight steps. A step that is not sure stops the process, so an alert means that all of them agreed.</p>
+        <ul class="pipe-steps few">
+          <li><span class="ps-n">1</span><b>Connect</b><small>Find the camera and its video profiles over ONVIF, whatever the vendor.</small></li>
+          <li><span class="ps-n">2</span><b>Read</b><small>Decode the RTSP stream and keep only the newest frame, with its capture time.</small></li>
+          <li><span class="ps-n">3</span><b>Check the view</b><small>Is the camera at a known preset and standing still? If yes, load the zones drawn for that preset.</small></li>
+          <li><span class="ps-n">4</span><b>Detect</b><small>YOLO for vehicles, RT-DETR for people, animals and debris.</small></li>
+          <li><span class="ps-n">5</span><b>Track</b><small>A tracker of its own for each camera gives every object an ID.</small></li>
+          <li><span class="ps-n">6</span><b>Apply the rules</b><small>Seven rules look at each track and each zone and count in seconds.</small></li>
+          <li><span class="ps-n">7</span><b>Open one incident</b><small>Repeated detections of the same event stay one incident with a start and an end.</small></li>
+          <li><span class="ps-n">8</span><b>Hand over</b><small>Save the evidence with its hash and push the incident to the operator's screen.</small></li>
         </ul>
       </section>
 
-      <section id="rider-tagging-math">
-        <h2>5. Rider-Aware Occupant Tagging</h2>
-        <p>
-          One of the largest operational headaches in Indian highway surveillance is the "Pedestrian Alarm Storm." Because object detectors output independent classes for `person` and `motorcycle`, a motorcycle carrying two passengers regularly fires two simultaneous "Pedestrian on Highway" alerts to the control room.
-        </p>
-        <p>
-          TMCS eliminates this by computing geometric spatial containment before passing detections to the incident rule engine:
-        </p>
-
-        <div class="code-label">Rider-Vehicle Geometric Containment Criterion</div>
-        <div class="math">$$\text{Containment}(P_i, V_j) = \frac{\text{Area}(B_{P_i} \cap B_{V_j})}{\text{Area}(B_{P_i})}$$
-$$\text{IsOccupant}(P_i) = \begin{cases}
-\text{True}, & \text{if } \max_{j} \text{Containment}(P_i, V_j) \ge 0.55 \text{ and } y_{\text{bottom}, P_i} \le y_{\text{bottom}, V_j} + 0.15 h_{V_j} \\
-\text{False}, & \text{otherwise}
-\end{cases}$$</div>
-
-        <p>
-          If a detected person's bounding box is more than 55% contained inside a two-wheeler, tractor, or auto-rickshaw bounding box, and the person's feet do not extend below the vehicle's road contact patch, the person is tagged as an `occupant`. <strong>Only unparented persons</strong> can trigger the "Pedestrian on Highway" incident rule, so a passing motorcycle no longer raises a pedestrian alarm.
-        </p>
-      </section>
-
-      <section id="ptz-circuit-breaker">
-        <h2>6. PTZ Safety &amp; ONVIF Backoff</h2>
-        <p>
-          Unlike static gantry cameras (like VIDES), PTZ cameras move physically. If an operator uses a joystick to pan the camera 90 degrees to inspect a toll plaza lane, a naive analytics engine would evaluate moving road pixels against old static ROI polygons, triggering dozens of false "Wrong-Way Driving" alarms.
-        </p>
-
-        <!-- Pipeline Steps -->
-        <div class="pipe-steps">
-          <div class="pipe-step">
-            <div class="p-num">PTZ</div>
-            <div>
-              <strong>Mechanical Motion State Interceptor</strong>
-              <p>TMCS continuously monitors ONVIF PTZ status vectors. Whenever Pan, Tilt, or Zoom velocity is non-zero, the tracking matrix is instantly flushed, and all incident rules enter an atomic PAUSE state.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">Sync</div>
-            <div>
-              <strong>Sub-10ms Preset ROI Geometry Reload</strong>
-              <p>Once mechanical motion ceases and the camera locks onto a target preset (e.g., "Preset 4: Northbound Curve"), TMCS fetches that specific preset's calibrated lane geometry via a single batched SQL query in &lt;10 ms.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">Auto</div>
-            <div>
-              <strong>Automatic Return to the Watch Position</strong>
-              <p>If an operator manually moves a PTZ camera for inspection and forgets to return it, an automated watchdog timer expires after 120 seconds, issuing an ONVIF AbsoluteMove command to return the camera to its primary surveillance preset.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="production-code">
-        <h2>7. Production Implementation: Tracker &amp; Wrong-Way Rule</h2>
-
-        <div class="code-label">tmcs_engine.py — Production Rider-Aware Tracker &amp; Wrong-Way Incident Detector</div>
-        <pre><code>import math
-import numpy as np
-from typing import List, Dict, Any, Optional
-
-class TMCSIncidentEngine:
-    def __init__(self, lane_heading_deg: float, speed_threshold_kmh: float = 15.0):
-        self.lane_heading_deg = lane_heading_deg
-        self.lane_vector = np.array([
-            math.cos(math.radians(lane_heading_deg)),
-            math.sin(math.radians(lane_heading_deg))
-        ])
-        self.speed_threshold_kmh = speed_threshold_kmh
-        self.wrong_way_candidates: Dict[int, int] = {} # track_id -> consecutive_frames
-
-    def filter_rider_occupants(self, detections: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-        """
-        Suppresses false pedestrian alerts by tagging riders inside two-wheelers.
-        """
-        persons = [d for d in detections if d['class_name'] == 'pedestrian']
-        vehicles = [d for d in detections if d['class_name'] in ['motorcycle', 'bicycle', 'auto_rickshaw']]
-        
-        filtered = []
-        for p in detections:
-            if p['class_name'] != 'pedestrian':
-                filtered.append(p)
-                continue
-            
-            # Check geometric containment against all active vehicles
-            p_box = p['bbox'] # [x1, y1, x2, y2]
-            p_area = (p_box[2] - p_box[0]) * (p_box[3] - p_box[1])
-            is_occupant = False
-
-            for v in vehicles:
-                v_box = v['bbox']
-                # Compute intersection
-                ix1 = max(p_box[0], v_box[0])
-                iy1 = max(p_box[1], v_box[1])
-                ix2 = min(p_box[2], v_box[2])
-                iy2 = min(p_box[3], v_box[3])
-
-                if ix2 &gt; ix1 and iy2 &gt; iy1:
-                    intersection_area = (ix2 - ix1) * (iy2 - iy1)
-                    if (intersection_area / p_area) &gt;= 0.55:
-                        is_occupant = True
-                        break
-            
-            if not is_occupant:
-                filtered.append(p) # Retain genuine pedestrian walking on road
-        return filtered
-
-    def evaluate_wrong_way_rule(self, track_id: int, trajectory_pts: List[np.ndarray], fps: float) -> bool:
-        """
-        Vector angle dot-product against calibrated lane direction vector.
-        Requires 15 consecutive frames of opposite velocity to trigger incident.
-        """
-        if len(trajectory_pts) &lt; 10:
-            return False
-
-        # Calculate smoothed velocity vector across last 10 points
-        start_pt = trajectory_pts[-10]
-        end_pt = trajectory_pts[-1]
-        displacement = end_pt - start_pt
-        distance_px = np.linalg.norm(displacement)
-
-        if distance_px &lt; 15.0: # Below motion noise threshold
-            return False
-
-        vel_vector = displacement / distance_px
-        # Dot product: cos(theta) = u . v
-        cos_similarity = np.dot(vel_vector, self.lane_vector)
-
-        # Opposite direction condition: angle &gt; 135 degrees (cos &lt; -0.707)
-        if cos_similarity &lt;= -0.707:
-            self.wrong_way_candidates[track_id] = self.wrong_way_candidates.get(track_id, 0) + 1
-        else:
-            self.wrong_way_candidates[track_id] = max(0, self.wrong_way_candidates.get(track_id, 0) - 1)
-
-        # Confirm incident if sustained for 15 consecutive evaluated frames (~0.5s)
-        return self.wrong_way_candidates[track_id] &gt;= 15</code></pre>
-      </section>
-
-      <section id="benchmarks">
-        <h2>8. Internal Engineering Benchmarks</h2>
-        <p>
-          We benchmarked TMCS across thousands of hours of live highway footage from operational national corridors:
-        </p>
-
-        <!-- Benchmark Component -->
-        <div class="bench-grid">
-          <div class="b-cell">
-            <strong>Tracker + Rule Latency vs Object Density</strong>
-            <div class="b-bars">
-              <div class="b-row">
-                <span>10 Objects (Light Traffic)</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 15%;"></div></div>
-                <b>1.5 ms</b>
-              </div>
-              <div class="b-row">
-                <span>40 Objects (Dense Highway)</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 52%;"></div></div>
-                <b>5.3 ms</b>
-              </div>
-              <div class="b-row">
-                <span>80 Objects (Toll Queue / Gridlock)</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div>
-                <b>10.3 ms</b>
-              </div>
-            </div>
-          </div>
-
-          <div class="b-cell">
-            <strong>System Operational Resilience</strong>
-            <div class="b-bars">
-              <div class="b-row">
-                <span>ONVIF Dead Camera Ejection</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 5%;"></div></div>
-                <b>immediate (was a 10–30 s timeout)</b>
-              </div>
-              <div class="b-row">
-                <span>Preset Sync Database Latency</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 10%;"></div></div>
-                <b>&lt;10 ms (-99.6%)</b>
-              </div>
-              <div class="b-row">
-                <span>Thread Shutdown Determinism</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 12%;"></div></div>
-                <b>&lt;0.5 s (Zero hangs)</b>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <table class="why">
-          <thead>
-            <tr>
-              <th>Evaluation Parameter</th>
-              <th>Legacy NVR Video Analytics</th>
-              <th>TMCS Production Incident Layer</th>
-              <th>System Impact</th>
-            </tr>
-          </thead>
+      <section class="art-sec" id="dual-model-detection">
+        <h2>3. Why use two detectors, YOLO and RT-DETR?</h2>
+        <p>Vehicles are large, stiff and very common in the training data. A custom-trained YOLO model finds them quickly. People, animals and fallen cargo are smaller, change shape and appear rarely. For those we use RT-DETR-L, a transformer detector that looks at the whole picture at once and gives one box per object, without a separate clean-up step.</p>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th></th><th>YOLO</th><th>RT-DETR</th></tr></thead>
           <tbody>
-            <tr>
-              <td><strong>PTZ Motion Behavior</strong></td>
-              <td>Fires hundreds of false alarms during panning</td>
-              <td><strong>Atomic track pause &amp; preset ROI reload</strong></td>
-              <td>Zero false alerts during camera adjustment</td>
-            </tr>
-            <tr>
-              <td><strong>Rider vs Pedestrian Disambiguation</strong></td>
-              <td>None (2 alerts per passing motorcycle)</td>
-              <td><strong>Geometric spatial containment filter</strong></td>
-              <td>Riders no longer raise pedestrian alerts</td>
-            </tr>
-            <tr>
-              <td><strong>Occlusion Handling</strong></td>
-              <td>Drops track after 15–30 frames</td>
-              <td><strong>&Delta;t-aware Kalman retention up to 60s</strong></td>
-              <td>Tracks cows/people emerging from behind trucks</td>
-            </tr>
-            <tr>
-              <td><strong>Evidence Authentication</strong></td>
-              <td>Mutable JPEG files on filesystem</td>
-              <td><strong>WORM storage with SHA-256 digest</strong></td>
-              <td>Later edits are detectable</td>
-            </tr>
+            <tr><th>Finds</th><td>Car, motorcycle, truck, bus, mini bus, auto-rickshaw, tractor, bicycle</td><td>Pedestrian, animal, road debris</td></tr>
+            <tr><th>Main job</th><td>Stopped, parked, wrong-way and queueing vehicles</td><td>Anything on the carriageway that is not a vehicle</td></tr>
+            <tr><th>Cost per frame</th><td>Low</td><td>High, the heaviest model in the stack</td></tr>
           </tbody>
-        </table>
+        </table></div>
+        <p>When the two models draw boxes on the same object, the overlap decides which one stays, so one object is never reported twice. The differences between the two families are explained in <a class="inline-link" href="object-detection.html">YOLO vs RT-DETR</a>.</p>
       </section>
 
-      <section id="court-grade-evidence">
-        <h2>9. SHA-256 Court-Grade Evidence Architecture</h2>
-        <p>
-          Under Indian evidence law and police dispute standards, electronic evidence must satisfy strict tamper-evident chain-of-custody protocols. If an operator can open an incident snapshot in GIMP or Photoshop and alter a license plate or vehicle position, the evidence is discarded in court.
-        </p>
+      <section class="art-sec" id="kalman-occlusion">
+        <h2>4. Why does each camera need its own time-aware tracker?</h2>
+        <p>Many trackers count in frames: "keep a lost object for 30 frames". That is fine for one camera at a fixed rate. TMCS shares one GPU between many cameras, so the rate of each camera changes with the load. Thirty frames can be four seconds on one site and a minute on another.</p>
+        <p>We wrote a tracker of the <a class="inline-link" href="https://arxiv.org/abs/2110.06864" rel="noopener">ByteTrack</a> family that counts in seconds. Its Kalman filter predicts where an object should be after the time that really passed, $\Delta t_k = t_k - t_{k-1}$:</p>
+        <div class="code-label"><span>Prediction step with the real time between frames</span></div>
+        <div class="math" role="region" aria-label="Formula" tabindex="0">$$\mathbf{x} = \begin{bmatrix} x_c & y_c & a & h & \dot{x}_c & \dot{y}_c & \dot{a} & \dot{h} \end{bmatrix}^T, \quad
+\mathbf{x}_{k|k-1} = \begin{bmatrix} \mathbf{I} & \Delta t_k \, \mathbf{I} \\ \mathbf{0} & \mathbf{I} \end{bmatrix} \mathbf{x}_{k-1|k-1}$$</div>
+        <p>Here $x_c, y_c$ is the centre of the box, $a$ its aspect ratio and $h$ its height. The dotted values are their speeds per second. The uncertainty grows with $\Delta t_k$ too, so after a long gap the tracker searches a wider area.</p>
+        <p>How long a lost object is remembered depends on what it is:</p>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th>Object</th><th>Kept after it disappears</th><th>Reason</th></tr></thead>
+          <tbody>
+            <tr><td>Moving vehicle</td><td>10 s</td><td>It has left the view or passes something briefly</td></tr>
+            <tr><td>Stationary vehicle</td><td>30 s</td><td>A truck in front hides it, and its stop timer must go on</td></tr>
+            <tr><td>Person or animal</td><td>60 s</td><td>Small, slow and easily hidden by traffic</td></tr>
+          </tbody>
+        </table></div>
+        <p>A weak new track may also miss one frame before it is dropped. That detail is why TMCS saw <a class="inline-link" href="dog-that-never-alerted.html">a dog that our other system missed</a>.</p>
+      </section>
 
-        <div class="code-label">Cryptographic WORM Evidence Schema</div>
-        <pre><code>{
-  "event_id": "tmcs_inc_2026_0312_98412",
+      <section class="art-sec" id="rider-tagging-math">
+        <h2>5. How do you tell a rider from a pedestrian?</h2>
+        <p>To the model, a motorcyclist is a motorcycle and a person. Without more care, every motorcycle would raise "pedestrian on highway". TMCS compares each person with the vehicles in the same frame:</p>
+        <ul>
+          <li>On a two-wheeler or auto-rickshaw, the rider's body lies above the vehicle, so the vehicle box is first extended upwards. Most of the person must be inside it, centred over it, with the feet no lower than the wheels.</li>
+          <li>In a car or truck, almost the whole person must be inside the box, and the feet must be clearly above the road.</li>
+          <li>Somebody who stands next to a broken-down car fails both tests. That person stays a pedestrian, and the alert goes out.</li>
+        </ul>
+        <div class="code-label"><span>Is this person riding the vehicle?</span><span>Python, simplified for illustration</span></div>
+<pre tabindex="0"><code>def is_rider(person, vehicle, inside=0.6):
+    """Boxes are (x1, y1, x2, y2), y grows downwards."""
+    px1, py1, px2, py2 = person
+    vx1, vy1, vx2, vy2 = vehicle
+    vy1 -= vy2 - vy1                      # extend the box upwards
+
+    width = max(0, min(px2, vx2) - max(px1, vx1))
+    height = max(0, min(py2, vy2) - max(py1, vy1))
+    share = width * height / ((px2 - px1) * (py2 - py1))
+
+    centred = vx1 &lt;= (px1 + px2) / 2 &lt;= vx2
+    feet_up = py2 &lt;= vy2                   # someone walking in front stands lower
+    return share &gt;= inside and centred and feet_up</code></pre>
+      </section>
+
+      <section class="art-sec" id="ptz-circuit-breaker">
+        <h2>6. What happens when an operator moves the camera?</h2>
+        <p>Every rule depends on zones: this lane goes up, that area is a no-parking zone. The zones belong to one view. When the camera turns, they lie on the wrong part of the picture, and every car would drive the wrong way.</p>
+        <ul class="pipe-steps">
+          <li><span class="ps-n">Move</span><b>Detection pauses</b><small>As soon as the camera pans, tilts or zooms, the tracks are cleared and the rules stop.</small></li>
+          <li><span class="ps-n">Settle</span><b>Wait for a steady picture</b><small>The camera must report that it has arrived. Focus, exposure and stream delay get a few more seconds.</small></li>
+          <li><span class="ps-n">Load</span><b>Switch the zones</b><small>The lanes and areas drawn for this preset are loaded. Loading all presets of a camera took 2,500 ms, and one batched SQL statement brought it under 10 ms.</small></li>
+          <li><span class="ps-n">Return</span><b>Go back to the watch position</b><small>If the operator forgets the camera, it returns to its default preset, after two minutes unless the site sets another time.</small></li>
+        </ul>
+        <p>The screen shows whether a movement has finished. "Command sent" is never shown as "done", because a camera can accept a command and stay where it is.</p>
+      </section>
+
+      <section class="art-sec" id="rules">
+        <h2>7. Which incidents does TMCS detect?</h2>
+        <p>Seven rules, each with its own zones and its own timer. All timers count seconds between capture times, so a slow frame rate does not change the result.</p>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th>Incident</th><th>What has to be true</th></tr></thead>
+          <tbody>
+            <tr><td>Stopped vehicle</td><td>A vehicle stays in one place on the carriageway for the set time</td></tr>
+            <tr><td>Parked vehicle</td><td>A vehicle stands in a zone where parking is not allowed</td></tr>
+            <tr><td>Wrong-way driving</td><td>A vehicle keeps moving against the direction of its lane and really covers ground</td></tr>
+            <tr><td>Queue</td><td>Several vehicles in one zone crawl for the set time</td></tr>
+            <tr><td>Pedestrian on highway</td><td>A person who is not a rider or passenger stays in the zone</td></tr>
+            <tr><td>Animal on road</td><td>An animal is seen in the zone in several frames</td></tr>
+            <tr><td>Debris</td><td>An object lies still in a lane, and no person or vehicle is carrying it</td></tr>
+          </tbody>
+        </table></div>
+        <p>Wrong-way driving shows why time matters. One frame says very little, because a box can jump backwards when two vehicles pass each other. The rule adds up time in the wrong direction and starts again when the vehicle moves the right way:</p>
+        <div class="code-label"><span>Wrong-way rule</span><span>Python, simplified for illustration</span></div>
+<pre tabindex="0"><code>import math
+
+class WrongWay:
+    def __init__(self, lane_direction, hold_sec=2.0):
+        self.dx, self.dy = lane_direction      # unit vector, in image pixels
+        self.hold_sec = hold_sec
+        self.since = {}                        # track id -&gt; time it began
+
+    def update(self, track_id, old, new, box_height, now):
+        """old and new are positions of the same track, a few seconds apart."""
+        mx, my = new[0] - old[0], new[1] - old[1]
+        moved = math.hypot(mx, my)
+        if moved &lt; box_height:                 # too little movement to judge
+            return False
+        against = -(mx * self.dx + my * self.dy) / moved
+        if against &lt; 0.5:                      # not driving the wrong way
+            self.since.pop(track_id, None)
+            return False
+        start = self.since.setdefault(track_id, now)
+        return now - start &gt;= self.hold_sec</code></pre>
+        <p>The distance is measured in box heights. A car far away moves a few pixels and a near one moves hundreds, and the same rule fits both.</p>
+      </section>
+
+      <section class="art-sec" id="benchmarks">
+        <h2>8. How fast are tracking and rules?</h2>
+        <p>Tracking and all seven rules take a few milliseconds per frame, even with 80 objects in view. These are median times on a development machine without a GPU. The time of the two models comes on top.</p>
+        <div class="bench-grid">
+          <div class="b-cell wide">
+            <strong>Tracking and rules per frame, median</strong>
+            <div class="b-bars">
+              <div class="b-row"><span>10 objects</span><div class="bar-track"><div class="bar-fill" style="width: 15%;"></div></div><b>1.5 ms</b></div>
+              <div class="b-row"><span>40 objects</span><div class="bar-track"><div class="bar-fill" style="width: 52%;"></div></div><b>5.3 ms</b></div>
+              <div class="b-row"><span>80 objects</span><div class="bar-track"><div class="bar-fill" style="width: 100%;"></div></div><b>10.3 ms</b></div>
+            </div>
+          </div>
+        </div>
+        <p>The models decide how many cameras fit on a server. With our hardware, one GPU server runs 26 streams.</p>
+      </section>
+
+      <section class="art-sec" id="court-grade-evidence">
+        <h2>9. How is the evidence protected against changes?</h2>
+        <p>Every incident has a clean picture, without boxes drawn on it. The file is created in a mode that refuses to overwrite an existing file, and the SHA-256 hash of its bytes is stored with the event. Anyone who changes the picture later changes the hash. Boxes and labels are drawn on top when an operator opens the event.</p>
+        <p>This matters outside the control room as well. Since the Bharatiya Sakshya Adhiniyam, 2023, the certificate for an electronic record in an Indian court has to state its hash value, and the <a class="inline-link" href="https://www.livelaw.in/top-stories/supreme-court-rejects-challenge-to-s634-bsa-mandating-hash-value-disclosure-for-electronic-evidence-535950" rel="noopener">Supreme Court has upheld that requirement</a>. A hash taken at the moment of the incident is easier to defend than one taken months later.</p>
+        <div class="code-label"><span>What is stored with an incident</span><span>JSON, example values</span></div>
+<pre tabindex="0"><code>{
   "incident_type": "STOPPED_VEHICLE",
   "camera_id": "PTZ_EXAMPLE_01",
   "preset_id": 2,
-  "timestamp_utc": "2026-03-12T14:22:18.421Z",
-  "model_checkpoint_sha256": "8f3b2a19c...d4e8",
-  "rule_config_version": "v2.4.1",
-  "raw_frame_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  "captured_at": "2026-03-12T14:22:18+05:30",
+  "models": "vehicles-v1#8f3b2a19 + rtdetr-l#41c7d0e2",
+  "rule_config_version": "example-7",
+  "image_sha256": "5d1f...c09a"
 }</code></pre>
-
-        <p>
-          TMCS writes evidence to <strong>Write-Once-Read-Many (WORM)</strong> storage. Each frame is saved as a clean JPEG with no boxes drawn on it. The file is opened in create-only mode, so an existing image can never be overwritten, and the SHA-256 of the saved bytes is stored with the event. If anyone changes the image later, the hash no longer matches.
-        </p>
+        <p>The model and rule versions answer a question that comes up later: why did the system raise this alert? With both on record, the frame can be run again under the same conditions.</p>
       </section>
 
-      <section id="operational-lessons">
-        <h2>10. Critical Edge Failure Modes &amp; Production Hardening</h2>
-        <p>
-          Deploying autonomous surveillance across live national highways revealed severe physical and software failure modes:
-        </p>
-
-        <div class="layers check">
-          <div>
-            <strong>Night Headlight Specular Blooming:</strong>
-            High-beam xenon headlights produce blooming glare that expands vehicle bounding boxes to three times their physical size, causing erroneous lane departure flags. We implemented an HSV saturation filter and Exponential Moving Average (EMA) frame-luminance tracking that automatically elevates detection confidence thresholds by $+0.15$ during low-luma periods.
-          </div>
-          <div>
-            <strong>ONVIF Socket Lockup &amp; Thread Starvation:</strong>
-            When a highway lightning strike knocks out a roadside POE switch, standard ONVIF Python client libraries block on TCP sockets for 30 seconds. A single dead camera would lock the worker thread pool. After a failure, TMCS now leaves that camera alone for 20 seconds and doubles the wait each time, up to 5 minutes, so one dead camera no longer holds up the rest.
-          </div>
-        </div>
-
-        <div class="confidential">
-          <strong>Production Engineering Notice:</strong> TMCS is a proprietary system developed at Arya Omnitalk Wireless Solutions (Arvind Group). Hardware schematics and client corridor locations are confidential. Benchmarks and metrics represent internal acceptance test outcomes.
-        </div>
+      <section class="art-sec" id="operational-lessons">
+        <h2>10. What went wrong on live roads?</h2>
+        <h3>Headlights looked like vehicles</h3>
+        <p>At night the detector saw vehicles in headlight glare and in reflections on a wet road. A real vehicle has shape and colour, even in poor light, and glare is white and washed out. TMCS now drops such boxes before tracking and asks for a higher score to start a new track. It decides from the brightness of the picture whether it is night, because a lit toll plaza is bright at 2 a.m. and an underpass is dark at noon.</p>
+        <h3>One dead camera held up the others</h3>
+        <p>When a camera lost its network, each connection attempt kept a worker busy for 10 to 30 seconds. TMCS now leaves an unreachable camera alone for 20 seconds and doubles the wait after each failure, up to 5 minutes. The other cameras do not notice.</p>
+        <h3>Tracks from two cameras were mixed up</h3>
+        <p>The built-in tracker of the detection library belongs to the model. When one model served several cameras, objects from camera A continued tracks from camera B. Each camera now has its own tracker, and only the model is shared.</p>
       </section>
+
+      <section class="art-sec" id="faq">
+        <h2>11. Common questions</h2>
+        <h3>What is TMCS on a highway?</h3>
+        <p>TMCS stands for Traffic Monitoring Camera System. It is the part of a highway's traffic management system (ATMS) that watches the road through PTZ cameras. In NHAI's 2023 standards these cameras also detect accidents and stalled vehicles.</p>
+        <h3>What is the difference between TMCS, VIDS and VIDES?</h3>
+        <p>TMCS detects incidents on PTZ cameras that operators can move. VIDS detects incidents on fixed overview cameras. VIDES reads number plates and records traffic violations with lane cameras.</p>
+        <h3>Does AI incident detection need new cameras?</h3>
+        <p>TMCS does not. It uses the RTSP video of existing PTZ cameras and controls them through ONVIF, which most vendors support.</p>
+        <h3>Does the system replace the operators?</h3>
+        <p>No. It selects what needs attention and attaches the evidence. The operator checks the incident and decides what happens next.</p>
+      </section>
+
+      <div class="confidential"><strong>Note:</strong> TMCS is a proprietary system of Arya Omnitalk (Arvind Group). This post describes the design at a level that is fine to share. Sites, customers and code are confidential, and the figures are internal engineering measurements.</div>
 
       <aside class="related" aria-labelledby="related-t">
         <h2 id="related-t">Read next</h2>
         <ul>
-          <li><a href="dog-that-never-alerted.html">The dog that never raised an alert: debugging a silent miss in the field</a></li>
-          <li><a href="vehicle-detection-system.html">Building a Highway ANPR and Vehicle Detection System</a></li>
-          <li><a href="object-detection.html">YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge</a></li>
           <li><a href="../work/tmcs.html">TMCS case study: highway incident detection</a></li>
+          <li><a href="dog-that-never-alerted.html">The dog that never raised an alert: debugging a silent miss in the field</a></li>
+          <li><a href="vehicle-detection-system.html">How a highway ANPR and vehicle detection system works</a></li>
+          <li><a href="omnisight.html">OmniSight: grouping alerts from many sources into one incident</a></li>
         </ul>
-        <p>More in <a class="inline-link" href="computer-vision.html">Computer Vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+        <p>More in <a class="inline-link" href="computer-vision.html">computer vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
       </aside>
     </main>
   </div>
 
-  <!-- Unified Footer -->
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>Shubham Kulkarni</strong> — Software Engineer, AI/ML
-      </div>
-      <ul>
-        <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-        <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-        <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
-      </ul>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> Shubham Kulkarni. Designed and built in Pune.</p>
+      <p><a href="./">All articles</a> <a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:kulkarnishub377@gmail.com">Email</a> <a href="#top">Back to top</a></p>
     </div>
   </footer>
 
-  <!-- Theme Toggle & Progress Scripts -->
-  <script>
-    // Theme Toggle Handler
-    const root = document.documentElement;
-    const themeBtn = document.getElementById('themeToggle');
-    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const currentTheme = () => root.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light');
-
-    themeBtn?.addEventListener('click', () => {
-      const next = currentTheme() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-    });
-
-    // Reading Progress Indicator
-    const progress = document.getElementById('readProgress');
-    window.addEventListener('scroll', () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total > 0) {
-        const pct = Math.min(1, Math.max(0, window.scrollY / total));
-        progress.style.transform = `scaleX(${pct})`;
-      }
-    }, { passive: true });
-
-    // Copy link helper
-    document.querySelector('.copy-link-btn')?.addEventListener('click', () => {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const btn = document.querySelector('.copy-link-btn');
-        const original = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-check" style="color:var(--ok)"></i>';
-        setTimeout(() => { btn.innerHTML = original; }, 2000);
-      });
-    });
-
-    // Social share helpers
-    document.querySelectorAll('.share-btn[data-platform]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const p = btn.dataset.platform;
-        const u = encodeURIComponent(window.location.href);
-        const t = encodeURIComponent(document.title);
-        let url = '';
-        if (p === 'linkedin') url = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
-        else if (p === 'twitter') url = `https://twitter.com/intent/tweet?url=${u}&text=${t}`;
-        else if (p === 'whatsapp') url = `https://api.whatsapp.com/send?text=${t}%20${u}`;
-        if (url) window.open(url, '_blank', 'width=600,height=500');
-      });
-    });
-  </script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>

@@ -3,29 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge</title>
-  <meta name="description" content="YOLOv8 vs RT-DETR for real-time object detection on edge devices: anchor-free heads, CIoU and DFL loss, NMS-free decoding and TensorRT on Jetson.">
+  <title>YOLO vs RT-DETR in 2026: choosing an edge object detector</title>
+  <meta name="description" content="YOLO vs RT-DETR compared with sourced numbers: YOLOv8, YOLO11 and YOLO26, the real cost of NMS, TensorRT FP16 or INT8, and what fits a Jetson Orin Nano.">
   <meta name="author" content="Shubham Kulkarni">
-  <meta name="theme-color" content="#EA4B12">
+  <meta name="theme-color" content="#F6F7F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#202226" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://shubhamkulkarni.me/blog/object-detection.html">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
   <!-- Open Graph Metadata -->
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://shubhamkulkarni.me/blog/object-detection.html">
-  <meta property="og:title" content="YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge">
-  <meta property="og:description" content="YOLOv8 vs RT-DETR for real-time object detection on edge devices: anchor-free heads, CIoU and DFL loss, NMS-free decoding and TensorRT on Jetson.">
+  <meta property="og:title" content="YOLO vs RT-DETR in 2026: choosing an edge object detector">
+  <meta property="og:description" content="YOLO vs RT-DETR compared with sourced numbers: YOLOv8, YOLO11 and YOLO26, the real cost of NMS, TensorRT FP16 or INT8, and what fits a Jetson Orin Nano.">
   <meta property="og:site_name" content="Shubham Kulkarni">
   <meta property="og:locale" content="en_IN">
   <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/object-detection.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge">
+  <meta property="og:image:alt" content="YOLO vs RT-DETR in 2026: choosing an edge object detector">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge">
-  <meta name="twitter:description" content="YOLOv8 vs RT-DETR for real-time object detection on edge devices: anchor-free heads, CIoU and DFL loss, NMS-free decoding and TensorRT on Jetson.">
+  <meta name="twitter:title" content="YOLO vs RT-DETR in 2026: choosing an edge object detector">
+  <meta name="twitter:description" content="YOLO vs RT-DETR compared with sourced numbers: YOLOv8, YOLO11 and YOLO26, the real cost of NMS, TensorRT FP16 or INT8, and what fits a Jetson Orin Nano.">
   <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/object-detection.jpg">
 
   <!-- Schema.org JSON-LD -->
@@ -38,13 +39,13 @@
    "@id": "https://shubhamkulkarni.me/blog/object-detection.html#article",
    "mainEntityOfPage": "https://shubhamkulkarni.me/blog/object-detection.html",
    "url": "https://shubhamkulkarni.me/blog/object-detection.html",
-   "headline": "YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge",
-   "description": "YOLOv8 vs RT-DETR for real-time object detection on edge devices: anchor-free heads, CIoU and DFL loss, NMS-free decoding and TensorRT on Jetson.",
+   "headline": "YOLO vs RT-DETR: choosing an object detector for edge devices",
+   "description": "YOLO vs RT-DETR compared with sourced numbers: YOLOv8, YOLO11 and YOLO26, the real cost of NMS, TensorRT FP16 or INT8, and what fits a Jetson Orin Nano.",
    "image": [
     "https://shubhamkulkarni.me/blog/images/og/object-detection.jpg"
    ],
    "datePublished": "2026-02-15T09:00:00+05:30",
-   "dateModified": "2026-12-22T09:00:00+05:30",
+   "dateModified": "2026-12-25T09:00:00+05:30",
    "author": {
     "@type": "Person",
     "@id": "https://shubhamkulkarni.me/#person",
@@ -60,20 +61,49 @@
     "@id": "https://shubhamkulkarni.me/#person"
    },
    "inLanguage": "en",
-   "wordCount": 1020,
+   "wordCount": 1776,
    "isPartOf": {
     "@type": "Blog",
     "@id": "https://shubhamkulkarni.me/blog/#blog",
     "name": "Shubham Kulkarni Engineering Blog",
     "url": "https://shubhamkulkarni.me/blog/"
    },
-   "abstract": "YOLOv8 is a fast convolutional detector that needs non-maximum suppression (NMS) to remove duplicate boxes. RT-DETR is a transformer detector that skips NMS, so its delay stays steadier in crowded scenes. Both can run in real time on a Jetson with TensorRT.",
+   "abstract": "YOLO and RT-DETR are the two main families of real-time object detectors. YOLOv8 and YOLO11 predict many boxes and remove the duplicates with non-maximum suppression (NMS). RT-DETR is a transformer that predicts one box per object and skips NMS. YOLO26, released in January 2026, can run either way. For a small edge device I start with a small YOLO on TensorRT FP16.",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
      ".in-short"
     ]
-   }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Object detection"
+    },
+    {
+     "@type": "Thing",
+     "name": "YOLO"
+    },
+    {
+     "@type": "Thing",
+     "name": "RT-DETR"
+    },
+    {
+     "@type": "Thing",
+     "name": "Non-maximum suppression"
+    },
+    {
+     "@type": "Thing",
+     "name": "TensorRT"
+    }
+   ],
+   "citation": [
+    "https://arxiv.org/abs/2304.08069",
+    "https://docs.ultralytics.com/models/yolo26/",
+    "https://docs.ultralytics.com/models/yolo11/",
+    "https://docs.ultralytics.com/models/yolov8/",
+    "https://docs.ultralytics.com/integrations/tensorrt/"
+   ]
   },
   {
    "@type": "BreadcrumbList",
@@ -99,8 +129,46 @@
     {
      "@type": "ListItem",
      "position": 4,
-     "name": "YOLOv8 vs RT-DETR: Real-Time Object Detection on the Edge",
+     "name": "YOLO vs RT-DETR: choosing an object detector for edge devices",
      "item": "https://shubhamkulkarni.me/blog/object-detection.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://shubhamkulkarni.me/blog/object-detection.html#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is RT-DETR better than YOLO?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "RT-DETR-R50 beat YOLOv8-L in accuracy and speed on a T4 GPU in its own paper. YOLO26 has closed the gap in accuracy and comes in smaller sizes. For a small device YOLO is the easier start, and for a server both are worth testing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does YOLO26 need NMS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "By default it does, because that gives the best accuracy. With nms=False it uses a second head that returns one box per object. The medium model then drops from 53.1 to 52.5 mAP on COCO."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which object detector should I use on a Jetson Orin Nano?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Start with a nano or small YOLO as a TensorRT FP16 engine at 640 pixels. Measure it with all your cameras and models running, in the power mode you will use on site."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I use FP16 or INT8?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use FP16 first. It needs no calibration and keeps the accuracy. Try INT8 only if FP16 is too slow, and check the accuracy on your own data afterwards."
+     }
     }
    ]
   }
@@ -111,8 +179,7 @@
   <!-- Typography & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
 
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
@@ -120,58 +187,40 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
   <script>
-    (function() {
-      const saved = localStorage.getItem('theme');
-      if (saved) {
-        document.documentElement.setAttribute('data-theme', saved);
-      }
-    })();
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) { } if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
   </script>
   <meta property="article:published_time" content="2026-02-15T09:00:00+05:30">
-  <meta property="article:modified_time" content="2026-12-22T09:00:00+05:30">
+  <meta property="article:modified_time" content="2026-12-25T09:00:00+05:30">
   <meta property="article:author" content="Shubham Kulkarni">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})"></script>
 </head>
-<body>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="nav" id="nav">
+    <a class="nav-name" href="../">Shubham Kulkarni</a>
+    <nav class="nav-links" id="menu" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#projects">Projects</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#skills">Skills</a>
+      <a href="./" aria-current="true">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+    <button class="nav-btn" id="themeToggle" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button>
+    <a class="nav-cv" href="../Asset/Shubham_Kulkarni_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    <button class="nav-menu" id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="progress" id="readProgress" aria-hidden="true"></div>
+  </div>
 
-  <!-- Reading Progress Bar -->
-  <div class="progress" id="readProgress" aria-hidden="true"></div>
-
-  <!-- Accessible Skip Link -->
-  <a href="#main" class="skip">Skip to main content</a>
-
-  <!-- Navigation -->
-  <nav class="nav" id="mainNav">
-    <div class="wrap nav-inner">
-      <a href="../" class="brand" aria-label="Shubham Kulkarni Homepage">
-        <span class="brand-mark">SK</span>
-        <span class="brand-name">Shubham<em style="color:var(--accent);font-style:normal;">.</em></span>
-      </a>
-
-      <div class="nav-actions">
-        <a href="./" class="nav-back"><i class="fas fa-arrow-left"></i><span>All Posts</span></a>
-        <span class="read-badge"><i class="far fa-clock"></i> <span>16 min read</span></span>
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
-          <i class="fas fa-moon i-dark"></i>
-          <i class="fas fa-sun i-light"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Article Header -->
   <header class="art-header">
-    <div class="wrap-prose">
+    <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="./">Blog</a> / <a href="computer-vision.html">Computer Vision</a></nav>
-      <span class="art-tag"><i class="fas fa-eye"></i> Edge Computer Vision &bull; TensorRT Deployment</span>
-      <h1 class="art-title">YOLOv8 vs RT-DETR: <em>Real-Time Object Detection</em> on the Edge</h1>
-      <p class="art-lede">
-        Which detector should you run on an edge device, and how do you make it fast? This guide compares YOLOv8 and RT-DETR, explains the losses behind them, and shows how to deploy with TensorRT.
-      </p>
+      <h1 class="art-title">YOLO vs <span class="nb">RT-DETR:</span> choosing an object detector for edge devices</h1>
+      <p class="art-lede">Which detector should you run on an edge device, and how do you make it fast? This guide compares the YOLO versions with RT-DETR, explains how each one learns to place a box, and shows how to export and time a model with TensorRT.</p>
 
-      <div class="art-meta">
+      <div class="art-bar"><div class="art-meta">
         <div class="art-meta-item">
           <img src="../Asset/avatar-sk.jpg" alt="Shubham Kulkarni" width="36" height="36">
           <div>
@@ -180,29 +229,31 @@
           </div>
         </div>
         <div class="art-meta-item">
-          <i class="far fa-calendar-alt"></i>
           <div>
             <b>Published</b>
-            <span>February 2026 (Updated Dec 2026)</span>
+            <span>February 2026, updated <time datetime="2026-12-25">25 December 2026</time></span>
           </div>
         </div>
         <div class="art-meta-item">
-          <i class="fas fa-microchip"></i>
           <div>
-            <b>Silicon Target</b>
-            <span>Jetson Orin Nano, Raspberry Pi 5, TensorRT 10.x, PyTorch</span>
+            <b>Topic</b>
+            <span>Real-time object detection</span>
+          </div>
+        </div>
+        <div class="art-meta-item">
+          <div>
+            <b>Reading time</b>
+            <span>9 min</span>
           </div>
         </div>
       </div>
-
-      <!-- Social Share Bar -->
       <div class="share-bar">
-        <span>Share Analysis:</span>
-        <button class="share-btn" data-platform="linkedin" title="Share on LinkedIn"><i class="fab fa-linkedin"></i></button>
-        <button class="share-btn" data-platform="twitter" title="Share on X"><i class="fab fa-x-twitter"></i></button>
-        <button class="share-btn" data-platform="whatsapp" title="Share via WhatsApp"><i class="fab fa-whatsapp"></i></button>
-        <button class="share-btn copy-link-btn" title="Copy Article URL"><i class="fas fa-link"></i></button>
-      </div>
+        <span>Share</span>
+        <button type="button" class="share-btn" data-platform="linkedin">LinkedIn</button>
+        <button type="button" class="share-btn" data-platform="twitter">X</button>
+        <button type="button" class="share-btn" data-platform="whatsapp">WhatsApp</button>
+        <button type="button" class="share-btn copy-link-btn">Copy link</button>
+      </div></div>
     </div>
   </header>
 
@@ -211,400 +262,239 @@
 
     <!-- Sticky Table of Contents Sidebar -->
     <aside class="art-sidebar">
-      <div class="toc-box">
-        <div class="toc-title"><i class="fas fa-list-ul"></i> Architecture Sections</div>
-        <nav>
-          <ul class="toc-list">
-            <li><a href="#detection-paradigms">1. Evolution of Edge Detectors</a></li>
-            <li><a href="#loss-mathematics">2. Loss Formulations: CIoU &amp; DFL</a></li>
-            <li><a href="#task-aligned">3. Task-Aligned Assigner Mechanics</a></li>
-            <li><a href="#rt-detr-transformers">4. RT-DETR: Deformable Attention</a></li>
-            <li><a href="#tensorrt-pipeline">5. TensorRT Zero-Copy Pipeline</a></li>
-            <li><a href="#production-code">6. Production TensorRT Python Wrapper</a></li>
-            <li><a href="#hardware-benchmarks">7. Real Hardware Silicon Benchmarks</a></li>
-            <li><a href="#thermal-hazards">8. Thermal Throttling &amp; NMS Bottlenecks</a></li>
-          </ul>
+      <details class="toc">
+        <summary>Contents</summary>
+        <nav class="toc-list" aria-label="Contents">
+          <a href="#detection-paradigms">1. Which YOLO and RT-DETR versions matter in 2026?</a>
+          <a href="#yolo-grid">2. How does YOLO find objects?</a>
+          <a href="#nms-cost">3. How much time does NMS cost?</a>
+          <a href="#rt-detr-transformers">4. How does RT-DETR work without NMS?</a>
+          <a href="#loss-mathematics">5. How do these models learn to place a box?</a>
+          <a href="#hardware-benchmarks">6. Is RT-DETR faster than YOLO?</a>
+          <a href="#tensorrt-pipeline">7. How do you deploy YOLO or RT-DETR with TensorRT?</a>
+          <a href="#thermal-hazards">8. What changes on a Jetson Orin Nano?</a>
+          <a href="#choose">9. YOLO or RT-DETR: which should you choose?</a>
+          <a href="#faq">10. Common questions</a>
         </nav>
-      </div>
+      </details>
     </aside>
 
     <!-- Prose Article Body -->
     <main class="prose" id="main">
-      <p class="in-short"><strong>In short:</strong> YOLOv8 is a fast convolutional detector that needs non-maximum suppression (NMS) to remove duplicate boxes. RT-DETR is a transformer detector that skips NMS, so its delay stays steadier in crowded scenes. Both can run in real time on a Jetson with TensorRT.</p>
+      <p class="in-short"><strong>In short:</strong> YOLO and RT-DETR are the two main families of real-time object detectors. YOLOv8 and YOLO11 predict many boxes and remove the duplicates with non-maximum suppression (NMS). RT-DETR is a transformer that predicts one box per object and skips NMS. YOLO26, released in January 2026, can run either way. For a small edge device I start with a small YOLO on TensorRT FP16.</p>
 
-      <section id="detection-paradigms">
-        <h2>1. The Evolution of Edge Detectors: Two-Stage, Single-Stage &amp; Transformers</h2>
-        <p>
-          Computer vision detection architectures have undergone three distinct architectural revolutions over the past decade:
-        </p>
-        <ol>
-          <li><strong>Two-Stage Detectors (Faster R-CNN):</strong> Utilize a Region Proposal Network (RPN) followed by RoIAlign and classification heads. Highly accurate, but computationally prohibitive for edge devices ($&gt;120\text{ ms}$ on mobile CPUs).</li>
-          <li><strong>Single-Stage Anchor-Based Detectors (SSD, YOLOv3 - YOLOv5):</strong> Forego explicit region proposals in favor of predefined grid anchor boxes. While fast, anchor priors suffer from poor generalization to non-standard aspect ratios and require costly heuristic hyperparameter tuning.</li>
-          <li><strong>Modern Anchor-Free Detectors &amp; Real-Time Transformers (YOLOv8, RT-DETR):</strong> Treat bounding box regression as a direct coordinate distance prediction or bipartite matching problem via Hungarian loss, eliminating anchor clustering completely.</li>
-        </ol>
+      <div class="stat-grid">
+        <div class="stat-card"><span class="stat-num">50.2</span><span class="stat-lbl">COCO mAP, YOLOv8m (2023)</span></div>
+        <div class="stat-card"><span class="stat-num">53.1</span><span class="stat-lbl">COCO mAP, YOLO26m (2026)</span></div>
+        <div class="stat-card"><span class="stat-num">53.1</span><span class="stat-lbl">COCO AP, RT-DETR-R50 (2024)</span></div>
+        <div class="stat-card"><span class="stat-num">1–2.4 ms</span><span class="stat-lbl">NMS time for YOLOv8 on a T4 GPU</span></div>
+      </div>
 
-        <!-- KPI Grid -->
-        <div class="stat-grid">
-          <div class="stat-card">
-            <span class="stat-num">68.4 FPS</span>
-            <span class="stat-lbl">TensorRT FP16 on Jetson Orin Nano (YOLOv8s)</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">53.1 mAP</span>
-            <span class="stat-lbl">COCO Val2017 Accuracy (RT-DETR-L)</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">0 ms</span>
-            <span class="stat-lbl">NMS Post-Processing Overhead in RT-DETR</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num">12 W</span>
-            <span class="stat-lbl">Total Edge Platform Power Envelope</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="loss-mathematics">
-        <h2>2. Mathematical Formulations: CIoU &amp; Distribution Focal Loss</h2>
-        <p>
-          Accurate bounding box regression cannot rely on simple smooth $L_1$ or $L_2$ coordinate loss because coordinate distances fail to account for scale invariance. Modern detectors combine <strong>Complete Intersection over Union (CIoU)</strong> with <strong>Distribution Focal Loss (DFL)</strong>:
-        </p>
-
-        <div class="code-label">CIoU Loss Formulation</div>
-        <div class="math">$$\mathcal{L}_{\text{CIoU}} = 1 - \text{IoU} + \frac{\rho^2(b, b^{gt})}{c^2} + \alpha v$$
-$$v = \frac{4}{\pi^2}\left( \arctan\frac{w^{gt}}{h^{gt}} - \arctan\frac{w}{h} \right)^2, \quad \alpha = \frac{v}{(1 - \text{IoU}) + v}$$</div>
-
-        <p>
-          Where:
-        </p>
-        <ul>
-          <li>$\rho(b, b^{gt})$ is the Euclidean distance between the predicted center point and the ground truth center point.</li>
-          <li>$c$ is the diagonal length of the smallest enclosing bounding box covering both boxes.</li>
-          <li>$v$ explicitly penalizes aspect ratio discrepancy, and $\alpha$ balances the weight relative to overlap.</li>
-        </ul>
-
-        <h3>Distribution Focal Loss (DFL)</h3>
-        <p>
-          Real-world edge targets frequently have ambiguous or blurred boundaries (e.g., a pedestrian occluded by foliage). Predicting a single deterministic coordinate scalar assumes zero boundary uncertainty. <strong>DFL</strong> models box edges as continuous probability distributions over a discrete set of bins $\{y_0, y_1, \dots, y_n\}$:
-        </p>
-        <div class="math">$$\mathcal{L}_{\text{DFL}}(S_i, S_{i+1}) = - \Big( (y_{i+1} - y)\log(S_i) + (y - y_i)\log(S_{i+1}) \Big)$$
-$$\hat{y} = \sum_{i=0}^{n} S_i \cdot y_i, \quad S_i = \frac{e^{z_i}}{\sum_j e^{z_j}}$$</div>
-      </section>
-
-      <section id="task-aligned">
-        <h2>3. Task-Aligned Assigner (TAL) Mechanics</h2>
-        <p>
-          A chronic flaw in legacy detectors (YOLOv3, SSD) was the mismatch between classification confidence and localization quality: an anchor box might produce a $0.98$ confidence score for "Car" while its predicted bounding box only had a $0.35$ IoU with ground truth. During Non-Maximum Suppression (NMS), such poorly localized boxes survive, suppressing well-aligned boxes with slightly lower classification scores.
-        </p>
-        <p>
-          The <strong>Task-Aligned Assigner</strong> dynamically pairs positive samples by defining a joint alignment metric $t$:
-        </p>
-
-        <div class="code-label">Task Alignment Metric</div>
-        <div class="math">$$t = s^\alpha \times \text{IoU}^\beta$$</div>
-
-        <p>
-          Where $s$ is the predicted class score and $\text{IoU}$ is the bounding box overlap with ground truth. By setting $\alpha = 0.5$ and $\beta = 6.0$, the network explicitly forces high classification scores to correlate strictly with high IoU overlap.
-        </p>
-      </section>
-
-      <section id="rt-detr-transformers">
-        <h2>4. RT-DETR: Eliminating the NMS Serialization Wall</h2>
-        <p>
-          Every CNN-based detector (YOLOv5, v7, v8) relies on <strong>Non-Maximum Suppression (NMS)</strong> to filter redundant overlapping candidate boxes. While model inference runs fast on parallel GPU cores, NMS executes as a sequential greedy sorting algorithm on the host CPU.
-        </p>
-        <p>
-          In crowded scenes with hundreds of detections, CPU NMS takes <strong>15 to 25 ms</strong>, completely destroying 60 FPS real-time guarantees.
-        </p>
-        <p>
-          <strong>RT-DETR (Real-Time DEtection TRansformer)</strong> solves this by using bipartite Hungarian matching during training:
-        </p>
-
-        <!-- Pipeline Steps -->
-        <div class="pipe-steps">
-          <div class="pipe-step">
-            <div class="p-num">01</div>
-            <div>
-              <strong>Efficient Hybrid Encoder</strong>
-              <p>Replaces heavy multi-scale self-attention with Intra-scale Feature Interaction (AIFI) using single-scale self-attention on $S_5$ and cross-scale feature fusion (CCFM).</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">02</div>
-            <div>
-              <strong>Bipartite Matching Loss (Hungarian)</strong>
-              <p>Finds an optimal 1-to-1 permutation $\hat{\sigma} \in \mathfrak{S}_N$ minimizing matching cost $\mathcal{L}_{\text{match}}(y_i, \hat{y}_{\sigma(i)})$, guaranteeing exactly one output prediction per physical object.</p>
-            </div>
-          </div>
-          <div class="pipe-step">
-            <div class="p-num">03</div>
-            <div>
-              <strong>Pure Zero-NMS Direct Decoding</strong>
-              <p>Because predictions are strictly 1-to-1 non-overlapping, predictions are fed directly into visualization without running CPU NMS filtering.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="tensorrt-pipeline">
-        <h2>5. TensorRT FP16 / INT8 Optimization Pipeline</h2>
-        <p>
-          Running raw PyTorch models on edge devices incurs heavy Python interpreter overhead, CUDA context switching, and unoptimized memory layouts. Compiling models to <strong>TensorRT 10.x</strong> engines applies four key hardware optimizations:
-        </p>
-        <ul>
-          <li><strong>Layer Fusion:</strong> Fuses Convolution + BatchNorm + SiLU activation into a single fused GPU kernel call, reducing global memory roundtrips.</li>
-          <li><strong>Kernel Auto-Tuning:</strong> Benchmarks hundreds of specialized CUDA matrix multiplication kernels directly on the target silicon to select the fastest configuration for specific input batch sizes.</li>
-          <li><strong>Zero-Copy Pinned Host Memory:</strong> Eliminates page-locked host-to-device memory copies by allocating unified memory pools shared across CPU and GPU on NVIDIA Jetson architectures.</li>
-        </ul>
-      </section>
-
-      <section id="production-code">
-        <h2>6. Production Implementation: TensorRT CUDA Engine Wrapper</h2>
-
-        <div class="code-label">trt_detector.py — Production CUDA Engine Runner with Pinned Memory</div>
-        <pre><code>import tensorrt as trt
-import pycuda.driver as cuda
-import pycuda.autoinit
-import numpy as np
-import cv2
-
-class TensorRTDetector:
-    def __init__(self, engine_path: str, input_shape=(1, 3, 640, 640)):
-        self.logger = trt.Logger(trt.Logger.WARNING)
-        with open(engine_path, "rb") as f:
-            runtime = trt.Runtime(self.logger)
-            self.engine = runtime.deserialize_cuda_engine(f.read())
-        
-        self.context = self.engine.create_execution_context()
-        self.input_shape = input_shape
-        self.stream = cuda.Stream()
-
-        # Allocate Pinned Host Memory and CUDA Device Buffers
-        self.host_input = cuda.pagelocked_empty(trt.volume(input_shape), dtype=np.float32)
-        self.cuda_input = cuda.mem_alloc(self.host_input.nbytes)
-
-        # Output shape for YOLOv8 (1, 84, 8400)
-        self.output_shape = (1, 84, 8400)
-        self.host_output = cuda.pagelocked_empty(trt.volume(self.output_shape), dtype=np.float32)
-        self.cuda_output = cuda.mem_alloc(self.host_output.nbytes)
-
-        self.bindings = [int(self.cuda_input), int(self.cuda_output)]
-
-    def preprocess(self, img_bgr: np.ndarray) -> np.ndarray:
-        # Resize with letterbox padding
-        h, w = img_bgr.shape[:2]
-        r = min(640 / h, 640 / w)
-        nh, nw = int(round(h * r)), int(round(w * r))
-        resized = cv2.resize(img_bgr, (nw, nh), interpolation=cv2.INTER_LINEAR)
-
-        canvas = np.full((640, 640, 3), 114, dtype=np.uint8)
-        canvas[(640 - nh) // 2:(640 - nh) // 2 + nh, (640 - nw) // 2:(640 - nw) // 2 + nw] = resized
-
-        # BGR -> RGB, HWC -> CHW, normalize [0, 1]
-        blob = canvas[:, :, ::-1].transpose(2, 0, 1).astype(np.float32) / 255.0
-        return np.ascontiguousarray(blob)
-
-    def infer(self, img_bgr: np.ndarray) -> np.ndarray:
-        blob = self.preprocess(img_bgr)
-        np.copyto(self.host_input, blob.ravel())
-
-        # Asynchronous Host to Device Transfer -> Execute -> Asynchronous Device to Host
-        cuda.memcpy_htod_async(self.cuda_input, self.host_input, self.stream)
-        self.context.execute_async_v2(bindings=self.bindings, stream_handle=self.stream.handle)
-        cuda.memcpy_dtoh_async(self.host_output, self.cuda_output, self.stream)
-        self.stream.synchronize()
-
-        return self.host_output.reshape(self.output_shape)</code></pre>
-      </section>
-
-      <section id="hardware-benchmarks">
-        <h2>7. Real Hardware Edge Silicon Benchmarks</h2>
-        <p>
-          We benchmarked inference latency, mAP50-95, and electrical power consumption across various edge hardware accelerators:
-        </p>
-
-        <!-- Benchmark Component -->
-        <div class="bench-grid">
-          <div class="b-cell">
-            <strong>Latency on Jetson Orin Nano (640x640, FP16)</strong>
-            <div class="b-bars">
-              <div class="b-row">
-                <span>PyTorch FP32 Eager</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 85%;"></div></div>
-                <b>44.2 ms (22 FPS)</b>
-              </div>
-              <div class="b-row">
-                <span>ONNX Runtime (CUDA Provider)</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 52%;"></div></div>
-                <b>24.6 ms (40 FPS)</b>
-              </div>
-              <div class="b-row">
-                <span>TensorRT 10.x FP16 Engine</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 28%;"></div></div>
-                <b>14.6 ms (68 FPS)</b>
-              </div>
-            </div>
-          </div>
-
-          <div class="b-cell">
-            <strong>COCO mAP50-95 vs Model Parameter Size</strong>
-            <div class="b-bars">
-              <div class="b-row">
-                <span>MobileNetV2 SSD-Lite (4.3M params)</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 48%;"></div></div>
-                <b>26.8 mAP</b>
-              </div>
-              <div class="b-row">
-                <span>YOLOv8-Nano (3.2M params)</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 68%;"></div></div>
-                <b>37.3 mAP</b>
-              </div>
-              <div class="b-row">
-                <span>RT-DETR-L (32M params, Zero-NMS)</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 96%;"></div></div>
-                <b>53.1 mAP</b>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <table class="why">
-          <thead>
-            <tr>
-              <th>Architecture Feature</th>
-              <th>MobileNet SSD (2018)</th>
-              <th>YOLOv8-Nano (2023)</th>
-              <th>RT-DETR-L (2024/2026)</th>
-            </tr>
-          </thead>
+      <section class="art-sec" id="detection-paradigms">
+        <h2>1. Which YOLO and RT-DETR versions matter in 2026?</h2>
+        <p>Many comparisons still stop at YOLOv8. Two generations have followed from the same team, and the newest one took over the main idea of RT-DETR: a head that needs no NMS.</p>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th>Model</th><th>Released</th><th>Needs NMS</th><th>Medium size: COCO mAP / parameters</th></tr></thead>
           <tbody>
-            <tr>
-              <td><strong>Anchor Paradigm</strong></td>
-              <td>Anchor-Based (K-Means Priors)</td>
-              <td><strong>Anchor-Free (Center Distance)</strong></td>
-              <td><strong>Hungarian 1-to-1 Matching</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Loss Mechanics</strong></td>
-              <td>Smooth L1 + Softmax Cross-Entropy</td>
-              <td><strong>CIoU + Distribution Focal (DFL)</strong></td>
-              <td><strong>GIoU + Focal Quality Match</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Post-Processing Cost</strong></td>
-              <td>Heavy CPU NMS (&gt;12 ms)</td>
-              <td>Moderate CPU NMS (~6 ms)</td>
-              <td><strong>Zero NMS (0.0 ms Direct Matrix)</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Best Suited Deployment</strong></td>
-              <td>Low-cost microcontrollers / Arm CPU</td>
-              <td><strong>High-speed mobile edge &amp; Jetson</strong></td>
-              <td><strong>High-density crowds &amp; surveillance</strong></td>
-            </tr>
+            <tr><th>YOLOv8</th><td>January 2023</td><td>Yes</td><td>50.2 / 25.9 M</td></tr>
+            <tr><th>RT-DETR-R50</th><td>Paper 2023, CVPR 2024</td><td>Never</td><td>53.1 / 42 M</td></tr>
+            <tr><th>YOLO11</th><td>September 2024</td><td>Yes</td><td>51.5 / 20.1 M</td></tr>
+            <tr><th>YOLO26</th><td>January 2026</td><td>By default, optional</td><td>53.1 / 20.4 M (52.5 without NMS)</td></tr>
           </tbody>
-        </table>
+        </table></div>
+        <p>Sources: Ultralytics documentation for <a class="inline-link" href="https://docs.ultralytics.com/models/yolov8/" rel="noopener">YOLOv8</a>, <a class="inline-link" href="https://docs.ultralytics.com/models/yolo11/" rel="noopener">YOLO11</a> and <a class="inline-link" href="https://docs.ultralytics.com/models/yolo26/" rel="noopener">YOLO26</a>, and the <a class="inline-link" href="https://arxiv.org/abs/2304.08069" rel="noopener">RT-DETR paper</a>. mAP is the average over IoU thresholds from 0.50 to 0.95 on COCO val2017 at 640 pixels.</p>
+        <p>COCO contains everyday photos. On your own cameras the order can change, so treat this table as a shortlist and test two or three models on your own frames.</p>
       </section>
 
-      <section id="thermal-hazards">
-        <h2>8. Critical Edge Hazards: Thermal Throttling &amp; Frame Drops</h2>
-        <p>
-          Deploying computer vision models outdoors inside sealed IP67 enclosures presents severe operational risks:
-        </p>
+      <section class="art-sec" id="yolo-grid">
+        <h2>2. How does YOLO find objects?</h2>
+        <p>A convolutional network turns the picture into feature maps at three scales. One cell covers 8, 16 or 32 pixels of the input. Every cell predicts a class score and the distances from its centre to the four sides of a box. YOLOv8 and later need no predefined anchor boxes.</p>
+        <p>Several cells usually find the same object, so the raw output holds many boxes for one car. NMS keeps the best box and deletes those that overlap it.</p>
+        <p>The cell size also explains why small objects are hard. An object 16 pixels wide covers two cells by two on the finest map, and half a cell on the coarsest one. The input size matters as much: a person who is 60 pixels tall in a 1,920-pixel frame shrinks to 20 pixels when the frame is resized to 640. That effect hid <a class="inline-link" href="dog-that-never-alerted.html">a dog on the road from one of our systems</a>.</p>
+      </section>
 
-        <div class="layers check">
-          <div>
-            <strong>Thermal Throttling Frequency Cliffs:</strong>
-            When ambient temperatures exceed 40&deg;C in direct sunlight, passive heatsinks fail to dissipate the 15W TDP. The SoC GPU governor aggressively throttles clock frequencies from 625 MHz down to 114 MHz, dropping framerates from 60 FPS down to 9 FPS. Systems must implement dynamic frame-skipping watchdogs based on <code>sysfs</code> thermal sensors.
-          </div>
-          <div>
-            <strong>USB Video Class (UVC) Buffer Overflow:</strong>
-            Reading video directly from <code>cv2.VideoCapture()</code> blocks on the main thread. If inference takes longer than 16 ms, the OS ring buffer overflows, causing tearing and dropped frames. Always decouple camera ingestion into a dedicated POSIX thread reading into a double-buffered shared memory pool.
-          </div>
-          <div>
-            <strong>Small Object Vanishing in Downsampled Strides:</strong>
-            A 640x640 frame downsampled by stride 32 at the $P_5$ feature layer maps a 16x16 pixel distant vehicle to a 0.5x0.5 sub-pixel activation, causing complete missed detections. For traffic monitoring, fusing a high-resolution $P_2$ stride-4 detection head is mandatory.
-          </div>
-        </div>
+      <section class="art-sec" id="nms-cost">
+        <h2>3. How much time does NMS cost?</h2>
+        <p>On a server GPU it costs one to two milliseconds. The RT-DETR authors measured it for YOLOv8 on an NVIDIA T4, with NMS running on the GPU. The time depends on the confidence threshold, because a lower threshold sends more boxes into NMS:</p>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th>Confidence threshold</th><th>NMS time</th><th>Accuracy (AP)</th></tr></thead>
+          <tbody>
+            <tr><td>0.001</td><td>2.36 ms</td><td>52.9</td></tr>
+            <tr><td>0.01</td><td>1.73 ms</td><td>52.4</td></tr>
+            <tr><td>0.05</td><td>1.06 ms</td><td>51.2</td></tr>
+          </tbody>
+        </table></div>
+        <p>Two things follow. The delay changes with the scene, since a crowded road produces more boxes than an empty one. And a benchmark that leaves NMS out makes a YOLO look faster than it is in your program. On a slow CPU the share is larger, so measure it there.</p>
+        <p>NMS can also delete a correct box. Two motorcycles side by side overlap a lot, and a strict overlap threshold turns them into one.</p>
+      </section>
 
-        <div class="confidential">
-          <strong>Production Engineering Notice:</strong> Benchmarks reflect CUDA 12.2 and TensorRT 10.1 engines executed on NVIDIA Jetson Orin Nano Developer Kit running JetPack 6.0 under 15W MAXN power profile.
-        </div>
+      <section class="art-sec" id="rt-detr-transformers">
+        <h2>4. How does RT-DETR work without NMS?</h2>
+        <p>RT-DETR moves the "one object, one box" rule into training. The Hungarian algorithm assigns each labelled object to exactly one prediction, and every other prediction learns to say "nothing here". Duplicates are punished during training, so none have to be removed afterwards.</p>
+        <ul class="pipe-steps few">
+          <li><span class="ps-n">1</span><b>Backbone</b><small>A convolutional network such as ResNet-50 extracts features at three scales.</small></li>
+          <li><span class="ps-n">2</span><b>Hybrid encoder</b><small>Self-attention runs only on the smallest map, where it is cheap. Convolutions then mix the scales.</small></li>
+          <li><span class="ps-n">3</span><b>Query selection</b><small>The encoder picks 300 promising positions as starting points, called queries.</small></li>
+          <li><span class="ps-n">4</span><b>Decoder</b><small>Six layers refine each query into one box and one class.</small></li>
+        </ul>
+        <p>The number of decoder layers can be reduced after training. You trade a little accuracy for speed without training again, which is handy when a new camera is added to a full GPU.</p>
+        <p>Attention lets each query look at the whole picture. The price is a heavier model and more memory. Small objects did not improve in the paper: AP on small objects was 34.8 for RT-DETR-R50 and 35.3 for YOLOv8-L.</p>
+      </section>
+
+      <section class="art-sec" id="loss-mathematics">
+        <h2>5. How do these models learn to place a box?</h2>
+        <h3>CIoU: overlap, distance and shape</h3>
+        <p>Plain overlap (IoU) gives no direction when two boxes do not touch. The CIoU loss, used by YOLOv8 and YOLO11, adds the distance between the centres and the difference in shape:</p>
+        <div class="code-label"><span>CIoU loss</span></div>
+        <div class="math" role="region" aria-label="Formula" tabindex="0">$$\mathcal{L}_{\text{CIoU}} = 1 - \text{IoU} + \frac{\rho^2(b, b^{gt})}{c^2} + \alpha v$$
+$$v = \frac{4}{\pi^2}\left( \arctan\frac{w^{gt}}{h^{gt}} - \arctan\frac{w}{h} \right)^2, \quad \alpha = \frac{v}{(1 - \text{IoU}) + v}$$</div>
+        <p>Here $\rho$ is the distance between the two centres, $c$ the diagonal of the smallest box around both, and $v$ the difference in aspect ratio.</p>
+        <h3>DFL: a distribution for each side</h3>
+        <p>The edge of an object is often blurred or hidden. With the Distribution Focal Loss, the model predicts a probability $S_i$ for several possible distances $y_i$ and takes the average as the result:</p>
+        <div class="code-label"><span>Distribution Focal Loss</span></div>
+        <div class="math" role="region" aria-label="Formula" tabindex="0">$$\mathcal{L}_{\text{DFL}}(S_i, S_{i+1}) = - \Big( (y_{i+1} - y)\log(S_i) + (y - y_i)\log(S_{i+1}) \Big)$$
+$$\hat{y} = \sum_{i=0}^{n} S_i \, y_i, \quad S_i = \frac{e^{z_i}}{\sum_j e^{z_j}}$$</div>
+        <p>YOLOv8 and YOLO11 use DFL. YOLO26 removed it, which makes the head smaller and the export simpler.</p>
+        <h3>Task alignment: a good score needs a good box</h3>
+        <p>A detector can be sure of the class and wrong about the position. During training, YOLOv8 therefore picks the cells responsible for an object by a combined value:</p>
+        <div class="math" role="region" aria-label="Formula" tabindex="0">$$t = s^\alpha \times \text{IoU}^\beta$$</div>
+        <p>$s$ is the class score. With the usual values $\alpha = 0.5$ and $\beta = 6$ the overlap dominates. A box with IoU 0.9 keeps 53% of its value and a box with IoU 0.7 keeps 12%.</p>
+      </section>
+
+      <section class="art-sec" id="hardware-benchmarks">
+        <h2>6. Is RT-DETR faster than YOLO?</h2>
+        <p>Against YOLOv8-L it was, when NMS is counted. The numbers below come from one paper and one GPU, a T4 with TensorRT FP16, so they can be compared with each other:</p>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th>Model</th><th>COCO AP</th><th>Parameters</th><th>Speed on T4, NMS included</th></tr></thead>
+          <tbody>
+            <tr><td>YOLOv8-L</td><td>52.9</td><td>43 M</td><td>71 FPS</td></tr>
+            <tr><td>RT-DETR-R50</td><td>53.1</td><td>42 M</td><td>108 FPS</td></tr>
+            <tr><td>RT-DETR-R101</td><td>54.3</td><td>76 M</td><td>74 FPS</td></tr>
+          </tbody>
+        </table></div>
+        <p>This is a comparison of large models. YOLO also comes in nano and small sizes, with 2.4 and 9.5 million parameters in YOLO26, and an 8 GB edge device usually needs one of those.</p>
+        <p>The field moves quickly. <a class="inline-link" href="https://arxiv.org/abs/2410.13842" rel="noopener">D-FINE</a> and <a class="inline-link" href="https://arxiv.org/abs/2511.09554" rel="noopener">RF-DETR</a> continue the transformer line and report better accuracy at similar speed. Do not compare milliseconds between papers: GPU, precision, image size and NMS are rarely the same.</p>
+      </section>
+
+      <section class="art-sec" id="tensorrt-pipeline">
+        <h2>7. How do you deploy YOLO or RT-DETR with TensorRT?</h2>
+        <p>TensorRT compiles a trained model into an engine for one GPU. It merges layers, picks the fastest kernels and lowers the precision. The engine belongs to that GPU model and that TensorRT version, so build it on the target device and rebuild it after an update. The steps are in <a class="inline-link" href="yolo-tensorrt-jetson-orin.html">how to run YOLO with TensorRT on a Jetson Orin</a>.</p>
+        <p>Start with FP16. In the <a class="inline-link" href="https://docs.ultralytics.com/integrations/tensorrt/" rel="noopener">Ultralytics benchmark</a>, FP16 stayed within 0.1 points of the full-precision accuracy and ran the detection models 1.4 to 2.2 times faster. INT8 needs calibration images, lost 1.7 to 2.9 mAP on the four smaller detection models, and was faster than FP16 for only three of ten models. That was a large server GPU, so test both on your own device.</p>
+        <p>This script exports a model and measures what matters in a live system, the time of a whole call including pre-processing and NMS:</p>
+        <div class="code-label"><span>Export to TensorRT and measure the latency</span><span>Python</span></div>
+<pre tabindex="0"><code>import time
+import numpy as np
+
+def latency(model, frames, warmup=20):
+    """Median and 95th percentile of a full predict() call, in milliseconds."""
+    times = []
+    for i, frame in enumerate(frames):
+        start = time.perf_counter()
+        model.predict(frame, imgsz=640, conf=0.25, verbose=False)
+        if i &gt;= warmup:                       # the first calls are slow
+            times.append((time.perf_counter() - start) * 1000)
+    return np.percentile(times, [50, 95])
+
+if __name__ == "__main__":
+    import cv2
+    from ultralytics import YOLO              # RTDETR("rtdetr-l.pt") works the same way
+
+    engine = YOLO("yolo26s.pt").export(format="engine", imgsz=640, quantize=16)
+    # older releases: half=True in place of quantize=16
+
+    video, frames = cv2.VideoCapture("your_road_video.mp4"), []
+    while len(frames) &lt; 320:
+        ok, frame = video.read()
+        if not ok:
+            break
+        frames.append(frame)
+
+    p50, p95 = latency(YOLO(engine), frames)
+    print(f"p50 {p50:.1f} ms, p95 {p95:.1f} ms")</code></pre>
+        <p>Use frames from your own cameras, including a crowded scene. The gap between the median and the 95th percentile shows how steady the detector is. A live system has to be planned for the slow frames.</p>
+      </section>
+
+      <section class="art-sec" id="thermal-hazards">
+        <h2>8. What changes on a Jetson Orin Nano?</h2>
+        <h3>The power mode sets the speed</h3>
+        <p>The 8 GB Orin Nano has modes for 7 W and 15 W. JetPack 6.2 added <a class="inline-link" href="https://developer.nvidia.com/blog/nvidia-jetpack-6-2-brings-super-mode-to-nvidia-jetson-orin-nano-and-jetson-orin-nx-modules" rel="noopener">Super mode</a> with 25 W and an uncapped setting, which raises the GPU clock from 625 to 1,020 MHz. A benchmark without the power mode says little. In a closed roadside cabinet the module also gets warm and lowers its clock, so run the test for hours in the real housing.</p>
+        <h3>A queue of old frames</h3>
+        <p>A model that needs 100 ms handles 10 frames a second. A camera delivers 25. If the program keeps every frame, it is working on a picture that is 36 seconds old after only one minute. For live video, keep the newest frame and drop the rest:</p>
+        <div class="code-label"><span>Keep only the newest frame</span><span>Python</span></div>
+<pre tabindex="0"><code>import threading
+
+class Latest:
+    """One slot: the camera thread overwrites it, the model takes what is there."""
+
+    def __init__(self):
+        self._cond = threading.Condition()
+        self._item = None
+
+    def put(self, frame, captured_at):
+        with self._cond:
+            self._item = (frame, captured_at)
+            self._cond.notify()
+
+    def get(self, timeout=1.0):
+        with self._cond:
+            self._cond.wait_for(lambda: self._item is not None, timeout)
+            item, self._item = self._item, None
+            return item                       # None if the camera is silent</code></pre>
+        <p>Store the capture time with the frame. Dropped frames then do no harm to speed measurement or stop timers, because both use real time.</p>
+        <h3>Several models share one GPU</h3>
+        <p>A real product runs more than a detector. On our <a class="inline-link" href="vehicle-detection-system.html">highway ANPR system</a>, an Orin Nano with three number-plate cameras needs a median of 126 ms to detect and track one frame. A single model on an idle board is far faster, and that figure would have misled us.</p>
+      </section>
+
+      <section class="art-sec" id="choose">
+        <h2>9. YOLO or RT-DETR: which should you choose?</h2>
+        <div class="table" role="region" aria-label="Table" tabindex="0"><table>
+          <thead><tr><th>Your situation</th><th>Start with</th><th>Why</th></tr></thead>
+          <tbody>
+            <tr><td>Small edge device, several cameras</td><td>YOLO nano or small</td><td>Few parameters, low memory use</td></tr>
+            <tr><td>Server GPU, crowded scenes</td><td>RT-DETR or YOLO26 without NMS</td><td>The delay does not depend on the number of boxes</td></tr>
+            <tr><td>Very small or distant objects</td><td>Either one, with a larger input or image tiles</td><td>More pixels help more than another model</td></tr>
+            <tr><td>Speed must change after training</td><td>RT-DETR</td><td>Decoder layers can be removed</td></tr>
+            <tr><td>The licence matters</td><td>Read it first</td><td>Ultralytics YOLO is AGPL-3.0 or commercial, the <a class="inline-link" href="https://github.com/lyuwenyu/RT-DETR" rel="noopener">original RT-DETR code</a> is Apache-2.0</td></tr>
+          </tbody>
+        </table></div>
+        <p>You can also use both. In <a class="inline-link" href="tmcs.html">TMCS, our incident detection system for PTZ cameras</a>, YOLO finds the vehicles, and RT-DETR finds people, animals and debris on a server GPU.</p>
+        <p>Whatever you choose, good labels from your own cameras matter more than one point of COCO mAP. I built <a class="inline-link" href="data-annotation-tool.html">an annotation tool for YOLO datasets</a> for that part of the work.</p>
+      </section>
+
+      <section class="art-sec" id="faq">
+        <h2>10. Common questions</h2>
+        <h3>Is RT-DETR better than YOLO?</h3>
+        <p>RT-DETR-R50 beat YOLOv8-L in accuracy and speed on a T4 GPU in its own paper. YOLO26 has closed the gap in accuracy and comes in smaller sizes. For a small device YOLO is the easier start, and for a server both are worth testing.</p>
+        <h3>Does YOLO26 need NMS?</h3>
+        <p>By default it does, because that gives the best accuracy. With nms=False it uses a second head that returns one box per object. The medium model then drops from 53.1 to 52.5 mAP on COCO.</p>
+        <h3>Which object detector should I use on a Jetson Orin Nano?</h3>
+        <p>Start with a nano or small YOLO as a TensorRT FP16 engine at 640 pixels. Measure it with all your cameras and models running, in the power mode you will use on site.</p>
+        <h3>Should I use FP16 or INT8?</h3>
+        <p>Use FP16 first. It needs no calibration and keeps the accuracy. Try INT8 only if FP16 is too slow, and check the accuracy on your own data afterwards.</p>
       </section>
 
       <aside class="related" aria-labelledby="related-t">
         <h2 id="related-t">Read next</h2>
         <ul>
-          <li><a href="vids-12-cameras-one-gpu.html">Twelve cameras, one GPU: the lock that ate 90% of our frame time</a></li>
+          <li><a href="vehicle-detection-system.html">How a highway ANPR and vehicle detection system works</a></li>
           <li><a href="dog-that-never-alerted.html">The dog that never raised an alert: debugging a silent miss in the field</a></li>
-          <li><a href="data-annotation-tool.html">A Free, Open-Source Data Annotation Tool for YOLO</a></li>
-          <li><a href="agronex-crop-disease-detection.html">Crop Disease Detection from One Leaf Photo with MobileNetV2</a></li>
+          <li><a href="vids-12-cameras-one-gpu.html">Twelve cameras, one GPU: the lock that ate 90% of our frame time</a></li>
+          <li><a href="../work/vides.html">VIDES case study: ANPR and enforcement at a highway gantry</a></li>
+          <li><a href="yolo-tensorrt-jetson-orin.html">How to run YOLO with TensorRT on a Jetson Orin and live cameras</a></li>
+          <li><a href="capture-training-images-from-live-camera.html">How to capture training images from a live camera without duplicates</a></li>
         </ul>
-        <p>More in <a class="inline-link" href="computer-vision.html">Computer Vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
+        <p>More in <a class="inline-link" href="computer-vision.html">computer vision articles</a>, or see <a class="inline-link" href="../">who writes this blog</a>.</p>
       </aside>
     </main>
   </div>
 
-  <!-- Unified Footer -->
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <div>
-        <strong>Shubham Kulkarni</strong> — Software Engineer, AI/ML
-      </div>
-      <ul>
-        <li><a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a></li>
-        <li><a href="https://www.linkedin.com/in/shubhkulk21" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a></li>
-        <li><a href="mailto:kulkarnishub377@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></li>
-        <li><a href="./" class="inline-link">&larr; Back to All Posts</a></li>
-      </ul>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>© <span id="year">2026</span> Shubham Kulkarni. Designed and built in Pune.</p>
+      <p><a href="./">All articles</a> <a href="https://github.com/kulkarnishub377" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="https://www.linkedin.com/in/shubhkulk21/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="mailto:kulkarnishub377@gmail.com">Email</a> <a href="#top">Back to top</a></p>
     </div>
   </footer>
 
-  <!-- Theme Toggle & Progress Scripts -->
-  <script>
-    // Theme Toggle Handler
-    const root = document.documentElement;
-    const themeBtn = document.getElementById('themeToggle');
-    themeBtn?.addEventListener('click', () => {
-      const current = root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      const target = current === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', target);
-      localStorage.setItem('theme', target);
-    });
-
-    // Reading Progress Indicator
-    const progress = document.getElementById('readProgress');
-    window.addEventListener('scroll', () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      if (total > 0) {
-        const pct = Math.min(1, Math.max(0, window.scrollY / total));
-        progress.style.transform = `scaleX(${pct})`;
-      }
-    }, { passive: true });
-
-    // Copy link helper
-    document.querySelector('.copy-link-btn')?.addEventListener('click', () => {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const btn = document.querySelector('.copy-link-btn');
-        const original = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-check" style="color:var(--ok)"></i>';
-        setTimeout(() => { btn.innerHTML = original; }, 2000);
-      });
-    });
-
-    // Social share helpers
-    document.querySelectorAll('.share-btn[data-platform]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const p = btn.dataset.platform;
-        const u = encodeURIComponent(window.location.href);
-        const t = encodeURIComponent(document.title);
-        let url = '';
-        if (p === 'linkedin') url = `https://www.linkedin.com/sharing/share-offsite/?url=${u}`;
-        else if (p === 'twitter') url = `https://twitter.com/intent/tweet?url=${u}&text=${t}`;
-        else if (p === 'whatsapp') url = `https://api.whatsapp.com/send?text=${t}%20${u}`;
-        if (url) window.open(url, '_blank', 'width=600,height=500');
-      });
-    });
-  </script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>
