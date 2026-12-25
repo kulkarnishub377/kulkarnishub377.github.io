@@ -1,201 +1,241 @@
-"""Builds the resume in two lengths (one page and detailed) as DOCX, HTML and PDF from one content model.
+"""Builds the resume in two lengths (one page and two pages) as PDF and DOCX from one content model.
 
-Usage:  python brand/make_resume.py [out_dir]          (default: private/resume)
-Text marked **like this** is bold. PDF needs Microsoft Edge or Chrome installed.
+Usage:  python brand/make_resume.py [out_dir]          (default: private/resume/2026-12)
+
+Text marked **like this** is bold. The PDF needs PyMuPDF and Microsoft Edge or Chrome.
+Layout rules, so applicant tracking systems can read the files: one column, no tables, text boxes, images or
+page headers and footers, standard section names, bullets as real text, and no type below 10 pt.
 """
-import sys, html, re, os, shutil, subprocess, pathlib
+import sys, html, re, os, shutil, subprocess, pathlib, tempfile
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'private' / 'resume'
-OUT.mkdir(parents=True, exist_ok=True)
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'private' / 'resume' / '2026-12'
 
 # ─────────────────────────── content ───────────────────────────
-NAME = 'SHUBHAM KULKARNI'
-TITLE = 'Software Engineer, AI/ML  |  Machine Learning  ·  Computer Vision  ·  LLMs & RAG  ·  Model Deployment'
+# {'two': ..., 'one': ...} holds a text per version. A missing key leaves the item out of that version.
+NAME = 'Shubham Kulkarni'
+TITLE = 'Software Engineer, AI/ML'
 CONTACT = [
-    [('Pune, Maharashtra, India', None), ('+91 83080 03684', None),
+    [('Pune, Maharashtra, India', None), ('+91 83080 03684', 'tel:+918308003684'),
      ('21shubhamkulkarni@gmail.com', 'mailto:21shubhamkulkarni@gmail.com')],
     [('linkedin.com/in/shubhkulk21', 'https://www.linkedin.com/in/shubhkulk21/'),
      ('github.com/kulkarnishub377', 'https://github.com/kulkarnishub377'),
      ('shubhamkulkarni.me', 'https://shubhamkulkarni.me')],
 ]
 SUMMARY = {
-    'detailed':
-        'AI/ML engineer who takes models from training to production. Developer of **VIDS**, a 7-model computer-vision '
-        'system that tracks **50,000+ vehicles a day** on a national highway, scaled from 4 cameras on a Jetson Orin '
-        'Nano to 12 on a single GPU; core engineer on **TMCS**, NHAI ATMS-aligned incident detection across 26 live '
-        'camera streams. Own the full lifecycle (data, model training, TensorRT optimization, APIs, testing, deployment '
-        'and monitoring) and build LLM, RAG and agent applications with LangChain and vector search. National Champion '
-        '(AIR 1), Smart India Hackathon 2023.',
-    'onepage':
-        'AI/ML engineer who takes models from training to production. Developer of **VIDS**, a 7-model computer-vision '
-        'system tracking **50,000+ vehicles a day** on a national highway, and core engineer on **TMCS** (26 live camera '
-        'streams). Own the full lifecycle, from data and model training to TensorRT optimization, APIs and deployment; '
-        'also build RAG and agent applications with LangChain and vector search.',
+    'two': 'AI/ML engineer with more than a year of computer vision work on Indian highways. Develops VIDES, which logs '
+           '50,000+ unique vehicles a day, and VIDS, which detects 11 types of road incident. Core engineer on TMCS, '
+           'which runs 26 camera streams on one GPU server. Work covers dataset labelling, model training, TensorRT '
+           'optimization, backend code and on-site deployment. Also builds retrieval-augmented generation '
+           '(RAG) apps. Open to relocation and remote work.',
+    'one': 'AI/ML engineer with more than a year of computer vision work on Indian highways. Develops VIDES, which logs '
+           '50,000+ unique vehicles a day, and is core engineer on TMCS, which runs 26 camera streams on one GPU server. '
+           'Also builds retrieval-augmented generation (RAG) apps. Open to relocation and remote work.',
 }
-SKILLS = [
-    ('AI & ML', 'Machine Learning, Deep Learning, Computer Vision, Object Detection, Object Tracking, OCR, NLP, LLMs, '
-                'RAG, AI Agents, Model Training, Model Optimization (TensorRT, ONNX, FP16)'),
-    ('Languages & Libraries', 'Python, SQL, JavaScript, PyTorch, TensorFlow, Hugging Face, scikit-learn, OpenCV, '
-                              'NumPy, Pandas, Ultralytics YOLO, PaddleOCR'),
-    ('LLM & Retrieval', 'LangChain, LangGraph, Embeddings, Vector Search (FAISS, Qdrant), Hybrid Search (BM25 + RRF), '
-                        'Cross-Encoder Reranking, Ollama, Google Cloud (GCP: Vertex AI, BigQuery)'),
-    ('Backend & Deployment', 'FastAPI, Flask, Django REST Framework, REST APIs, Microservices, PostgreSQL, Redis, '
-                             'Docker, Linux, Git, pytest, CUDA, NVIDIA Jetson, GStreamer, Monitoring (Prometheus)'),
-]
-SKILLS_ONEPAGE = [
-    ('AI & ML', 'Machine Learning, Deep Learning, Computer Vision, Object Detection & Tracking, OCR, NLP, LLMs, RAG, '
-                'AI Agents, Model Training'),
-    ('Languages & Libraries', 'Python, SQL, PyTorch, TensorFlow, Hugging Face, scikit-learn, OpenCV, NumPy, Pandas, '
-                              'Ultralytics YOLO'),
-    ('LLM & Retrieval', 'LangChain, LangGraph, Embeddings, Vector Search (FAISS, Qdrant), Hybrid Search (BM25 + RRF), '
-                        'Reranking, Ollama'),
-    ('Model Deployment', 'TensorRT, ONNX, CUDA, NVIDIA Jetson, Docker, Linux, Git, pytest, Monitoring (Prometheus)'),
-    ('Backend & Cloud', 'FastAPI, Flask, Django REST, REST APIs, Microservices, PostgreSQL, Redis, Google Cloud (GCP: '
-                        'Vertex AI, BigQuery)'),
-]
-SKILLS_CV = ('Computer Vision', 'YOLO (v5/v8/11/26), RT-DETR, ByteTrack, Kalman Filter, ANPR, Re-Identification '
-                                '(OSNet), RTSP/ONVIF video pipelines, Data Annotation')
+SKILLS = {
+    'two': [
+        ('Computer vision', 'Object detection (YOLO, RT-DETR), multi-object tracking (ByteTrack, Kalman filter), '
+                            'automatic number plate recognition (ANPR), optical character recognition (OCR), vehicle '
+                            're-identification, video analytics'),
+        ('Machine learning', 'Deep learning, model training, dataset labelling, model evaluation, PyTorch, scikit-learn, '
+                             'Hugging Face Transformers, OpenCV, NumPy'),
+        ('Generative AI', 'Large language models (LLMs), RAG, LangChain, embeddings, vector search (FAISS), hybrid '
+                          'search (BM25), reranking, LLM evaluation, Ollama, OpenAI API'),
+        ('Model optimization and edge AI', 'TensorRT (FP16), ONNX, CUDA, NVIDIA Jetson (Orin Nano, Orin NX), GStreamer'),
+        ('Programming and backend', 'Python, SQL, JavaScript, FastAPI, Flask, Django REST Framework, REST APIs'),
+        ('Data and deployment', 'PostgreSQL, SQLite, Docker, Linux, systemd, Git, pytest, RTSP, ONVIF, MQTT, AWS IoT'),
+    ],
+    'one': [
+        ('Computer vision', 'Object detection (YOLO, RT-DETR), multi-object tracking (ByteTrack), automatic number '
+                            'plate recognition (ANPR), optical character recognition (OCR), vehicle re-identification, '
+                            'OpenCV'),
+        ('Machine learning', 'Deep learning, model training, dataset labelling, PyTorch, TensorRT, ONNX, CUDA, NVIDIA '
+                             'Jetson'),
+        ('Generative AI', 'Large language models (LLMs), RAG, LangChain, vector search (FAISS), hybrid search (BM25), '
+                          'reranking'),
+        ('Backend and tools', 'Python, SQL, JavaScript, FastAPI, Flask, REST APIs, PostgreSQL, Docker, Linux, Git, '
+                              'pytest'),
+    ],
+}
 
 JOB = {
     'title': 'Software Engineer, AI/ML',
-    'org': 'Arya Omnitalk Wireless Solutions Pvt. Ltd. (Arvind Group), Pune',
-    'dates': 'Aug 2025 – Present',
-    'lead': {
-        'detailed': 'Own two production AI systems end to end, from data and model training to TensorRT optimization, '
-                    'backend services and on-site deployment on Jetson devices and Linux GPU servers; wrote and '
-                    'maintain **2,500+ automated tests** across them.',
-        'onepage': 'Own two production AI systems end to end, from training and TensorRT optimization to backend '
-                   'services and on-site deployment; wrote and maintain **2,500+ automated tests**.',
-    },
+    'where': ['Arya Omnitalk Wireless Solutions Pvt. Ltd. (Arvind Group)', 'Pune, India', 'Aug 2025 - Present'],
+    'lead': [
+        {'two': 'Develop two highway computer vision products, VIDES and VIDS; core engineer on a third, TMCS.'},
+        {'two': 'Wrote and maintain 2,500+ automated tests across VIDES and TMCS.',
+         'one': 'Develop VIDES and VIDS, work as core engineer on TMCS, and maintain 2,500+ automated tests.'},
+    ],
     'groups': [
-        {'name': 'VIDS — Edge Enforcement & Incident Detection',
-         'stack': 'TensorRT, YOLO, RT-DETR, PaddleOCR, GStreamer, Jetson Orin, PostgreSQL',
+        {'name': 'VIDES: Video Incident Detection and Enforcement System',
+         'tools': 'Python, PyTorch, YOLO, RT-DETR, PaddleOCR, ONNX, TensorRT, CUDA, OpenCV, GStreamer, Flask, PostgreSQL',
          'bullets': [
-             {'detailed': 'Engineered a **7-model inference pipeline** (6 TensorRT FP16 engines + PP-OCRv4) that reads '
-                          'the plate and speed of every vehicle and detects **18 violation and incident types**, from '
-                          'helmet and seatbelt checks to wrong-way driving, accidents and debris; it logs **50,000+ '
-                          'unique vehicles a day** across a ~100 km corridor at **90%+ ANPR accuracy**.',
-              'onepage': 'Engineered a **7-model inference pipeline** (6 TensorRT FP16 engines + PP-OCRv4) that reads '
-                         'every plate and speed and detects **18 violation and incident types**; logs **50,000+ vehicles '
-                         'a day** across a ~100 km corridor at **90%+ ANPR accuracy**.'},
-             {'detailed': 'Scaled the system **from 4 cameras on a Jetson Orin Nano** (126 ms median detect-and-track) '
-                          '**to 12 cameras on one RTX 5060 Ti** with every detector on. Profiling showed ~90% of frame '
-                          'time spent waiting on a GPU lock; replaced per-camera RT-DETR engines with a **shared engine '
-                          'pool** with stale-result dropping and hung-engine recovery.',
-              'onepage': 'Scaled the system **from 4 cameras on a Jetson Orin Nano to 12 on one RTX 5060 Ti** by '
-                         'profiling a GPU-lock bottleneck (~90% of frame time) and replacing per-camera engines with a '
-                         '**shared engine pool**.'},
-             {'detailed': 'Diagnosed a missed animal-on-road alert down to tracker score fusion and small objects at a '
-                          '640 px input; **shipped a same-day hotfix**, then ported a tracker that keeps weak new '
-                          'tracks, added tiled inference for wide areas, and instrumented per-minute counters for every '
-                          'dropped detection.',
-              'onepage': 'Diagnosed a missed field alert down to tracker score fusion and small-object resolution; '
-                         '**shipped a same-day hotfix**, then added tiled inference and per-minute drop counters.'},
-             {'detailed': 'Designed the ANPR decision path: plate detection, PP-OCRv4 recognition, blur penalty and '
-                          '**2-read consensus**; ran helmet and seatbelt models in parallel worker pools on bounded '
-                          'queues, joined per vehicle by a timed finalizer.'},
-             {'detailed': 'Delivered real-time alerts and evidence: async database writer, SSE-to-Socket.IO dashboard '
-                          'alerts in **under 150 ms**, an ATMS sync service that pushes every finished detection to the '
-                          'customer, and video-clip evidence encoded off the camera threads.'},
+             {'two': 'Built the inference pipeline: 7 models (6 TensorRT FP16 engines and PP-OCRv4) record the number '
+                     'plate, class, lane and speed of every vehicle and catch 18 types of violation and incident, '
+                     'including missing helmets and seatbelts, triple riding, overspeeding and wrong-lane driving.',
+              'one': 'Built the inference pipeline: 7 models (6 TensorRT FP16 engines and PP-OCRv4) record every plate '
+                     'and speed and catch 18 types of violation and incident, from missing helmets to accidents.'},
+             {'two': 'Deployed it with systemd on Jetson devices and GPU servers. On a corridor of about 100 km it logs '
+                     '50,000+ unique vehicles a day at 90%+ ANPR accuracy.',
+              'one': 'Deployed it on a corridor of about 100 km, where it logs 50,000+ unique vehicles a day at 90%+ '
+                     'ANPR accuracy.'},
+             {'two': 'Scaled it from 4 cameras on a Jetson Orin Nano to 12 on one RTX 5060 Ti. Profiling showed about '
+                     '90% of frame time went on waiting for a GPU lock, so one shared pool of RT-DETR engines now '
+                     'serves all cameras. Stale results are dropped and a hung engine is replaced.',
+              'one': 'Scaled it from 4 cameras on a Jetson Orin Nano to 12 on one RTX 5060 Ti. About 90% of frame time '
+                     'went on waiting for a GPU lock until a shared engine pool replaced the per-camera engines.'},
+             {'two': 'Designed the ANPR path: YOLO finds the plate, PP-OCRv4 reads it, blurry crops score lower, and a '
+                     'plate counts only after two matching reads.'},
+             {'two': 'Split the AI service, the operator dashboard and the sync to the customer\'s traffic management '
+                     'system (ATMS), so each restarts on its own. Detections reach the operator in under 150 ms.'},
          ]},
-        {'name': 'TMCS — Highway Incident Detection (NHAI ATMS 2023)',
-         'stack': 'FastAPI, asyncpg, PostgreSQL, YOLO, RT-DETR, ByteTrack, ONVIF',
+        {'name': 'VIDS: Video Incident Detection System',
+         'tools': 'Python, YOLO, RT-DETR, ByteTrack, TensorRT, OpenCV, GStreamer, PostgreSQL',
          'bullets': [
-             {'detailed': 'Developed the detection and rule engine: YOLO for vehicles and RT-DETR for people, animals '
-                          'and debris, time-based tracking and **7 incident rules over 11 object classes**, processing '
-                          '**26 camera streams concurrently** on one GPU server.',
-              'onepage': 'Developed the detection and rule engine: YOLO + RT-DETR, time-based tracking and **7 incident '
-                         'rules over 11 classes**, processing **26 camera streams concurrently** on one GPU server.'},
-             {'detailed': 'Reduced false alarms by linking riders to their vehicles so they never trigger pedestrian '
-                          'alerts, adding a night-glare filter, and making analytics PTZ-aware so zones pause and '
-                          'reload whenever a camera moves.',
-              'onepage': 'Reduced false alarms with rider-to-vehicle linking, a night-glare filter and PTZ-aware camera zones.'},
-             {'detailed': 'Hardened reliability and auditability: write-once evidence with SHA-256 and model/rule '
-                          'version tracing, an ONVIF circuit breaker for dead cameras, and preset loading cut **from '
-                          '2,500 ms to under 10 ms** with a single batched upsert; 459 automated tests.'},
+             {'two': 'Developed detection of 11 incident types on wide overview cameras, among them stopped vehicles, '
+                     'accidents, pedestrians, animals, debris and fire. The control room gets a snapshot and a clip.',
+              'one': 'Developed detection of 11 incident types on overview cameras, such as stopped vehicles, '
+                     'accidents and animals.'},
+             {'two': 'Found why a dog on the road raised no alert: the tracker dropped weak new detections, and the dog '
+                     'was only about 14 by 20 pixels at the model input. Shipped a config fix the same day, then a '
+                     'better tracker, image tiling and a per-minute count of dropped detections.',
+              'one': 'Found why a dog on the road raised no alert (tracker settings and object size) and shipped a fix '
+                     'the same day.'},
          ]},
-        {'name': 'Vehicle Re-Identification & Forensic Search',
-         'stack': 'PyTorch, OSNet, FAISS IVF, FastAPI, Docker',
+        {'name': 'TMCS: Traffic Monitoring Camera System',
+         'tools': 'Python, FastAPI, PyTorch, YOLO, RT-DETR, ByteTrack, Kalman filter, ONVIF, RTSP, PostgreSQL',
          'bullets': [
-             {'detailed': 'Created a stateless re-identification service with 512-d OSNet embeddings and FAISS IVF '
-                          'indexing: **30x faster retrieval**, under 100 ms per search, **150,000+ candidates**.',
-              'onepage': 'Created a stateless re-ID search service (512-d OSNet embeddings, FAISS IVF): **30x faster '
-                         'retrieval**, under 100 ms per search, **150,000+ candidates**.'},
+             {'two': 'Worked on detection, tracking and the rule engine for pan-tilt-zoom (PTZ) highway cameras, '
+                     'aligned with NHAI ATMS standards (2023). 7 rules check 11 object classes, and one GPU server runs '
+                     '26 streams at once.',
+              'one': 'Worked on detection, tracking and the rule engine for pan-tilt-zoom (PTZ) '
+                     'cameras. 7 rules check 11 object classes, and one GPU server runs 26 streams at once.'},
+             {'two': 'Reduced false alarms by linking riders to vehicles, filtering night glare and pausing rules while '
+                     'a camera moves.'},
+             {'two': 'Stored evidence as write-once images with SHA-256 hashes and the model and rule versions used.'},
+             {'two': 'Cut PTZ preset loading from 2,500 ms to under 10 ms with one batched SQL upsert.'},
+         ]},
+        {'name': 'Vehicle re-identification for toll plazas',
+         'tools': 'Python, PyTorch, OSNet, ResNet, FAISS, FastAPI, Docker',
+         'bullets': [
+             {'two': 'Wrote a search service that matches a vehicle at the toll exit with its entry photo, even if '
+                     'the plate is unread. A search takes under 100 ms across 150,000+ candidates; FAISS IVF made '
+                     'retrieval 30x faster.',
+              'one': 'Wrote a search service (OSNet and ResNet embeddings, FAISS) that matches a vehicle at the toll '
+                     'exit with its entry photo in under 100 ms across 150,000+ candidates.'},
+         ]},
+        {'name': 'Vehicle counting for multi-lane free-flow tolling', 'only': 'two',
+         'tools': 'Python, YOLO, ByteTrack, TensorRT, NVIDIA Jetson, GStreamer, Flask, PostgreSQL',
+         'bullets': [
+             {'two': 'Developed a service that counts each vehicle once, by lane and in 7 classes, and marks wrong-way '
+                     'drivers. Its custom ByteTrack never reuses a track ID. 300+ automated tests.'},
          ]},
     ],
 }
 
 PROJECTS = [
-    {'name': 'DocuAI Studio — Document AI + RAG', 'stack': 'FastAPI, LangChain, FAISS, BM25, PaddleOCR, Ollama',
-     'dates': '2026', 'link': ('github.com/kulkarnishub377/Document-AI---RAG-Pipeline',
-                               'https://github.com/kulkarnishub377/Document-AI---RAG-Pipeline'),
-     'detailed': 'Developed a local document Q&A app with cited answers: **hybrid retrieval** (FAISS + BM25 fused with '
-                 'RRF) and cross-encoder reranking, OCR for scanned pages and a knowledge-graph view; exposes 48 API '
-                 'endpoints and runs Mistral locally through Ollama.',
-     'onepage': 'Local RAG app with cited answers: **hybrid retrieval** (FAISS + BM25 with RRF) and cross-encoder '
-                'reranking, OCR for scanned pages; runs Mistral locally through Ollama.'},
-    {'name': 'Data Annotation Studio — open source', 'stack': 'Python, Flask, Ultralytics, SQLite, PyInstaller',
-     'dates': '2026', 'link': ('github.com/kulkarnishub377/Data_Annotation_Tool',
-                               'https://github.com/kulkarnishub377/Data_Annotation_Tool'),
-     'detailed': 'Released an offline labelling tool with YOLO auto-labelling (v8/11/26), box and polygon labels, a '
-                 '7-check dataset health report, YOLO/COCO export and in-browser training; **auto-labels 100,000 '
-                 'images in 30 minutes** on a Jetson Orin NX (74 tests).',
-     'onepage': 'Offline labelling tool with YOLO auto-labelling, dataset health checks, YOLO/COCO export and '
-                'in-browser training; **auto-labels 100,000 images in 30 minutes** on a Jetson Orin NX.'},
-    {'name': 'MHADA Pune Explorer — live product', 'stack': 'JavaScript, Cloudflare Workers, Schema.org',
-     'dates': '2026', 'link': ('mhadaexplore.app', 'https://mhadaexplore.app'),
-     'detailed': 'Launched an English/Marathi guide to the MHADA Pune 2026 housing lottery with a scheme finder, search '
-                 'across 2.68 lakh draft-list applications and an EMI calculator: **141K Google clicks and 1.56M '
-                 'impressions in 3 months** (avg. position 4.9), 34.8K Microsoft Copilot citations, 238K impressions in '
-                 'Google AI features and **108K visits in 30 days**.',
-     'onepage': 'Launched a bilingual guide to the MHADA Pune 2026 housing lottery (search across 2.68 lakh '
-                'applications): **141K Google clicks in 3 months and 108K visits in 30 days**.'},
-    {'name': 'OmniSight — Multi-Modal Incident Intelligence', 'stack': 'FastAPI, PostgreSQL, Qdrant, Redis, Prometheus',
-     'dates': '2026', 'link': ('github.com/kulkarnishub377/OmniSight', 'https://github.com/kulkarnishub377/OmniSight'),
-     'detailed': 'Prototyped an event-driven platform that fuses camera, IoT, audio and procedure-document signals and '
-                 'runs an AI agent with vector memory to investigate each event; 29 API endpoints with Prometheus '
-                 'monitoring.'},
-    {'name': 'Alumni Management Portal — adopted by the college', 'stack': 'Django REST Framework, PostgreSQL, JWT',
-     'dates': '2024 – 2025', 'link': ('github.com/kulkarnishub377/Alumni_Management_portal',
-                                      'https://github.com/kulkarnishub377/Alumni_Management_portal'),
-     'detailed': 'Delivered a role-based platform for 500+ alumni (19 models, 50+ REST APIs, 4 dashboards); **cut query '
-                 'time from 3,200 ms to 12 ms** with composite indexes.'},
+    {'name': 'DocuAI Studio', 'date': '2026',
+     'link': ('github.com/kulkarnishub377/Document-AI---RAG-Pipeline',
+              'https://github.com/kulkarnishub377/Document-AI---RAG-Pipeline'),
+     'tools': 'Python, FastAPI, LangChain, FAISS, BM25, PaddleOCR, Ollama, Docker',
+     'bullets': [
+         {'two': 'Built a local app that answers questions about documents and cites the file and page. FAISS and BM25 '
+                 'search together (hybrid retrieval), reciprocal rank fusion merges the results and a cross-encoder '
+                 'reranks them.',
+          'one': 'Built a local app that answers questions about documents and cites its sources. FAISS and BM25 search '
+                 'together, a cross-encoder reranks the results, and Mistral runs through Ollama.'},
+         {'two': 'Added OCR for scanned pages, 48 API endpoints and an evaluation page where an LLM grades the answers. '
+                 'Mistral runs through Ollama, with the OpenAI API as an option.'},
+     ]},
+    {'name': 'Data Annotation Studio', 'date': '2026',
+     'link': ('github.com/kulkarnishub377/Data_Annotation_Tool', 'https://github.com/kulkarnishub377/Data_Annotation_Tool'),
+     'tools': 'Python, Flask, YOLO, SQLite, JavaScript',
+     'bullets': [
+         {'two': 'Released an open-source labelling tool that works offline. YOLO labels the images, a person corrects '
+                 'them, and the set exports to YOLO or COCO. It auto-labels 100,000 images in 30 minutes on a Jetson '
+                 'Orin NX.',
+          'one': 'Released an open-source YOLO labelling tool that auto-labels 100,000 images in 30 minutes on a Jetson '
+                 'Orin NX.'},
+     ]},
+    {'name': 'E-Zero smart bins', 'date': '2023', 'only': 'two',
+     'link': ('github.com/kulkarnishub377/e_waste', 'https://github.com/kulkarnishub377/e_waste'),
+     'tools': 'ESP32, MQTT, AWS IoT, Django',
+     'bullets': [
+         {'two': 'Led the team that won Smart India Hackathon 2023. The bins recognise the electronics dropped in, '
+                 'measure weight and fill level, and report over MQTT, so collection is planned around full bins.'},
+     ]},
+    {'name': 'AgroNex AI', 'date': '2026', 'only': 'two',
+     'link': ('github.com/kulkarnishub377/AgroNex-AI', 'https://github.com/kulkarnishub377/AgroNex-AI'),
+     'tools': 'PyTorch, Hugging Face Transformers, scikit-learn, FastAPI, SQLite',
+     'bullets': [
+         {'two': 'Wrote a crop advisory app in English, Hindi and Marathi around a pretrained MobileNetV2 model. On 988 '
+                 'leaf images it scored 94.8% top-1 accuracy and 0.948 macro F1. Below 0.50 confidence it gives no '
+                 'treatment advice.'},
+     ]},
+    {'name': 'MHADA Pune Explorer', 'date': '2026',
+     'link': ('mhadaexplore.app', 'https://mhadaexplore.app'),
+     'tools': 'JavaScript, Cloudflare Workers, Schema.org',
+     'bullets': [
+         {'two': 'Launched an English and Marathi guide to a public housing lottery, with search across 268,000 '
+                 'applications. It got 141,000 Google clicks in 3 months and 108,000 visits in 30 days.',
+          'one': 'Launched an English and Marathi guide to a public housing lottery. It got 141,000 Google clicks in 3 '
+                 'months.'},
+     ]},
+    {'name': 'Alumni Management Portal', 'date': '2024 - 2025', 'only': 'two',
+     'link': ('github.com/kulkarnishub377/Alumni_Management_portal',
+              'https://github.com/kulkarnishub377/Alumni_Management_portal'),
+     'tools': 'Django REST Framework, PostgreSQL, JavaScript',
+     'bullets': [
+         {'two': 'Worked with two teammates on a portal that the college adopted. It serves 500+ alumni through 50+ REST '
+                 'API endpoints. Composite and partial indexes cut the slowest query from 3,200 ms to 12 ms.'},
+     ]},
 ]
-EDUCATION = ('B.E., Electronics & Telecommunication — First Class', 'Savitribai Phule Pune University (SPPU)',
-             'Dec 2021 – Mar 2025', 'Dr. Vithalrao Vikhe Patil College of Engineering, Ahilyanagar')
-ACHIEVEMENTS = [
-    {'detailed': '**National Champion (AIR 1), Smart India Hackathon 2023:** led the team that built an AI e-waste '
-                 'sorting and collection system.',
-     'onepage': '**National Champion (AIR 1), Smart India Hackathon 2023**, team lead (AI e-waste sorting)  ·  '
-                '**Global Runner-Up, TIAA Global AI Hackathon** (AI investment risk scoring)  ·  **University Rank 2, '
-                'SPPU Startup Olympiad 2025** (IoT + ML smart irrigation)'},
-    {'detailed': '**Global Runner-Up, TIAA Global AI Hackathon:** built an AI tool for investment risk scoring.'},
-    {'detailed': '**University Rank 2, SPPU Startup Olympiad 2025:** JalTantra, an IoT + ML smart-irrigation system.'},
-    {'detailed': '**Certifications:** Google Cloud Gen AI Academy APAC 2026 (Hack2skill) · Deploy Multi-Agent '
-                 'Architectures, Google (2026) · Engineer AI Agents with ADK, Google (2026) · Build AI Agents with '
-                 'Enterprise Databases, Google Cloud (2026) · Getting Started with AI on Jetson Nano, NVIDIA DLI (2025)',
-     'onepage': '**Certifications:** Google Cloud Gen AI Academy 2026 · Google AI Agents: ADK, Multi-Agent, '
-                'Enterprise DBs (2026) · NVIDIA DLI Jetson (2025)'},
-]
-
-VARIANTS = {
-    # one page: tighter text, fewer bullets, 3 projects
-    'onepage': {'file': 'Shubham_Kulkarni_Resume', 'font': 9.8, 'margins': (1.0, 1.45, 0.9),
-                'bullets': {0: [0, 1, 2], 1: [0, 1], 2: [0]}, 'projects': [0, 1, 2], 'cv_skills': False, 'compact': True},
-    # detailed: every bullet, all projects
-    'detailed': {'file': 'Shubham_Kulkarni_Resume_Detailed', 'font': 10.2, 'margins': (1.4, 1.7, 1.3),
-                 'bullets': None, 'projects': [0, 1, 2, 3, 4], 'cv_skills': True},
+EDUCATION = {
+    'title': 'Bachelor of Engineering (B.E.), Electronics and Telecommunication',
+    'where': ['Savitribai Phule Pune University (SPPU)', 'Ahilyanagar, India', 'Dec 2021 - Mar 2025'],
+    'note': 'Dr. Vithalrao Vikhe Patil College of Engineering. First class.',
 }
+AWARDS = [
+    {'two': 'Winner, Smart India Hackathon 2023: All India Rank 1 for the problem statement, as team lead (E-Zero)',
+     'one': 'Winner, Smart India Hackathon 2023: All India Rank 1 for the problem statement, as team lead (smart e-waste '
+            'bins)'},
+    {'two': 'Runner-up, TIAA Global AI Hackathon: AI tool that scores investment risk',
+     'one': 'Runner-up, TIAA Global AI Hackathon: AI tool that scores investment risk'},
+    {'two': 'University Rank 2, SPPU Startup Olympiad 2025: JalTantra, smart irrigation with IoT and machine learning',
+     'one': 'University Rank 2, SPPU Startup Olympiad 2025: smart irrigation with IoT and machine learning'},
+]
+CERTIFICATIONS = [
+    {'two': 'Google Cloud Gen AI Academy APAC 2026, Cohort 2, Hack2skill (2026)'},
+    {'two': 'Deploy Multi-Agent Architectures, Google (2026)'},
+    {'two': 'Engineer AI Agents with Agent Development Kit (ADK), Google (2026)',
+     'one': 'Engineer AI Agents with Agent Development Kit (ADK), Google (2026)'},
+    {'two': 'Build AI Agents with Enterprise Databases, Google Cloud (2026)'},
+    {'two': 'Getting Started with AI on Jetson Nano, NVIDIA Deep Learning Institute (2025)',
+     'one': 'Getting Started with AI on Jetson Nano, NVIDIA Deep Learning Institute (2025)'},
+]
+
+# font sizes in pt, margins (top, side, bottom) in cm, gap = space above a section heading in pt
+VARIANTS = {
+    'one': {'file': 'Shubham_Kulkarni_Resume_1page', 'pages': 1, 'font': 10, 'margins': (1.3, 1.7, 1.2), 'gap': 6,
+            'tools': False},
+    'two': {'file': 'Shubham_Kulkarni_Resume_2page', 'pages': 2, 'font': 10.5, 'margins': (1.5, 1.9, 1.3), 'gap': 8.5,
+            'tools': True},
+}
+DOC_TITLE = 'Shubham Kulkarni - Software Engineer, AI/ML - Resume'
+FONT, NAVY, GREY, LINE = 'Calibri', '1F3A5F', '444444', 1.2
 
 
-def pick(item, v):
-    return item.get(v) or item.get('detailed')
+def shown(items, v):
+    """Items that belong to this version."""
+    return [i for i in items if i.get('only', v) == v]
+
+
+def texts(items, v):
+    return [i[v] for i in items if v in i]
 
 
 def segs(text):
@@ -203,10 +243,44 @@ def segs(text):
     return [(t, i % 2 == 1) for i, t in enumerate(re.split(r'\*\*', text)) if t]
 
 
+def blocks(v, cfg):
+    """The resume as a flat list of (kind, payload), shared by both writers so the files can't drift apart."""
+    yield 'name', NAME
+    yield 'title', TITLE
+    for line in CONTACT: yield 'contact', line
+    yield 'section', 'Summary'
+    yield 'text', SUMMARY[v]
+    yield 'section', 'Skills'
+    for label, items in SKILLS[v]: yield 'skill', f'**{label}:** {items}'
+    yield 'section', 'Work experience'
+    yield 'entry', JOB['title']
+    yield 'where', JOB['where']
+    for t in texts(JOB['lead'], v): yield 'bullet', t
+    for g in shown(JOB['groups'], v):
+        yield 'group', g['name']
+        if cfg['tools']: yield 'tools', 'Tools: ' + g['tools']
+        for t in texts(g['bullets'], v): yield 'bullet', t
+    yield 'section', 'Projects'
+    for p in shown(PROJECTS, v):
+        yield 'project', (p['name'], p['link'], p['date'])
+        if cfg['tools']: yield 'tools', 'Tools: ' + p['tools']
+        for t in texts(p['bullets'], v): yield 'bullet', t
+    yield 'section', 'Education'
+    yield 'entry', EDUCATION['title']
+    yield 'where', EDUCATION['where']
+    yield 'text', EDUCATION['note']
+    yield 'section', 'Awards'
+    for t in texts(AWARDS, v): yield 'bullet', t
+    yield 'section', 'Certifications'
+    for t in texts(CERTIFICATIONS, v): yield 'bullet', t
+
+
+# space (before, after) each kind of paragraph in pt; the section value is replaced by cfg['gap']
+SPACE = {'name': (0, 0), 'title': (0, 2), 'contact': (0, 0), 'section': (0, 2), 'text': (0, 0), 'skill': (0, 1),
+         'entry': (0, 0), 'where': (0, 1.5), 'group': (3.5, 0.5), 'project': (3, 0.5), 'tools': (0, 1), 'bullet': (0, 1.2)}
+
+
 # ─────────────────────────── DOCX ───────────────────────────
-NAVY, GREY, FONT = RGBColor(0x1F, 0x3A, 0x5F), RGBColor(0x44, 0x44, 0x44), 'Calibri'
-
-
 def build_docx(v, cfg, path):
     doc = Document()
     sec = doc.sections[0]
@@ -214,191 +288,126 @@ def build_docx(v, cfg, path):
     top, side, bottom = cfg['margins']
     sec.left_margin = sec.right_margin = Cm(side)
     sec.top_margin, sec.bottom_margin = Cm(top), Cm(bottom)
-    text_w = sec.page_width - sec.left_margin - sec.right_margin
     fs = cfg['font']
-    for name in ('Normal', 'List Bullet'):
-        s = doc.styles[name]; s.font.name = FONT; s.font.size = Pt(fs)
-        s.element.get_or_add_rPr().get_or_add_rFonts().set(qn('w:eastAsia'), FONT)
-        s.paragraph_format.space_before = Pt(0); s.paragraph_format.line_spacing = 1.05
-    doc.styles['Normal'].paragraph_format.space_after = Pt(0)
-    doc.styles['List Bullet'].paragraph_format.space_after = Pt(1.5)
+
+    def style(name, size, bold=False, color=None):
+        s = doc.styles[name]
+        s.font.name, s.font.size, s.font.bold, s.font.italic = FONT, Pt(size), bold, False
+        fonts = s.element.get_or_add_rPr().get_or_add_rFonts()
+        for k in list(fonts.attrib):
+            if 'Theme' in k: del fonts.attrib[k]     # theme fonts would override Calibri
+        for k in ('w:ascii', 'w:hAnsi', 'w:eastAsia', 'w:cs'): fonts.set(qn(k), FONT)
+        if color: s.font.color.rgb = RGBColor.from_string(color)
+        f = s.paragraph_format
+        f.space_before = f.space_after = Pt(0)
+        f.line_spacing = LINE / 1.2207               # Calibri's own line height is 1.2207
+        for bdr in s.element.findall('.//' + qn('w:pBdr')): bdr.getparent().remove(bdr)
+        return s
+
+    style('Normal', fs, color='111111')
+    style('List Bullet', fs, color='111111')
+    f = doc.styles['List Bullet'].paragraph_format
+    f.left_indent, f.first_line_indent = Pt(12), Pt(-12)
+    style('Title', 20, True, NAVY)
+    style('Heading 1', 12, True, NAVY)
+    style('Heading 2', fs + 0.5, True, '111111')
+    style('Heading 3', fs, True, NAVY)
+
     cp = doc.core_properties
-    cp.title, cp.author = 'Shubham Kulkarni — Software Engineer, AI/ML Resume', 'Shubham Kulkarni'
-    cp.keywords = ('AI/ML Engineer, Machine Learning Engineer, Software Engineer AI/ML, Computer Vision, Deep Learning, '
-                   'LLM, RAG, LangChain, FAISS, PyTorch, TensorRT, YOLO, RT-DETR, FastAPI, PostgreSQL, Docker, Edge AI')
+    cp.title, cp.author, cp.last_modified_by, cp.comments = DOC_TITLE, NAME, NAME, ''
+    cp.subject, cp.language = 'Resume', 'en-IN'
 
-    def run(p, text, bold=False, italic=False, size=None, color=None):
-        r = p.add_run(text); r.bold, r.italic = bold, italic
-        if size: r.font.size = Pt(size)
-        if color: r.font.color.rgb = color
+    def rich(p, text, color=None):
+        for t, b in segs(text):
+            r = p.add_run(t); r.bold = b or None
+            if color: r.font.color.rgb = RGBColor.from_string(color)
 
-    def rich(p, text):
-        for t, b in segs(text): run(p, t, bold=b)
-
-    def link(p, text, url, size=None):
+    def link(p, text, url, bold=None):
         rid = p.part.relate_to(url, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink',
                                is_external=True)
         h = OxmlElement('w:hyperlink'); h.set(qn('r:id'), rid)
-        r = OxmlElement('w:r'); rpr = OxmlElement('w:rPr')
-        c = OxmlElement('w:color'); c.set(qn('w:val'), '1F3A5F'); rpr.append(c)
-        if size:
-            sz = OxmlElement('w:sz'); sz.set(qn('w:val'), str(int(size * 2))); rpr.append(sz)
-        r.append(rpr); t = OxmlElement('w:t'); t.text = text; t.set(qn('xml:space'), 'preserve'); r.append(t)
-        h.append(r); p._p.append(h)
+        r = p.add_run(text); r.font.color.rgb, r.font.size, r.bold = RGBColor.from_string(NAVY), Pt(fs), bold
+        h.append(r._r); p._p.append(h)
 
-    def para(space_before=0, keep=False, align=None, tab=False):
-        p = doc.add_paragraph()
-        p.paragraph_format.space_before = Pt(space_before)
-        p.paragraph_format.keep_with_next = keep
-        if align is not None: p.alignment = align
-        if tab: p.paragraph_format.tab_stops.add_tab_stop(text_w, WD_TAB_ALIGNMENT.RIGHT)
-        return p
+    def joined(p, parts, bold=None):
+        for i, (t, u) in enumerate(parts):
+            if i: p.add_run(' | ').bold = bold
+            if u: link(p, t, u, bold)
+            else: p.add_run(t).bold = bold
 
-    def heading(text):
-        p = para(7, keep=True); p.paragraph_format.space_after = Pt(3)
-        run(p, text.upper(), bold=True, size=fs + 0.5, color=NAVY)
-        ppr = p._p.get_or_add_pPr(); bdr = OxmlElement('w:pBdr'); bt = OxmlElement('w:bottom')
-        for k, val in (('val', 'single'), ('sz', '8'), ('space', '1'), ('color', '1F3A5F')): bt.set(qn('w:' + k), val)
-        bdr.append(bt)
-        ppr.insert_element_before(bdr, 'w:shd', 'w:tabs', 'w:suppressAutoHyphens', 'w:kinsoku', 'w:wordWrap',
-                                  'w:overflowPunct', 'w:topLinePunct', 'w:autoSpaceDE', 'w:autoSpaceDN', 'w:bidi',
-                                  'w:adjustRightInd', 'w:snapToGrid', 'w:spacing', 'w:ind', 'w:contextualSpacing',
-                                  'w:mirrorIndents', 'w:suppressOverlap', 'w:jc', 'w:textDirection',
-                                  'w:textAlignment', 'w:textboxTightWrap', 'w:outlineLvl', 'w:divId', 'w:cnfStyle',
-                                  'w:rPr', 'w:sectPr', 'w:pPrChange')
-
-    def bullet(text):
-        p = doc.add_paragraph(style='List Bullet'); p.paragraph_format.keep_together = True; rich(p, text)
-
-    def dated(left_bold, left_rest, dates, rest_italic=False, space=3):
-        p = para(space, keep=True, tab=True)
-        run(p, left_bold, bold=True, size=fs + 0.5)
-        run(p, '  |  ' + left_rest, italic=rest_italic, size=fs - 0.5 if rest_italic else fs + 0.5,
-            color=GREY if rest_italic else None)
-        run(p, '\t' + dates, bold=True, size=fs, color=NAVY)
-
-    p = para(align=WD_ALIGN_PARAGRAPH.CENTER); run(p, NAME, bold=True, size=20, color=NAVY)
-    p = para(align=WD_ALIGN_PARAGRAPH.CENTER); p.paragraph_format.space_after = Pt(2)
-    run(p, TITLE, bold=True, size=fs + 0.8, color=GREY)
-    for line in CONTACT:
-        p = para(align=WD_ALIGN_PARAGRAPH.CENTER)
-        for i, (t, u) in enumerate(line):
-            if i: run(p, '  |  ', size=fs - 0.5)
-            link(p, t, u, fs - 0.5) if u else run(p, t, size=fs - 0.5)
-
-    heading('Summary')
-    p = para(align=WD_ALIGN_PARAGRAPH.JUSTIFY); rich(p, SUMMARY[v])
-    heading('Skills')
-    for label, items in skills_for(cfg):
-        p = para(); p.paragraph_format.space_after = Pt(1.5); run(p, label + ': ', bold=True); run(p, items)
-    heading('Experience')
-    dated(JOB['title'], JOB['org'], JOB['dates'])
-    bullet(JOB['lead'][v])
-    for gi, g in enumerate(JOB['groups']):
-        p = para(3, keep=True); p.paragraph_format.space_after = Pt(1)
-        run(p, g['name'], bold=True, color=NAVY); run(p, '  |  ' + g['stack'], italic=True, size=fs - 0.5, color=GREY)
-        for b in bullets_for(cfg, gi, g): bullet(pick(b, v))
-    heading('Projects')
-    for pr in projects_for(cfg):
-        if cfg.get('compact'):
-            p = para(3, keep=True, tab=True); run(p, pr['name'], bold=True, size=fs + 0.5); run(p, '  |  ', size=fs - 0.5)
-            link(p, pr['link'][0], pr['link'][1], fs - 0.5); run(p, '	' + pr['dates'], bold=True, size=fs, color=NAVY)
-        else:
-            dated(pr['name'], pr['stack'], pr['dates'], rest_italic=True, space=3)
-            p = para(keep=True); link(p, pr['link'][0], pr['link'][1], fs - 0.5)
-        bullet(pick(pr, v))
-    heading('Education')
-    dated(EDUCATION[0], EDUCATION[1], EDUCATION[2])
-    p = para(); run(p, EDUCATION[3], italic=True, size=fs - 0.5, color=GREY)
-    heading('Achievements & Certifications')
-    for a in achievements_for(v): bullet(a)
-    for z in doc.settings.element.findall(qn('w:zoom')):
-        z.set(qn('w:percent'), '100')
+    styles = {'name': 'Title', 'section': 'Heading 1', 'entry': 'Heading 2', 'project': 'Heading 2', 'group': 'Heading 3',
+              'bullet': 'List Bullet'}
+    last = 0
+    for kind, x in blocks(v, cfg):
+        p = doc.add_paragraph(style=styles.get(kind, 'Normal'))
+        before, after = SPACE[kind]
+        if kind == 'section': before = cfg['gap']
+        before, last = max(before - last, 0), after     # Word adds the two gaps, CSS keeps the larger one
+        p.paragraph_format.space_before, p.paragraph_format.space_after = Pt(before), Pt(after)
+        p.paragraph_format.keep_with_next = kind in ('section', 'entry', 'where', 'group', 'project', 'tools')
+        p.paragraph_format.keep_together = p.paragraph_format.widow_control = True
+        if kind == 'contact': joined(p, x)
+        elif kind == 'where': joined(p, [(t, None) for t in x])
+        elif kind == 'project':
+            name, lk, date = x
+            p.add_run(name)
+            p.add_run(' | ').bold = False
+            joined(p, [lk, (date, None)], False)
+        elif kind == 'title': r = p.add_run(x); r.bold, r.font.size = True, Pt(12)
+        elif kind == 'tools': rich(p, x, GREY)
+        else: rich(p, x)
+    for z in doc.settings.element.findall(qn('w:zoom')): z.set(qn('w:percent'), '100')
     doc.save(path)
 
 
-def skills_for(cfg):
-    if cfg.get('compact'): return SKILLS_ONEPAGE
-    s = list(SKILLS)
-    if cfg['cv_skills']: s.insert(2, SKILLS_CV)
-    return s
-
-
-def bullets_for(cfg, gi, g):
-    sel = cfg['bullets']
-    return g['bullets'] if sel is None else [g['bullets'][i] for i in sel.get(gi, [])]
-
-
-def projects_for(cfg):
-    return [PROJECTS[i] for i in cfg['projects']]
-
-
-def achievements_for(v):
-    return [a[v] for a in ACHIEVEMENTS if v in a] if v == 'onepage' else [a['detailed'] for a in ACHIEVEMENTS]
-
-
-# ─────────────────────────── HTML ───────────────────────────
+# ─────────────────────────── HTML and PDF ───────────────────────────
 def build_html(v, cfg, path):
     e = html.escape
-    # keep hyphenated words on one line so PDF text parsers don't read 'cross-encoder' as 'crossencoder'
-    nb = lambda x: re.sub(r'\S+-\S+', lambda m: '<span class="nw">' + m.group(0) + '</span>', e(x))
+    # hyphenated words stay on one line, so text extraction doesn't turn 'cross-encoder' into 'crossencoder'
+    nb = lambda x: re.sub(r'[^\s(]+-[^\s,.;:)]+', lambda m: f'<span class="nw">{m.group(0)}</span>', e(x, quote=False))
     rich = lambda t: ''.join(f'<b>{nb(s)}</b>' if b else nb(s) for s, b in segs(t))
-    out = [f'<h1>{e(NAME)}</h1>', f'<p class="title">{e(TITLE)}</p>']
-    for line in CONTACT:
-        out.append('<p class="contact">' + '  <span class="sep">|</span>  '.join(
-            f'<a href="{e(u)}">{e(t)}</a>' if u else e(t) for t, u in line) + '</p>')
+    a = lambda t, u: f'<a href="{e(u)}">{e(t)}</a>' if u else f'<span class="nw">{e(t)}</span>'
+    row = lambda parts: ' | '.join(a(t, u) for t, u in parts)
+    tag = {'name': 'h1', 'section': 'h2', 'entry': 'h3', 'project': 'h3', 'group': 'h4', 'bullet': 'li'}
 
-    def row(lb, rest, dates, it=False):
-        r = f'<span class="it">{e(rest)}</span>' if it else e(rest)
-        return f'<p class="row"><span><b>{e(lb)}</b>  <span class="sep">|</span>  {r}</span><span class="date">{e(dates)}</span></p>'
-
-    out.append('<h2>Summary</h2><p class="just">' + rich(SUMMARY[v]) + '</p>')
-    out.append('<h2>Skills</h2>' + ''.join(f'<p class="skill"><b>{e(l)}:</b> {e(i)}</p>' for l, i in skills_for(cfg)))
-    out.append('<h2>Experience</h2>' + row(JOB['title'], JOB['org'], JOB['dates']) + f'<ul><li>{rich(JOB["lead"][v])}</li></ul>')
-    for gi, g in enumerate(JOB['groups']):
-        out.append(f'<p class="grp"><b>{e(g["name"])}</b>  <span class="sep">|</span>  <span class="it">{e(g["stack"])}</span></p>')
-        out.append('<ul>' + ''.join(f'<li>{rich(pick(b, v))}</li>' for b in bullets_for(cfg, gi, g)) + '</ul>')
-    out.append('<h2>Projects</h2>')
-    for pr in projects_for(cfg):
-        lk = f'<a href="{e(pr["link"][1])}">{e(pr["link"][0])}</a>'
-        head = (f'<p class="row"><span><b>{e(pr["name"])}</b>  <span class="sep">|</span>  <span class="plink">{lk}</span>'
-                f'</span><span class="date">{e(pr["dates"])}</span></p>') if cfg.get('compact') else             row(pr['name'], pr['stack'], pr['dates'], it=True) + f'<p class="plink">{lk}</p>'
-        out.append(f'<div class="proj">{head}<ul><li>{rich(pick(pr, v))}</li></ul></div>')
-    out.append('<h2>Education</h2>' + row(*EDUCATION[:3]) + f'<p class="it">{e(EDUCATION[3])}</p>')
-    out.append('<h2>Achievements &amp; Certifications</h2><ul>' + ''.join(f'<li>{rich(a)}</li>' for a in achievements_for(v)) + '</ul>')
+    out, in_list = [], False
+    for kind, x in blocks(v, cfg):
+        if (kind == 'bullet') != in_list:
+            in_list = not in_list
+            out.append('<ul>' if in_list else '</ul>')
+        if kind == 'contact': body = row(x)
+        elif kind == 'where': body = row([(t, None) for t in x])
+        elif kind == 'project': body = f'{e(x[0])}<span class="rest"> | {row([x[1], (x[2], None)])}</span>'
+        else: body = rich(x)
+        t = tag.get(kind, 'p')
+        out.append(f'<{t} class="{kind}">{body}</{t}>')
+    if in_list: out.append('</ul>')
 
     top, side, bottom = cfg['margins']; fs = cfg['font']
+    space = '\n'.join(f'.{k} {{ margin: {cfg["gap"] if k == "section" else b}pt 0 {af}pt; }}' for k, (b, af) in SPACE.items())
     css = f"""
-@page {{ size: A4; margin: {top*10:.1f}mm {side*10:.1f}mm {bottom*10:.1f}mm; }}
+@page {{ size: A4; margin: {top * 10:.1f}mm {side * 10:.1f}mm {bottom * 10:.1f}mm; }}
 * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-html {{ -webkit-print-color-adjust: exact; print-color-adjust: exact; }}
-body {{ font-family: Calibri, Carlito, 'Segoe UI', Arial, sans-serif; font-size: {fs}pt; line-height: 1.24; color: #111;
-       hyphens: manual; font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0; }}
-a {{ color: #1F3A5F; text-decoration: none; }}
-h1 {{ font-size: 20pt; color: #1F3A5F; text-align: center; letter-spacing: .02em; line-height: 1.1; }}
-.title {{ text-align: center; font-weight: 700; font-size: {fs+0.8}pt; color: #444; margin: 2pt 0; }}
-.contact {{ text-align: center; font-size: {fs-0.5}pt; }}
-.sep {{ color: #888; }}
-h2 {{ font-size: {fs+0.5}pt; color: #1F3A5F; text-transform: uppercase; border-bottom: 1px solid #1F3A5F;
-     padding-bottom: 1.5pt; margin: 7pt 0 3pt; letter-spacing: .03em; break-after: avoid; }}
-.just {{ text-align: justify; }}
+body {{ font: {fs}pt/{LINE} Calibri, Carlito, Arial, sans-serif; color: #111; hyphens: manual;
+       font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'clig' 0; orphans: 2; widows: 2; }}
+a {{ color: #{NAVY}; text-decoration: none; white-space: nowrap; }}
+h1 {{ font-size: 20pt; color: #{NAVY}; }}
+.title {{ font-size: 12pt; font-weight: 700; }}
+h2 {{ font-size: 12pt; color: #{NAVY}; }}
+h3 {{ font-size: {fs + 0.5}pt; }}
+h4 {{ font-size: {fs}pt; color: #{NAVY}; }}
+h1, h2, h3, h4 {{ break-after: avoid; }}
+.where, .tools {{ break-after: avoid; }}
+.rest {{ font-weight: 400; font-size: {fs}pt; }}
+.tools {{ color: #{GREY}; }}
 .nw {{ white-space: nowrap; }}
-.skill {{ margin-bottom: 1.5pt; }}
-.row {{ display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; margin-top: 3pt; break-after: avoid; }}
-.row > span:first-child b {{ font-size: {fs+0.5}pt; }}
-.date {{ font-weight: 700; color: #1F3A5F; white-space: nowrap; }}
-.it {{ font-style: italic; color: #444; font-size: {fs-0.5}pt; }}
-.grp {{ margin: 3pt 0 1pt; break-after: avoid; }}
-.grp b {{ color: #1F3A5F; }}
-.proj {{ break-inside: avoid; margin-top: 1pt; }}
-.plink {{ font-size: {fs-0.5}pt; }}
-ul {{ padding-left: 13pt; margin-top: 1pt; }}
-li {{ margin-bottom: 1.6pt; break-inside: avoid; }}
-li::marker {{ color: #1F3A5F; }}
+ul {{ list-style: none; }}
+li {{ padding-left: 12pt; text-indent: -12pt; break-inside: avoid; }}
+li::before {{ content: '\\2022'; display: inline-block; width: 12pt; text-indent: 0; }}
+{space}
 """
-    path.write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Shubham Kulkarni — Software '
-                    f'Engineer, AI/ML Resume</title><meta name="author" content="Shubham Kulkarni"><style>{css}</style>'
-                    f'</head><body>' + '\n'.join(out) + '</body></html>', encoding='utf-8')
+    path.write_text(f'<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><title>{e(DOC_TITLE)}</title>'
+                    f'<style>{css}</style></head><body>\n' + '\n'.join(out) + '\n</body></html>', encoding='utf-8')
 
 
 def find_browser():
@@ -410,21 +419,33 @@ def find_browser():
 
 
 def to_pdf(html_path, pdf_path):
+    """Prints the page, sets title and author, and packs the file. Returns the page count, or None without a browser."""
     b = find_browser()
-    if not b:
-        print('  no Edge/Chrome found, skipped PDF'); return None
-    subprocess.run([b, '--headless', '--disable-gpu', '--no-pdf-header-footer', f'--print-to-pdf={pdf_path}',
-                    html_path.resolve().as_uri()], check=False, capture_output=True, timeout=120)
-    try:
-        from pypdf import PdfReader
-        return len(PdfReader(str(pdf_path)).pages)
-    except Exception:
-        return '?'
+    if not b: return None
+    raw = html_path.with_suffix('.raw.pdf')
+    subprocess.run([b, '--headless', '--disable-gpu', '--no-first-run', f'--user-data-dir={html_path.parent / "profile"}',
+                    '--no-pdf-header-footer', f'--print-to-pdf={raw}', html_path.resolve().as_uri()],
+                   check=False, capture_output=True, timeout=50)
+    if not raw.exists(): return None
+    import fitz                                      # PyMuPDF
+    with fitz.open(str(raw)) as d:
+        d.set_metadata({'title': DOC_TITLE, 'author': NAME, 'subject': 'Resume'})
+        d.save(str(pdf_path), garbage=4, deflate=True, deflate_fonts=True, use_objstms=1)
+        return len(d)
 
 
-for v, cfg in VARIANTS.items():
-    base = OUT / cfg['file']
-    build_docx(v, cfg, base.with_suffix('.docx'))
-    build_html(v, cfg, base.with_suffix('.html'))
-    pages = to_pdf(base.with_suffix('.html'), base.with_suffix('.pdf'))
-    print(f'{v:9} -> {base.name}.docx/.html/.pdf  ({pages} page(s))')
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+        for v, cfg in VARIANTS.items():
+            build_docx(v, cfg, OUT / (cfg['file'] + '.docx'))
+            page = pathlib.Path(tmp) / (cfg['file'] + '.html')
+            build_html(v, cfg, page)
+            n = to_pdf(page, OUT / (cfg['file'] + '.pdf'))
+            note = 'no PDF: Edge or Chrome not found or failed' if n is None else f'{n} page(s)'
+            if n not in (None, cfg['pages']): note += f', expected {cfg["pages"]}: cut or add content'
+            print(f'{cfg["file"]}.docx / .pdf  {note}')
+
+
+if __name__ == '__main__':
+    main()
