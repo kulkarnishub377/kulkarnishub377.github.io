@@ -124,9 +124,9 @@ JOB = {
          'stack': 'PyTorch, OSNet, FAISS IVF, FastAPI, Docker',
          'bullets': [
              {'detailed': 'Created a stateless re-identification service with 512-d OSNet embeddings and FAISS IVF '
-                          'indexing: **30x faster retrieval**, under 100 ms per search, **150,000+ queries a day**.',
+                          'indexing: **30x faster retrieval**, under 100 ms per search, **150,000+ candidates**.',
               'onepage': 'Created a stateless re-ID search service (512-d OSNet embeddings, FAISS IVF): **30x faster '
-                         'retrieval**, under 100 ms per search, **150,000+ queries a day**.'},
+                         'retrieval**, under 100 ms per search, **150,000+ candidates**.'},
          ]},
     ],
 }
