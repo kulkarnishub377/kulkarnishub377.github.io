@@ -22,14 +22,14 @@
   <meta property="og:description" content="VIDES reads the plate, class, lane and speed of 50,000+ vehicles a day, flags 7 traffic violations and gives operators the evidence for an e-challan.">
   <meta property="og:site_name" content="Shubham Kulkarni">
   <meta property="og:locale" content="en_IN">
-  <meta property="og:image" content="https://shubhamkulkarni.me/Asset/vides/dashboard.jpg">
-  <meta property="og:image:width" content="1400">
-  <meta property="og:image:height" content="639">
-  <meta property="og:image:alt" content="VIDES dashboard with total detections, a seven-day trend and the mix of detection types">
+  <meta property="og:image" content="https://shubhamkulkarni.me/blog/images/og/work-vides.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VIDES: highway enforcement and evidence">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VIDES: ANPR traffic enforcement and e-challan evidence">
   <meta name="twitter:description" content="VIDES reads the plate, class, lane and speed of 50,000+ vehicles a day, flags 7 traffic violations and gives operators the evidence for an e-challan.">
-  <meta name="twitter:image" content="https://shubhamkulkarni.me/Asset/vides/dashboard.jpg">
+  <meta name="twitter:image" content="https://shubhamkulkarni.me/blog/images/og/work-vides.jpg">
   <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
@@ -49,7 +49,7 @@
    "headline": "VIDES, the ANPR enforcement system that records every vehicle",
    "description": "VIDES reads the plate, class, lane and speed of 50,000+ vehicles a day, flags 7 traffic violations and gives operators the evidence for an e-challan.",
    "image": [
-    "https://shubhamkulkarni.me/Asset/vides/dashboard.jpg"
+    "https://shubhamkulkarni.me/blog/images/og/work-vides.jpg"
    ],
    "datePublished": "2026-11-25T09:00:00+05:30",
    "dateModified": "2026-12-24T09:00:00+05:30",
@@ -107,74 +107,10 @@
     },
     {
      "@type": "Question",
-     "name": "How much traffic does VIDES handle?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "VIDES records 50,000+ unique vehicles a day on a ~100 km corridor with a gantry about every 10 km. A vehicle seen at several gantries is counted once."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Which violations does VIDES detect?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "VIDES detects seven violations: helmet missing, triple riding, seatbelt missing, overspeed or slow moving, wrong lane, wrong way and banned vehicle. One vehicle can carry several of them on the same record."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How does VIDES work?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "VIDES finds and tracks every vehicle in the camera streams. The lane cameras check plates, riders, windscreens and speed, and the overview camera looks for incidents. All results for one vehicle are joined into one record, which reaches the operator in under 150 ms."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How does VIDES read a number plate?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "A YOLO model finds the plate and PP-OCRv4 reads it. The crop is sharpened and its contrast fixed first, and a blurry crop scores lower. O/0 and I/1 are corrected by their position in the number. A plate is accepted after two matching reads of the same vehicle."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How is speed measured without radar?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Each camera is calibrated so that a point on the road in the picture maps to metres along it. Speed comes from the vehicle's track, and a reading has to pass 12 quality checks before it is published with a 95% confidence range."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What happens before a challan is issued?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "An operator reviews every violation. The record shows the full frame, close-ups of the vehicle and plate, the speed, the lane and the time, and the operator verifies or discards it. VIDES never sends a violation for enforcement by itself."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How does VIDES avoid a wrong fine?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "VIDES needs several frames to agree before it records a violation. A vehicle's class is settled by majority vote over its whole track, so one bad frame can't turn a car into a banned truck."
-     }
-    },
-    {
-     "@type": "Question",
      "name": "How many cameras can one GPU run?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "I ran 12 cameras at 1080p on one RTX 5060 Ti with every VIDES detector switched on. The number depends on the hardware."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Why does VIDES run on site?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "VIDES decides at the roadside, so it needs no network round trip and keeps recording when the link is down. Raw video stays on site, and only event records, photos and clips leave it."
      }
     }
    ]
@@ -232,7 +168,7 @@
     <section class="sec band" aria-labelledby="num-t">
       <div class="wrap split">
         <div>
-          <h2 id="num-t">How much traffic does VIDES handle?</h2>
+          <h2 id="num-t">50,000+ vehicles a day on a ~100 km corridor</h2>
           <p>VIDES records 50,000+ unique vehicles a day on a ~100 km corridor with a gantry about every 10 km. A vehicle seen at several gantries is counted once.</p>
           <p>Most enforcement systems keep only the violators. In VIDES a car that did nothing wrong still gets a record with its class, plate, lane, speed and photo. The road operator uses those records for traffic counts and to audit toll data.</p>
         </div>
@@ -255,7 +191,7 @@
     <section class="sec" aria-labelledby="vio-t">
       <div class="wrap split">
         <div>
-          <h2 id="vio-t">Which violations does VIDES detect?</h2>
+          <h2 id="vio-t">What VIDES detects</h2>
           <p>VIDES detects seven violations: helmet missing, triple riding, seatbelt missing, overspeed or slow moving, wrong lane, wrong way and banned vehicle. One vehicle can carry several of them on the same record.</p>
           <p class="soft">Its overview camera also raises 11 incidents, such as a stopped vehicle or an animal on the road. The VIDS page explains <a href="vids.html#watch">how each highway incident is confirmed</a>.</p>
         </div>
@@ -303,7 +239,7 @@
     <section class="sec" aria-labelledby="flow-t">
       <div class="wrap">
         <div class="sec-h">
-          <h2 id="flow-t">How does VIDES work?</h2>
+          <h2 id="flow-t">From camera frame to vehicle record</h2>
           <p>VIDES finds and tracks every vehicle in the camera streams. The lane cameras check plates, riders, windscreens and speed, and the overview camera looks for incidents. All results for one vehicle are joined into one record, which reaches the operator in under 150 ms.</p>
         </div>
         <div class="flow">
@@ -323,12 +259,12 @@
       <div class="wrap">
         <div class="pair">
           <div class="prose">
-            <h2 id="plate-t">How does VIDES read a number plate?</h2>
+            <h2 id="plate-t">Two matching reads before a plate counts</h2>
             <p style="margin-top:12px">A YOLO model finds the plate and PP-OCRv4 reads it. The crop is sharpened and its contrast fixed first, and a blurry crop scores lower. O/0 and I/1 are corrected by their position in the number. A plate is accepted after two matching reads of the same vehicle. <a href="../blog/anpr-indian-number-plates.html">How to read Indian number plates</a> covers the formats.</p>
             <p>The plate is often read a few frames after the vehicle was in its best position. I store the plate box as a share of the vehicle box and project it onto the evidence frame, so it stays on the right car.</p>
           </div>
           <div class="prose">
-            <h2>How is speed measured without radar?</h2>
+            <h2>Speed from the camera, without a radar</h2>
             <p style="margin-top:12px">Each camera is calibrated so that a point on the road in the picture maps to metres along it. Speed comes from the vehicle's track, and a reading has to pass 12 quality checks before it is published with a 95% confidence range.</p>
             <p>A site can calibrate from painted lane dashes, surveyed marks, a test drive at a known speed, or entry and exit lines. Readings outside 5 to 250 km/h are held back, and the class and plate are still logged.</p>
           </div>
@@ -350,13 +286,13 @@
     <section class="sec" aria-labelledby="proof-t">
       <div class="wrap pair">
         <div class="prose">
-          <h2 id="proof-t">What happens before a challan is issued?</h2>
+          <h2 id="proof-t">An operator checks every violation</h2>
           <p style="margin-top:12px">An operator reviews every violation. The record shows the full frame, close-ups of the vehicle and plate, the speed, the lane and the time, and the operator verifies or discards it. VIDES never sends a violation for enforcement by itself.</p>
           <p>A record moves through eight statuses: new, pending, verified, approved, rejected, discarded, resolved and closed. A database trigger allows only the permitted steps. Nothing is deleted, and closed records are frozen.</p>
           <p>If two cameras on a gantry see the same plate within 60 seconds, the vehicle is counted and cited once. The finished package exports as CSV, Excel or PDF.</p>
         </div>
         <div class="prose">
-          <h2>How does VIDES avoid a wrong fine?</h2>
+          <h2>Guarding against a wrong fine</h2>
           <p style="margin-top:12px">VIDES needs several frames to agree before it records a violation. A vehicle's class is settled by majority vote over its whole track, so one bad frame can't turn a car into a banned truck.</p>
           <p>Headlight glare is filtered out at night. A windscreen the model can't see through counts as safe. Every crop comes from the frame in which its box was detected.</p>
           <p>These records are used as legal evidence, so on this project correct results and uptime come before new features.</p>
@@ -366,11 +302,11 @@
 
     <section class="sec band" aria-labelledby="prod-t">
       <div class="wrap">
-        <div class="sec-h"><h2 id="prod-t">What do operators see?</h2></div>
+        <div class="sec-h"><h2 id="prod-t">The operator dashboard</h2></div>
         <div class="screens">
-          <figure><a href="../Asset/vides/dashboard.jpg" data-big="full" title="Live overview"><img src="../Asset/vides/dashboard.jpg" width="1400" height="639" loading="lazy" alt="Dashboard with total detections, today's detections, cameras online, a seven-day trend chart and a detection-type breakdown"></a><figcaption class="cap">The overview: totals, a seven-day trend, detection types, and camera and device health.</figcaption></figure>
+          <figure><a href="../Asset/vides/events.jpg" data-big="full" title="Review queue"><img src="../Asset/vides/events.jpg" width="1400" height="639" loading="lazy" alt="Events page listing violations and incidents with filters for type, camera, class and date"></a><figcaption class="cap">The review queue for one gantry on one day, with filters for type, camera, class and date. The product was still labelled VIDS on screen when this was taken.</figcaption></figure>
           <div>
-            <figure><a href="../Asset/vides/events.jpg" data-big="full" title="Review queue"><img src="../Asset/vides/events.jpg" width="1400" height="639" loading="lazy" alt="Events page listing violations and incidents with filters for type, camera, class and date"></a><figcaption class="cap">The review queue, with filters for type, camera, class and date.</figcaption></figure>
+            <figure><a href="../Asset/vides/dashboard.jpg" data-big="full" title="Live overview"><img src="../Asset/vides/dashboard.jpg" width="1400" height="639" loading="lazy" alt="Dashboard with total detections, today's detections, cameras online, a seven-day trend chart and a detection-type breakdown"></a><figcaption class="cap">The overview on one gantry’s own computer: its totals, a seven-day trend, and the health of its cameras and Jetson.</figcaption></figure>
             <figure><a href="../Asset/vides/cameras.jpg" data-big="full" title="Camera management"><img src="../Asset/vides/cameras.jpg" width="1400" height="592" loading="lazy" alt="Camera management page showing cameras grouped by gantry"></a><figcaption class="cap">Cameras grouped by gantry.</figcaption></figure>
           </div>
         </div>
@@ -400,7 +336,7 @@
 
     <section class="sec band" aria-labelledby="hard-t">
       <div class="wrap split">
-        <div><h2 id="hard-t">What was hard about the Jetson?</h2></div>
+        <div><h2 id="hard-t">What was hard about the Jetson</h2></div>
         <div class="notes">
           <div><h3>It has no video encoder</h3><p>The Orin Nano can decode video in hardware and has nothing to encode it with. The live preview passes the original H.264 stream through untouched.</p></div>
           <div><h3>Seven models share 8 GB</h3><p>All GPU work goes through one lock on the Jetson, because two TensorRT contexts at once can run it out of memory. Models whose rules are switched off stay idle.</p></div>
@@ -414,7 +350,7 @@
       <div class="wrap">
         <div class="pair">
           <div>
-            <h2 id="edge-t">Why does VIDES run on site?</h2>
+            <h2 id="edge-t">Why it runs on site</h2>
             <p style="margin:12px 0 22px">VIDES decides at the roadside, so it needs no network round trip and keeps recording when the link is down. Raw video stays on site, and only event records, photos and clips leave it.</p>
             <table class="cmp">
               <thead><tr><th scope="col"><span class="vh">Aspect</span></th><th scope="col">Central or cloud</th><th scope="col">VIDES on site</th></tr></thead>
@@ -440,7 +376,7 @@
           </div>
         </div>
         <p class="fine sub">VIDES is a proprietary Arya Omnitalk system. Source code, sites, customers and internal documents are confidential, and this page describes the design at a level that is fine to share in public.</p>
-        <div class="next"><a class="btn hot" href="vids.html">VIDS case study: highway incidents</a><a class="btn" href="tmcs.html">TMCS case study: PTZ cameras</a><a class="btn" href="../index.html#projects">More projects</a></div>
+        <div class="next"><a class="btn hot" href="../index.html#contact">Get in touch</a><a class="btn" href="vids.html">VIDS case study: highway incidents</a><a class="btn" href="tmcs.html">TMCS case study: PTZ cameras</a><a class="btn" href="../index.html#projects">More projects</a></div>
       </div>
     </section>
   </main>

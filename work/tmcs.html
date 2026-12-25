@@ -107,42 +107,10 @@
     },
     {
      "@type": "Question",
-     "name": "Why does a control room need TMCS?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "NHAI's ATMS standards (2023) put a monitoring camera roughly every kilometre of a national highway, and a control room can't hire a person for each one. TMCS watches the cameras and passes the operator a short event with evidence."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How does TMCS turn a camera feed into an incident?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "TMCS reads each PTZ camera over RTSP, loads the zones for the camera's current position, detects and tracks what is in the picture, and applies seven time-based rules. An alert is raised when every stage agrees."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How fast are the tracking and the rules?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Tracking and rules take 1.5 ms per frame with 10 objects, 5.3 ms with 40 and 10.3 ms with 80. These are medians on a CPU-only development machine, and they leave out the model time."
-     }
-    },
-    {
-     "@type": "Question",
      "name": "What happens when an operator moves the camera?",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Every PTZ move clears the tracks and pauses the analytics until the view settles. TMCS then loads the zones for that preset. The camera returns to its watch position on a timer."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How is a change tested before it reaches a live highway?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "A rule can be tested without a real camera, on a simulator, on recorded footage and in shadow mode. Zones, rules and models go through draft, check, approve and publish, and old versions are kept."
      }
     }
    ]
@@ -191,7 +159,7 @@
     <section class="sec band" aria-labelledby="num-t">
       <div class="wrap split">
         <div>
-          <h2 id="num-t">Why does a control room need TMCS?</h2>
+          <h2 id="num-t">What the control room was missing</h2>
           <p>NHAI's ATMS standards (2023) put a monitoring camera roughly every kilometre of a national highway, and a control room can't hire a person for each one. TMCS watches the cameras and passes the operator a short event with evidence.</p>
           <p>I work on the vision pipeline, tracking, the rule engine, PTZ handling, evidence and access control.</p>
         </div>
@@ -211,7 +179,7 @@
     <section class="sec" aria-labelledby="pipe-t">
       <div class="wrap">
         <div class="sec-h">
-          <h2 id="pipe-t">How does TMCS turn a camera feed into an incident?</h2>
+          <h2 id="pipe-t">From camera feed to incident</h2>
           <p>TMCS reads each PTZ camera over RTSP, loads the zones for the camera's current position, detects and tracks what is in the picture, and applies seven time-based rules. An alert is raised when every stage agrees.</p>
         </div>
         <ol class="chain eight"><li>Connect</li><li>Read</li><li>Check preset</li><li>Detect</li><li>Track</li><li>Apply rules</li><li>Open incident</li><li>Hand over</li></ol>
@@ -226,7 +194,7 @@
       <div class="wrap">
         <div class="pair">
           <div>
-            <h2 id="meas-t">How fast are the tracking and the rules?</h2>
+            <h2 id="meas-t">Tracking and rules take milliseconds</h2>
             <p style="margin:12px 0 20px">Tracking and rules take 1.5 ms per frame with 10 objects, 5.3 ms with 40 and 10.3 ms with 80. These are medians on a CPU-only development machine, and they leave out the model time.</p>
             <div class="bars">
               <div><span>10 objects</span><span><i style="--w:14.6%"><b>1.5 ms</b></i></span></div>
@@ -261,7 +229,7 @@
       <div class="wrap">
         <div class="pair">
           <div class="prose">
-            <h2 id="live-t">How is a change tested before it reaches a live highway?</h2>
+            <h2 id="live-t">Testing a change before it reaches a live highway</h2>
             <p style="margin-top:12px">A rule can be tested without a real camera, on a simulator, on recorded footage and in shadow mode. Zones, rules and models go through draft, check, approve and publish, and old versions are kept.</p>
             <p>Camera passwords and API tokens never appear in code or logs.</p>
             <p>The blog has <a href="../blog/tmcs.html">the technical deep dive on PTZ incident detection</a>. For fixed cameras there is <a href="vids.html">VIDS, video incident detection for highways</a>, and for violations and plates <a href="vides.html">VIDES, ANPR traffic enforcement</a>.</p>
@@ -281,7 +249,7 @@
           </div>
         </div>
         <p class="fine sub">TMCS is a proprietary Arya Omnitalk system. Source code and client details are confidential, and the numbers on this page are internal engineering measurements.</p>
-        <div class="next"><a class="btn hot" href="vides.html">VIDES case study: ANPR enforcement</a><a class="btn" href="vids.html">VIDS case study: highway incidents</a><a class="btn" href="../index.html#projects">More projects</a></div>
+        <div class="next"><a class="btn hot" href="../index.html#contact">Get in touch</a><a class="btn" href="vides.html">VIDES case study: ANPR enforcement</a><a class="btn" href="vids.html">VIDS case study: highway incidents</a><a class="btn" href="../index.html#projects">More projects</a></div>
       </div>
     </section>
   </main>

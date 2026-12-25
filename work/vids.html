@@ -107,30 +107,6 @@
     },
     {
      "@type": "Question",
-     "name": "Which incidents does VIDS detect?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "VIDS detects 11 incidents: stopped vehicle, illegal parking, probable accident, queue, pedestrian, animal, debris, pothole, low visibility, fire and smoke. Each one has its own rule."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How does VIDS confirm an incident?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "VIDS gives every object a track ID and checks its rule on each new frame. The alert goes out when the rule has held for the set time. For a stopped vehicle that is 40 seconds by default, and two separate checks of its movement must agree."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How does VIDS avoid false alarms?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "A person or animal counts only if the point where it touches the road is on the carriageway. Riders and cargo are matched to their vehicle and ignored. Night glare is filtered out, and each track raises one alert."
-     }
-    },
-    {
-     "@type": "Question",
      "name": "What is the difference between VIDS and VIDES?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -203,7 +179,7 @@
     <section class="sec band" id="watch" aria-labelledby="watch-t">
       <div class="wrap split">
         <div>
-          <h2 id="watch-t">Which incidents does VIDS detect?</h2>
+          <h2 id="watch-t">What VIDS detects</h2>
           <p>VIDS detects 11 incidents: stopped vehicle, illegal parking, probable accident, queue, pedestrian, animal, debris, pothole, low visibility, fire and smoke. Each one has its own rule.</p>
           <p>Zones, time limits and severity are set per site from the dashboard, and each incident type can be switched on or off while the cameras run.</p>
         </div>
@@ -230,7 +206,7 @@
       <div class="wrap">
         <div class="pair">
           <div class="prose">
-            <h2 id="how-t">How does VIDS confirm an incident?</h2>
+            <h2 id="how-t">How an incident is confirmed</h2>
             <p style="margin-top:12px">VIDS gives every object a track ID and checks its rule on each new frame. The alert goes out when the rule has held for the set time. For a stopped vehicle that is 40 seconds by default, and two separate checks of its movement must agree.</p>
             <p>A custom-trained YOLO model finds the vehicles. RT-DETR finds people, animals and debris. ByteTrack follows them from frame to frame, and an object without a track can't raise an alert.</p>
           </div>
@@ -249,7 +225,7 @@
       <div class="wrap">
         <div class="pair">
           <div class="story">
-            <h2 id="dog-t">Why did VIDS miss a dog?</h2>
+            <h2 id="dog-t">The dog it missed</h2>
             <figure class="todog" style="margin:18px 0 14px"><svg viewBox="0 0 640 180" role="img" aria-label="Drawing to scale: a 14 by 20 pixel box inside a model input 640 pixels wide"><rect x="392" y="80" width="14" height="20" fill="#FDE725" stroke="#1D2025" stroke-width="1.2"/><path d="M384 90H262" stroke="currentColor" stroke-width="1.5"/><text x="20" y="85">The dog, 14 by 20 pixels</text><text x="20" y="108" style="font-weight:450">in an input 640 pixels wide</text></svg><figcaption class="cap" style="margin-top:8px">Drawn to scale. This is all the model saw of the dog.</figcaption></figure>
             <p>During a site test a dog stood still in a lane, people walked on the road, and VIDS raised nothing. TMCS was running the same model on the same view and did raise the alert. I replayed the recorded frames and found two causes.</p>
             <p>The tracker had never given the dog an ID. With score fusion on, a new track needs a strong score and is dropped after one miss, and the dog scored around 0.4. I shipped a config fix the same day and later ported the TMCS tracker, which lets a weak new track survive a miss.</p>
@@ -257,7 +233,7 @@
             <p>Every dropped detection is now counted in a log line each minute. Read <a href="../blog/dog-that-never-alerted.html">how I debugged the missed dog</a>.</p>
           </div>
           <div class="story">
-            <h2>Why were the cameras waiting for the GPU?</h2>
+            <h2>The cameras were waiting for the GPU</h2>
             <div class="wait" style="margin-top:18px" role="img" aria-label="About 90% of frame time was spent waiting for the GPU lock"><span>About 90% of frame time: waiting for the GPU</span><i></i></div>
             <p class="cap" style="margin-bottom:14px">The yellow part is everything else.</p>
             <p>RT-DETR is the heaviest model in the stack. Every overview camera used to load its own copy and run it behind one shared GPU lock. With many cameras on one server, most of the time went on queueing.</p>
@@ -272,7 +248,7 @@
     <section class="sec" aria-labelledby="cry-t">
       <div class="wrap split">
         <div>
-          <h2 id="cry-t">How does VIDS avoid false alarms?</h2>
+          <h2 id="cry-t">Keeping false alarms down</h2>
           <p>A person or animal counts only if the point where it touches the road is on the carriageway. Riders and cargo are matched to their vehicle and ignored. Night glare is filtered out, and each track raises one alert.</p>
         </div>
         <div class="two-col">
@@ -304,7 +280,7 @@
           </table>
         </div>
         <p class="fine sub">VIDS is written in Python with YOLO, RT-DETR, ByteTrack, TensorRT, OpenCV, GStreamer and PostgreSQL. It is a proprietary Arya Omnitalk system. Source code, sites and customers are confidential, and faces and site labels in the frames are blurred.</p>
-        <div class="next"><a class="btn hot" href="vides.html">VIDES case study: ANPR enforcement</a><a class="btn" href="tmcs.html">TMCS case study: PTZ cameras</a><a class="btn" href="../index.html#projects">More projects</a></div>
+        <div class="next"><a class="btn hot" href="../index.html#contact">Get in touch</a><a class="btn" href="vides.html">VIDES case study: ANPR enforcement</a><a class="btn" href="tmcs.html">TMCS case study: PTZ cameras</a><a class="btn" href="../index.html#projects">More projects</a></div>
       </div>
     </section>
   </main>
